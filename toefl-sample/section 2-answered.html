@@ -1,0 +1,3208 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 2 Review - Structure | TOEFL ITP</title>
+    <link rel="stylesheet" href="css/explaination.css" />
+</head>
+<body class="section2-review-page">
+    <div class="explaination">
+        <header class="frame-parent9">
+            <div class="frame-parent10">
+                <img class="frame-child" src="../asset/icon/logo.png" alt="QuickCheck logo">
+                <div class="listening-comprehension-parent">
+                    <div class="listening-comprehension" id="sectionReviewTitle">Structure and Written Expression</div>
+                    <div class="package-01-jan" id="reviewPackageLabel">Package 01 Jan</div>
+                </div>
+            </div>
+            <div class="header-main">
+                <div class="header-score-ring" id="listeningScaledRing">
+                    <b class="header-score-ring-value" id="listeningScaledScore">31</b>
+                </div>
+
+                <div class="header-question-nav">
+                    <div class="header-part-block" id="headerPartBlock0">
+                        <div class="header-part-title" id="headerPartTitle0">PART A</div>
+                        <div class="header-question-grid" id="headerPartGrid0"></div>
+                    </div>
+                    <div class="header-part-block" id="headerPartBlock1">
+                        <div class="header-part-title" id="headerPartTitle1">PART B</div>
+                        <div class="header-question-grid" id="headerPartGrid1"></div>
+                    </div>
+                    <div class="header-part-block" id="headerPartBlock2">
+                        <div class="header-part-title" id="headerPartTitle2">PART C</div>
+                        <div class="header-question-grid" id="headerPartGrid2"></div>
+                    </div>
+                </div>
+
+                <div class="features">
+                    <button class="header-feature-btn nav-toggle-btn" type="button" id="fullscreen-btn" aria-label="Enter fullscreen" onclick="toggleReviewFullScreenMode()">
+                        <i class="ph ph-frame-corners icon-regular" aria-hidden="true"></i>
+                        <i class="ph-fill ph-frame-corners icon-filled" aria-hidden="true"></i>
+                    </button>
+                    <button class="header-feature-btn nav-toggle-btn" type="button" id="toggle-navigator-btn" aria-label="Open test options" onclick="toggleFeaturesMenu(event)">
+                        <i class="ph ph-list icon-regular" aria-hidden="true"></i>
+                        <i class="ph-fill ph-list icon-filled" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <button class="header-prev-btn" type="button" id="headerPrevQuestionBtn" onclick="goToPreviousReviewQuestion()" aria-label="Previous question">
+                    <img src="../asst/icon/previousbutton.svg" alt="Previous">
+                </button>
+                <button class="header-next-btn" type="button" id="headerNextQuestionBtn" onclick="goToNextReviewQuestion()">
+                    Next
+                    <svg viewBox="0 0 16 24" width="12" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 2l10 10L2 22" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="features-overlay" id="features-overlay" aria-hidden="true">
+            <div class="features-panel" role="dialog" aria-modal="true" aria-labelledby="features-title">
+                <div class="features-panel__header">
+                    <div class="features-title" id="features-title">TEST OPTIONS</div>
+                    <button class="features-close" type="button" aria-label="Close test options" onclick="setFeaturesMenuOpen(false)">
+                        <i class="ph ph-x" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="features-panel__content">
+                    <div class="feature-quick-row">
+                        <div class="feature-card feature-card--dark">
+                            <div class="feature-label"><i class="ph ph-moon" aria-hidden="true"></i>Dark Mode</div>
+                            <button class="darkmode-toggle" type="button" id="darkmode-toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode" onclick="toggleDarkMode()">
+                                <span class="darkmode-toggle__thumb" aria-hidden="true"></span>
+                                <span class="darkmode-toggle__option darkmode-toggle__option--light"><i class="ph ph-sun" aria-hidden="true"></i></span>
+                                <span class="darkmode-toggle__option darkmode-toggle__option--dark"><i class="ph ph-moon" aria-hidden="true"></i></span>
+                            </button>
+                        </div>
+
+                        <div class="feature-card feature-card--text-size">
+                            <div class="feature-label"><i class="ph ph-text-aa" aria-hidden="true"></i>Text Size</div>
+                            <div class="textsize-toggle" id="textsize-toggle" data-size="s" role="radiogroup" aria-label="Text size">
+                                <span class="textsize-toggle__thumb" aria-hidden="true"></span>
+                                <button class="textsize-toggle__option is-active" type="button" role="radio" aria-checked="true" data-size="s" onclick="setTextSize('s')">S</button>
+                                <button class="textsize-toggle__option" type="button" role="radio" aria-checked="false" data-size="m" onclick="setTextSize('m')">M</button>
+                                <button class="textsize-toggle__option" type="button" role="radio" aria-checked="false" data-size="l" onclick="setTextSize('l')">L</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card feature-card--audio section2-feature-card">
+                        <div class="feature-label"><i class="ph ph-tree-structure" aria-hidden="true"></i>Review Mode</div>
+                        <p class="section2-feature-copy">Grammar review highlights the answer slot, sentence blueprint, and elimination logic for each item without reloading the page.</p>
+                    </div>
+
+                    <div class="feature-card feature-card--audio section2-feature-card">
+                        <div class="feature-label"><i class="ph ph-book-open-text" aria-hidden="true"></i>Instruction</div>
+                        <div class="instruction-slide-page-test-list section2-instruction-list">
+                            <article class="instruction-item">
+                                <h4><i class="ph ph-target" aria-hidden="true"></i>Read The Slot First</h4>
+                                <p>Check whether the blank needs a subject, a verb, or a modifier before you compare the answer choices.</p>
+                            </article>
+                            <article class="instruction-item">
+                                <h4><i class="ph ph-brackets-curly" aria-hidden="true"></i>Use The Blueprint</h4>
+                                <p>The explanation maps the subject, descriptive phrase, and main verb so you can verify the clause structure visually.</p>
+                            </article>
+                            <article class="instruction-item">
+                                <h4><i class="ph ph-arrows-counter-clockwise" aria-hidden="true"></i>Navigate Freely</h4>
+                                <p>Use the top progress chips or the footer buttons to move between reviewed questions without a full page redraw.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="component-34">
+            <aside class="left-col">
+                <section class="property-1default grammar-review-sidebar" id="grammarReviewSidebar">
+                    <div class="highlighter-1-parent">
+                        <div class="highlighter-1"><img src="../asst/icon/highlight.svg" alt="Grammar highlight"></div>
+                        <div>Grammar focus updates with the active review item.</div>
+                    </div>
+                    <div class="section2-sidebar-cards" id="grammarSidebarCards"></div>
+                </section>
+            </aside>
+
+            <section class="center-col">
+                <section class="section-explaination section-explaination--tabs" id="partBExplainationTabs">
+                    <div class="section-explaination-tabs" role="tablist" aria-label="Section 2 explanation tabs">
+                        <button type="button" class="section-explaination-tab is-active" id="partbTabExplaination" role="tab" aria-selected="true" onclick="setReviewExplainationTab('explaination')">
+                            <img src="../asst/icon/explaination tab.png" alt="Explanation tab icon">
+                            <span>Explanation</span>
+                        </button>
+                        <button type="button" class="section-explaination-tab" id="partbTabStep" role="tab" aria-selected="false" onclick="setReviewExplainationTab('step')">
+                            <img src="../asst/icon/stepbystep tab.png" alt="Step-by-step tab icon">
+                            <span>Video Step-by-Step</span>
+                        </button>
+                        <button type="button" class="section-explaination-tab" id="partbTabAsk" role="tab" aria-selected="false" onclick="setReviewExplainationTab('ask')">
+                            <img src="../asst/icon/materials tab.png" alt="Ask AIQC tab icon">
+                            <span>Materi</span>
+                        </button>
+                    </div>
+
+                    <div class="section-explaination-panels">
+                        <section class="section-explaination-panel is-active" id="partbPanelExplaination" role="tabpanel" aria-labelledby="partbTabExplaination">
+                            <section class="explaination-figma" id="explainationTabContent"></section>
+                        </section>
+
+                        <section class="section-explaination-panel" id="partbPanelStep" role="tabpanel" aria-labelledby="partbTabStep" hidden>
+                            <section class="step-figma-main" id="stepByStepTabContent"></section>
+                        </section>
+
+                        <section class="section-explaination-panel" id="partbPanelAsk" role="tabpanel" aria-labelledby="partbTabAsk" hidden>
+                            <section class="frame-parent13">
+                                <div class="sparkle-duotone-1-wrapper"><img src="../asst/icon/instruction.svg" alt="Ask AI tutor"></div>
+                                <div class="frame-parent14">
+                                    <div class="ask-ai-tutor-parent">
+                                        <div class="ask-ai-tutor">MATERI</div>
+                                        <div class="real-time-answer">Materi grammar tambahan berbasis konteks soal aktif akan tersedia di panel ini.</div>
+                                    </div>
+                                    <button type="button" class="section-caret-toggle" id="askTutorToggle" onclick="toggleCaretOnly('askTutorToggle')" aria-label="Toggle ask ai tutor"></button>
+                                </div>
+                            </section>
+                        </section>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="toefl-storage-sync.js"></script>
+    <script>
+        var STEP_TIPS_IMAGE = '../asst/icon/tipsboxsetp-bystep.png';
+        var reviewResultData = null;
+        var reviewQuestionIndex = 0;
+        var reviewExplainationTab = 'explaination';
+        var reviewCurrentQuestion = null;
+        var reviewSidebarMode = 'correct';
+        var qcCoreExpandState = {};
+        var observeAnalysisCache = {};
+        var observeAnalysisPending = {};
+
+        function parseJsonSafe(raw, fallback) {
+            try {
+                return JSON.parse(raw);
+            } catch (_) {
+                return fallback;
+            }
+        }
+
+        function parseStorageJson(key) {
+            try {
+                var raw = localStorage.getItem(key);
+                if (!raw) return null;
+                return JSON.parse(raw);
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function isPlainObject(value) {
+            return !!value && typeof value === 'object' && !Array.isArray(value);
+        }
+
+        function escapeHtml(value) {
+            return String(value || '').replace(/[&<>\"]/g, function (char) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[char];
+            });
+        }
+
+        function renderQuotedHighlights(value) {
+            return escapeHtml(value)
+                .replace(/"([^"]{1,})"/g, function (_, phrase) {
+                    return '<strong>' + phrase + '</strong>';
+                })
+                .replace(/\n/g, '<br>');
+        }
+
+        function firstNonEmpty() {
+            for (var i = 0; i < arguments.length; i += 1) {
+                var value = arguments[i];
+                if (value === undefined || value === null) continue;
+                if (typeof value === 'string' && !value.trim()) continue;
+                return value;
+            }
+            return undefined;
+        }
+
+        function normalizeText(value) {
+            return String(value || '').replace(/\s+/g, ' ').trim();
+        }
+
+        function normalizeLetter(value) {
+            var text = normalizeText(value).toUpperCase();
+            var match = text.match(/[A-D]/);
+            return match ? match[0] : '';
+        }
+
+        function normalizeDateKey(value) {
+            var raw = String(value || '').trim();
+            if (!raw) return '';
+            if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+            if (/^\d{4}-\d{2}-\d{2}T/.test(raw)) return raw.slice(0, 10);
+            var parsed = new Date(raw);
+            if (isNaN(parsed.getTime())) return '';
+            return parsed.toISOString().slice(0, 10);
+        }
+
+        function formatReviewPackageLabel(dateValue) {
+            var normalized = normalizeDateKey(dateValue);
+            if (!normalized) return 'Package 01 Jan';
+            var parsedDate = new Date(normalized + 'T00:00:00');
+            if (isNaN(parsedDate.getTime())) return 'Package ' + normalized;
+            var day = String(parsedDate.getDate()).padStart(2, '0');
+            var monthName = parsedDate.toLocaleString('en-US', { month: 'short' }) || 'Jan';
+            return 'Package ' + day + ' ' + monthName;
+        }
+
+        function renderReviewPackageLabel(dateValue) {
+            var labelEl = document.getElementById('reviewPackageLabel');
+            if (labelEl) labelEl.textContent = formatReviewPackageLabel(dateValue);
+        }
+
+        function getItemsFromSource(source) {
+            if (Array.isArray(source)) return source.slice();
+            if (!isPlainObject(source)) return [];
+            if (Array.isArray(source.questions)) return source.questions.slice();
+            if (Array.isArray(source.items)) return source.items.slice();
+            if (Array.isArray(source.records)) return source.records.slice();
+
+            var values = [];
+            var keys = Object.keys(source);
+            for (var i = 0; i < keys.length; i += 1) {
+                var value = source[keys[i]];
+                if (isPlainObject(value)) values.push(Object.assign({ id: keys[i] }, value));
+            }
+            return values;
+        }
+
+        function filterSection2Entry(entry) {
+            if (!entry) return false;
+            var sectionKey = String(firstNonEmpty(
+                entry.sectionKey,
+                entry.section,
+                entry.sectionId,
+                entry.module,
+                entry.moduleId,
+                entry.testSection,
+                entry.sectionTitle,
+                entry.partName
+            ) || '').toLowerCase();
+
+            if (!sectionKey) return true;
+            return sectionKey.indexOf('structure') >= 0
+                || sectionKey.indexOf('written expression') >= 0
+                || sectionKey.indexOf('section 2') >= 0
+                || sectionKey.indexOf('section2') >= 0;
+        }
+
+        function toOptionMap(source) {
+            var output = {};
+            if (Array.isArray(source)) {
+                for (var i = 0; i < source.length; i += 1) {
+                    var item = source[i];
+                    if (typeof item === 'string') {
+                        var match = item.match(/^\s*\(?([A-D])\)?[\).:\-\s]*(.+)$/i);
+                        if (match) output[String(match[1] || '').toUpperCase()] = normalizeText(match[2]);
+                        continue;
+                    }
+                    if (!isPlainObject(item)) continue;
+                    var letter = normalizeLetter(firstNonEmpty(item.letter, item.key, item.id, item.choice));
+                    var text = normalizeText(firstNonEmpty(item.text, item.label, item.content, item.value));
+                    if (letter && text) output[letter] = text;
+                }
+            } else if (isPlainObject(source)) {
+                var keys = Object.keys(source);
+                for (var j = 0; j < keys.length; j += 1) {
+                    var key = String(keys[j] || '').trim().toUpperCase();
+                    if (key === 'A' || key === 'B' || key === 'C' || key === 'D') output[key] = normalizeText(source[keys[j]]);
+                }
+            }
+            return output;
+        }
+
+        function toParagraphArray(source) {
+            if (!source) return [];
+            if (Array.isArray(source)) {
+                var list = [];
+                for (var i = 0; i < source.length; i += 1) {
+                    var item = source[i];
+                    if (typeof item === 'string') {
+                        if (item.trim()) list.push(item.trim());
+                        continue;
+                    }
+                    if (!isPlainObject(item)) continue;
+                    var candidate = firstNonEmpty(item.text, item.content, item.explanation, item.reason, item.body);
+                    if (candidate) list = list.concat(toParagraphArray(candidate));
+                }
+                return list;
+            }
+            if (typeof source === 'string') {
+                return source.replace(/<br\s*\/?>/gi, '\n').split(/\n{2,}/).map(function (item) {
+                    return item.trim();
+                }).filter(Boolean);
+            }
+            if (isPlainObject(source)) {
+                var objectValues = [];
+                var keys = Object.keys(source);
+                for (var j = 0; j < keys.length; j += 1) objectValues = objectValues.concat(toParagraphArray(source[keys[j]]));
+                return objectValues;
+            }
+            return [];
+        }
+
+        function normalizeBlueprint(source) {
+            var blueprint = source;
+            if (typeof blueprint === 'string') {
+                var parsed = parseJsonSafe(blueprint, null);
+                blueprint = parsed || { insertedSentence: blueprint };
+            }
+            if (!isPlainObject(blueprint)) return null;
+            return {
+                subject: normalizeText(firstNonEmpty(blueprint.subject, blueprint.subjectText, blueprint.focusSubject)),
+                mainVerb: normalizeText(firstNonEmpty(blueprint.mainVerb, blueprint.verb, blueprint.primaryVerb)),
+                descriptivePhrase: normalizeText(firstNonEmpty(blueprint.descriptivePhrase, blueprint.modifier, blueprint.appositivePhrase)),
+                clauseTail: normalizeText(firstNonEmpty(blueprint.clauseTail, blueprint.restClause, blueprint.tail)),
+                insertedSentence: normalizeText(firstNonEmpty(blueprint.insertedSentence, blueprint.fullSentence, blueprint.sentence)),
+                ruleLabel: normalizeText(firstNonEmpty(blueprint.ruleLabel, blueprint.rule, blueprint.summary))
+            };
+        }
+
+        function buildReviewMap(items) {
+            var map = {};
+            for (var i = 0; i < items.length; i += 1) {
+                var item = items[i] || {};
+                if (!filterSection2Entry(item)) continue;
+                var number = Number(firstNonEmpty(item.number, item.questionNumber, item.itemNumber, item.question_index) || 0);
+                if (number > 0) map[number] = item;
+            }
+            return map;
+        }
+
+        function normalizeQuestion(rawQuestion, index, reviewMap) {
+            var raw = rawQuestion || {};
+            var number = Number(firstNonEmpty(raw.number, raw.questionNumber, raw.itemNumber, raw.question_index, index + 1) || (index + 1));
+            var mappedReview = (reviewMap && reviewMap[number]) || {};
+            var review = isPlainObject(raw.aiReviews) ? raw.aiReviews : (isPlainObject(raw.aiReview) ? raw.aiReview : (isPlainObject(mappedReview) ? mappedReview : {}));
+            var submission = isPlainObject(raw.userSubmissions) ? raw.userSubmissions : (isPlainObject(raw.userSubmission) ? raw.userSubmission : raw);
+
+            var options = toOptionMap(firstNonEmpty(raw.options, raw.choices, raw.answerChoices, submission.options, review.options, review.choices));
+            var correctAnswer = normalizeLetter(firstNonEmpty(raw.correctAnswer, raw.answerKey, review.correctAnswer, review.answerKey, review.correctChoice));
+            var userAnswer = normalizeLetter(firstNonEmpty(raw.userAnswer, raw.selectedChoice, raw.submittedChoice, submission.userAnswer, submission.answer, submission.choice, review.userAnswer));
+            var contextualExplanations = toParagraphArray(firstNonEmpty(review.contextualExplanations, raw.contextualExplanations, review.explanationBlocks, raw.explanationBlocks));
+            var explanation = normalizeText(firstNonEmpty(raw.explanation, review.explanation, review.reasoning, contextualExplanations.join('\n\n')));
+            var videoStepUrl = normalizeText(firstNonEmpty(raw.videoStepUrl, raw.videoUrl, raw.stepVideoUrl, review.videoStepUrl, review.videoUrl));
+
+            return {
+                number: number,
+                partId: Number(firstNonEmpty(raw.partId, raw.part, review.partId, submission.partId) || (number <= 15 ? 1 : 2)),
+                partName: normalizeText(firstNonEmpty(raw.partName, raw.partLabel, review.partName, review.partLabel, number <= 15 ? 'Part A' : 'Part B')),
+                questionText: String(firstNonEmpty(raw.questionText, raw.prompt, raw.stem, review.questionText, review.prompt) || ('Question ' + number)).trim(),
+                options: options,
+                correctAnswer: correctAnswer,
+                userAnswer: userAnswer,
+                isCorrect: typeof raw.isCorrect === 'boolean' ? raw.isCorrect : (!!userAnswer && userAnswer === correctAnswer),
+                explanation: explanation,
+                videoStepUrl: videoStepUrl,
+                contextualExplanations: contextualExplanations.length ? contextualExplanations : toParagraphArray(explanation),
+                grammarBlueprint: normalizeBlueprint(firstNonEmpty(review.sentenceBlueprint, review.grammarBlueprint, raw.sentenceBlueprint, raw.grammarBlueprint)),
+                reviewStatus: normalizeText(firstNonEmpty(review.status, raw.status))
+            };
+        }
+
+        function resolveVideoEmbedUrl(url) {
+            var raw = normalizeText(url);
+            if (!raw) return '';
+
+            var ytWatch = raw.match(/(?:youtube\.com\/watch\?v=)([A-Za-z0-9_-]+)/i);
+            if (ytWatch && ytWatch[1]) return 'https://www.youtube.com/embed/' + ytWatch[1];
+            var ytShort = raw.match(/(?:youtu\.be\/)([A-Za-z0-9_-]+)/i);
+            if (ytShort && ytShort[1]) return 'https://www.youtube.com/embed/' + ytShort[1];
+            var drivePreview = raw.replace('/view', '/preview');
+            if (/drive\.google\.com/i.test(drivePreview)) return drivePreview;
+            if (/\.mp4($|\?)/i.test(raw)) return raw;
+            return raw;
+        }
+
+        function buildVideoStepByStepFrame(question) {
+            var sourceUrl = resolveVideoEmbedUrl(question && question.videoStepUrl);
+            if (!sourceUrl) {
+                return '<div class="section2-video-placeholder">'
+                    + '<div class="section2-video-watermark section2-video-watermark--left">VIDEO EXPLAINATION PLACEMENT</div>'
+                    + '<div class="section2-video-watermark section2-video-watermark--right">VIDEO EXPLAINATION PLACEMENT</div>'
+                    + '<button type="button" class="section2-video-play-placeholder" aria-label="Video placeholder">▶</button>'
+                    + '</div>';
+            }
+
+            if (/\.mp4($|\?)/i.test(sourceUrl)) {
+                return '<div class="section2-video-player-shell"><video class="section2-video-player" controls preload="metadata" src="' + escapeAttr(sourceUrl) + '"></video></div>';
+            }
+            return '<div class="section2-video-player-shell"><iframe class="section2-video-player" src="' + escapeAttr(sourceUrl) + '" title="Video step by step for question ' + escapeAttr(question && question.number) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+        }
+
+        function buildAskTutorDrawer(question) {
+            return '<aside class="section2-video-ask-drawer" id="videoAskDrawer">'
+                + '<div class="section2-video-ask-head">'
+                + '<div class="section2-video-ask-title">Ask QCTutor</div>'
+                + '<div class="section2-video-ask-sort">Sorted by: Recent</div>'
+                + '</div>'
+                + '<div class="section2-video-ask-thread">'
+                + '<div class="section2-video-ask-bubble section2-video-ask-bubble--user">Noun is divided into how many parts?</div>'
+                + '<div class="section2-video-ask-bubble section2-video-ask-bubble--tutor">Aren\'t there four parts? David said there were three basic ones: Person/living thing, Place, and Thing, but there are also ideas.</div>'
+                + '</div>'
+                + '<div class="section2-video-ask-input">Ask Your Question...</div>'
+                + '</aside>';
+        }
+
+        function toggleVideoTutorDrawer() {
+            var drawer = document.getElementById('videoAskDrawer');
+            var button = document.getElementById('videoAskToggle');
+            if (!drawer || !button) return;
+            var nextOpen = !drawer.classList.contains('is-open');
+            drawer.classList.toggle('is-open', nextOpen);
+            button.classList.toggle('is-open', nextOpen);
+            button.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        }
+
+        function normalizeReviewState(source) {
+            if (!source) return null;
+
+            var sectionTitle = String(firstNonEmpty(source.sectionTitle, source.title, 'Structure and Written Expression')).trim();
+            var questions = [];
+
+            if (Array.isArray(source.questions)) {
+                for (var i = 0; i < source.questions.length; i += 1) {
+                    if (!filterSection2Entry(source.questions[i])) continue;
+                    questions.push(normalizeQuestion(source.questions[i], questions.length, null));
+                }
+            } else {
+                var submissionItems = getItemsFromSource(firstNonEmpty(source.userSubmissions, source.submissions, source.userSubmission));
+                var reviewItems = getItemsFromSource(firstNonEmpty(source.aiReviews, source.reviews, source.aiReview));
+                var reviewMap = buildReviewMap(reviewItems);
+
+                for (var j = 0; j < submissionItems.length; j += 1) {
+                    if (!filterSection2Entry(submissionItems[j])) continue;
+                    questions.push(normalizeQuestion(submissionItems[j], questions.length, reviewMap));
+                }
+
+                if (!questions.length) {
+                    var reviewKeys = Object.keys(reviewMap);
+                    for (var k = 0; k < reviewKeys.length; k += 1) questions.push(normalizeQuestion(reviewMap[reviewKeys[k]], questions.length, reviewMap));
+                }
+            }
+
+            questions.sort(function (left, right) {
+                return Number(left.number || 0) - Number(right.number || 0);
+            });
+
+            var rawScore = Number(source.rawScore);
+            if (!isFinite(rawScore)) {
+                rawScore = 0;
+                for (var qIndex = 0; qIndex < questions.length; qIndex += 1) {
+                    if (questions[qIndex].isCorrect) rawScore += 1;
+                }
+            }
+
+            return {
+                sectionTitle: sectionTitle,
+                sectionKey: String(firstNonEmpty(source.sectionKey, source.key, 'structure')),
+                totalQuestions: Number(source.totalQuestions) || questions.length,
+                rawScore: rawScore,
+                scaledScore: Number(source.scaledScore),
+                submittedAt: String(firstNonEmpty(source.submittedAt, source.setDate, source.createdAt, '')),
+                questions: questions
+            };
+        }
+
+        function loadReviewSource() {
+            var direct = parseStorageJson('toefl_section2_result');
+            if (direct) return direct;
+
+            var userSubmissions = parseStorageJson('userSubmissions') || parseStorageJson('toefl_user_submissions');
+            var aiReviews = parseStorageJson('aiReviews') || parseStorageJson('toefl_ai_reviews');
+            if (userSubmissions || aiReviews) {
+                return {
+                    sectionTitle: 'Structure and Written Expression',
+                    sectionKey: 'structure',
+                    userSubmissions: userSubmissions,
+                    aiReviews: aiReviews
+                };
+            }
+
+            return null;
+        }
+
+        function questionStatus(question) {
+            var user = String((question && question.userAnswer) || '').trim();
+            if (!user) return 'unanswered';
+            return question && question.isCorrect ? 'correct' : 'wrong';
+        }
+
+        function getScaledListeningScore(rawScore, totalQuestions) {
+            var total = Math.max(1, Number(totalQuestions) || 40);
+            var raw = Number(rawScore);
+            if (!isFinite(raw)) raw = 0;
+            var normalizedRaw = Math.max(0, Math.min(50, Math.round((raw / total) * 50)));
+            var anchors = [
+                [0, 31], [5, 31], [10, 38], [15, 42], [20, 46], [25, 49],
+                [30, 52], [35, 55], [40, 58], [45, 62], [50, 68]
+            ];
+            for (var i = 1; i < anchors.length; i += 1) {
+                var left = anchors[i - 1];
+                var right = anchors[i];
+                if (normalizedRaw <= right[0]) {
+                    var ratio = (normalizedRaw - left[0]) / Math.max(1, right[0] - left[0]);
+                    return Math.round(left[1] + ((right[1] - left[1]) * ratio));
+                }
+            }
+            return 68;
+        }
+
+        function getScoreBand(scaledScore) {
+            if (scaledScore >= 62) return { color: '#0d9488', track: '#ccfbf1' };
+            if (scaledScore >= 47) return { color: '#f59e0b', track: '#fef3c7' };
+            return { color: '#dc2626', track: '#fee2e2' };
+        }
+
+        function renderListeningScaledScore(result) {
+            var ring = document.getElementById('listeningScaledRing');
+            var scoreText = document.getElementById('listeningScaledScore');
+            if (!ring || !scoreText || !result) return;
+            var scaled = Number(result.scaledScore);
+            if (!isFinite(scaled)) scaled = getScaledListeningScore(result.rawScore, result.totalQuestions);
+            var band = getScoreBand(scaled);
+            var progressPct = Math.max(0, Math.min(100, (scaled / 68) * 100));
+            ring.style.setProperty('--score-color', band.color);
+            ring.style.setProperty('--track-color', band.track);
+            ring.style.setProperty('--pct', String(progressPct));
+            scoreText.style.color = band.color;
+            scoreText.textContent = String(scaled);
+        }
+
+        function buildPartDefinitions(questions) {
+            var groups = {};
+            for (var i = 0; i < questions.length; i += 1) {
+                var question = questions[i] || {};
+                var partId = Number(question.partId || (question.number <= 15 ? 1 : 2));
+                var key = String(partId);
+                if (!groups[key]) {
+                    groups[key] = { partId: partId, label: '', questions: [], min: Infinity };
+                }
+                groups[key].questions.push(question);
+                groups[key].min = Math.min(groups[key].min, Number(question.number || 0));
+                if (!groups[key].label) {
+                    var name = normalizeText(question.partName);
+                    var match = name.match(/part\s+[a-z]/i);
+                    groups[key].label = match ? match[0].toUpperCase() : ('PART ' + String.fromCharCode(64 + partId));
+                }
+            }
+
+            var parts = Object.keys(groups).map(function (key) {
+                return groups[key];
+            }).sort(function (left, right) {
+                return left.min - right.min;
+            });
+
+            if (!parts.length && questions.length) {
+                return [
+                    { partId: 1, label: 'PART A', questions: questions.filter(function (question) { return Number(question.number || 0) <= 15; }) },
+                    { partId: 2, label: 'PART B', questions: questions.filter(function (question) { return Number(question.number || 0) > 15; }) }
+                ].filter(function (part) { return part.questions.length; });
+            }
+            return parts;
+        }
+
+        function getChipPalette(status, isActive) {
+            var palette = { fill: 'rgba(13, 148, 136, 0.82)', border: '#ccfbf1', activeFill: '#0d9488', glow: '#0d9488' };
+            if (status === 'correct') palette = { fill: 'rgba(13, 148, 136, 0.82)', border: '#ccfbf1', activeFill: '#0d9488', glow: '#0d9488' };
+            if (status === 'wrong') palette = { fill: 'rgba(220, 38, 38, 0.82)', border: '#fee2e2', activeFill: '#dc2626', glow: '#dc2626' };
+            if (!isActive) return palette;
+            return { fill: palette.activeFill, border: '#ffffff', activeFill: palette.activeFill, glow: palette.glow };
+        }
+
+        function buildQuestionChip(question, activeNumber) {
+            var qNum = Number(question.number || 0);
+            if (!qNum) return '';
+            var active = qNum === Number(activeNumber);
+            var status = questionStatus(question);
+            var palette = getChipPalette(status, active);
+            var classes = 'q-chip' + (active ? ' active' : '');
+            var style = '--chip-fill:' + palette.fill + ';--chip-border:' + palette.border + ';--chip-active-fill:' + palette.activeFill + ';--chip-glow:' + palette.glow + ';';
+            return '<button type="button" class="' + classes + '" style="' + style + '" onclick="selectReviewQuestion(' + qNum + ')"><span class="q-chip-label">' + qNum + '</span></button>';
+        }
+
+        function buildQuestionChipRows(questions, activeQuestionNumber) {
+            var chips = [];
+            for (var i = 0; i < questions.length; i += 1) {
+                chips.push(buildQuestionChip(questions[i], activeQuestionNumber));
+            }
+
+            var midpoint = Math.ceil(chips.length / 2);
+            var firstRow = chips.slice(0, midpoint).join('');
+            var secondRow = chips.slice(midpoint).join('');
+            return '<div class="header-question-row">' + firstRow + '</div>' + '<div class="header-question-row">' + secondRow + '</div>';
+        }
+
+        function renderHeaderNavigator(result, activeQuestionNumber) {
+            var parts = buildPartDefinitions((result && result.questions) || []);
+            for (var slot = 0; slot < 3; slot += 1) {
+                var block = document.getElementById('headerPartBlock' + slot);
+                var title = document.getElementById('headerPartTitle' + slot);
+                var grid = document.getElementById('headerPartGrid' + slot);
+                var part = parts[slot];
+                if (!block || !title || !grid) continue;
+
+                if (!part || !part.questions.length) {
+                    block.style.display = 'none';
+                    grid.innerHTML = '';
+                    continue;
+                }
+
+                block.style.display = 'flex';
+                title.textContent = part.label || ('PART ' + (slot + 1));
+                grid.className = 'header-question-grid ' + (slot === 0 ? 'part-a' : (slot === 1 ? 'part-b' : 'part-c'));
+                var rowLength = Math.ceil(part.questions.length / 2);
+                grid.style.width = ((rowLength * 16) + Math.max(0, rowLength - 1) * 2) + 'px';
+
+                grid.innerHTML = buildQuestionChipRows(part.questions, activeQuestionNumber);
+            }
+        }
+
+        function updateHeaderNavButtons() {
+            if (!reviewResultData || !Array.isArray(reviewResultData.questions)) return;
+            var prevBtn = document.getElementById('headerPrevQuestionBtn');
+            var nextBtn = document.getElementById('headerNextQuestionBtn');
+            var atStart = reviewQuestionIndex <= 0;
+            var atEnd = reviewQuestionIndex >= reviewResultData.questions.length - 1;
+            if (prevBtn) {
+                prevBtn.disabled = atStart;
+                prevBtn.setAttribute('aria-disabled', atStart ? 'true' : 'false');
+            }
+            if (nextBtn) {
+                nextBtn.disabled = atEnd;
+                nextBtn.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+            }
+        }
+
+        function setFeaturesMenuOpen(open) {
+            var overlay = document.getElementById('features-overlay');
+            var triggerButton = document.getElementById('toggle-navigator-btn');
+            if (!overlay) return;
+            overlay.classList.toggle('is-open', !!open);
+            overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+            document.body.classList.toggle('review-options-open', !!open);
+            if (triggerButton) {
+                triggerButton.classList.toggle('is-active', !!open);
+                triggerButton.setAttribute('aria-label', open ? 'Close test options' : 'Open test options');
+            }
+        }
+
+        function toggleFeaturesMenu(event) {
+            if (event) event.stopPropagation();
+            var overlay = document.getElementById('features-overlay');
+            if (!overlay) return;
+            setFeaturesMenuOpen(!overlay.classList.contains('is-open'));
+        }
+
+        function handleFeaturesOverlayClick(event) {
+            var overlay = document.getElementById('features-overlay');
+            if (!overlay || event.target !== overlay) return;
+            setFeaturesMenuOpen(false);
+        }
+
+        function handleFeaturesMenuKeydown(event) {
+            if (event.key === 'Escape') setFeaturesMenuOpen(false);
+        }
+
+        function updateReviewFullScreenButton() {
+            var button = document.getElementById('fullscreen-btn');
+            if (!button) return;
+            var isFullScreen = Boolean(document.fullscreenElement);
+            button.setAttribute('aria-label', isFullScreen ? 'Exit fullscreen' : 'Enter fullscreen');
+            button.classList.toggle('is-active', isFullScreen);
+        }
+
+        async function toggleReviewFullScreenMode() {
+            try {
+                if (!document.fullscreenElement) {
+                    var shell = document.querySelector('.explaination') || document.documentElement;
+                    await shell.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (_) {
+                // Ignore unsupported fullscreen API errors.
+            } finally {
+                updateReviewFullScreenButton();
+            }
+        }
+
+        function applyDarkMode(enabled) {
+            var body = document.body;
+            var toggle = document.getElementById('darkmode-toggle');
+            if (!body) return;
+            body.classList.toggle('review-dark', !!enabled);
+            if (toggle) {
+                toggle.classList.toggle('is-dark', !!enabled);
+                toggle.setAttribute('aria-checked', enabled ? 'true' : 'false');
+            }
+        }
+
+        function setDarkMode(enabled) {
+            applyDarkMode(enabled);
+            try { localStorage.setItem('toefl_review_dark_mode', enabled ? '1' : '0'); } catch (_) {}
+        }
+
+        function toggleDarkMode() {
+            setDarkMode(!document.body.classList.contains('review-dark'));
+        }
+
+        function initDarkMode() {
+            var enabled = false;
+            try { enabled = localStorage.getItem('toefl_review_dark_mode') === '1'; } catch (_) {}
+            applyDarkMode(enabled);
+        }
+
+        function applyTextSize(size) {
+            var host = document.getElementById('textsize-toggle');
+            var next = (size === 'm' || size === 'l') ? size : 's';
+            if (host) {
+                host.setAttribute('data-size', next);
+                var options = host.querySelectorAll('.textsize-toggle__option');
+                for (var i = 0; i < options.length; i += 1) {
+                    var option = options[i];
+                    var isActive = option.getAttribute('data-size') === next;
+                    option.classList.toggle('is-active', isActive);
+                    option.setAttribute('aria-checked', isActive ? 'true' : 'false');
+                }
+            }
+            document.body.setAttribute('data-review-text-size', next);
+        }
+
+        function setTextSize(size) {
+            applyTextSize(size);
+            try { localStorage.setItem('toefl_review_text_size', size); } catch (_) {}
+        }
+
+        function initTextSize() {
+            var size = 's';
+            try {
+                var saved = localStorage.getItem('toefl_review_text_size');
+                if (saved === 'm' || saved === 'l') size = saved;
+            } catch (_) {}
+            applyTextSize(size);
+        }
+
+        function setSectionCaretIcon(toggleEl, isOpen) {
+            if (!toggleEl) return;
+            var svg = isOpen
+                ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66,170.34a8,8,0,0,1-11.32,0L128,128l-42.34,42.34a8,8,0,0,1-11.32-11.32l48-48a8,8,0,0,1,11.32,0l48,48A8,8,0,0,1,181.66,170.34Z"/></svg>'
+                : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66,106.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,148.69l42.34-42.35A8,8,0,0,1,181.66,106.34Z"/></svg>';
+            toggleEl.innerHTML = svg;
+            toggleEl.classList.toggle('is-open', !!isOpen);
+            toggleEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function toggleCaretOnly(toggleId) {
+            var toggle = document.getElementById(toggleId);
+            if (!toggle) return;
+            setSectionCaretIcon(toggle, !toggle.classList.contains('is-open'));
+        }
+
+        function setReviewExplainationTab(mode) {
+            reviewExplainationTab = mode === 'step' || mode === 'ask' ? mode : 'explaination';
+            var keys = ['explaination', 'step', 'ask'];
+            for (var i = 0; i < keys.length; i += 1) {
+                var key = keys[i];
+                var isActive = key === reviewExplainationTab;
+                var tabEl = document.getElementById('partbTab' + (key === 'explaination' ? 'Explaination' : (key === 'step' ? 'Step' : 'Ask')));
+                var panelEl = document.getElementById('partbPanel' + (key === 'explaination' ? 'Explaination' : (key === 'step' ? 'Step' : 'Ask')));
+                if (tabEl) {
+                    tabEl.classList.toggle('is-active', isActive);
+                    tabEl.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                }
+                if (panelEl) {
+                    panelEl.classList.toggle('is-active', isActive);
+                    panelEl.hidden = !isActive;
+                }
+            }
+        }
+
+        function extractChoiceText(optionMap, letter) {
+            if (!optionMap || !letter) return '';
+            return normalizeText(optionMap[String(letter || '').toUpperCase()] || '');
+        }
+
+        function injectChoiceIntoStem(stem, choiceText) {
+            var sentence = String(stem || '').trim();
+            if (!sentence || !choiceText) return sentence;
+            if (/_{2,}/.test(sentence)) return sentence.replace(/_{2,}/, choiceText);
+            if (/\.{3,}/.test(sentence)) return sentence.replace(/\.{3,}/, choiceText);
+            return sentence;
+        }
+
+        function inferMainVerb(sentence, subject) {
+            var source = String(sentence || '');
+            if (!source) return '';
+            var trimmed = source;
+            if (subject) {
+                var lowerSentence = source.toLowerCase();
+                var lowerSubject = String(subject || '').toLowerCase();
+                var subjectIndex = lowerSentence.indexOf(lowerSubject);
+                if (subjectIndex >= 0) trimmed = source.slice(subjectIndex + subject.length);
+            }
+            var supported = trimmed.match(/\b(is|are|was|were|be|being|been|has|have|had|do|does|did|can|could|will|would|should|may|might|must)\b/i);
+            if (supported) return supported[1];
+            var words = trimmed.replace(/[^a-zA-Z\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+            return words.length ? words[0] : '';
+        }
+
+        function deriveGrammarBlueprint(question) {
+            var supplied = question && question.grammarBlueprint ? question.grammarBlueprint : null;
+            var stem = normalizeText(question && question.questionText);
+            var correctChoiceText = extractChoiceText(question && question.options, question && question.correctAnswer);
+            var sentence = supplied && supplied.insertedSentence ? supplied.insertedSentence : injectChoiceIntoStem(stem, correctChoiceText);
+            var subject = supplied && supplied.subject ? supplied.subject : correctChoiceText;
+            var descriptivePhrase = supplied && supplied.descriptivePhrase ? supplied.descriptivePhrase : '';
+            var mainVerb = supplied && supplied.mainVerb ? supplied.mainVerb : '';
+            var clauseTail = supplied && supplied.clauseTail ? supplied.clauseTail : '';
+            var ruleLabel = supplied && supplied.ruleLabel ? supplied.ruleLabel : '';
+
+            if (!descriptivePhrase && sentence) {
+                var commaParts = sentence.split(',');
+                if (commaParts.length >= 3) descriptivePhrase = normalizeText(commaParts[1]);
+            }
+            if (!mainVerb && sentence) mainVerb = normalizeText(inferMainVerb(sentence, subject));
+            if (!clauseTail && sentence && mainVerb) {
+                var lowerSentence = sentence.toLowerCase();
+                var index = lowerSentence.indexOf(mainVerb.toLowerCase());
+                if (index >= 0) clauseTail = normalizeText(sentence.slice(index + mainVerb.length));
+            }
+            if (!ruleLabel) {
+                ruleLabel = descriptivePhrase
+                    ? 'The blank must complete the main clause while the descriptive phrase stays parenthetical.'
+                    : 'Match the missing slot to the clause role before comparing choices.';
+            }
+
+            return { sentence: sentence, subject: subject, descriptivePhrase: descriptivePhrase, mainVerb: mainVerb, clauseTail: clauseTail, ruleLabel: ruleLabel };
+        }
+
+        function buildWhyParagraphs(question, blueprint) {
+            var paragraphs = (question && question.contextualExplanations) || [];
+            if (paragraphs.length) return paragraphs;
+            var fallback = [];
+            if (blueprint.subject) fallback.push('The answer choice "' + blueprint.subject + '" works because the blank is in subject position before the rest of the clause unfolds.');
+            if (blueprint.mainVerb) fallback.push('After the descriptive phrase, the clause still needs the main verb "' + blueprint.mainVerb + '" to complete the sentence correctly.');
+            fallback.push(blueprint.ruleLabel || 'Use the sentence structure to eliminate options that add the wrong grammatical role.');
+            return fallback;
+        }
+
+        function splitStemBlank(questionText) {
+            var stem = String(questionText || '').trim();
+            var match = stem.match(/^(.*?)(_{3,}|\.{3,})(.*)$/);
+            if (!match) {
+                return { before: '', after: stem, hasBlank: false };
+            }
+            return {
+                before: String(match[1] || ''),
+                after: String(match[3] || ''),
+                hasBlank: true
+            };
+        }
+
+        function renderTextOrHtml(part) {
+            if (part && typeof part === 'object' && typeof part.html === 'string') return part.html;
+            return renderQuotedHighlights(String(part || ''));
+        }
+
+        function escapeAttr(value) {
+            return escapeHtml(value).replace(/'/g, '&#39;');
+        }
+
+        function buildQuestionStemHtml(question) {
+            var stemText = String(question && question.questionText || '').replace(/^\s*\d+[\.)]?\s+/, '');
+            var parts = splitStemBlank(stemText);
+            if (!parts.hasBlank) return escapeHtml(stemText);
+            return escapeHtml(parts.before || '')
+                + '<span class="section2-question-blank">_____</span>'
+                + escapeHtml(parts.after || '');
+        }
+
+        function buildFilledSentenceHtml(question) {
+            if (question && question.filledSentenceHtml) return question.filledSentenceHtml;
+            var parts = splitStemBlank(question && question.questionText);
+            var correctText = extractChoiceText(question && question.options, question && question.correctAnswer);
+            if (parts.hasBlank) {
+                return '<span class="section2-figma-highlight-teal section2-figma-highlight-teal--strong">' + escapeHtml(correctText || 'Correct answer') + '</span>' + escapeHtml(parts.after || '');
+            }
+            return escapeHtml(injectChoiceIntoStem(question && question.questionText, correctText));
+        }
+
+        function buildMainVerbAnchorHtml(mainVerb) {
+            var verbText = escapeHtml(mainVerb || '');
+            return '<span class="section2-blueprint-main-verb-anchor">'
+                + '<span class="section2-figma-highlight-yellow">' + verbText + '</span>'
+                + '<span class="section2-blueprint-verb-callout">'
+                + '<span class="section2-blueprint-verb-arrow" aria-hidden="true">'
+                + '<svg viewBox="0 0 14 17" class="section2-blueprint-verb-arrow-svg" focusable="false">'
+                + '<path d="M7 16V3" />'
+                + '<path d="M2 8L7 3L12 8" />'
+                + '</svg>'
+                + '</span>'
+                + '<span class="section2-blueprint-verb-badge">Main Verb</span>'
+                + '</span>'
+                + '</span>';
+        }
+
+        function buildDiagramSentenceHtml(question, blueprint) {
+            var parts = splitStemBlank(question && question.questionText);
+            var descriptivePhrase = blueprint && blueprint.descriptivePhrase ? blueprint.descriptivePhrase : '';
+            var mainVerb = blueprint && blueprint.mainVerb ? blueprint.mainVerb : '';
+            var clauseTail = blueprint && blueprint.clauseTail ? blueprint.clauseTail : '';
+            if (question && question.diagramSentenceHtml) return question.diagramSentenceHtml;
+            if (parts.hasBlank) {
+                var html = '<span class="section2-question-blank">_____</span>';
+                if (descriptivePhrase) html += ', ' + escapeHtml(descriptivePhrase) + ', ';
+                if (mainVerb) html += buildMainVerbAnchorHtml(mainVerb);
+                if (clauseTail) html += escapeHtml(' ' + clauseTail);
+                return html;
+            }
+            return escapeHtml(blueprint && blueprint.sentence || question && question.questionText || '');
+        }
+
+        function buildPreviewReviewState() {
+            var questions = [];
+            var wrongSet = { 3: true, 4: true, 31: true, 34: true };
+            for (var number = 1; number <= 50; number += 1) {
+                questions.push({
+                    number: number,
+                    partId: number <= 30 ? 1 : (number <= 38 ? 2 : 3),
+                    partName: number <= 30 ? 'Part A' : (number <= 38 ? 'Part B' : 'Part C'),
+                    questionText: 'Question ' + number,
+                    options: { A: 'Preview option A', B: 'Preview option B', C: 'Preview option C', D: 'Preview option D' },
+                    correctAnswer: 'B',
+                    userAnswer: wrongSet[number] ? 'A' : 'B',
+                    isCorrect: !wrongSet[number],
+                    contextualExplanations: ['Preview explanation for question ' + number + '.'],
+                    grammarBlueprint: { subject: 'Preview Subject', mainVerb: 'is', descriptivePhrase: '', clauseTail: 'valid in the clause.', ruleLabel: 'Preview grammar rule.' }
+                });
+            }
+
+            questions[0] = {
+                number: 1,
+                partId: 1,
+                partName: 'Part A',
+                questionText: '_____, a primary component of many biological membranes, is essential for cell function.',
+                options: {
+                    A: 'It is cholesterol',
+                    B: 'Cholesterol',
+                    C: 'Cholesterol is',
+                    D: 'That cholesterol'
+                },
+                correctAnswer: 'B',
+                userAnswer: 'B',
+                isCorrect: true,
+                contextualExplanations: [
+                    { html: 'Untuk memahami mengapa (B) adalah satu-satunya pilihan yang tepat, kita perlu membedah struktural dari kalimat ini. Sebuah kalimat bahasa Inggris yang lengkap wajib memiliki satu klausa utama (<span class="section2-figma-highlight-yellow">independent clause</span>) yang memenuhi rumus dasar berikut:' },
+                    { html: 'Saat menganalisis soal, carilah main verb (kata kerja utama) terlebih dahulu. Pada kalimat di atas, main verb terletak tepat setelah koma kedua, yaitu kata <span class="section2-figma-highlight-yellow">is</span>.' },
+                    { html: 'Karena verb <span class="section2-figma-highlight-yellow">is</span> belum memiliki kata benda (noun) yang berfungsi sebagai pelakunya, fokus utama Anda adalah mencari pilihan jawaban yang menyediakan Subject yang hilang. Pilihan tersebut harus mengisi posisi kosong tanpa menambahkan extra verbs atau connectors yang merusak struktur.' },
+                    { html: 'Oleh karena itu, <span class="section2-figma-highlight-teal">(B) Cholesterol</span> adalah jawaban yang benar karena pilihan ini <span class="section2-figma-highlight-yellow">menyediakan simple noun subject</span> yang dibutuhkan untuk <span class="section2-figma-highlight-yellow">melengkapi main verb "is" tanpa memasukkan redundant verbs atau clause connectors apa pun</span>.' }
+                ],
+                filledSentenceHtml: '<span class="section2-figma-highlight-teal section2-figma-highlight-teal--strong">Cholesterol</span>, a primary component of many biological membranes, is essential for cell function.',
+                diagramSentenceHtml: '<span class="section2-question-blank">_____</span>, a primary component of many biological membranes, ' + buildMainVerbAnchorHtml('is') + ' essential for cell function.',
+                grammarBlueprint: {
+                    subject: 'Cholesterol',
+                    mainVerb: 'is',
+                    descriptivePhrase: 'a primary component of many biological membranes',
+                    clauseTail: 'essential for cell function.',
+                    ruleLabel: 'The blank must provide a simple noun subject before the main verb.',
+                    headline: 'Subject + Verb',
+                    bracketLabel: 'Descriptive Phrase'
+                },
+                stepByStepData: {
+                    step1Title: 'Cari Kata Kerja Utama (Main Verb) Terlebih Dahulu',
+                    step1Body: 'karena kalimat setelah koma (,) adalah Appositive, maka dapat langsung skip ke kata yang muncul tepat setelah koma kedua',
+                    step1FoundLabel: 'Found Main Verb: is',
+                    step1TipHtml: 'Phrase yang dijepit oleh dua koma di awal kalimat seperti ini disebut <b>Appositive (frasa benda penjelas)</b>. Phrase ini <span class="section2-step-tip-medium">tidak pernah</span> <span class="section2-step-tip-strong">berisi kata kerja utama</span>.',
+                    step1Bullets: [
+                        'Dalam tata bahasa Inggris, <span class="section2-step-highlight-yellow">is</span> merupakan salah satu bentuk dari <span class="section2-step-highlight-yellow">Linking Verb (to be)</span>.',
+                        'To be (is, am, are, was, were) yang berdiri sendiri sebelum kata sifat (adjective) seperti essential secara otomatis memegang fungsi sebagai kata kerja utama (Main Verb) dari klausa tersebut.'
+                    ],
+                    step2Title: 'Tentukan Komponen yang Hilang',
+                    step2Intro: 'Setiap kalimat wajib memenuhi rumus:',
+                    step2Headline: 'Subject + Verb',
+                    step2Paragraphs: [
+                        'Kalimat ini sudah punya Verb (is), tetapi tidak punya aktor (Subject) di awal kalimat. Tanpa Subject, kalimat ini cacat struktural.',
+                        'Kriteria Subject yang Dicari:',
+                        'Harus berupa Kata Benda (Noun) tunggal karena verb-nya adalah is (tunggal).',
+                        'Harus bersih/murni, artinya tidak boleh membawa kata kerja tambahan (bikin double verb) dan tidak boleh diawali kata hubung/konjungsi (bikin klausa rusak).'
+                    ],
+                    step3Title: 'Mengapa (B) Benar: Subjek yang Sempurna',
+                    step3Paragraph: 'Ini adalah simple noun (kata benda murni) berbentuk tunggal. Sangat pas untuk mengisi posisi kosong sebagai Subject tunggal yang melakukan tindakan untuk main verb is',
+                    step4Title: 'Eliminate the Wrong Answer',
+                    step4Items: [
+                        { letter: 'A', reason: '(A) is wrong: Opsi ini membawa subjek baru (It) dan verb baru (is). Mengakibatkan tabrakan kata kerja ganda dalam satu klausa tanpa adanya kata hubung (conjunction).' },
+                        { letter: 'C', reason: '(C) is wrong: Sama seperti opsi A, opsi ini menyelundupkan kata kerja tambahan (is). Hal ini memicu kesalahan fatal double verb dalam satu klausa (Cholesterol is... is essential).' },
+                        { letter: 'D', reason: '(D) is wrong: Penambahan kata That di awal noun akan mengubah baris ini menjadi klausa terikat (dependent noun clause). Dalam aturan TOEFL, sebuah dependent clause tidak boleh langsung berhadapan dengan main verb biasa seperti ini tanpa struktur lanjutan yang jelas.' }
+                    ]
+                }
+            };
+
+            questions[1] = buildStructureQuestionTwoContent({
+                number: 2,
+                partId: 1,
+                partName: 'Part A'
+            });
+
+            return {
+                sectionTitle: 'Structure and Written Expression',
+                sectionKey: 'structure',
+                totalQuestions: 50,
+                rawScore: 46,
+                scaledScore: 62,
+                submittedAt: '2026-01-01',
+                isPreview: true,
+                questions: questions
+            };
+        }
+
+        function buildStructureQuestionTwoContent(question) {
+            var base = question || {};
+            var options = base.options || {
+                A: 'thriving of certain species',
+                B: 'certain species thrive',
+                C: 'certain species that thrive',
+                D: 'when certain species thrive'
+            };
+            return Object.assign({}, base, {
+                number: 2,
+                partId: 1,
+                partName: 'Part A',
+                questionText: '_____, found in the deepest parts of the ocean and under extreme pressure and in complete darkness.',
+                options: options,
+                correctAnswer: 'B',
+                userAnswer: 'B',
+                isCorrect: true,
+                contextualExplanations: [
+                    { html: 'Kalimat ini membutuhkan subject yang bersih dan main verb yang langsung menyelesaikan klausa utama. Frasa pembuka hanya memberi konteks lokasi, bukan inti struktur.' },
+                    { html: 'Bagian awal kalimat adalah participle phrase yang berfungsi sebagai modifier. Karena itu, fokus analisis harus bergeser ke slot utama: siapa pelaku dan verb apa yang dipakai.' },
+                    { html: 'Setelah modifier dipisahkan, yang tersisa adalah pola <span class="section2-figma-highlight-yellow">Subject + Verb</span> tanpa connector tambahan yang merusak klausa.' },
+                    { html: 'Pilihan <span class="section2-figma-highlight-teal">(B) certain species thrive</span> paling tepat karena menyediakan subject jamak yang langsung diikuti main verb <span class="section2-figma-highlight-yellow">thrive</span>.' }
+                ],
+                filledSentenceHtml: '<span class="section2-figma-highlight-teal section2-figma-highlight-teal--strong">certain species thrive</span> in the deepest parts of the ocean and under extreme pressure and in complete darkness.',
+                grammarBlueprint: {
+                    subject: 'certain species',
+                    mainVerb: 'thrive',
+                    descriptivePhrase: 'Found in the deepest parts of the ocean',
+                    clauseTail: 'under extreme pressure and in complete darkness.',
+                    ruleLabel: 'The blank must provide a subject plus a verb, with no connector that turns the clause dependent.',
+                    headline: 'Subject + Verb',
+                    bracketLabel: 'Participle Phrase'
+                },
+                stepByStepData: {
+                    variant: 'structure-q2',
+                    step1Title: 'Cari Kata Kerja Utama (Main Verb) Terlebih Dahulu',
+                    step1CustomHtml: '<div class="section2-step-diagram section2-step-diagram--q2">'
+                        + '<div class="section2-step-q2-block">'
+                        + '<div class="section2-step-q2-scene">'
+                        + '<span class="section2-step-q2-phrase">[  prepositions + noun ] + and + [   prepositions + noun   ]</span>'
+                        + '<p class="section2-step-q2-question">'
+                        + '<span class="section2-step-q2-question-primary">Found in the deepest parts of the ocean</span>'
+                        + '<span class="section2-step-q2-question-comma">, </span>'
+                        + '<span class="section2-step-q2-question-blank">_____</span>'
+                        + '<span class="section2-step-q2-question-space"> </span>'
+                        + '<span class="section2-step-q2-question-secondary">under extreme pressure and in complete darkness.</span>'
+                        + '</p>'
+                        + '<div class="section2-step-q2-tip-card section2-step-q2-tip-card--left">'
+                        + '<img class="section2-step-q2-tip-icon" src="' + escapeAttr(STEP_TIPS_IMAGE) + '" alt="Tip">'
+                        + '<div class="section2-step-q2-tip-copy section2-step-q2-tip-copy--left">Ini adalah <b>Participle Phrase</b> (frasa kata kerja pasif) yang berfungsi sebagai kata sifat penjelas (modifier). Kalimat ini <span class="section2-step-q2-tip-emphasis">bukan</span> klausa utama. Coret atau abaikan frasa ini saat menganalisis kerangka dasar.</div>'
+                        + '</div>'
+                        + '<div class="section2-step-q2-tip-card section2-step-q2-tip-card--right">'
+                        + '<img class="section2-step-q2-tip-icon" src="' + escapeAttr(STEP_TIPS_IMAGE) + '" alt="Tip">'
+                        + '<div class="section2-step-q2-tip-copy section2-step-q2-tip-copy--right">Seluruh phrase ini hanya berisi kata depan (<b>prepositions</b>) dan kata benda (<b>nouns</b>).</div>'
+                        + '</div>'
+                        + '</div>'
+                        + '<p class="section2-step-q2-note">Maka, kalimat ini mengalami krisis kata kerja (Belum memiliki Verb).</p>'
+                        + '</div>'
+                        + '</div>',
+                    step2Title: 'Tentukan Komponen yang Hilang',
+                    step2Intro: 'Setiap kalimat wajib memenuhi rumus:',
+                    step2Headline: 'Subject + Verb',
+                    step2Paragraphs: [
+                        'Karena sebelum koma tidak ada subjek, dan setelah koma tidak ada kata kerja, maka kalimat ini kehilangan kedua-duanya.',
+                        'Target Anda: Area kosong wajib diisi oleh paket lengkap: [Subject + Verb] secara berurutan, bersih tanpa kata hubung (connector) yang merusak klausa.'
+                    ],
+                    step3Title: 'Jawaban benar (B) certain species thrive: Paket Lengkap [Subject + Verb]',
+                    step3Paragraph: 'Opsi ini memberikan kata benda murni berbentuk jamak yaitu certain species sebagai Subject, diikuti langsung oleh kata kerja murni yaitu thrive sebagai Main Verb. Rumus kalimat terpenuhi dengan sempurna.',
+                    step4Title: 'Eliminate the Wrong Answer',
+                    step4Items: [
+                        { letter: 'A', reason: '(A) is wrong: thriving di sini berfungsi sebagai kata benda (gerund/noun phrase), bukan kata kerja utama. Opsi ini tidak memberikan Verb yang dibutuhkan kalimat.' },
+                        { letter: 'C', reason: '(C) is wrong: Kata that adalah kata hubung (connector). Jika dimasukkan, opsi ini mengubah kata kerja thrive menjadi milik anak kalimat, sehingga kalimat utama tetap kehilangan Verb.' },
+                        { letter: 'D', reason: '(D) is wrong: Kata when adalah adverb connector. Memasukkan kata hubung di awal klausa utama tanpa adanya klausa pendamping lain akan membuat kalimat ini menggantung (dependent clause error).' }
+                    ]
+                }
+            });
+        }
+
+        function buildOptionMarkup(question, labels) {
+            var optionMap = question.options || {};
+            var letters = Object.keys(optionMap).sort();
+            var correct = normalizeLetter(question.correctAnswer);
+            var user = normalizeLetter(question.userAnswer);
+            var labelMap = labels || {};
+            var selectedLabel = labelMap.selected || 'Your Answer';
+            var correctLabel = labelMap.correct || 'Correct Answer';
+            var html = '';
+            for (var i = 0; i < letters.length; i += 1) {
+                var letter = letters[i];
+                var text = optionMap[letter];
+                var selected = letter === user;
+                var isCorrectChoice = letter === correct;
+                var classes = ['explaination-figma-option', 'option'];
+                if (selected) classes.push('option-selected');
+                if (selected && isCorrectChoice) classes.push('is-user-correct', 'is-correct-answer');
+                if (!selected && isCorrectChoice) classes.push('is-correct-answer');
+                if (selected && !isCorrectChoice) classes.push('is-user-wrong');
+
+                var badgeHtml = '';
+                if (selected && isCorrectChoice) {
+                    badgeHtml = '<div class="explaination-figma-your-answer you-answer-correct is-correct"><span class="your-answer">' + escapeHtml(selectedLabel) + '</span><i class="ph ph-check" aria-hidden="true"></i></div>';
+                } else if (selected && !isCorrectChoice) {
+                    badgeHtml = '<div class="explaination-figma-your-answer is-wrong"><span class="your-answer">' + escapeHtml(selectedLabel) + '</span><i class="ph ph-x" aria-hidden="true"></i></div>';
+                } else if (isCorrectChoice) {
+                    badgeHtml = '<div class="explaination-figma-your-answer is-correct"><span class="your-answer">' + escapeHtml(correctLabel) + '</span><i class="ph ph-check" aria-hidden="true"></i></div>';
+                }
+
+                html += '<div class="' + classes.join(' ') + '">'
+                    + '<div class="explaination-figma-option-text option-answer-d">'
+                    + '<span class="option-marker">(' + escapeHtml(letter) + ')</span>'
+                    + '<span class="option-text">' + escapeHtml(text) + '</span>'
+                    + '</div>'
+                    + badgeHtml
+                    + '</div>';
+            }
+            if (!html) html = '<div class="explaination-figma-option option"><div class="explaination-figma-option-text option-answer-d"><span class="option-text">No answer choices were stored for this item.</span></div></div>';
+            return html;
+        }
+
+        function buildPartAAnalysisBlock(question, blueprint) {
+            var questionNumber = Number(question && question.number) || 0;
+            var isExpanded = qcCoreExpandState[questionNumber] !== false;
+            var correct = normalizeLetter(question && question.correctAnswer) || '-';
+            var correctChoiceText = extractChoiceText(question && question.options, correct);
+            var mainVerb = normalizeText((blueprint && blueprint.mainVerb) || 'unknown');
+            var subjectToken = normalizeText((blueprint && blueprint.subject) || '');
+            var aiObserve = getCachedGeminiObserveAnalysis(question);
+            if (aiObserve && aiObserve.subjectToken) subjectToken = normalizeText(aiObserve.subjectToken);
+            if (aiObserve && aiObserve.verbToken && aiObserve.verbToken !== '_____') mainVerb = normalizeText(aiObserve.verbToken);
+            var stemParts = splitStemBlank(question && question.questionText);
+            var stemBefore = String(stemParts.before || '');
+            var stemAfter = String(stemParts.after || '');
+            var normalizedStemBefore = normalizeText(stemBefore);
+            var normalizedStemAfter = normalizeText(stemAfter);
+            var normalizedStemAll = normalizeText((stemBefore || '') + ' ' + (stemAfter || ''));
+            var descriptivePhrase = normalizeText((blueprint && blueprint.descriptivePhrase) || 'frasa diapit koma');
+            var ruleLabel = normalizeText((blueprint && blueprint.ruleLabel) || 'Pilih opsi yang melengkapi Subject + Verb tanpa connector tambahan.');
+            var letters = Object.keys((question && question.options) || {}).sort();
+            var eliminationLines = '';
+            var subjectText = '_____';
+
+            function renderObserveColumn(text, label, color, topAlign) {
+                var topJustify = topAlign === 'center' ? 'center' : 'start';
+                return '<span style="display:inline-block; justify-self:' + topJustify + '; background-color:' + color + '; color:#FFFFFF; border-radius:4px; padding:2px 6px; font-weight:500; font-size:11px; line-height:1.25; white-space:nowrap; text-align:left;">' + escapeHtml(text) + '</span>'
+                    + '<span style="padding:2px 8px; border:1px solid #D1DCE8; border-radius:4px; font-size:13px; color:#FFFFFF; text-align:center; background-color:' + color + ';">' + escapeHtml(label) + '</span>';
+            }
+
+            function renderObservePlainColumn(text) {
+                return '<span style="display:inline-block; white-space:nowrap; color:#0f172a; font-size:11px; line-height:1.25;">' + escapeHtml(text) + '</span>'
+                    + '<span aria-hidden="true" style="display:block; height:29px;"></span>';
+            }
+
+            function escapeRegExpText(value) {
+                return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function splitTextByVerb(text, verb) {
+                var source = String(text || '');
+                var token = String(verb || '').trim();
+                if (!source || !token) return null;
+                var match = source.match(new RegExp('\\b' + escapeRegExpText(token) + '\\b', 'i'));
+                if (!match || typeof match.index !== 'number') return null;
+                var start = match.index;
+                var matchedText = source.slice(start, start + match[0].length);
+                return {
+                    before: source.slice(0, start),
+                    verb: matchedText,
+                    after: source.slice(start + match[0].length)
+                };
+            }
+
+            function hasTokenInText(text, token) {
+                var source = String(text || '');
+                var target = String(token || '').trim();
+                if (!source || !target) return false;
+                return new RegExp('\\b' + escapeRegExpText(target) + '\\b', 'i').test(source);
+            }
+
+            function findTokenMatch(text, token) {
+                var source = String(text || '');
+                var target = String(token || '').trim();
+                if (!source || !target) return null;
+                var match = source.match(new RegExp('\\b' + escapeRegExpText(target) + '\\b', 'i'));
+                if (!match || typeof match.index !== 'number') return null;
+                return {
+                    index: match.index,
+                    text: source.slice(match.index, match.index + match[0].length)
+                };
+            }
+
+            function tokenizeWords(text) {
+                return String(text || '').replace(/[^A-Za-z\s']/g, ' ').trim().split(/\s+/).filter(Boolean);
+            }
+
+            function isLikelyVerbWord(word) {
+                var token = String(word || '').toLowerCase();
+                if (!token) return false;
+                if (/^(a|an|the|this|that|these|those)$/.test(token)) return false;
+                if (/^(is|are|was|were|be|being|been|am|do|does|did|has|have|had|can|could|will|would|should|may|might|must)$/.test(token)) return true;
+                if (/^(become|pose|poses|posed|posing|threaten|threatens|threatened|threatening|remain|remains|remained|becomes)$/.test(token)) return true;
+                if (/(ed|ing|en|ify|ise|ize|ate|s)$/.test(token) && token.length > 3) return true;
+                return false;
+            }
+
+            function extractAnswerRoles(answerText) {
+                var words = tokenizeWords(answerText);
+                if (!words.length) return { subject: '', verb: '' };
+
+                var auxSet = {
+                    is: true, are: true, was: true, were: true, be: true, being: true, been: true, am: true,
+                    do: true, does: true, did: true, has: true, have: true, had: true, can: true, could: true,
+                    will: true, would: true, should: true, may: true, might: true, must: true
+                };
+
+                var lastVerbIndex = -1;
+                for (var wi = words.length - 1; wi >= 0; wi -= 1) {
+                    if (isLikelyVerbWord(words[wi])) {
+                        lastVerbIndex = wi;
+                        break;
+                    }
+                }
+
+                if (lastVerbIndex < 0) return { subject: normalizeText(answerText), verb: '' };
+
+                var verb = words[lastVerbIndex];
+                var subject = '';
+                var firstAuxIndex = -1;
+                for (var aj = 0; aj < lastVerbIndex; aj += 1) {
+                    if (auxSet[String(words[aj] || '').toLowerCase()]) {
+                        firstAuxIndex = aj;
+                        break;
+                    }
+                }
+
+                if (firstAuxIndex >= 0 && firstAuxIndex + 1 < lastVerbIndex) {
+                    subject = words.slice(firstAuxIndex + 1, lastVerbIndex).join(' ');
+                } else if (lastVerbIndex > 0) {
+                    subject = words.slice(0, lastVerbIndex).join(' ');
+                }
+
+                return { subject: normalizeText(subject), verb: normalizeText(verb) };
+            }
+
+            function inferStemSubjectHead(beforeText) {
+                var source = normalizeText(beforeText);
+                if (!source) return '';
+
+                var cleaned = source.replace(/[,:;]+$/g, '').trim();
+                if (!cleaned) return '';
+
+                var ofMatch = cleaned.match(/\bof\b/i);
+                if (ofMatch && typeof ofMatch.index === 'number') {
+                    var leftChunk = normalizeText(cleaned.slice(0, ofMatch.index));
+                    var leftWords = tokenizeWords(leftChunk);
+                    if (leftWords.length) return leftWords[leftWords.length - 1];
+                }
+
+                var words = tokenizeWords(cleaned);
+                if (!words.length) return '';
+                var skip = { the: true, a: true, an: true, this: true, that: true, these: true, those: true };
+                for (var ix = words.length - 1; ix >= 0; ix -= 1) {
+                    var token = String(words[ix] || '').toLowerCase();
+                    if (!skip[token]) return words[ix];
+                }
+                return words[words.length - 1];
+            }
+
+            function looksLikeInversionStem(beforeText) {
+                var source = normalizeText(beforeText).toLowerCase();
+                if (!source) return false;
+                return /^(not\s+until|only\s+after|only\s+when|only\s+if|rarely|seldom|never|hardly|scarcely|no\s+sooner|under\s+no\s+circumstances)\b/.test(source);
+            }
+
+            function inferVerbFromStem(text) {
+                var words = tokenizeWords(text);
+                for (var iWord = 0; iWord < words.length; iWord += 1) {
+                    if (isLikelyVerbWord(words[iWord])) return words[iWord];
+                }
+                return '';
+            }
+
+            var answerRoles = extractAnswerRoles(correctChoiceText);
+
+            var inferredStemSubject = inferStemSubjectHead(stemBefore);
+            var inversionStem = looksLikeInversionStem(stemBefore);
+            var inferredStemVerb = inferVerbFromStem(normalizedStemAll);
+
+            if ((!subjectToken || subjectToken === '_____') && inferredStemSubject) {
+                subjectToken = inferredStemSubject;
+            }
+            if ((!mainVerb || mainVerb === 'unknown') && inferredStemVerb) {
+                mainVerb = inferredStemVerb;
+            }
+
+            var hasKnownVerb = !!mainVerb && mainVerb !== 'unknown';
+            var hasKnownSubject = !!subjectToken;
+            var verbInBefore = hasKnownVerb && hasTokenInText(stemBefore, mainVerb);
+            var verbInAfter = hasKnownVerb && hasTokenInText(stemAfter, mainVerb);
+            var hasVerbInStem = verbInBefore || verbInAfter;
+            var verbInCorrectChoice = hasKnownVerb && hasTokenInText(correctChoiceText, mainVerb);
+            var answerVerb = normalizeText(answerRoles.verb || '');
+            var answerVerbInStem = answerVerb ? hasTokenInText(stemBefore, answerVerb) || hasTokenInText(stemAfter, answerVerb) : false;
+            var missingVerb = (!hasVerbInStem && verbInCorrectChoice) || (!!answerVerb && !answerVerbInStem && !hasVerbInStem);
+            var subjectInBefore = hasKnownSubject && hasTokenInText(stemBefore, subjectToken);
+            var subjectInAfter = hasKnownSubject && hasTokenInText(stemAfter, subjectToken);
+            var hasSubjectInStem = subjectInBefore || subjectInAfter;
+            var answerSubject = normalizeText(answerRoles.subject || '');
+            var answerSubjectInStem = answerSubject ? hasTokenInText(stemBefore, answerSubject) || hasTokenInText(stemAfter, answerSubject) : false;
+
+            var hasStrongPreBlankSubject = !!normalizedStemBefore && !/[,:;]\s*$/.test(String(stemBefore || '').trim()) && !inversionStem;
+            var missingSubject = !hasSubjectInStem && !hasStrongPreBlankSubject;
+
+            if (inversionStem) {
+                missingSubject = !answerSubjectInStem;
+            }
+
+            if (answerSubject && !answerSubjectInStem && !hasStrongPreBlankSubject) {
+                missingSubject = true;
+            }
+
+            if (missingSubject && inversionStem && answerSubject) {
+                subjectToken = answerSubject;
+            } else if (!missingSubject && inferredStemSubject) {
+                subjectToken = inferredStemSubject;
+            }
+
+            if (missingVerb) {
+                mainVerb = answerVerb || mainVerb;
+            }
+
+            var hasAiDecision = !!(aiObserve && (
+                typeof aiObserve.missingSubject === 'boolean'
+                || typeof aiObserve.missingVerb === 'boolean'
+                || aiObserve.subjectToken
+                || aiObserve.verbToken
+            ));
+
+            if (hasAiDecision) {
+                var aiSubjectToken = normalizeText(aiObserve.subjectToken || '');
+                var aiVerbToken = normalizeText(aiObserve.verbToken || '');
+
+                if (typeof aiObserve.missingSubject === 'boolean') missingSubject = aiObserve.missingSubject;
+                if (typeof aiObserve.missingVerb === 'boolean') missingVerb = aiObserve.missingVerb;
+
+                if (aiSubjectToken === '_____') {
+                    missingSubject = true;
+                } else if (aiSubjectToken) {
+                    subjectToken = aiSubjectToken;
+                    if (typeof aiObserve.missingSubject !== 'boolean') missingSubject = false;
+                }
+
+                if (aiVerbToken === '_____') {
+                    missingVerb = true;
+                } else if (aiVerbToken) {
+                    mainVerb = aiVerbToken;
+                    if (typeof aiObserve.missingVerb !== 'boolean') missingVerb = false;
+                }
+            }
+
+            hasKnownVerb = !!mainVerb && mainVerb !== 'unknown';
+            hasKnownSubject = !!subjectToken;
+
+            var observeSegments = [];
+            var subjectPlaced = false;
+            var verbPlaced = false;
+
+            function pushPlain(text) {
+                var chunk = String(text || '');
+                if (!chunk) return;
+                observeSegments.push({ type: 'plain', text: chunk });
+            }
+
+            function pushVerbToken(text) {
+                observeSegments.push({ type: 'verb', text: text || '_____', label: 'Verb', color: '#30B0C7' });
+                verbPlaced = true;
+            }
+
+            function pushSubjectToken(text) {
+                observeSegments.push({ type: 'subject', text: text || '_____', label: 'Subject', color: '#0EA5E9' });
+                subjectPlaced = true;
+            }
+
+            function appendStemChunkWithRoleDetection(text) {
+                var source = String(text || '');
+                if (!source) return;
+
+                var remaining = source;
+                while (remaining) {
+                    var roleMatches = [];
+                    if (hasKnownSubject && !missingSubject && !subjectPlaced) {
+                        var subjectMatch = findTokenMatch(remaining, subjectToken);
+                        if (subjectMatch) roleMatches.push({ role: 'subject', index: subjectMatch.index, text: subjectMatch.text });
+                    }
+                    if (hasKnownVerb && !missingVerb && !verbPlaced) {
+                        var verbMatch = findTokenMatch(remaining, mainVerb);
+                        if (verbMatch) roleMatches.push({ role: 'verb', index: verbMatch.index, text: verbMatch.text });
+                    }
+
+                    if (!roleMatches.length) {
+                        pushPlain(remaining);
+                        break;
+                    }
+
+                    roleMatches.sort(function (left, right) { return left.index - right.index; });
+                    var next = roleMatches[0];
+                    if (next.index > 0) pushPlain(remaining.slice(0, next.index));
+
+                    if (next.role === 'subject') {
+                        pushSubjectToken(next.text || subjectToken);
+                    } else {
+                        pushVerbToken(next.text || mainVerb);
+                    }
+
+                    remaining = remaining.slice(next.index + String(next.text || '').length);
+                }
+            }
+
+            appendStemChunkWithRoleDetection(stemBefore);
+            var missingSubjectDisplayToken = (!inversionStem && missingSubject) ? subjectText : (subjectToken || subjectText);
+
+            if (missingSubject) pushSubjectToken(missingSubjectDisplayToken);
+            if (missingVerb) pushVerbToken('_____');
+            appendStemChunkWithRoleDetection(stemAfter);
+            if (hasKnownSubject && !missingSubject && !subjectPlaced) pushSubjectToken(subjectToken);
+            if (hasKnownVerb && !missingVerb && !verbPlaced) pushVerbToken(mainVerb);
+
+            var observeColumnsHtml = '';
+            for (var segmentIndex = 0; segmentIndex < observeSegments.length; segmentIndex += 1) {
+                var segment = observeSegments[segmentIndex];
+                if (segmentIndex > 0) observeColumnsHtml += renderObservePlainColumn('+');
+                if (segment.type === 'subject' || segment.type === 'verb') {
+                    observeColumnsHtml += renderObserveColumn(segment.text, segment.label, segment.color, 'center');
+                } else {
+                    observeColumnsHtml += renderObservePlainColumn(segment.text);
+                }
+            }
+
+            var observeVisualHtml = '<div style="display:flex; justify-content:center; width:100%; margin-top:8px; overflow-x:hidden;">'
+                + '<div style="display:grid; grid-template-rows:auto auto; grid-auto-flow:column; grid-auto-columns:max-content; column-gap:8px; row-gap:6px; align-items:start; justify-content:center; width:min(100%, 1100px);">'
+                + observeColumnsHtml
+                + '</div>'
+                + '</div>';
+
+            var observedSubjectText = missingSubject ? '[KOSONG/BLANK]' : escapeHtml(subjectToken || '[TERSEDIA]');
+            var observedVerbText = missingVerb ? '[KOSONG/BLANK]' : escapeHtml(mainVerb);
+            var requirementLead = '';
+            if (missingSubject && missingVerb) {
+                requirementLead = 'Kalimat ini belum memiliki Subject dan Verb pada slot kosong.';
+            } else if (missingSubject) {
+                requirementLead = 'Kalimat ini sudah memiliki Verb namun belum memiliki Subject.';
+            } else if (missingVerb) {
+                requirementLead = 'Kalimat ini sudah memiliki Subject namun belum memiliki Verb.';
+            } else {
+                requirementLead = 'Kalimat ini sudah memiliki Subject dan Verb; analisis fokus pada kecocokan struktur pilihan.';
+            }
+
+            for (var i = 0; i < letters.length; i += 1) {
+                var letter = letters[i];
+                var optionText = extractChoiceText(question && question.options, letter);
+                var isCorrectChoice = letter === correct;
+                var symbol = isCorrectChoice ? '✓' : '✕';
+                var symbolClass = isCorrectChoice ? 'is-correct' : 'is-wrong';
+                var reason = isCorrectChoice
+                    ? 'Ini adalah noun phrase yang berfungsi sempurna sebagai Subject.'
+                    : inferPart1WrongReason(optionText, blueprint);
+
+                eliminationLines += '<li>'
+                    + '<span class="section2-qc-core-choice"><b>(' + escapeHtml(letter) + ')</b> ' + escapeHtml(optionText) + '</span>'
+                    + '<span class="section2-qc-core-mark ' + symbolClass + '">' + symbol + '</span>'
+                    + '<span class="section2-qc-core-reason">: ' + escapeHtml(reason) + '</span>'
+                    + '</li>';
+            }
+
+            return '<section class="section2-qc-analysis ' + (isExpanded ? 'is-expanded' : 'is-collapsed') + '">'
+                + '<div class="section2-qc-core-banner">'
+                + '<button type="button" class="section2-qc-core-head" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" onclick="toggleQcCoreExpand(' + questionNumber + ')">'
+                + '<span>💡 QC CORE ANALYSIS</span>'
+                + '<i class="ph ' + (isExpanded ? 'ph-caret-circle-up' : 'ph-caret-circle-down') + '" aria-hidden="true"></i>'
+                + '</button>'
+                + '<div class="section2-qc-core-expand-lines">'
+                + '<p><b>C - Concept</b><span>Menentukan Topik Grammar atau materi apa yang sedang diuji</span></p>'
+                + '<p><b>O - Observe S-V-C (Subject-Verb-Complement)</b><span>Melakukan Identifikasi S-V-C dan Mencari apa yang sudah ada dan apa yang hilang di kalimat</span></p>'
+                + '<p><b>R - Requirement</b><span>Menarik Kesimpulan Kebutuhan dan Menentukan apa yang harus dicari di pilihan ganda</span></p>'
+                + '<p><b>E - Eliminate</b><span>Melakukan Eliminasi Opsi dengan Membedah A, B, C, D dengan alasan kenapa salah/benar berdasarkan S-V-C</span></p>'
+                + '</div>'
+                + '</div>'
+                + '<div class="section2-qc-core-body">'
+                + '<p><span class="section2-qc-core-key">C - Concept</span> : <mark>Subject & Appositive</mark> (Subjek & Keterangan Tambahan)</p>'
+                + '<p><span class="section2-qc-core-key">O - Observe S-V-C</span>:</p>'
+                + observeVisualHtml
+                + '<ul class="section2-qc-core-list">'
+                + '<li><b>Subject</b> : ' + observedSubjectText + '</li>'
+                + '<li><b>Verb</b> : ' + observedVerbText + '</li>'
+                + '<li><b>Compliance</b> : Frasa diapit dua koma (' + escapeHtml(descriptivePhrase) + ') adalah Appositive.</li>'
+                + '</ul>'
+                + '<p><span class="section2-qc-core-key">R - Requirement</span>:</p>'
+                + '<p>' + requirementLead + ' ' + escapeHtml(ruleLabel) + '</p>'
+                + '<p><span class="section2-qc-core-key">E - Eliminate</span>:</p>'
+                + '<ul class="section2-qc-core-list section2-qc-core-list--elim">' + eliminationLines + '</ul>'
+                + '</div>'
+                + '</section>';
+        }
+
+            function toggleQcCoreExpand(questionNumber) {
+                var key = Number(questionNumber) || Number(reviewCurrentQuestion && reviewCurrentQuestion.number) || 0;
+                if (!key) return;
+                qcCoreExpandState[key] = qcCoreExpandState[key] === false;
+                if (reviewCurrentQuestion) renderExplainationTabDetail(reviewCurrentQuestion);
+            }
+
+        function renderBlueprintCard(question, blueprint) {
+            if (!blueprint) return '';
+            return '<div class="section2-blueprint-shell">'
+                + '<div class="section2-blueprint-headline">' + escapeHtml(blueprint.headline || 'Subject + Verb') + '</div>'
+                + '<div class="section2-blueprint-body">'
+                + '<div class="section2-blueprint-main-copy">' + renderTextOrHtml((question && question.contextualExplanations && question.contextualExplanations[1]) || ('Saat menganalisis soal, carilah main verb terlebih dahulu. Pada kalimat ini, main verb adalah ' + (blueprint.mainVerb || 'the main verb') + '.')) + '</div>'
+                + '<div class="section2-blueprint-diagram">'
+                + '<div class="section2-blueprint-bracket">[<span>' + escapeHtml(blueprint.bracketLabel || 'Descriptive Phrase') + '</span>]</div>'
+                + '<div class="section2-blueprint-sentence">' + buildDiagramSentenceHtml(question, blueprint) + '</div>'
+                + '</div>'
+                + '</div>'
+                + '</div>';
+        }
+
+        function buildQuestionTwoExplanationQuestion(question) {
+            var base = question || {};
+            var options = base.options || {
+                A: 'thriving of certain species',
+                B: 'certain species that thrive',
+                C: 'certain species thrive',
+                D: 'when certain species thrive'
+            };
+            return Object.assign({}, base, {
+                number: 2,
+                partId: 1,
+                partName: 'Part A',
+                questionText: 'Found in the deepest parts of the ocean, _____ under extreme pressure and in complete darkness.',
+                options: options,
+                correctAnswer: 'C',
+                userAnswer: 'C',
+                isCorrect: true,
+                filledSentenceHtml: 'Found in the deepest parts of the ocean, <span class="section2-figma-highlight-teal section2-figma-highlight-teal--strong">certain species thrive</span> under extreme pressure and in complete darkness.',
+                contextualExplanations: [
+                    { html: 'Untuk memahami mengapa (C) adalah satu-satunya pilihan yang tepat, kita perlu melihat anatomi struktural dari kalimat tersebut. Sebuah kalimat bahasa Inggris yang lengkap membutuhkan sebuah <span class="section2-figma-highlight-yellow">independent clause</span> yang mengikuti formula ini:' },
+                    { html: 'Ketika Anda menganalisis kalimat soal, carilah <span class="section2-figma-highlight-yellow">main verb</span> terlebih dahulu setelah tanda koma.' },
+                    { html: 'Kita dapat melihat bahwa sisa frasa setelah area kosong (…under extreme pressure and in complete darkness) hanya berisi <span class="section2-figma-highlight-yellow">prepositional phrases</span> (frasa kata depan) yang berfungsi sebagai keterangan tambahan dan tidak memiliki verb sama sekali.' },
+                    { html: 'Oleh karena itu, (C) certain species thrive adalah jawaban yang benar karena pilihan ini menyediakan noun (certain species) sebagai <span class="section2-figma-highlight-yellow">Subject</span> yang dibutuhkan dan diikuti langsung oleh kata kerja murni (thrive) sebagai <span class="section2-figma-highlight-yellow">Main Verb</span> untuk melengkapi formula kalimat secara sempurna tanpa memasukkan redundant verbs atau clause connectors apa pun.' }
+                ],
+                grammarBlueprint: {
+                    subject: 'certain species',
+                    mainVerb: 'thrive',
+                    descriptivePhrase: 'Found in the deepest parts of the ocean',
+                    clauseTail: 'under extreme pressure and in complete darkness.',
+                    ruleLabel: 'The blank must provide a subject plus a verb, with no connector that turns the clause dependent.',
+                    headline: 'Subject + Verb',
+                    bracketLabel: 'Past Participle Phrase'
+                }
+            });
+        }
+
+        function renderQuestionTwoExplanation(question) {
+            var displayQuestion = buildQuestionTwoExplanationQuestion(question);
+            var blueprint = deriveGrammarBlueprint(displayQuestion);
+            ensureGeminiObserveAnalysis(displayQuestion, blueprint);
+
+            return '<div class="explaination-figma section2-figma-shell section2-figma-shell--q2 section2-aiqc-host">'
+                + '<div class="section2-figma-top">'
+                + '<div class="section2-figma-question-row">'
+                + '<div class="explaination-figma-qnum is-correct">2</div>'
+                + '<div class="section2-figma-question-text">Found in the deepest parts of the ocean, <span class="section2-question-blank">_____</span> under extreme pressure and in complete darkness.</div>'
+                + '</div>'
+                + '<b class="explaination-figma-status is-correct">CORRECT</b>'
+                + '</div>'
+                + '<div class="explaination-figma-options explaination-figma-options--q2">' + buildOptionMarkup(displayQuestion, { selected: 'Jawaban Kamu', correct: 'Jawaban Benar' }) + '</div>'
+                + buildPartAAnalysisBlock(displayQuestion, blueprint)
+                + '</div>';
+        }
+
+        function isPartBQuestion16FigmaCase(question) {
+            if (!question) return false;
+            var questionNumber = Number(question.number || 0);
+            return questionNumber === 16;
+        }
+
+        function isPartBFigmaCase(question) {
+            if (!question) return false;
+            var questionNumber = Number(question.number || 0);
+            return questionNumber >= 16 && questionNumber <= 40;
+        }
+
+        function buildPartBQuestion16DisplayQuestion(question) {
+            var base = question || {};
+            var fixedOptions = {
+                A: 'need',
+                B: 'purchase',
+                C: 'are',
+                D: 'desk'
+            };
+            var userAnswer = normalizeLetter(base.userAnswer) || 'C';
+            return Object.assign({}, base, {
+                number: 16,
+                partId: 2,
+                questionText: 'The list of items that I need to purchase are on the desk.',
+                options: fixedOptions,
+                correctAnswer: 'C',
+                userAnswer: userAnswer,
+                isCorrect: userAnswer === 'C'
+            });
+        }
+
+        function buildReviewInlineFragment(text) {
+            return '<span class="section2-q16-inline-fragment">' + escapeHtml(text) + '</span>';
+        }
+
+        function buildReviewInlineWord(word, isSelected) {
+            return '<span class="section2-q16-inline-word' + (isSelected ? ' correctanswer' : ' is-underline') + '">' + escapeHtml(word) + '</span>';
+        }
+
+        function buildReviewInlineOptionBox(letter, isSelected) {
+            return '<span class="section2-q16-inline-option' + (isSelected ? ' correctoption-parent' : '') + '">' + escapeHtml(letter) + '</span>';
+        }
+
+        function buildPartBQuestion16SentenceHtml(question) {
+            var selectedAnswer = normalizeLetter(question && question.userAnswer);
+            return '<span class="section2-q16-inline-grid">'
+                + buildReviewInlineFragment('The ')
+                + buildReviewInlineWord('list', selectedAnswer === 'A')
+                + buildReviewInlineFragment(' of items that ')
+                + buildReviewInlineWord('I need', selectedAnswer === 'B')
+                + buildReviewInlineFragment(' to purchase ')
+                + buildReviewInlineWord('are', selectedAnswer === 'C')
+                + buildReviewInlineFragment(' on the ')
+                + buildReviewInlineWord('desk', selectedAnswer === 'D')
+                + buildReviewInlineFragment('.')
+                + '<span class="section2-q16-inline-gap" aria-hidden="true"></span>'
+                + buildReviewInlineOptionBox('A', selectedAnswer === 'A')
+                + '<span class="section2-q16-inline-gap" aria-hidden="true"></span>'
+                + buildReviewInlineOptionBox('B', selectedAnswer === 'B')
+                + '<span class="section2-q16-inline-gap" aria-hidden="true"></span>'
+                + buildReviewInlineOptionBox('C', selectedAnswer === 'C')
+                + '<span class="section2-q16-inline-gap" aria-hidden="true"></span>'
+                + buildReviewInlineOptionBox('D', selectedAnswer === 'D')
+                + '<span class="section2-q16-inline-gap" aria-hidden="true"></span>'
+                + '</span>';
+        }
+
+        function renderPartBQuestion16Explanation(question) {
+            var displayQuestion = buildPartBQuestion16DisplayQuestion(question);
+            return '<div class="explaination-figma section2-figma-shell section2-figma-shell--q16 section2-q16-exact section2-aiqc-host">'
+                + '<div class="section2-q16-top">'
+                + '<div class="section2-q16-stem-row">'
+                + '<div class="section2-q16-number">' + escapeHtml(String(displayQuestion.number || 16)) + '</div>'
+                + '<div class="section2-q16-stem">'
+                + '<div class="section2-q16-sentence section2-q16-sentence--inline-options">' + buildPartBQuestion16SentenceHtml(displayQuestion) + '</div>'
+                + '</div>'
+                + '</div>'
+                + '<b class="section2-q16-status ' + (displayQuestion.isCorrect ? 'is-correct' : 'is-wrong') + '">' + (displayQuestion.isCorrect ? 'CORRECT' : 'INCORRECT') + '</b>'
+                + '</div>'
+                + '<section class="section2-q16-why">'
+                + '<div class="section2-q16-divider" aria-hidden="true"></div>'
+                + '<h3 class="section2-q16-title">Why (C) is the word are need to be changed?</h3>'
+                + '<p class="section2-q16-copy">Untuk memahami mengapa pilihan (C) adalah kata yang salah dalam sentence ini, kita harus menggunakan rumus universal dalam soal grammar, yaitu mencari:</p>'
+                + '<div class="section2-q16-pill-row">'
+                + '<div class="section2-q16-pill"><span>1. Cari Subject & Main Verb</span></div>'
+                + '<div class="section2-q16-arrow">&rarr;</div>'
+                + '<div class="section2-q16-pill"><span>2. Pisahkan Clause</span><small>(Independent Clause/Dependent Clause)</small></div>'
+                + '<div class="section2-q16-arrow">&rarr;</div>'
+                + '<div class="section2-q16-pill"><span>3. Identifikasi Aturan Tata Bahasa</span></div>'
+                + '</div>'
+                + '<div class="section2-q16-point">'
+                + '<div class="section2-q16-point-title">1. Mencari Subject & Main Verb (Inti Kalimat)</div>'
+                + '<div class="section2-q16-point-body">'
+                + '<div class="section2-q16-analysis-diagram">'
+                + '<div class="section2-q16-analysis-top">'
+                + '<div class="section2-q16-bracket q16-bracket-prep">[ Prepositional Phrase ]</div>'
+                + '<div class="section2-q16-bracket q16-bracket-relative">[ Relative/Adjective Clause ]</div>'
+                + '<div class="section2-q16-bracket q16-bracket-place">[ Prepositional Phrase / Adverb of Place ]</div>'
+                + '</div>'
+                + '<div class="section2-q16-analysis-sentence">The <span class="is-underline">list</span> <span class="is-strike">of items</span> <span class="is-strike">that I need to purchase</span> <span class="is-underline">are</span> <span class="is-strike">on the desk</span>.</div>'
+                + '<div class="section2-q16-analysis-bottom">'
+                + '<div class="section2-q16-pointer q16-pointer-subject"><i class="ph ph-arrow-up"></i><span>Head Subject</span></div>'
+                + '<div class="section2-q16-pointer q16-pointer-verb"><i class="ph ph-arrow-up"></i><span>Main Verb</span></div>'
+                + '</div>'
+                + '</div>'
+                + 'Kata yang berada tepat sebelum main verb (purchase) maupun kata benda di dekatnya (items) bukanlah subjek sebenarnya. Soal ini menguji <b>Subject-Verb Agreement with Intervening Phrase</b>.'
+                + '</div>'
+                + '</div>'
+                + '<div class="section2-q16-point">'
+                + '<div class="section2-q16-point-title">2. Menganalisis Struktur Kalimat & Hubungan Antara Clause</div>'
+                + '<div class="section2-q16-point-body">'
+                + '<p>Mengapa ada kata items dan purchase sebelum kata are? Di sinilah pentingnya menganalisis struktur klausa agar kita tidak terkecoh oleh "kata-kata pengganggu" (distractors).</p>'
+                + '<p>Jika kita bedah, kalimat ini terdiri dari satu main clause dan dipenuhi oleh Frasa/Klausa Penjelas:</p>'
+                + '<ul class="section2-q16-clause-list">'
+                + '<li><span class="phrase">The list ... are on the desk</span><i class="ph ph-arrow-right"></i><span class="label">Independent Clause</span></li>'
+                + '<li><span class="phrase">of items</span><i class="ph ph-arrow-right"></i><span class="label">Prepositional Phrase</span></li>'
+                + '<li><span class="phrase">that i need to purchase</span><i class="ph ph-arrow-right"></i><span class="label">Dependent Clause</span></li>'
+                + '</ul>'
+                + '<p>Clause ini diawali oleh kata ganti that dan memiliki subject <span class="i">i</span> serta kata adjective <span class="i">need</span>. <span class="i">Fungsinya hanya menerangkan kata items</span>.</p>'
+                + '</div>'
+                + '</div>'
+                + '<div class="section2-q16-point">'
+                + '<div class="section2-q16-point-title">3. Mengidentifikasi Aturan Grammar & Menemukan Kesalahan</div>'
+                + '<div class="section2-q16-point-body">'
+                + '<p>Setelah diidentifikasi, kalimat ini memiliki <span class="i">list</span> = Subjek Utama dan <span class="i">are</span> = Main Verb.</p>'
+                + '<p>Struktur ini menggunakan aturan grammar: <b>Subject-Verb Agreement with Intervening Phrase</b>.</p>'
+                + '<p>Kita lihat opsi pilihan (C), kata kerja <span class="i">are</span> yang telah <span class="i">menyalahi aturan Subject-Verb Agreement</span>.</p>'
+                + '<p>Hal ini terjadi karena kalimat <span class="i">menggunakan are</span> (jamak), padahal subjek utamanya adalah list (tunggal).</p>'
+                + '<p><span class="i">Subjek tunggal wajib bertemu dengan kata kerja tunggal</span>.</p>'
+                + '</div>'
+                + '</div>'
+                + '<div class="section2-q16-conclusion section2-q16-conclusion-clean">'
+                + '<div class="section2-q16-conclusion-title">Seharusnya kalimat yang benar seperti apa?</div>'
+                + '<div class="section2-q16-correct-sentence">The list of items that I need to purchase <span class="i">is</span> on the desk.</div>'
+                + '<p class="section2-q16-copy">Karena kalimat ini wajib menggunakan <b>is</b> (tunggal), sehingga Singular Subject (The list) bertemu dengan Singular Verb (is). Oleh karena itu, opsi <b>(C) are</b> adalah jawaban yang salah dan harus diperbaiki menjadi <b>is</b>.</p>'
+                + '</div>'
+                + '</section>'
+                + '</div>';
+        }
+
+        function renderPartBGenericExplanation(question) {
+            var displayQuestion = question || {};
+            var optionMap = displayQuestion.options || {};
+            var userAnswer = normalizeLetter(displayQuestion.userAnswer);
+            var correctAnswer = normalizeLetter(displayQuestion.correctAnswer) || userAnswer || 'A';
+            var isCorrect = userAnswer && correctAnswer ? userAnswer === correctAnswer : !!displayQuestion.isCorrect;
+            var numberLabel = String(displayQuestion.number || '-');
+            var optionOrder = Object.keys(optionMap).sort();
+            if (!optionOrder.length) optionOrder = ['A', 'B', 'C', 'D'];
+
+            function optionsText(letter) {
+                return String(optionMap[letter] || '').trim() || letter;
+            }
+
+            function escapeRegExpText(value) {
+                return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function buildHighlightedSentenceHtml() {
+                var raw = normalizeText(displayQuestion.questionText || ('Question ' + numberLabel));
+                var selectedText = optionsText(userAnswer);
+                var safe = escapeHtml(raw);
+                if (selectedText && raw.toLowerCase().indexOf(selectedText.toLowerCase()) >= 0) {
+                    var regex = new RegExp(escapeRegExpText(selectedText), 'i');
+                    safe = safe.replace(regex, '<span class="is-highlight-teal">' + escapeHtml(selectedText) + '</span>');
+                }
+                return safe;
+            }
+
+            function buildCorrectedSentence() {
+                var raw = normalizeText(displayQuestion.questionText || '');
+                var selectedText = optionsText(userAnswer);
+                var correctedText = optionsText(correctAnswer);
+                var candidate = raw;
+                if (raw && selectedText && correctedText && selectedText.toLowerCase() !== correctedText.toLowerCase()) {
+                    var regex = new RegExp(escapeRegExpText(selectedText), 'i');
+                    if (regex.test(raw)) candidate = raw.replace(regex, correctedText);
+                }
+                if (!candidate) {
+                    candidate = normalizeText(String(buildFilledSentenceHtml(displayQuestion) || '').replace(/<[^>]+>/g, ' '));
+                }
+                if (!candidate) candidate = 'Perbaikan kalimat mengikuti aturan grammar pada kata yang ditandai.';
+                return escapeHtml(candidate).replace(new RegExp(escapeRegExpText(escapeHtml(correctedText)), 'i'), '<span class="is-highlight-yellow">' + escapeHtml(correctedText) + '</span>');
+            }
+
+            function renderWordCard(letter) {
+                var isSelected = letter === userAnswer;
+                var value = optionsText(letter);
+                var classes = ['section2-q16-word'];
+                if (isSelected) classes.push('is-selected');
+                return '<div class="' + classes.join(' ') + '">'
+                    + '<span>' + escapeHtml(value) + '</span>'
+                    + '<div class="section2-q16-letter">' + escapeHtml(letter) + '</div>'
+                    + '</div>';
+            }
+
+            function renderPoint(title, body) {
+                return '<div class="section2-q16-point">'
+                    + '<div class="section2-q16-point-title">' + escapeHtml(title) + '</div>'
+                    + '<div class="section2-q16-point-body">' + body + '</div>'
+                    + '</div>';
+            }
+
+            var blueprint = deriveGrammarBlueprint(displayQuestion);
+            var whyParagraphs = buildWhyParagraphs(displayQuestion, blueprint);
+            var whyIntro = renderTextOrHtml(whyParagraphs[0] || ('Untuk memahami mengapa pilihan (' + correctAnswer + ') menjadi area yang perlu diperbaiki, gunakan tiga langkah analisis universal berikut.'));
+            var whyStep1 = renderTextOrHtml(whyParagraphs[1] || 'Temukan Subject dan Main Verb inti kalimat, lalu abaikan frasa pengganggu agar struktur utama terlihat jelas.');
+            var whyStep2 = renderTextOrHtml(whyParagraphs[2] || 'Pisahkan independent clause dari dependent clause untuk melihat fungsi setiap bagian kalimat.');
+            var whyStep3 = renderTextOrHtml(whyParagraphs[3] || ('Terapkan aturan grammar pada kata pilihan (' + correctAnswer + ') untuk memastikan kesesuaian struktur kalimat.'));
+
+            return '<div class="explaination-figma section2-figma-shell section2-figma-shell--q16 section2-aiqc-host">'
+                + '<div class="section2-q16-top">'
+                + '<div class="section2-q16-stem-row">'
+                + '<div class="section2-q16-number">' + escapeHtml(numberLabel) + '</div>'
+                + '<div class="section2-q16-stem">'
+                + '<div class="section2-q16-sentence">' + buildHighlightedSentenceHtml() + '</div>'
+                + '<div class="section2-q16-word-row">' + optionOrder.map(renderWordCard).join('') + '</div>'
+                + '</div>'
+                + '</div>'
+                + '<b class="section2-q16-status ' + (isCorrect ? 'is-correct' : 'is-wrong') + '">' + (isCorrect ? 'CORRECT' : 'INCORRECT') + '</b>'
+                + '</div>'
+                + '<section class="section2-q16-why">'
+                + '<div class="section2-q16-divider" aria-hidden="true"></div>'
+                + '<h3 class="section2-q16-title">Why (' + escapeHtml(correctAnswer) + ') is the word ' + escapeHtml(optionsText(correctAnswer)) + ' need to be changed?</h3>'
+                + '<p class="section2-q16-copy">' + whyIntro + '</p>'
+                + '<div class="section2-q16-pill-row">'
+                + '<div class="section2-q16-pill"><span>1. Cari Subject & Main Verb</span></div>'
+                + '<div class="section2-q16-arrow">&rarr;</div>'
+                + '<div class="section2-q16-pill"><span>2. Pisahkan Clause</span><small>(Independent Clause/Dependent Clause)</small></div>'
+                + '<div class="section2-q16-arrow">&rarr;</div>'
+                + '<div class="section2-q16-pill"><span>3. Identifikasi Aturan Tata Bahasa</span></div>'
+                + '</div>'
+                + renderPoint('1. Mencari Subject & Main Verb (Inti Kalimat)', whyStep1)
+                + renderPoint('2. Menganalisis Struktur Kalimat & Hubungan Antara Clause', whyStep2)
+                + renderPoint('3. Mengidentifikasi Aturan Grammar & Menemukan Kesalahan', whyStep3)
+                + '<div class="section2-q16-conclusion">'
+                + '<div class="section2-q16-conclusion-title">Seharusnya kalimat yang benar seperti apa?</div>'
+                + '<div class="section2-q16-correct-sentence">' + buildCorrectedSentence() + '</div>'
+                + '<p class="section2-q16-copy">Perbaikan akhir mengikuti rule grammar utama pada sentence ini: subject, verb, dan fungsi clause harus tetap seimbang.</p>'
+                + '</div>'
+                + '</section>'
+                + '</div>';
+        }
+
+        function getAiQcPromptSuggestions(question, blueprint) {
+            var questionNumber = Number(question && question.number) || 1;
+            var topic = 'grammar structure';
+            var lowerText = normalizeText(question && question.questionText).toLowerCase();
+            if ((blueprint && blueprint.mainVerb) || /main\s+verb|verb\b/.test(lowerText)) {
+                topic = 'main verb';
+            } else if (/preposition|prepositional/.test(lowerText)) {
+                topic = 'preposition';
+            } else if (/subject/.test(lowerText)) {
+                topic = 'subject';
+            } else if (/modifier|clause/.test(lowerText)) {
+                topic = 'modifier clause';
+            }
+
+            return [
+                'Jelaskan lebih detail question ' + questionNumber,
+                'Cara cari ' + topic + '?',
+                'Cara menentukan ' + topic + '?'
+            ];
+        }
+
+        function buildAiQcWidget(question, blueprint) {
+            var prompts = getAiQcPromptSuggestions(question, blueprint);
+            return '<button type="button" class="section2-aiqc-fab" id="aiqcFab" aria-label="Open AI QC tutor" onclick="toggleAiQcPanel()">'
+                + '<img src="../asst/icon/aiqc.svg" alt="AI QC tutor">'
+                + '</button>'
+                + '<aside class="section2-aiqc-panel" id="aiqcPanel" aria-hidden="true">'
+                + '<div class="section2-aiqc-panel-head">'
+                + '<img src="../asst/icon/aiqc.svg" alt="AI QC tutor">'
+                + '<div class="section2-aiqc-head-copy">'
+                + '<div class="section2-aiqc-head-title">Halo, User</div>'
+                + '<div class="section2-aiqc-head-sub">Bisakah saya bantu?</div>'
+                + '</div>'
+                + '<button type="button" class="section2-aiqc-close" aria-label="Close AI QC tutor" onclick="toggleAiQcPanel(false)">×</button>'
+                + '</div>'
+                + '<p class="section2-aiqc-intro">Siap membantu Anda dengan penjelasan soal ini secara lebih rinci.</p>'
+                + '<div class="section2-aiqc-shortcuts">'
+                + '<button type="button" class="section2-aiqc-shortcut" onclick="seedAiQcPrompt(' + JSON.stringify(prompts[0]) + ', true)">' + escapeHtml(prompts[0]) + '</button>'
+                + '<button type="button" class="section2-aiqc-shortcut" onclick="seedAiQcPrompt(' + JSON.stringify(prompts[1]) + ', true)">' + escapeHtml(prompts[1]) + '</button>'
+                + '<button type="button" class="section2-aiqc-shortcut" onclick="seedAiQcPrompt(' + JSON.stringify(prompts[2]) + ', true)">' + escapeHtml(prompts[2]) + '</button>'
+                + '<button type="button" class="section2-aiqc-shortcut" onclick="seedAiQcPrompt(\'\', false)">+ Tambahkan Pertanyaan</button>'
+                + '</div>'
+                + '<div class="section2-aiqc-thread" id="aiqcThread"></div>'
+                + '<form class="section2-aiqc-input-row" onsubmit="submitAiQcPrompt(event)">'
+                + '<input type="text" id="aiqcInput" class="section2-aiqc-input" placeholder="Ask me anything..." autocomplete="off">'
+                + '<button type="submit" class="section2-aiqc-send" aria-label="Send question">'
+                + '<i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>'
+                + '</button>'
+                + '</form>'
+                + '</aside>';
+        }
+
+        function toggleAiQcPanel(forceOpen) {
+            var panel = document.getElementById('aiqcPanel');
+            var button = document.getElementById('aiqcFab');
+            if (!panel || !button) return;
+            var nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !panel.classList.contains('is-open');
+            panel.classList.toggle('is-open', nextOpen);
+            panel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+            button.classList.toggle('is-hidden', nextOpen);
+        }
+
+        function appendAiQcMessage(role, text) {
+            var thread = document.getElementById('aiqcThread');
+            if (!thread) return;
+            var roleClass = role === 'assistant' ? 'is-assistant' : 'is-user';
+            var bubble = document.createElement('div');
+            bubble.className = 'section2-aiqc-bubble ' + roleClass;
+            bubble.textContent = String(text || '').trim();
+            thread.appendChild(bubble);
+            thread.scrollTop = thread.scrollHeight;
+        }
+
+        function seedAiQcPrompt(text, sendNow) {
+            toggleAiQcPanel(true);
+            var input = document.getElementById('aiqcInput');
+            if (!input) return;
+            input.value = String(text || '');
+            input.focus();
+            if (sendNow && input.value.trim()) {
+                submitAiQcPrompt(null, input.value.trim());
+            }
+        }
+
+        async function requestGeminiAiQcReply(promptText) {
+            var apiKey = '';
+            try {
+                apiKey = String(window.TOEFL_GEMINI_API_KEY || localStorage.getItem('toefl_gemini_api_key') || '').trim();
+            } catch (_) {
+                apiKey = String(window.TOEFL_GEMINI_API_KEY || '').trim();
+            }
+
+            if (!apiKey) {
+                return 'Gemini belum aktif. Isi API key dulu dengan localStorage.setItem("toefl_gemini_api_key", "YOUR_KEY") lalu kirim ulang pertanyaan.';
+            }
+
+            var question = reviewCurrentQuestion || {};
+            var blueprint = deriveGrammarBlueprint(question);
+            var context = [
+                'Question ' + String(question.number || ''),
+                'Stem: ' + String(question.questionText || ''),
+                'Correct answer: ' + String(question.correctAnswer || ''),
+                'User answer: ' + String(question.userAnswer || ''),
+                'Main verb hint: ' + String((blueprint && blueprint.mainVerb) || '')
+            ].join('\n');
+
+            var response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(apiKey), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{
+                        role: 'user',
+                        parts: [{
+                            text: 'Kamu adalah QC Tutor TOEFL. Jawab ringkas, jelas, dan fokus pada grammar structure question ini.\n\n' + context + '\n\nPertanyaan user: ' + promptText
+                        }]
+                    }],
+                    generationConfig: {
+                        temperature: 0.4,
+                        maxOutputTokens: 500
+                    }
+                })
+            });
+
+            if (!response.ok) {
+                var errText = '';
+                try { errText = await response.text(); } catch (_) {}
+                return 'Gemini error: ' + (errText || ('HTTP ' + response.status));
+            }
+
+            var data = await response.json();
+            var text = firstNonEmpty(
+                data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text,
+                data && data.output_text
+            );
+            return normalizeText(text) || 'Maaf, respons Gemini kosong. Coba ulangi pertanyaannya dengan kalimat lebih spesifik.';
+        }
+
+        function getObserveAnalysisKey(question) {
+            return [
+                String(question && question.number || ''),
+                normalizeText(question && question.questionText),
+                normalizeLetter(question && question.correctAnswer)
+            ].join('::');
+        }
+
+        function getCachedGeminiObserveAnalysis(question) {
+            var key = getObserveAnalysisKey(question);
+            return key ? observeAnalysisCache[key] : null;
+        }
+
+        function parseGeminiObserveJson(rawText) {
+            var source = String(rawText || '').trim();
+            if (!source) return null;
+            var parsed = parseJsonSafe(source, null);
+            if (parsed && typeof parsed === 'object') return parsed;
+
+            var start = source.indexOf('{');
+            var end = source.lastIndexOf('}');
+            if (start < 0 || end <= start) return null;
+            var sliced = source.slice(start, end + 1);
+            return parseJsonSafe(sliced, null);
+        }
+
+        function sanitizeGeminiObserveAnalysis(candidate) {
+            if (!candidate || typeof candidate !== 'object') return null;
+            var output = {};
+            if (typeof candidate.missingSubject === 'boolean') output.missingSubject = candidate.missingSubject;
+            if (typeof candidate.missingVerb === 'boolean') output.missingVerb = candidate.missingVerb;
+
+            var subjectToken = normalizeText(candidate.subjectToken);
+            var verbToken = normalizeText(candidate.verbToken);
+            if (subjectToken) output.subjectToken = subjectToken;
+            if (verbToken) output.verbToken = verbToken;
+
+            if (typeof output.missingSubject !== 'boolean' && typeof output.missingVerb !== 'boolean' && !output.subjectToken && !output.verbToken) {
+                return null;
+            }
+            return output;
+        }
+
+        async function requestGeminiObserveAnalysis(question, blueprint) {
+            var apiKey = '';
+            try {
+                apiKey = String(window.TOEFL_GEMINI_API_KEY || localStorage.getItem('toefl_gemini_api_key') || '').trim();
+            } catch (_) {
+                apiKey = String(window.TOEFL_GEMINI_API_KEY || '').trim();
+            }
+            if (!apiKey) return null;
+
+            var correctLetter = normalizeLetter(question && question.correctAnswer);
+            var correctChoiceText = extractChoiceText(question && question.options, correctLetter);
+            var stemText = String(question && question.questionText || '');
+            var prompt = [
+                'You are a strict TOEFL structure parser.',
+                'Analyze ONLY this stem and answer key to detect which grammatical roles are missing in the blank.',
+                'Return ONLY JSON (no markdown) with keys:',
+                '{"missingSubject": boolean, "missingVerb": boolean, "subjectToken": string, "verbToken": string}',
+                'Rules:',
+                '- If subject is missing in blank, subjectToken must be "_____".',
+                '- If verb is missing in blank, verbToken must be "_____".',
+                '- If role exists in stem text, return the exact token from stem for that role.',
+                '- Do not invent words not present in stem unless the role is missing (then use "_____").',
+                '',
+                'Stem: ' + stemText,
+                'Correct answer letter: ' + correctLetter,
+                'Correct answer text: ' + correctChoiceText,
+                'Blueprint subject hint: ' + String((blueprint && blueprint.subject) || ''),
+                'Blueprint verb hint: ' + String((blueprint && blueprint.mainVerb) || '')
+            ].join('\n');
+
+            var response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(apiKey), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                    generationConfig: {
+                        temperature: 0,
+                        maxOutputTokens: 220,
+                        responseMimeType: 'application/json'
+                    }
+                })
+            });
+
+            if (!response.ok) return null;
+
+            var data = await response.json();
+            var text = firstNonEmpty(
+                data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text,
+                data && data.output_text
+            );
+            return sanitizeGeminiObserveAnalysis(parseGeminiObserveJson(text));
+        }
+
+        function ensureGeminiObserveAnalysis(question, blueprint) {
+            if (!question || isPartBFigmaCase(question)) return;
+            var key = getObserveAnalysisKey(question);
+            if (!key || observeAnalysisCache[key] || observeAnalysisPending[key]) return;
+            observeAnalysisPending[key] = true;
+
+            requestGeminiObserveAnalysis(question, blueprint).then(function (analysis) {
+                if (analysis) observeAnalysisCache[key] = analysis;
+            }).catch(function () {
+                // Keep deterministic fallback when Gemini parsing fails.
+            }).finally(function () {
+                observeAnalysisPending[key] = false;
+                if (!reviewCurrentQuestion) return;
+                var sameQuestionNumber = Number(reviewCurrentQuestion.number || 0) === Number(question.number || 0);
+                if (sameQuestionNumber && reviewExplainationTab === 'explaination') {
+                    renderExplainationTabDetail(reviewCurrentQuestion);
+                }
+            });
+        }
+
+        async function submitAiQcPrompt(event, directText) {
+            if (event && typeof event.preventDefault === 'function') event.preventDefault();
+            var input = document.getElementById('aiqcInput');
+            if (!input && !directText) return;
+            var text = String(directText || (input && input.value) || '').trim();
+            if (!text) return;
+
+            appendAiQcMessage('user', text);
+            if (input) input.value = '';
+
+            var waitingText = 'Sedang minta jawaban Gemini...';
+            appendAiQcMessage('assistant', waitingText);
+            var thread = document.getElementById('aiqcThread');
+            var waitingNode = thread ? thread.lastElementChild : null;
+
+            try {
+                var aiReply = await requestGeminiAiQcReply(text);
+                if (waitingNode) waitingNode.textContent = aiReply;
+                else appendAiQcMessage('assistant', aiReply);
+            } catch (error) {
+                var fallback = 'Terjadi kendala saat menghubungi Gemini: ' + (error && error.message ? error.message : 'unknown error');
+                if (waitingNode) waitingNode.textContent = fallback;
+                else appendAiQcMessage('assistant', fallback);
+            }
+        }
+
+        function renderExplainationTabDetail(question) {
+            var host = document.getElementById('explainationTabContent');
+            if (!host || !question) return;
+            if (isPartBQuestion16FigmaCase(question)) {
+                host.innerHTML = renderPartBQuestion16Explanation(question);
+                return;
+            }
+            if (isPartBFigmaCase(question)) {
+                host.innerHTML = renderPartBGenericExplanation(question);
+                return;
+            }
+            if (Number(question.number) === 2) {
+                host.innerHTML = renderQuestionTwoExplanation(question);
+                return;
+            }
+            var correct = normalizeLetter(question.correctAnswer) || 'A';
+            var isCorrect = !!question.isCorrect;
+            var blueprint = deriveGrammarBlueprint(question);
+
+            host.innerHTML = '<div class="explaination-figma section2-figma-shell section2-aiqc-host">'
+                + '<div class="section2-figma-top">'
+                + '<div class="section2-figma-question-row">'
+                + '<div class="explaination-figma-qnum ' + (isCorrect ? 'is-correct' : 'is-wrong') + '">' + escapeHtml(String(question.number || '-')) + '</div>'
+                + '<div class="section2-figma-question-text">' + buildQuestionStemHtml(question) + '</div>'
+                + '</div>'
+                + '<b class="explaination-figma-status ' + (isCorrect ? 'is-correct' : 'is-wrong') + '">' + (isCorrect ? 'CORRECT' : 'INCORRECT') + '</b>'
+                + '</div>'
+                + '<div class="explaination-figma-options">' + buildOptionMarkup(question, { selected: 'Jawaban Kamu', correct: 'Jawaban Benar' }) + '</div>'
+                + buildPartAAnalysisBlock(question, blueprint)
+                + '</div>';
+        }
+
+        function renderGlobalAiQcWidget(question) {
+            var root = document.getElementById('aiqcFloatingRoot');
+            if (!root) {
+                root = document.createElement('div');
+                root.id = 'aiqcFloatingRoot';
+                document.body.appendChild(root);
+            }
+
+            var existingPanel = document.getElementById('aiqcPanel');
+            var shouldStayOpen = !!(existingPanel && existingPanel.classList.contains('is-open'));
+            var blueprint = deriveGrammarBlueprint(question || {});
+            root.innerHTML = buildAiQcWidget(question || {}, blueprint);
+            if (shouldStayOpen) toggleAiQcPanel(true);
+        }
+
+        function buildStepCards(question) {
+            var blueprint = deriveGrammarBlueprint(question);
+            var paragraphs = buildWhyParagraphs(question, blueprint);
+            var correctLetter = normalizeLetter(question.correctAnswer) || 'A';
+            var correctText = extractChoiceText(question.options, correctLetter);
+            var selectedText = extractChoiceText(question.options, question.userAnswer);
+
+            return [
+                {
+                    title: 'Find the slot type',
+                    body: 'The blank must supply the clause role that is missing before the sentence can reach the main verb. Here the strongest fit is the subject phrase "' + (blueprint.subject || correctText || 'the correct answer') + '".'
+                },
+                {
+                    title: 'Keep the modifier separate',
+                    body: blueprint.descriptivePhrase
+                        ? 'The phrase "' + blueprint.descriptivePhrase + '" adds description only. It does not replace the subject or the main verb.'
+                        : 'Check whether extra modifiers are interrupting the main clause before you judge the answer choice.'
+                },
+                {
+                    title: 'Reconnect to the main verb',
+                    body: blueprint.mainVerb
+                        ? 'After the interruption, the sentence reconnects to the main verb "' + blueprint.mainVerb + '". That is why the clause still needs a clean subject before it.'
+                        : 'Once the interruption ends, the sentence still needs a grammatically complete main clause.'
+                },
+                {
+                    title: question.isCorrect ? 'Confirm the selected choice' : 'Eliminate the selected distractor',
+                    body: question.isCorrect
+                        ? 'Your selected choice (' + correctLetter + ') matches the structure the sentence requires.'
+                        : 'Your selected choice ' + (question.userAnswer ? '(' + question.userAnswer + ') ' + selectedText : 'was blank') + ' does not fit the clause role as cleanly as (' + correctLetter + ') ' + correctText + '.',
+                    correctLetter: correctLetter,
+                    correctText: correctText,
+                    selectedLetter: normalizeLetter(question.userAnswer),
+                    selectedText: selectedText,
+                    selectedWrong: !question.isCorrect && !!normalizeLetter(question.userAnswer)
+                },
+                {
+                    title: 'Rule reminder',
+                    body: paragraphs[paragraphs.length - 1] || blueprint.ruleLabel || 'Use subject + verb completeness to remove distractors quickly.'
+                }
+            ];
+        }
+
+        function buildStepTimelineDiagram(question, blueprint) {
+            var stepData = (question && question.stepByStepData) || {};
+            if (stepData.step1CustomHtml) return stepData.step1CustomHtml;
+            var parts = splitStemBlank(question && question.questionText);
+            var descriptivePhrase = blueprint && blueprint.descriptivePhrase ? blueprint.descriptivePhrase : '';
+            var mainVerb = blueprint && blueprint.mainVerb ? blueprint.mainVerb : '';
+            var clauseTail = blueprint && blueprint.clauseTail ? blueprint.clauseTail : '';
+            var tipCardHtml = '';
+
+            if (stepData.step1TipHtml && descriptivePhrase) {
+                tipCardHtml = '<span class="section2-step-tip-card">'
+                    + '<img class="section2-step-tip-card-icon" src="' + escapeAttr(STEP_TIPS_IMAGE) + '" alt="Tip">'
+                    + '<span class="section2-step-tip-card-copy">' + stepData.step1TipHtml + '</span>'
+                    + '</span>';
+            }
+
+            if (!parts.hasBlank) {
+                return '<div class="section2-step-diagram"><div class="section2-step-diagram-sentence">'
+                    + escapeHtml(blueprint && blueprint.sentence || question && question.questionText || '')
+                    + '</div></div>';
+            }
+
+            return '<div class="section2-step-diagram">'
+                + '<div class="section2-step-diagram-sentence" role="img" aria-label="Sentence structure with appositive and main verb markers">'
+                + '<span class="section2-question-blank">_____</span>, '
+                + (descriptivePhrase
+                    ? '<span class="section2-step-appositive-anchor"><span class="section2-step-appositive-strike">' + escapeHtml(descriptivePhrase) + '</span>' + tipCardHtml + '</span>, '
+                    : '')
+                + (mainVerb
+                    ? '<span class="section2-step-main-verb-anchor"><span class="section2-step-highlight-yellow">' + escapeHtml(mainVerb) + '</span><span class="section2-step-main-verb-callout"><span class="section2-step-main-verb-arrow" aria-hidden="true">↑</span><span class="section2-step-main-verb-badge">Main Verb</span></span></span>'
+                    : '')
+                + (clauseTail ? ' ' + escapeHtml(clauseTail) : '')
+                + '</div>'
+                + '</div>';
+        }
+
+        function buildStepOptionRow(letter, text, status, badgeText) {
+            var rowClass = status === 'correct' ? 'section2-step-answer-row is-correct' : 'section2-step-answer-row is-wrong';
+            var badgeClass = status === 'correct' ? 'section2-step-answer-badge is-correct' : 'section2-step-answer-badge is-wrong';
+            var icon = status === 'correct' ? '<i class="ph ph-check" aria-hidden="true"></i>' : '<i class="ph ph-x" aria-hidden="true"></i>';
+            return '<div class="' + rowClass + '">'
+                + '<div class="section2-step-answer-text"><span>(' + escapeHtml(letter) + ')</span><span>' + escapeHtml(text) + '</span></div>'
+                + '<div class="' + badgeClass + '"><span>' + escapeHtml(badgeText) + '</span>' + icon + '</div>'
+                + '</div>';
+        }
+
+        function buildStepSentenceSandbox(question, blueprint) {
+            var rawSentence = normalizeText(firstNonEmpty(
+                blueprint && blueprint.insertedSentence,
+                blueprint && blueprint.sentence,
+                question && question.questionText
+            ));
+            var html = escapeHtml(rawSentence || question.questionText || '');
+            var descriptivePhrase = normalizeText(blueprint && blueprint.descriptivePhrase);
+            var mainVerb = normalizeText(blueprint && blueprint.mainVerb);
+
+            if (descriptivePhrase) {
+                html = html.replace(escapeHtml(descriptivePhrase), '<span class="section2-step-part1-strike">' + escapeHtml(descriptivePhrase) + '</span>');
+            }
+            if (mainVerb) {
+                html = html.replace(escapeHtml(mainVerb), '<strong class="section2-step-part1-verb">' + escapeHtml(mainVerb) + '</strong>');
+            }
+            html = html.replace(/_{3,}|\.{3,}/, '<span class="section2-step-part1-blank">_____</span>');
+            return html;
+        }
+
+        function inferPart1WrongReason(optionText, blueprint) {
+            var text = normalizeText(optionText).toLowerCase();
+            if (!text) return 'Tidak membentuk Subject + Verb yang dibutuhkan.';
+            if (/^(that|when|because|although|if|since|while|where|who|which)\b/.test(text)) return 'Memasukkan Connector yang mengubah slot ini menjadi Dependent Clause.';
+            if (/\b(is|are|was|were|be|been|being)\b/.test(text)) return 'Menyisipkan Verb tambahan sehingga struktur menjadi double Verb.';
+            if (/\b\w+(ing|ed)\b/.test(text)) return 'Bentuk ini cenderung berfungsi sebagai Phrase/Modifier, bukan Subject bersih.';
+            if ((blueprint && blueprint.subject && text.indexOf(normalizeText(blueprint.subject).toLowerCase()) >= 0) && (blueprint && blueprint.mainVerb && text.indexOf(normalizeText(blueprint.mainVerb).toLowerCase()) < 0)) {
+                return 'Baru sampai Subject, belum lengkap dengan Main Verb yang dibutuhkan.';
+            }
+            return 'Tidak memenuhi pola Subject + Verb yang aman untuk klausa utama.';
+        }
+
+        function buildPartOneStepByStep(question) {
+            var blueprint = deriveGrammarBlueprint(question);
+            var correctLetter = normalizeLetter(question.correctAnswer) || 'A';
+            var correctText = extractChoiceText(question.options, correctLetter);
+            var wrongLetters = [];
+            var letters = Object.keys(question.options || {}).sort();
+            for (var i = 0; i < letters.length; i += 1) {
+                if (letters[i] !== correctLetter) wrongLetters.push(letters[i]);
+            }
+
+            var sentenceSandbox = buildStepSentenceSandbox(question, blueprint);
+            var rationale = normalizeText(firstNonEmpty(
+                blueprint.ruleLabel,
+                'Kalimat sudah memiliki pola inti yang menuntut Subject tunggal dan bersih.'
+            ));
+            var summary = 'Pola visual: blank + noun phrase bersih + Main Verb = jawabannya harus berperan sebagai Subject, bukan connector atau Verb tambahan.';
+
+            var html = '<div class="section2-step-shell">'
+                + '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">1</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">LANGKAH 1 &amp; 2: Bedah Kerangka Kalimat</h3>'
+                + '<div class="section2-step-part1-box">'
+                + '<div class="section2-step-part1-sandbox">' + sentenceSandbox + '</div>'
+                + '<div class="section2-step-part1-legend">Bold = Main Verb, Strikethrough = Appositive (Coret)</div>'
+                + '</div>'
+                + '</div>'
+                + '</article>'
+                + '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">2</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">LANGKAH 3: Tentukan Komponen Hilang</h3>'
+                + '<div class="section2-step-part1-formula-card">'
+                + '<div class="section2-step-part1-formula">Formula Independent Clause: Subject + Verb</div>'
+                + '<p class="section2-step-part1-subtext">' + escapeHtml(rationale) + '</p>'
+                + '</div>'
+                + '</div>'
+                + '</article>'
+                + '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">3</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">LANGKAH 4: Teknik Eliminasi Opsi Jawaban</h3>'
+                + '<div class="section2-step-part1-correct-card">'
+                + '<div class="section2-step-part1-correct-label">✓ (' + escapeHtml(correctLetter) + ') ' + escapeHtml(correctText) + ' <span>[PILIHAN TEPAT]</span></div>'
+                + '<div class="section2-step-part1-correct-rationale">Berupa simple noun / Subject yang melengkapi Main Verb tanpa membawa connector atau Verb tambahan.</div>'
+                + '</div>'
+                + '<div class="section2-step-part1-separator">ELIMINASI OPSI GANGGUAN</div>'
+                + '<div class="section2-step-part1-wrong-list">';
+
+            for (var j = 0; j < wrongLetters.length; j += 1) {
+                var wrongLetter = wrongLetters[j];
+                var wrongText = extractChoiceText(question.options, wrongLetter);
+                html += '<div class="section2-step-part1-wrong-item">'
+                    + '<div class="section2-step-part1-wrong-mark">✕</div>'
+                    + '<div class="section2-step-part1-wrong-body">'
+                    + '<div class="section2-step-part1-wrong-choice">(' + escapeHtml(wrongLetter) + ') ' + escapeHtml(wrongText) + '</div>'
+                    + '<div class="section2-step-part1-wrong-reason">Salah: ' + escapeHtml(inferPart1WrongReason(wrongText, blueprint)) + '</div>'
+                    + '</div>'
+                    + '</div>';
+            }
+
+            html += '</div>'
+                + '<div class="section2-step-part1-summary">Kesimpulan Guru TOEFL Expert: ' + escapeHtml(summary) + '</div>'
+                + '</div>'
+                + '</article>'
+                + '</div>';
+            return html;
+        }
+
+        function inferPart2ErrorType(optionText, blueprint) {
+            var text = normalizeText(optionText).toLowerCase();
+            if (!text) return 'Structural Error';
+            if (/\b(is|are|was|were|be|been|being)\b/.test(text)) return 'Subject-Verb Agreement Error';
+            if (/\b(very|too|so|enough)\b/.test(text)) return 'Modifier Error';
+            if (/\b(and|or|but|nor)\b/.test(text) && /\b\w+ing\b/.test(text)) return 'Parallel Structure Error';
+            if (/\b(that|which|who|whom|whose|when|where|because|although|if|since|while)\b/.test(text)) return 'Connector / Clause Error';
+            if (/\b\w+ing\b/.test(text) || /\b\w+ed\b/.test(text)) return 'Word Form Error';
+            if (blueprint && blueprint.mainVerb && text.indexOf(normalizeText(blueprint.mainVerb).toLowerCase()) >= 0) return 'Verb Form Error';
+            return 'Word Form Error';
+        }
+
+        function inferPart2InstantFix(optionText, blueprint) {
+            var text = normalizeText(optionText);
+            if (!text) return 'Tinjau ulang bentuk kata pada opsi yang dieliminasi.';
+            var lowered = text.toLowerCase();
+            if (/\bare\b/.test(lowered) && blueprint && normalizeText(blueprint.mainVerb) === 'is') return 'are → is';
+            if (/\bwere\b/.test(lowered) && blueprint && normalizeText(blueprint.mainVerb) === 'was') return 'were → was';
+            if (/\bwas\b/.test(lowered) && blueprint && normalizeText(blueprint.mainVerb) === 'were') return 'was → were';
+            if (/\bthat\b/.test(lowered)) return 'Hapus connector atau ubah menjadi clause yang lengkap.';
+            if (/\b\w+ing\b/.test(lowered)) return 'Ubah bentuk kata ke Noun / Adjective / Verb yang sesuai fungsi.';
+            return 'Sesuaikan bentuk kata agar selaras dengan fungsi Subject, Verb, dan structure utama.';
+        }
+
+        var STEP_CATEGORY_RULES = {
+            1: {
+                id: 1,
+                name: 'Clause Structure & Appositives',
+                step1Focus: 'Pindai kalimat untuk mencari Main Verb di luar tanda koma penjelas.',
+                formula: 'Subject + Verb',
+                step3Target: 'Cari murni Noun tunggal/jamak tanpa extra verb/connector.'
+            },
+            2: {
+                id: 2,
+                name: 'Modifiers & Participial Phrases',
+                step1Focus: 'Deteksi Verb-3 atau Verb-ing sebelum koma pembuka yang bertindak sebagai Modifier.',
+                formula: 'Modifier Phrase , Subject + Verb',
+                step3Target: 'Cari paket lengkap Subject + Verb atau murni Subject jika Verb sudah ada di klausa utama.'
+            },
+            3: {
+                id: 3,
+                name: 'Inversion',
+                step1Focus: 'Deteksi penanda negatif/pembatas di awal kalimat yang memicu Inversion.',
+                formula: 'Negative Expression + Auxiliary Verb + Subject + Verb 1',
+                step3Target: 'Cari susunan Auxiliary Verb yang mendahului Subject.'
+            },
+            4: {
+                id: 4,
+                name: 'Prepositions & Prepositional Phrases',
+                step1Focus: 'Identifikasi apakah area kosong membutuhkan penghubung sebelum Noun Phrase.',
+                formula: 'Preposition + Noun Phrase',
+                step3Target: 'Cari Preposition murni atau compound preposition yang langsung legal di depan Noun Phrase.'
+            },
+            5: {
+                id: 5,
+                name: 'Noun Clauses & Adjective Clauses',
+                step1Focus: 'Hitung jumlah Clause dan tentukan apakah slot membutuhkan Relative Pronoun atau Clause Connector.',
+                formula: 'Main Clause + Connector + Subordinate Clause',
+                step3Target: 'Cari Connector yang mampu mengikat Dependent Clause secara sah.'
+            },
+            6: {
+                id: 6,
+                name: 'Parallel Structure',
+                step1Focus: 'Identifikasi deretan kata/frasa yang dipisahkan koma dan conjunction koordinatif.',
+                formula: 'X , Y , and Z',
+                step3Target: 'Cari kelas kata yang setara dengan elemen pembanding lainnya.'
+            },
+            7: {
+                id: 7,
+                name: 'Comparatives',
+                step1Focus: 'Cari struktur perbandingan bertingkat di klausa pertama.',
+                formula: 'The + Comparative ... , the + Comparative ...',
+                step3Target: 'Cari pasangan Comparative yang menyeimbangkan klausa kedua.'
+            },
+            8: {
+                id: 8,
+                name: 'Infinitives & Gerunds',
+                step1Focus: 'Tentukan apakah kata kerja dipicu Main Verb tertentu atau berfungsi sebagai aktor utama.',
+                formula: 'To + Base Verb / Verb-ing',
+                step3Target: 'Cari bentuk Verbal murni tanpa Subject sekunder tambahan.'
+            },
+            9: {
+                id: 9,
+                name: 'Reduced Clauses',
+                step1Focus: 'Perhatikan Connector waktu/kondisi yang langsung diikuti area rumpang sebelum klausa utama.',
+                formula: 'Conjunction + Verb-ing / Verb-3',
+                step3Target: 'Cari Participle yang tepat berdasarkan makna aktif/pasif.'
+            },
+            10: {
+                id: 10,
+                name: 'Adjective Order & Determiners',
+                step1Focus: 'Identifikasi Noun utama di akhir frasa rumpang.',
+                formula: 'Article + Opinion + Size + Age + Color + Material + Noun',
+                step3Target: 'Cari urutan kata sifat dan determiner yang paling logis dan baku.'
+            },
+            11: {
+                id: 11,
+                name: 'Conjunctions',
+                step1Focus: 'Analisis hubungan logis antar Clause: pertentangan, sebab-akibat, atau waktu.',
+                formula: 'Conjunction + Subject + Verb , Main Clause',
+                step3Target: 'Cari Conjunction murni yang mampu mengikat Clause baru secara sah.'
+            }
+        };
+
+        function getStepCategoryRule(id) {
+            return STEP_CATEGORY_RULES[id] || STEP_CATEGORY_RULES[1];
+        }
+
+        function getStepOneTitle(category) {
+            switch (category && category.id) {
+                case 1: return 'Cari Main Verb di luar Appositive';
+                case 2: return 'Pisahkan Modifier dari klausa utama';
+                case 3: return 'Kenali pola Inversion lebih dulu';
+                case 4: return 'Cocokkan slot dengan Preposition';
+                case 5: return 'Hitung Clause lalu tentukan Connector';
+                case 6: return 'Samakan bentuk elemen paralel';
+                case 7: return 'Kunci pola Comparative berpasangan';
+                case 8: return 'Pastikan bentuk Verbal yang dibutuhkan';
+                case 9: return 'Bedakan Reduced Clause aktif atau pasif';
+                case 10: return 'Susun urutan Adjective dan Determiner';
+                case 11: return 'Pilih Conjunction sesuai relasi logis';
+                default: return 'Bedah pola kalimat inti';
+            }
+        }
+
+        function stripHtmlTags(value) {
+            return normalizeText(String(value || '').replace(/<[^>]+>/g, ' '));
+        }
+
+        function escapeRegExp(value) {
+            return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function inferPart1ErrorType(optionText, blueprint) {
+            var text = normalizeText(optionText).toLowerCase();
+            if (!text) return 'Clause Structure Error';
+            if (/^(that|when|because|although|if|since|while|where|who|which)\b/.test(text)) return 'Connector / Dependent Clause Error';
+            if (/\b(is|are|was|were|be|been|being)\b/.test(text)) return 'Double Verb Error';
+            if (/\b\w+(ing|ed)\b/.test(text)) return 'Modifier / Word Form Error';
+            if ((blueprint && blueprint.subject && text.indexOf(normalizeText(blueprint.subject).toLowerCase()) >= 0) && (blueprint && blueprint.mainVerb && text.indexOf(normalizeText(blueprint.mainVerb).toLowerCase()) < 0)) return 'Incomplete Subject Slot';
+            return 'Clause Structure Error';
+        }
+
+        function detectStepCategory(question, blueprint) {
+            var stem = normalizeText(question && question.questionText).toLowerCase();
+            var optionLetters = Object.keys(question && question.options || {}).sort();
+            var options = [];
+            for (var i = 0; i < optionLetters.length; i += 1) options.push(extractChoiceText(question.options, optionLetters[i]).toLowerCase());
+            var joinedOptions = options.join(' | ');
+
+            if (/^(not until|never|seldom|rarely|hardly|scarcely|little|only after)\b/.test(stem)) return getStepCategoryRule(3);
+            if ((blueprint && blueprint.descriptivePhrase && /^(found|based|located|using|given|considering|compared|driven|built)\b/i.test(normalizeText(blueprint.descriptivePhrase))) || /^[a-z]+ed\b|^[a-z]+ing\b/.test(stem)) return getStepCategoryRule(2);
+            if (blueprint && blueprint.descriptivePhrase) return getStepCategoryRule(1);
+            if ((/\bthe\b/.test(stem) && /\bmore\b/.test(stem) && stem.indexOf(',') >= 0) || /\bthe\s+\w+(er|est)\b.*?,\s*the\s+\w+(er|est)\b/.test(stem)) return getStepCategoryRule(7);
+            if (/^(when|while|after|before|once|until|as soon as|if)\b/.test(stem) && /_{3,}|\.{3,}/.test(String(question && question.questionText || ''))) return getStepCategoryRule(9);
+            if (options.length && options.every(function (optionText) { return /^(of|in|on|at|for|from|to|with|by|about|between|among|prior to|because of|due to|in spite of)\b/.test(optionText); })) return getStepCategoryRule(4);
+            if (/\b(that|which|who|whom|whose|where|when)\b/.test(joinedOptions) || /\b(that|which|who|whom|whose|where|when)\b/.test(stem)) return getStepCategoryRule(5);
+            if ((/\b(and|or)\b/.test(stem) && stem.indexOf(',') >= 0) || options.some(function (optionText) { return /\b(and|or)\b/.test(optionText) && /\b\w+ing\b/.test(optionText); })) return getStepCategoryRule(6);
+            if (/\bto\s+[a-z]+\b/.test(joinedOptions) || /\b\w+ing\b/.test(joinedOptions) || /\bto\s+[a-z]+\b/.test(stem)) return getStepCategoryRule(8);
+            if (options.some(function (optionText) { return /^(because|although|since|while|if|unless|whereas|before|after|once)\b/.test(optionText); })) return getStepCategoryRule(11);
+            return getStepCategoryRule((Number(question && question.partId) === 1 || Number(question && question.number) <= 15) ? 1 : 11);
+        }
+
+        function countClauseUnits(question, blueprint, category) {
+            var sentence = injectChoiceIntoStem(question && question.questionText, extractChoiceText(question && question.options, question && question.correctAnswer));
+            var lower = normalizeText(sentence).toLowerCase();
+            if (!lower) return 0;
+            var count = 1;
+            var subordinateMatches = lower.match(/\b(that|which|who|whom|whose|where|when|because|although|if|since|while|unless|before|after|once)\b/g);
+            if (subordinateMatches) count += subordinateMatches.length;
+            if (category && category.id === 3) count += 1;
+            return count;
+        }
+
+        function classifyTokenSnippet(text) {
+            var normalized = normalizeText(text);
+            var lower = normalized.toLowerCase();
+            if (!normalized) return 'empty';
+            if (/^(that|which|who|whom|whose|where|when|because|although|if|since|while|unless|before|after|once)\b/.test(lower)) return 'Connector';
+            if (/^(of|in|on|at|for|from|to|with|by|about|between|among|under|over|through|within|without|prior to|because of|due to)\b/.test(lower)) return 'Prepositional Phrase';
+            if (/\b(is|are|was|were|be|been|being|has|have|had|do|does|did|can|could|will|would|should|may|might|must)\b/.test(lower)) return 'Verb Cluster';
+            if (/\bto\s+[a-z]+\b/.test(lower)) return 'Infinitive';
+            if (/\b\w+ing\b/.test(lower)) return 'Gerund / Participle';
+            if (/\b\w+ed\b/.test(lower)) return 'Past Participle / Adjective';
+            if (/^(he|she|it|they|we|i|you|this|that|these|those)\b/.test(lower)) return 'Pronoun Phrase';
+            if (normalized.split(' ').length > 1) return 'Phrase';
+            return 'Noun / Word Candidate';
+        }
+
+        function buildDetectedTokenSummary(question, blueprint) {
+            var parts = splitStemBlank(question && question.questionText);
+            var before = normalizeText(parts.before).split(/\s+/).slice(-4).join(' ');
+            var after = normalizeText(parts.after).split(/\s+/).slice(0, 6).join(' ');
+            var letters = Object.keys(question && question.options || {}).sort();
+            var optionSummary = [];
+            for (var i = 0; i < letters.length; i += 1) {
+                var letter = letters[i];
+                var optionText = extractChoiceText(question.options, letter);
+                optionSummary.push(letter + '=' + classifyTokenSnippet(optionText));
+            }
+            return 'Sebelum blank: ' + (before || 'tidak ada') + ' -> ' + classifyTokenSnippet(before)
+                + ' | Sesudah blank: ' + (after || normalizeText(blueprint && blueprint.clauseTail) || 'tidak ada') + ' -> ' + classifyTokenSnippet(after || normalizeText(blueprint && blueprint.clauseTail))
+                + ' | Opsi: ' + optionSummary.join(', ');
+        }
+
+        function annotateMainVerbInText(text, mainVerb) {
+            var source = String(text || '');
+            var verb = normalizeText(mainVerb);
+            if (!source || !verb) return source;
+            var pattern = new RegExp('\\b' + escapeRegExp(verb) + '\\b');
+            return source.replace(pattern, '[' + verb + '](Main Verb)');
+        }
+
+        function buildSentenceBreakdownRaw(question, blueprint, category) {
+            var parts = splitStemBlank(question && question.questionText);
+            var stem = normalizeText(question && question.questionText);
+            var descriptivePhrase = normalizeText(blueprint && blueprint.descriptivePhrase);
+            var mainVerb = normalizeText(blueprint && blueprint.mainVerb);
+            var clauseTail = normalizeText(blueprint && blueprint.clauseTail);
+            var raw = '';
+
+            if (parts.hasBlank && !normalizeText(parts.before) && descriptivePhrase) {
+                var afterBody = normalizeText(parts.after);
+                if (descriptivePhrase) {
+                    afterBody = normalizeText(afterBody.replace(new RegExp('^,?\\s*' + escapeRegExp(descriptivePhrase) + '\\s*,?\\s*', 'i'), ''));
+                }
+                raw = '[_____](blank), ~~' + descriptivePhrase + '~~';
+                if (afterBody) raw += ', ' + afterBody;
+            } else if (parts.hasBlank) {
+                var beforeText = normalizeText(parts.before);
+                var beforeLabel = category.id === 2 ? 'Modifier Phrase' : (category.id === 9 ? 'Reduced Clause' : 'Context');
+                raw = (beforeText ? '[' + beforeText + '](' + beforeLabel + ') ' : '') + '[_____](blank)';
+                if (normalizeText(parts.after)) raw += ' ' + normalizeText(parts.after);
+            } else {
+                raw = stem;
+                if (descriptivePhrase && raw.toLowerCase().indexOf(descriptivePhrase.toLowerCase()) >= 0) {
+                    raw = raw.replace(new RegExp(escapeRegExp(descriptivePhrase), 'i'), '~~' + descriptivePhrase + '~~');
+                }
+            }
+
+            raw = annotateMainVerbInText(raw, mainVerb);
+            if (!mainVerb && clauseTail && raw.toLowerCase().indexOf(clauseTail.toLowerCase()) < 0) raw += ' [' + clauseTail + '](Clause Tail)';
+            return raw || '[_____](blank)';
+        }
+
+        function buildSentenceBreakdownHtml(raw) {
+            return escapeHtml(String(raw || ''))
+                .replace(/~~([^~]+)~~/g, '<span class="section2-step-appositive-strike">$1</span>')
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<span class="section2-step-breakdown-token"><span class="section2-step-breakdown-text">$1</span><span class="section2-step-breakdown-label">$2</span></span>');
+        }
+
+        function buildStepOneAnalysis(question, blueprint, category) {
+            var stepData = question && question.stepByStepData ? question.stepByStepData : {};
+            var seeded = firstNonEmpty(
+                stripHtmlTags(stepData.step1Body),
+                stripHtmlTags(stepData.step1TipHtml),
+                Array.isArray(stepData.step1Bullets) ? stripHtmlTags(stepData.step1Bullets.join(' ')) : ''
+            );
+            if (seeded) return seeded;
+            return category.step1Focus + ' Fokus lokalnya adalah memastikan slot kosong tidak tertukar dengan Modifier, Appositive, atau Connector.';
+        }
+
+        function buildStepTwoDeduction(question, blueprint, category, isStructureQuestion) {
+            var stepData = question && question.stepByStepData ? question.stepByStepData : {};
+            if (Array.isArray(stepData.step2Paragraphs) && stepData.step2Paragraphs.length) return stripHtmlTags(stepData.step2Paragraphs.join(' '));
+            if (isStructureQuestion) {
+                return 'Formula ' + category.formula + ' harus terpenuhi tepat di slot kosong. ' + category.step3Target + ' Rule lokal: ' + normalizeText(blueprint && blueprint.ruleLabel);
+            }
+            return 'Untuk Written Expression, pilih bagian yang paling jelas melanggar formula ' + category.formula + '. Opsi lain tidak dipilih bila masih menjaga hubungan Subject, Verb, dan Connector lebih stabil.';
+        }
+
+        function buildStepThreeRationale(question, blueprint, category, isStructureQuestion, correctLetter, correctText) {
+            var stepData = question && question.stepByStepData ? question.stepByStepData : {};
+            var seeded = stripHtmlTags(stepData.step3Paragraph);
+            if (seeded) return seeded;
+            if (isStructureQuestion) {
+                return 'Opsi (' + correctLetter + ') ' + correctText + ' paling tepat karena memenuhi target ' + category.step3Target + ' dan tidak merusak formula ' + category.formula + '.';
+            }
+            return 'Opsi (' + correctLetter + ') ' + correctText + ' justru harus dipilih karena bagian inilah yang paling nyata melanggar formula ' + category.formula + '. Error utamanya adalah ' + inferPart2ErrorType(correctText, blueprint) + '.';
+        }
+
+        function buildIncorrectOptionsData(question, blueprint, category, isStructureQuestion, correctLetter) {
+            var letters = Object.keys(question && question.options || {}).sort();
+            var items = [];
+            for (var i = 0; i < letters.length; i += 1) {
+                var letter = letters[i];
+                if (letter === correctLetter) continue;
+                var text = extractChoiceText(question.options, letter);
+                var errorType = isStructureQuestion ? inferPart1ErrorType(text, blueprint) : 'Bukan Error Utama';
+                var explanation = isStructureQuestion
+                    ? inferPart1WrongReason(text, blueprint)
+                    : 'Bagian ini tidak dipilih karena masih lebih stabil dibanding opsi (' + correctLetter + ') yang menjadi sumber error inti.';
+                items.push({ option: letter, text: text, error_type: errorType, explanation: explanation });
+            }
+            return items;
+        }
+
+        function buildExpertShortcutPattern(category, blueprint, isStructureQuestion) {
+            if (isStructureQuestion) {
+                return category.formula + ' -> cek Main Verb dulu -> singkirkan Connector / extra Verb -> pilih slot yang paling bersih.';
+            }
+            return category.formula + ' -> cari elemen yang paling merusak hubungan Subject, Verb, atau Connector -> tandai bagian itu sebagai jawaban.';
+        }
+
+        function buildStructuredStepByStepData(question) {
+            var blueprint = deriveGrammarBlueprint(question);
+            var category = detectStepCategory(question, blueprint);
+            var isStructureQuestion = Number(question && question.partId) === 1 || Number(question && question.number) <= 15;
+            var correctLetter = normalizeLetter(question && question.correctAnswer) || 'A';
+            var correctText = extractChoiceText(question && question.options, correctLetter);
+            var breakdownRaw = buildSentenceBreakdownRaw(question, blueprint, category);
+
+            return {
+                thought_process: {
+                    clause_count: countClauseUnits(question, blueprint, category),
+                    detected_tokens: buildDetectedTokenSummary(question, blueprint),
+                    matched_category_id: category.id,
+                    matched_category_name: category.name,
+                    inversion_or_modifier_detected: category.id === 2 || category.id === 3 || category.id === 9
+                },
+                ui_stepper_data: {
+                    step_1: {
+                        title: getStepOneTitle(category),
+                        sentence_breakdown_raw: breakdownRaw,
+                        sentence_breakdown_html_formatted: buildSentenceBreakdownHtml(breakdownRaw),
+                        analysis_text: buildStepOneAnalysis(question, blueprint, category)
+                    },
+                    step_2: {
+                        title: 'Kunci formula struktur',
+                        formula_display: category.formula,
+                        analytical_deduction: buildStepTwoDeduction(question, blueprint, category, isStructureQuestion)
+                    },
+                    step_3: {
+                        title: isStructureQuestion ? 'Buktikan pilihan yang paling aman' : 'Tandai frasa yang harus diperbaiki',
+                        correct_option_label: correctLetter,
+                        correct_option_text: correctText,
+                        detailed_rationale: buildStepThreeRationale(question, blueprint, category, isStructureQuestion, correctLetter, correctText)
+                    },
+                    step_4: {
+                        title: 'Eliminasi opsi distraktor',
+                        incorrect_options: buildIncorrectOptionsData(question, blueprint, category, isStructureQuestion, correctLetter)
+                    },
+                    expert_insight_banner: {
+                        title: 'Kesimpulan Guru TOEFL Expert',
+                        shortcut_pattern: buildExpertShortcutPattern(category, blueprint, isStructureQuestion)
+                    }
+                }
+            };
+        }
+
+        function renderStructuredStepByStep(question) {
+            var schema = buildStructuredStepByStepData(question);
+            var thought = schema.thought_process;
+            var stepper = schema.ui_stepper_data;
+            var isStructureQuestion = Number(question && question.partId) === 1 || Number(question && question.number) <= 15;
+            var categoryTarget = getStepCategoryRule(thought.matched_category_id).step3Target;
+            var blueprint = deriveGrammarBlueprint(question);
+            var roleLabel = isStructureQuestion ? 'Slot yang diisi' : 'Bagian paling bermasalah';
+            var roleValue = isStructureQuestion
+                ? (blueprint && blueprint.subject ? 'Subject yang harus menyatu dengan Main Verb' : 'Komponen inti klausa')
+                : (thought.matched_category_name || 'Struktur yang harus diperbaiki');
+            var html = '<div class="section2-step-shell">';
+
+            html += '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">1</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">' + escapeHtml(stepper.step_1.title) + '</h3>'
+                + '<div class="section2-step-insight-row">'
+                + '<span class="section2-step-insight-pill is-blue">Kategori: ' + escapeHtml(thought.matched_category_name) + '</span>'
+                + '<span class="section2-step-insight-pill is-slate">Clause terhitung: ' + escapeHtml(String(thought.clause_count)) + '</span>'
+                + (thought.inversion_or_modifier_detected ? '<span class="section2-step-insight-pill is-rose">Modifier / pola khusus terdeteksi</span>' : '')
+                + '</div>'
+                + '<div class="section2-step-part1-box section2-step-breakdown-card section2-step-visual-card">'
+                + '<div class="section2-step-visual-head">'
+                + '<div class="section2-step-visual-kicker">Peta komponen kalimat</div>'
+                + '<div class="section2-step-visual-caption">Coret bagian penjelas, lalu cari area yang benar-benar mengunci struktur.</div>'
+                + '</div>'
+                + '<div class="section2-step-breakdown-html">' + stepper.step_1.sentence_breakdown_html_formatted + '</div>'
+                + '</div>'
+                + '<div class="section2-step-teaching-note">' + escapeHtml(stepper.step_1.analysis_text) + '</div>'
+                + '</div>'
+                + '</article>';
+
+            html += '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">2</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">' + escapeHtml(stepper.step_2.title) + '</h3>'
+                + '<div class="section2-step-formula-grid">'
+                + '<div class="section2-step-part1-formula-card section2-step-formula-card-main">'
+                + '<div class="section2-step-visual-kicker">Formula yang harus terkunci</div>'
+                + '<div class="section2-step-part1-formula">' + escapeHtml(stepper.step_2.formula_display) + '</div>'
+                + '<p class="section2-step-part1-subtext">' + escapeHtml(stepper.step_2.analytical_deduction) + '</p>'
+                + '</div>'
+                + '<div class="section2-step-side-stack">'
+                + '<div class="section2-step-mini-card">'
+                + '<div class="section2-step-mini-label">Target slot</div>'
+                + '<p class="section2-step-mini-copy">' + escapeHtml(categoryTarget) + '</p>'
+                + '</div>'
+                + '<div class="section2-step-mini-card">'
+                + '<div class="section2-step-mini-label">Petunjuk token</div>'
+                + '<p class="section2-step-mini-copy">' + escapeHtml(thought.detected_tokens) + '</p>'
+                + '</div>'
+                + '</div>'
+                + '</div>'
+                + '</div>'
+                + '</article>';
+
+            html += '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">3</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">' + escapeHtml(stepper.step_3.title) + '</h3>'
+                + '<div class="section2-step-proof-grid">'
+                + '<div class="section2-step-part1-correct-card section2-step-proof-card">'
+                + '<div class="section2-step-visual-kicker">Pilihan yang mengunci struktur</div>'
+                + buildStepOptionRow(stepper.step_3.correct_option_label, stepper.step_3.correct_option_text, 'correct', 'Jawaban tepat')
+                + '<p class="section2-step-copy">' + escapeHtml(stepper.step_3.detailed_rationale) + '</p>'
+                + '</div>'
+                + '<div class="section2-step-side-stack">'
+                + '<div class="section2-step-mini-card">'
+                + '<div class="section2-step-mini-label">' + escapeHtml(roleLabel) + '</div>'
+                + '<p class="section2-step-mini-copy">' + escapeHtml(roleValue) + '</p>'
+                + '</div>'
+                + '<div class="section2-step-mini-card">'
+                + '<div class="section2-step-mini-label">Main Verb tujuan</div>'
+                + '<p class="section2-step-mini-copy">' + escapeHtml(normalizeText(blueprint && blueprint.mainVerb) || 'Tidak terdeteksi') + '</p>'
+                + '</div>'
+                + '</div>'
+                + '</div>'
+                + '</div>'
+                + '</article>';
+
+            html += '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">4</div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">' + escapeHtml(stepper.step_4.title) + '</h3>'
+                + '<div class="section2-step-distractor-grid">';
+
+            for (var i = 0; i < stepper.step_4.incorrect_options.length; i += 1) {
+                var item = stepper.step_4.incorrect_options[i] || {};
+                html += '<div class="section2-step-distractor-card">'
+                    + '<div class="section2-step-distractor-head">'
+                    + '<div class="section2-step-distractor-choice">(' + escapeHtml(item.option || '') + ') ' + escapeHtml(item.text || '') + '</div>'
+                    + '<div class="section2-step-distractor-tag">' + escapeHtml(item.error_type || 'Error') + '</div>'
+                    + '</div>'
+                    + '<div class="section2-step-distractor-copy">' + escapeHtml(item.explanation || '') + '</div>'
+                    + '</div>';
+            }
+
+            html += '</div>'
+                + '</div>'
+                + '</article>'
+                + '</div>';
+
+            return { html: html, data: schema };
+        }
+
+        function buildPartTwoStepByStep(question) {
+            var blueprint = deriveGrammarBlueprint(question);
+            var correctLetter = normalizeLetter(question.correctAnswer) || 'A';
+            var correctText = extractChoiceText(question.options, correctLetter);
+            var letters = Object.keys(question.options || {}).sort();
+            var html = '<div class="section2-step-shell">'
+                + '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">1</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">LANGKAH 1: Tentukan Pola Hubungan Kalimat Utama</h3>'
+                + '<p class="section2-step-copy">Fokus ke hubungan antara Subject, Verb, dan kata yang digarisbawahi. Jangan mulai dari arti penuh kalimat; mulai dari fungsi kata.</p>'
+                + '<div class="section2-step-part2-pattern">' + renderQuotedHighlights(question.questionText || '') + '</div>'
+                + '</div>'
+                + '</article>'
+                + '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">2</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">LANGKAH 2: Terapkan Uji Gramatikal untuk A, B, C, D</h3>'
+                + '<div class="section2-step-part2-tests">';
+
+            for (var i = 0; i < letters.length; i += 1) {
+                var letter = letters[i];
+                var text = extractChoiceText(question.options, letter);
+                var isTarget = letter === correctLetter;
+                html += '<div class="section2-step-part2-test ' + (isTarget ? 'is-fail' : 'is-pass') + '">'
+                    + '<div class="section2-step-part2-test-head">'
+                    + '<span>(' + escapeHtml(letter) + ')</span>'
+                    + '<span class="section2-step-part2-test-state">' + (isTarget ? 'GAGAL' : 'LOLOS') + '</span>'
+                    + '</div>'
+                    + '<div class="section2-step-part2-test-body">' + escapeHtml(text) + '</div>'
+                    + '<div class="section2-step-part2-test-note">' + escapeHtml(isTarget ? inferPart2ErrorType(text, blueprint) : 'Tidak sekuat opsi salah yang tepat.') + '</div>'
+                    + '</div>';
+            }
+
+            html += '</div>'
+                + '</div>'
+                + '</article>'
+                + '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">3</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">LANGKAH 3: Kartu Pemenang Eliminasi</h3>'
+                + '<div class="section2-step-part2-card section2-step-part2-card--rose">'
+                + '<div class="section2-step-part2-elim-card">'
+                + '<div class="section2-step-part2-elim-choice">(' + escapeHtml(correctLetter) + ') ' + escapeHtml(correctText) + '</div>'
+                + '<div class="section2-step-part2-error-type">Error Type: ' + escapeHtml(inferPart2ErrorType(correctText, blueprint)) + '</div>'
+                + '<div class="section2-step-part2-elim-rationale">Opsi ini harus dieliminasi karena bentuknya tidak paling aman untuk structure kalimat yang diuji.</div>'
+                + '</div>'
+                + '</div>'
+                + '</div>'
+                + '</article>'
+                + '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">4</div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">LANGKAH 4: Solusi Perbaikan Instan</h3>'
+                + '<div class="section2-step-part2-fix">' + escapeHtml(inferPart2InstantFix(correctText, blueprint)) + '</div>'
+                + '<p class="section2-step-copy">Gunakan perbaikan ini sebagai pola cepat saat menemukan opsi dengan fungsi yang salah.</p>'
+                + '</div>'
+                + '</article>'
+                + '</div>';
+
+            return html;
+        }
+
+        function renderStepByStepPreviewQuestionOne(question) {
+            var stepData = question.stepByStepData || {};
+            var blueprint = deriveGrammarBlueprint(question);
+            var correctLetter = normalizeLetter(question.correctAnswer) || 'B';
+            var correctText = extractChoiceText(question.options, correctLetter);
+            var hasCustomStep1 = !!stepData.step1CustomHtml;
+            var html = '<div class="section2-step-shell">';
+
+            html += '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">1</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">' + escapeHtml(stepData.step1Title || '') + '</h3>'
+                + buildStepTimelineDiagram(question, blueprint)
+                + (hasCustomStep1 ? '' : '<p class="section2-step-copy">' + escapeHtml(stepData.step1Body || '') + '</p>'
+                + '<div class="section2-step-found-label">' + escapeHtml(stepData.step1FoundLabel || '') + '</div>'
+                + '<ul class="section2-step-bullets">');
+            if (!hasCustomStep1) {
+                var step1Bullets = stepData.step1Bullets || [];
+                for (var i = 0; i < step1Bullets.length; i += 1) {
+                    html += '<li>' + renderTextOrHtml({ html: step1Bullets[i] }) + '</li>';
+                }
+                html += '</ul>';
+            }
+            html += '</div></article>';
+
+            html += '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">2</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">' + escapeHtml(stepData.step2Title || '') + '</h3>'
+                + '<p class="section2-step-copy section2-step-copy--tight">' + escapeHtml(stepData.step2Intro || '') + '</p>'
+                + '<div class="section2-step-headline">' + escapeHtml(stepData.step2Headline || 'Subject + Verb') + '</div>';
+            var step2Paragraphs = stepData.step2Paragraphs || [];
+            for (var j = 0; j < step2Paragraphs.length; j += 1) {
+                var cls = j >= 2 ? 'section2-step-copy section2-step-copy--bullet' : 'section2-step-copy';
+                var prefix = j >= 2 ? '• ' : '';
+                html += '<p class="' + cls + '">' + escapeHtml(prefix + step2Paragraphs[j]) + '</p>';
+            }
+            html += '</div></article>';
+
+            html += '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">3</div><div class="section2-step-line"></div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">' + escapeHtml(stepData.step3Title || '') + '</h3>'
+                + '<p class="section2-step-copy">' + escapeHtml(stepData.step3Paragraph || '') + '</p>'
+                + buildStepOptionRow(correctLetter, correctText, 'correct', 'Correct Answer')
+                + '</div></article>';
+
+            html += '<article class="section2-step-item">'
+                + '<div class="section2-step-rail"><div class="section2-step-number">4</div></div>'
+                + '<div class="section2-step-content">'
+                + '<h3 class="section2-step-title">' + escapeHtml(stepData.step4Title || '') + '</h3>';
+            var step4Items = stepData.step4Items || [];
+            for (var k = 0; k < step4Items.length; k += 1) {
+                var item = step4Items[k] || {};
+                html += '<div class="section2-step-wrong-item">'
+                    + '<p class="section2-step-wrong-reason"><span class="section2-step-wrong-mark">×</span> ' + escapeHtml(item.reason || '') + '</p>'
+                    + buildStepOptionRow(item.letter || '', extractChoiceText(question.options, item.letter || ''), 'wrong', 'Incorrect')
+                    + '</div>';
+            }
+            html += '</div></article>';
+            html += '</div>';
+            return html;
+        }
+
+        function renderStepByStepTabDetail(question) {
+            var host = document.getElementById('stepByStepTabContent');
+            if (!host || !question) return;
+
+            host.innerHTML = '<div class="section2-video-shell">'
+                + '<div class="section2-video-header">'
+                + '<h2 class="section2-video-question-title">Question ' + escapeHtml(String(question.number || '')) + '</h2>'
+                + '<button type="button" class="section2-video-ask-toggle" id="videoAskToggle" aria-label="Open QC Tutor chat" aria-expanded="false" onclick="toggleVideoTutorDrawer()">'
+                + '<i class="ph ph-question" aria-hidden="true"></i>'
+                + '</button>'
+                + '</div>'
+                + '<p class="section2-video-question-text">' + escapeHtml(String(question.questionText || '')) + '</p>'
+                + buildVideoStepByStepFrame(question)
+                + buildAskTutorDrawer(question)
+                + '</div>';
+        }
+
+        function renderSidebar() {
+            var host = document.getElementById('grammarSidebarCards');
+            if (!host || !reviewCurrentQuestion) return;
+            var question = reviewCurrentQuestion;
+            var allQuestions = reviewResultData && Array.isArray(reviewResultData.questions) ? reviewResultData.questions : [];
+            var correctQuestions = [];
+            var wrongQuestions = [];
+            for (var i = 0; i < allQuestions.length; i += 1) {
+                if (allQuestions[i].isCorrect) correctQuestions.push(allQuestions[i]);
+                else wrongQuestions.push(allQuestions[i]);
+            }
+
+            if (reviewSidebarMode !== 'correct' && reviewSidebarMode !== 'wrong') reviewSidebarMode = 'correct';
+            var activePool = reviewSidebarMode === 'wrong' ? wrongQuestions : correctQuestions;
+
+            function stemPreview(value) {
+                var clean = normalizeText(String(value || '')).replace(/_{3,}/g, '_____');
+                if (clean.length > 72) clean = clean.slice(0, 69).trim() + '...';
+                return clean || 'Question text unavailable.';
+            }
+
+            function rowMarkup(item) {
+                var num = Number(item && item.number) || 0;
+                var isActive = reviewCurrentQuestion && Number(reviewCurrentQuestion.number || 0) === num;
+                var badgeClass = item && item.isCorrect ? 'is-correct' : 'is-wrong';
+                var iconClass = item && item.isCorrect ? 'ph-check' : 'ph-x';
+                var iconStyle = item && item.isCorrect ? '' : ' style="color:#DC2626;"';
+                return '<button type="button" class="section2-sidebar-question ' + (isActive ? 'is-active' : '') + '" onclick="selectReviewQuestion(' + num + ')">'
+                    + '<span class="section2-sidebar-qbadge ' + badgeClass + '">' + escapeHtml(String(num)) + '</span>'
+                    + '<span class="section2-sidebar-qtext">' + escapeHtml(stemPreview(item && item.questionText)) + '</span>'
+                    + '<i class="ph ' + iconClass + '" aria-hidden="true"' + iconStyle + '></i>'
+                    + '</button>';
+            }
+
+            var listHtml = '';
+            for (var j = 0; j < activePool.length; j += 1) listHtml += rowMarkup(activePool[j]);
+            if (!listHtml) listHtml = '<div class="section2-sidebar-empty">Belum ada soal untuk kategori ini.</div>';
+
+            host.innerHTML = '<article class="section2-sidebar-score">'
+                + '<div class="section2-sidebar-ring"><span>' + escapeHtml(String(Math.max(0, Number(reviewResultData && reviewResultData.rawScore) || 0))) + '</span><small>/ ' + escapeHtml(String(Math.max(1, Number(reviewResultData && reviewResultData.totalQuestions) || allQuestions.length || 1))) + '</small></div>'
+                + '<div class="section2-sidebar-score-copy"><h3>Selamat!</h3><p>Anda telah menyelesaikan tes ini dengan nilai <b>' + escapeHtml(String(Number(reviewResultData && reviewResultData.scaledScore) || 0)) + '</b></p></div>'
+                + '</article>'
+                + '<div class="section2-sidebar-grid">'
+                + '<article class="section2-sidebar-stat is-teal"><strong>Part A: ' + escapeHtml(String(correctQuestions.filter(function (q) { return Number(q.partId) === 1; }).length)) + '</strong><strong>Part B: ' + escapeHtml(String(correctQuestions.filter(function (q) { return Number(q.partId) !== 1; }).length)) + '</strong><span>Jawaban Benar</span></article>'
+                + '<article class="section2-sidebar-stat is-red"><strong>Part A: ' + escapeHtml(String(wrongQuestions.filter(function (q) { return Number(q.partId) === 1; }).length)) + '</strong><strong>Part B: ' + escapeHtml(String(wrongQuestions.filter(function (q) { return Number(q.partId) !== 1; }).length)) + '</strong><span>Jawaban Salah</span></article>'
+                + '<article class="section2-sidebar-stat is-indigo"><i class="ph ph-clock section2-sidebar-stat-icon" aria-hidden="true"></i><strong>40m 30sec</strong><span>Total Waktu yang Dihabiskan</span></article>'
+                + '<article class="section2-sidebar-stat is-orange"><i class="ph ph-timer section2-sidebar-stat-icon" aria-hidden="true"></i><strong>40m 30sec</strong><span>Rata-rata Waktu / Jawaban</span></article>'
+                + '</div>'
+                + '<article class="section2-sidebar-feedback">'
+                + '<div class="section2-sidebar-feedback-title"><i class="ph ph-sparkle" aria-hidden="true"></i><span>AI Feedback</span></div>'
+                + '<ul><li>No answers were given.</li><li>You must attempt questions to get a score.</li><li>Try reading and answering at least some items.</li></ul>'
+                + '</article>'
+                + '<article class="section2-sidebar-bank">'
+                + '<div class="section2-sidebar-bank-tabs">'
+                + '<button type="button" class="section2-sidebar-bank-tab ' + (reviewSidebarMode === 'correct' ? 'is-active' : '') + '" onclick="setReviewSidebarMode(\'correct\')">Jawaban Benar (' + escapeHtml(String(correctQuestions.length)) + ')</button>'
+                + '<button type="button" class="section2-sidebar-bank-tab ' + (reviewSidebarMode === 'wrong' ? 'is-active' : '') + '" onclick="setReviewSidebarMode(\'wrong\')">Jawaban Salah (' + escapeHtml(String(wrongQuestions.length)) + ')</button>'
+                + '</div>'
+                + '<div class="section2-sidebar-question-list">' + listHtml + '</div>'
+                + '</article>';
+        }
+
+        function setReviewSidebarMode(mode) {
+            if (mode !== 'correct' && mode !== 'wrong') return;
+            reviewSidebarMode = mode;
+            renderSidebar();
+        }
+
+        function renderQuestion(question, indexHint) {
+            if (!question) return;
+            reviewCurrentQuestion = question;
+            document.getElementById('sectionReviewTitle').textContent = reviewResultData && reviewResultData.sectionTitle ? reviewResultData.sectionTitle : 'Structure and Written Expression';
+            renderExplainationTabDetail(question);
+            ensureGeminiObserveAnalysis(question, deriveGrammarBlueprint(question));
+            renderStepByStepTabDetail(question);
+            renderSidebar(question);
+            renderGlobalAiQcWidget(question);
+
+            if (reviewResultData && Array.isArray(reviewResultData.questions)) {
+                if (typeof indexHint === 'number') {
+                    reviewQuestionIndex = indexHint;
+                } else {
+                    for (var i = 0; i < reviewResultData.questions.length; i += 1) {
+                        if (Number(reviewResultData.questions[i].number || 0) === Number(question.number || 0)) {
+                            reviewQuestionIndex = i;
+                            break;
+                        }
+                    }
+                }
+                renderHeaderNavigator(reviewResultData, Number(question.number || 0));
+                updateHeaderNavButtons();
+            }
+        }
+
+        function selectReviewQuestion(questionNumber) {
+            if (!reviewResultData || !Array.isArray(reviewResultData.questions)) return;
+            for (var i = 0; i < reviewResultData.questions.length; i += 1) {
+                if (Number(reviewResultData.questions[i].number || 0) === Number(questionNumber)) {
+                    renderQuestion(reviewResultData.questions[i], i);
+                    return;
+                }
+            }
+        }
+
+        function goToNextReviewQuestion() {
+            if (!reviewResultData || !Array.isArray(reviewResultData.questions)) return;
+            var nextIndex = reviewQuestionIndex + 1;
+            if (nextIndex >= reviewResultData.questions.length) return;
+            renderQuestion(reviewResultData.questions[nextIndex], nextIndex);
+        }
+
+        function goToPreviousReviewQuestion() {
+            if (!reviewResultData || !Array.isArray(reviewResultData.questions)) return;
+            var prevIndex = reviewQuestionIndex - 1;
+            if (prevIndex < 0) return;
+            renderQuestion(reviewResultData.questions[prevIndex], prevIndex);
+        }
+
+        function renderEmptyState(message) {
+            var explainHost = document.getElementById('explainationTabContent');
+            var stepHost = document.getElementById('stepByStepTabContent');
+            var sidebarHost = document.getElementById('grammarSidebarCards');
+            var aiRoot = document.getElementById('aiqcFloatingRoot');
+            var text = escapeHtml(message || 'No review data found. Complete Section 2 first.');
+            if (explainHost) explainHost.innerHTML = '<div class="section2-empty-state">' + text + '</div>';
+            if (stepHost) stepHost.innerHTML = '<div class="section2-empty-state">' + text + '</div>';
+            if (sidebarHost) sidebarHost.innerHTML = '<article class="section2-sidebar-card"><p class="section2-sidebar-copy">' + text + '</p></article>';
+            if (aiRoot) aiRoot.innerHTML = '';
+            renderHeaderNavigator({ questions: [] }, 0);
+            var prevBtn = document.getElementById('headerPrevQuestionBtn');
+            var nextBtn = document.getElementById('headerNextQuestionBtn');
+            if (prevBtn) prevBtn.disabled = true;
+            if (nextBtn) nextBtn.disabled = true;
+        }
+
+        function handleReviewCrossTabSync(event) {
+            if (!event || !event.key) return;
+            if (event.key === 'toefl_section2_result' || event.key === 'userSubmissions' || event.key === 'aiReviews' || event.key === 'toefl_section2_editor_apply_sync') window.location.reload();
+        }
+
+        window.setReviewExplainationTab = setReviewExplainationTab;
+        window.toggleReviewFullScreenMode = toggleReviewFullScreenMode;
+        window.toggleFeaturesMenu = toggleFeaturesMenu;
+        window.setFeaturesMenuOpen = setFeaturesMenuOpen;
+        window.setTextSize = setTextSize;
+        window.toggleDarkMode = toggleDarkMode;
+        window.toggleCaretOnly = toggleCaretOnly;
+        window.toggleVideoTutorDrawer = toggleVideoTutorDrawer;
+        window.toggleAiQcPanel = toggleAiQcPanel;
+        window.toggleQcCoreExpand = toggleQcCoreExpand;
+        window.seedAiQcPrompt = seedAiQcPrompt;
+        window.submitAiQcPrompt = submitAiQcPrompt;
+        window.setReviewSidebarMode = setReviewSidebarMode;
+        window.selectReviewQuestion = selectReviewQuestion;
+        window.goToNextReviewQuestion = goToNextReviewQuestion;
+        window.goToPreviousReviewQuestion = goToPreviousReviewQuestion;
+
+        function init() {
+            initDarkMode();
+            initTextSize();
+            updateReviewFullScreenButton();
+            document.addEventListener('fullscreenchange', updateReviewFullScreenButton);
+            document.addEventListener('keydown', handleFeaturesMenuKeydown);
+            setSectionCaretIcon(document.getElementById('askTutorToggle'), false);
+            setReviewExplainationTab('explaination');
+
+            var featuresOverlay = document.getElementById('features-overlay');
+            if (featuresOverlay) featuresOverlay.addEventListener('click', handleFeaturesOverlayClick);
+
+            var source = loadReviewSource();
+            var result = normalizeReviewState(source);
+            if (!result || !Array.isArray(result.questions) || !result.questions.length) {
+                result = buildPreviewReviewState();
+            }
+
+            reviewResultData = result;
+            renderReviewPackageLabel(result.submittedAt);
+            renderListeningScaledScore(result);
+
+            var firstQuestion = result.questions[0];
+            var firstIndex = 0;
+            if (!result.isPreview) {
+                for (var i = 0; i < result.questions.length; i += 1) {
+                    if (!result.questions[i].isCorrect) {
+                        firstQuestion = result.questions[i];
+                        firstIndex = i;
+                        break;
+                    }
+                }
+            }
+            renderQuestion(firstQuestion, firstIndex);
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+        window.addEventListener('storage', handleReviewCrossTabSync);
+    </script>
+</body>
+</html>

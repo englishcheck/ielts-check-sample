@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Developer Dashboard | IELTS Check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/developer.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="appSidebar">
+            <div class="sidebar-inner">
+                <div class="top-brand">
+                    <div class="brand-badge"> <img src="../asst/icon/QuickCheckLogo.png" alt="IELTS Check logo"></div>
+                </div>
+                <ul class="nav-links">
+                    <li><a class="nav-link" href="../index.html">🏠 Dashboard</a></li>
+                    <li><a class="nav-link" href="index.html">🔵 TOEFL ITP</a></li>
+                    <li><a class="nav-link" href="study-plan.html">🗓️ Schedule</a></li>
+                    <li><a class="nav-link active" href="developer.html">🧑‍💻 Developer Console</a></li>
+                </ul>
+            </div>
+        </aside>
+        <div class="content-wrap">
+            <main class="frame">
+                <section class="hero">
+                    <div>
+                        <div class="hero-brand">
+                                <img src="../asset/icon/logo.png" alt="IELTS Check logo">
+                            <div>
+                                <h1>TOEFL ITP Developer Dashboard</h1>
+                                <p>Create and organize TOEFL question sets with the same dashboard-first workflow used in IELTS, adapted for Listening, Structure, and Reading.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <div class="create-stack">
+                            <button class="btn btn-primary" type="button" id="createBtn">Create New Question Set</button>
+                            <div class="create-inline-options" id="createOptions">
+                                <button class="option-btn" data-test-type="mocktest">📋 Mock Test</button>
+                                <button class="option-btn" data-test-type="practicetest">✏️ Practice Test</button>
+                            </div>
+                        </div>
+                        <a class="btn btn-secondary" href="section 1.html?mode=dev#dev-view">Edit Listening</a>
+                        <a class="btn btn-secondary" href="section 2.html?mode=dev#dev-view">Edit Structure</a>
+                        <a class="btn btn-secondary" href="section 3.html?mode=dev#dev-view">Edit Reading</a>
+                        <div class="create-stack">
+                            <button class="btn btn-secondary" type="button" id="explanationBtn">📖 View Explanation</button>
+                            <div class="explanation-inline-options" id="explanationOptions">
+                                <a href="section 1-answered.html"><img src="../asset/icon/headset.png" alt="Listening" /> Listening Example</a>
+                                <a href="section 2-answered.html"><img src="../asset/icon/paper-pencil.png" alt="Structure" /> Structure Example</a>
+                                <a href="section 3-answered.html"><img src="../asset/icon/blue-book.png" alt="Reading" /> Reading Example</a>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" type="button" id="exportBtn">Export Data</button>
+                        <button class="btn btn-secondary" type="button" id="importBtn">Import Data</button>
+                        <button class="btn btn-secondary" type="button" id="settingsBtn">⚙️ API Gateway</button>
+                        <input type="file" id="importFile" accept=".json" style="display: none;">
+                    </div>
+                </section>
+
+                <div class="test-type-tabs" id="testTypeTabs">
+                    <button class="tab-btn active" data-test-type="mocktest">📋 Mock Test</button>
+                    <button class="tab-btn" data-test-type="practicetest">✏️ Practice Test</button>
+                </div>
+
+                <div id="apiGatewayConfigPanel" class="api-gateway-config-panel" style="display: none;">
+                    <div class="config-header">
+                        <h3>🔧 API Gateway Configuration</h3>
+                        <button class="close-config-btn" id="closeConfigBtn">&times;</button>
+                    </div>
+                    <div class="config-content">
+                        <div class="config-group">
+                            <label for="apiGatewayUrl">Full API Gateway URL:</label>
+                            <input type="text" id="apiGatewayUrl" placeholder="http://localhost:8000" />
+                            <small>Leave blank to auto-detect from current host:port</small>
+                        </div>
+                        <div class="config-row">
+                            <div class="config-group">
+                                <label for="apiGatewayHost">Host:</label>
+                                <input type="text" id="apiGatewayHost" placeholder="localhost or 127.0.0.1" />
+                            </div>
+                            <div class="config-group">
+                                <label for="apiGatewayPort">Port:</label>
+                                <input type="text" id="apiGatewayPort" placeholder="8000" />
+                            </div>
+                            <div class="config-group">
+                                <label for="apiGatewayProtocol">Protocol:</label>
+                                <select id="apiGatewayProtocol">
+                                    <option value="http">HTTP</option>
+                                    <option value="https">HTTPS</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="config-actions">
+                            <button class="btn btn-secondary" id="testGatewayBtn">Test Connection</button>
+                            <button class="btn btn-primary" id="saveGatewayConfigBtn">Save Config</button>
+                            <span id="configStatus" class="config-status"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="moduleSelectionModal" class="module-selection-modal" style="display: none;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Select Module</h3>
+                            <button class="close-modal-btn" id="closeModuleModal">&times;</button>
+                        </div>
+                        <div class="modal-options">
+                            <a href="#" class="module-option" data-module="listening">
+                                <img src="../asset/icon/headset.png" alt="Listening" />
+                                <span>Listening</span>
+                            </a>
+                            <a href="#" class="module-option" data-module="structure">
+                                <img src="../asset/icon/paper-pencil.png" alt="Structure" />
+                                <span>Structure</span>
+                            </a>
+                            <a href="#" class="module-option" data-module="reading">
+                                <img src="../asset/icon/blue-book.png" alt="Reading" />
+                                <span>Reading</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="stats" id="stats"></section>
+                <section class="module-overview" id="moduleOverview"></section>
+
+                <section class="board">
+                    <div class="board-head">
+                        <div>
+                            <h2>Problem Set Library</h2>
+                            <p>Each section editor now saves its own set date and difficulty. Open a module to update the metadata, then review it here.</p>
+                        </div>
+                    </div>
+                    <div class="library" id="library"></div>
+                </section>
+
+                <section class="board month-board">
+                    <div class="board-head">
+                        <div>
+                            <h2>Monthly Package Calendar</h2>
+                            <p>The calendar now groups saved Listening, Structure, and Reading sets by their set date and shows which modules are ready for each day.</p>
+                        </div>
+                    </div>
+                    <div class="month-grid" id="monthGrid"></div>
+                    <div class="month-detail" id="monthDetail"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="syncStatus" style="position:fixed;bottom:16px;right:16px;padding:6px 14px;border-radius:20px;font-size:0.78rem;font-weight:600;z-index:9999;display:none;"></div>
+
+    <script src="toefl-storage-sync.js?v=20260730h"></script>
+    <script src="js/developer.js?v=20260627b"></script>
+    
+    <!-- Section 2 Part A - AI Explanation Generator -->
+    <script src="js/section2-ai-explanation.js?v=20260627"></script>
+    <script src="js/section2-explanation-panel.js?v=20260627"></script>
+</body>
+</html>

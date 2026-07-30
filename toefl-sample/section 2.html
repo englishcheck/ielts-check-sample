@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL ITP Simulator - Section 2: Structure & Written Expression</title>
+    <link rel="stylesheet" href="css/editor.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+</head>
+<body>
+
+    <div class="tab-navigation">
+        <button class="tab-button active" onclick="openTab(event, 'user-view')">Simulasi Ujian User</button>
+        <button class="tab-button" onclick="openTab(event, 'dev-view')">Panel Developer</button>
+    </div>
+
+    <div id="user-view" class="tab-content active">
+        <div id="global-score-board"></div>
+        <header class="cbt-header figma-header figma-header--listening">
+            <div class="logo-test-package-timer">
+                <img class="logo-frame-icon" src="../asst/icon/QuickCheckLogo.png" alt="">
+                <div class="test-package-timer">
+                    <div class="test-package-frame">
+                        <div class="structure-writing">Structure &amp; Writing</div>
+                        <div class="package-01-jan" id="header-package-label">Package 01 Jan</div>
+                    </div>
+                </div>
+            </div>
+            <div class="timer">
+                <div class="timer-header-parent">
+                    <i class="ph ph-clock timer-header-icon" aria-hidden="true"></i>
+                    <div class="div" id="time">25:00</div>
+                </div>
+            </div>
+            <div class="progressbar-final">
+                <div class="progress-bar-question">
+                    <div class="progress-bar-question-inner">
+                        <div class="progressbar-wrapper">
+                            <div class="progressbar">
+                                <div class="progressbar-child" id="progress-part-a"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="frame-parent">
+                        <div class="answered-030-wrapper">
+                            <div class="answered-030" id="answered-count-label">Answered 0/0</div>
+                        </div>
+                        <div class="progressbar-frame">
+                            <div class="progressbar">
+                                <div class="progressbar-child" id="progress-part-b"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="features">
+                    <button class="header-feature-btn nav-toggle-btn" type="button" id="fullscreen-btn" aria-label="Enter fullscreen" onclick="toggleFullScreenMode()">
+                        <i class="ph ph-frame-corners icon-regular" aria-hidden="true"></i>
+                        <i class="ph-fill ph-frame-corners icon-filled" aria-hidden="true"></i>
+                    </button>
+                    <button class="header-feature-btn nav-toggle-btn" type="button" id="toggle-navigator-btn" aria-label="Open test options" onclick="toggleFeaturesMenu(event)">
+                        <i class="ph ph-list icon-regular" aria-hidden="true"></i>
+                        <i class="ph-fill ph-list icon-filled" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <button class="submit-buttton submit-parent" id="submit-header-btn" type="button">
+                <div class="submit">Submit</div>
+                <img class="untouch-submiticon submit-icon" src="../asst/icon/untouch-submiticon.svg" alt="">
+            </button>
+        </header>
+        <div class="features-overlay" id="features-overlay" aria-hidden="true">
+            <div class="features-panel" role="dialog" aria-modal="true" aria-labelledby="features-title">
+                <div class="features-panel__header">
+                    <div class="features-title" id="features-title">TEST OPTIONS</div>
+                    <button class="features-close" id="features-close-btn" type="button" aria-label="Close test options" onclick="setFeaturesMenuOpen(false)">
+                        <i class="ph ph-x" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="features-panel__content">
+                    <div class="feature-quick-row">
+                        <div class="feature-card feature-card--dark">
+                            <div class="feature-label"><i class="ph ph-moon" aria-hidden="true"></i>Dark Mode</div>
+                            <button class="darkmode-toggle" type="button" id="darkmode-toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode" onclick="toggleDarkMode()">
+                                <span class="darkmode-toggle__thumb" aria-hidden="true"></span>
+                                <span class="darkmode-toggle__option darkmode-toggle__option--light"><i class="ph ph-sun" aria-hidden="true"></i></span>
+                                <span class="darkmode-toggle__option darkmode-toggle__option--dark"><i class="ph ph-moon" aria-hidden="true"></i></span>
+                            </button>
+                        </div>
+
+                        <div class="feature-card feature-card--text-size">
+                            <div class="feature-label"><i class="ph ph-text-aa" aria-hidden="true"></i>Text Size</div>
+                            <div class="textsize-toggle" id="textsize-toggle" data-size="s" role="radiogroup" aria-label="Text size">
+                                <span class="textsize-toggle__thumb" aria-hidden="true"></span>
+                                <button class="textsize-toggle__option is-active" type="button" role="radio" aria-checked="true" data-size="s" onclick="setTextSize('s')">S</button>
+                                <button class="textsize-toggle__option" type="button" role="radio" aria-checked="false" data-size="m" onclick="setTextSize('m')">M</button>
+                                <button class="textsize-toggle__option" type="button" role="radio" aria-checked="false" data-size="l" onclick="setTextSize('l')">L</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card feature-card--audio">
+                        <div class="feature-label"><i class="ph ph-speaker-high" aria-hidden="true"></i>Audio Volume</div>
+                        <div class="volume-control" aria-hidden="true">
+                            <button class="volume-control__btn" type="button" tabindex="-1"><i class="ph ph-minus" aria-hidden="true"></i></button>
+                            <div class="volume-control__track">
+                                <div class="volume-control__fill"></div>
+                            </div>
+                            <button class="volume-control__btn" type="button" tabindex="-1"><i class="ph ph-plus" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+
+                    <button class="feature-link" type="button">
+                        <span class="feature-link__left"><i class="ph ph-book-open-text" aria-hidden="true"></i>Instruction</span>
+                        <i class="ph ph-caret-right feature-link__caret" aria-hidden="true"></i>
+                    </button>
+
+                    <button class="feature-link feature-link--warn" type="button">
+                        <span class="feature-link__left"><i class="ph ph-warning-circle" aria-hidden="true"></i>Report an Issue</span>
+                        <i class="ph ph-caret-right feature-link__caret" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="section2-layout">
+            <div id="user-passages-container" style="flex: 1; overflow-y: auto; position: relative;">
+            </div>
+            <aside class="question-navigator" id="question-navigator">
+                <div class="question-navigator__panel">
+                    <div class="question-navigator__head">
+                        <button class="navigator-toggle" type="button" aria-label="Toggle question navigator" onclick="toggleSection2Navigator(event)">
+                            <i class="ph ph-squares-four nav-state-icon icon-squares-four" aria-hidden="true"></i>
+                            <i class="ph ph-caret-right nav-state-icon icon-caret-right" aria-hidden="true"></i>
+                        </button>
+                        <span class="question-navigator__title">Question Navigator</span>
+                    </div>
+                    <h4 class="question-navigator__section-title">Part A - Structure</h4>
+                    <div class="question-grid" id="question-grid-part-a"></div>
+                    <hr class="question-navigator__divider">
+                    <h4 class="question-navigator__section-title">Part B - Written Expression</h4>
+                    <div class="question-grid" id="question-grid-part-b"></div>
+                    <hr class="question-navigator__divider">
+                    <div class="navigator-legend">
+                        <div class="legend-item"><span class="legend-dot answered"></span><span>Answered</span></div>
+                        <div class="legend-item"><span class="legend-dot unanswered"></span><span>Unanswered</span></div>
+                    </div>
+                </div>
+                <div class="navigator-actions">
+                    <button class="navigator-action-btn next-question" id="navigator-next-question" type="button">Next Question</button>
+                    <button class="navigator-action-btn next-section" id="navigator-next-section" type="button">Next Section</button>
+                </div>
+            </aside>
+        </div>
+        <div class="user-sub-nav" id="user-sub-nav-container"></div>
+    </div>
+
+    <div id="dev-view" class="tab-content">
+        <header style="background:white; padding:15px 30px; display:flex; justify-content:space-between; border-bottom:1px solid #cbd5e1; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); z-index: 5; flex-shrink: 0;">
+            <div>
+                <h2 style="color: var(--dev-color); margin:0; font-size: 18px;">Content Manager</h2>
+                <span style="font-size: 13px; color: #64748b;">TOEFL ITP - Section 2</span>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <a id="view-explanation-btn" href="section 2-answered.html" style="display:inline-flex; align-items:center; gap:8px; padding:11px 14px; border-radius:8px; background:#fff; color:#1e3a5f; border:1px solid #cbd5e1; text-decoration:none; font-weight:700; font-size:14px; cursor:pointer; transition:all 0.2s ease;" onmouseover="this.style.background='#f0f4f8'" onmouseout="this.style.background='#fff'">📖 View Explanation</a>
+                <button class="mode-switch-btn" type="button" onclick="openUserPreviewFromDeveloper()">�� Apply + Open User View</button>
+                <button class="btn-save" onclick="applyAndRefreshStructureView()">🔄 Terapkan & Update Tampilan</button>
+            </div>
+        </header>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:end; padding:12px 30px; background:#f8fbff; border-bottom:1px solid #dbe7f2;">
+            <div style="min-width:220px; flex:1; display:grid; gap:6px;">
+                <label for="set-date" style="font-size:12px; font-weight:700; color:#1e3a5f; text-transform:uppercase; letter-spacing:0.04em;">Set Date</label>
+                <input id="set-date" type="date" style="padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit;">
+            </div>
+            <div style="min-width:220px; flex:1; display:grid; gap:6px;">
+                <label for="set-difficulty" style="font-size:12px; font-weight:700; color:#1e3a5f; text-transform:uppercase; letter-spacing:0.04em;">Difficulty</label>
+                <select id="set-difficulty" style="padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; background:white;">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="dev-sub-nav" id="dev-sub-nav-container"></div>
+        <div id="dev-panels-container"></div>
+    </div>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="toefl-storage-sync.js?v=20260730i"></script>
+    <script>
+        const PARTS = [
+            { id: 1, name: "Part A: Structure", range: "Questions 1-15", instr: "<strong>Directions</strong>: These questions are incomplete sentences. Beneath each sentence you will see four words or phrases, marked (A), (B), (C), and (D). Choose the one word or phrase that best completes the sentence." },
+            { id: 2, name: "Part B: Written Expression", range: "Questions 16-40", instr: "<strong>Directions:</strong> In these questions, each sentence has four underlined words or phrases. Identify the one underlined word or phrase that must be changed in order for the sentence to be correct." }
+        ];
+        const SETS_KEY = "toefl_developer_sets_v1";
+        const SETS_KEY_V2 = "toefl_developer_sets_v2";
+        const MODULE_ID = "structure";
+        const MODULE_LABEL = "Structure";
+        const EDITOR_APPLY_SYNC_KEY = "toefl_section2_editor_apply_sync";
+        const DRAFT_KEY = "toefl_section2_dev_draft_v1";
+        const ONBOARDING_KEY_BASE = "toefl_section2_onboarding_seen_v1";
+        const DARK_MODE_KEY = "toefl_section2_dark_mode_v1";
+        const TEXT_SIZE_KEY = "toefl_section2_text_size_v1";
+        let currentSetId = "";
+        let currentTestType = "mocktest";
+        let currentPackageDate = "";
+
+        function safeParse(raw, fallback) {
+            try {
+                return JSON.parse(raw) || fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function getStoredSetMap() {
+            const parsedV2 = safeParse(localStorage.getItem(SETS_KEY_V2), {});
+            const hasV2 = parsedV2 && typeof parsedV2 === "object" && Object.keys(parsedV2).length > 0;
+            const parsed = hasV2 ? parsedV2 : safeParse(localStorage.getItem(SETS_KEY), {});
+            if (Array.isArray(parsed)) {
+                return parsed.reduce((accumulator, item) => {
+                    const key = item?.setId || item?.module;
+                    if (item && key) accumulator[key] = item;
+                    return accumulator;
+                }, {});
+            }
+            return parsed && typeof parsed === "object" ? parsed : {};
+        }
+
+        function persistStoredSetMap(map) {
+            localStorage.setItem(SETS_KEY_V2, JSON.stringify(map));
+        }
+
+        function upsertLocalRecord(record) {
+            const map = getStoredSetMap();
+            map[record.setId] = record;
+            persistStoredSetMap(map);
+        }
+
+        function updateEditorUrl(setId, setDate) {
+            const params = new URLSearchParams(window.location.search);
+            params.set("setId", setId);
+            if (setDate) params.set("setDate", setDate);
+            const query = params.toString();
+            const hash = window.location.hash || "#dev-view";
+            window.history.replaceState({}, "", `${window.location.pathname}?${query}${hash}`);
+        }
+
+        function ensureCurrentSetId(setDate) {
+            if (currentSetId) return currentSetId;
+            if (window.toeflStorage && typeof toeflStorage.createSetId === "function") {
+                currentSetId = toeflStorage.createSetId(MODULE_ID, setDate, currentTestType);
+            } else {
+                currentSetId = `${MODULE_ID}_${Date.now()}`;
+            }
+            return currentSetId;
+        }
+
+        function normalizeCloudAudioFolderUrl(value = "") {
+            return String(value || "").trim().replace(/\/+$/, "");
+        }
+
+        function setCloudAudioFolderStatus(message, isError = false) {
+            const statusElement = document.getElementById("cloud-audio-folder-status");
+            if (!statusElement) return;
+            statusElement.innerText = String(message || "");
+            statusElement.style.color = isError ? "#b91c1c" : "#1e3a5f";
+        }
+
+        function renderDerivedObjectKeysForCurrentSet() {
+            const pre = document.getElementById("cloud-audio-derived-keys");
+            if (!pre) return;
+
+            const input = document.getElementById("cloud-audio-folder-url");
+            const folderUrl = normalizeCloudAudioFolderUrl(input?.value || "");
+            const setId = String(currentSetId || "").trim();
+            if (!setId || !window.toeflStorage || typeof window.toeflStorage.getDerivedObjectKeysForSet !== "function") {
+                pre.textContent = "Waiting for setId...";
+                return;
+            }
+
+            const keys = window.toeflStorage.getDerivedObjectKeysForSet(setId, folderUrl, "mp3");
+            pre.textContent = [
+                `part_1 -> ${keys[1] || ""}`,
+                `part_2 -> ${keys[2] || ""}`,
+                `part_3 -> ${keys[3] || ""}`
+            ].join("\n");
+        }
+
+        function setCloudAudioValidationStatus(partId, exists, objectKey, errorText = "") {
+            const row = document.getElementById(`cloud-audio-check-${partId}`);
+            if (!row) return;
+            const icon = exists ? "OK" : "Missing";
+            const color = exists ? "#166534" : "#b91c1c";
+            const reason = errorText ? ` (${errorText})` : "";
+            row.innerText = `Part ${partId}: ${icon}${reason}\n${objectKey}`;
+            row.style.color = color;
+        }
+
+        async function syncCloudAudioFolderInputForCurrentSet() {
+            const input = document.getElementById("cloud-audio-folder-url");
+            if (!input) return;
+            if (!currentSetId) {
+                input.value = "";
+                setCloudAudioFolderStatus("Create/select a package first to bind a Cloudflare folder URL.");
+                renderDerivedObjectKeysForCurrentSet();
+                return;
+            }
+
+            try {
+                const folderUrl = await window.toeflStorage.getAudioFolderUrlForSet(currentSetId);
+                input.value = folderUrl || "";
+                setCloudAudioFolderStatus(folderUrl ? "Cloudflare folder linked for this package." : "No Cloudflare folder URL linked yet for this package.");
+            } catch (error) {
+                setCloudAudioFolderStatus(`Cannot load folder URL: ${error?.message || "Unknown error"}`, true);
+            }
+            renderDerivedObjectKeysForCurrentSet();
+        }
+
+        async function saveCloudAudioFolderUrlForCurrentSet() {
+            const input = document.getElementById("cloud-audio-folder-url");
+            if (!input) return;
+
+            const dateInput = document.getElementById("set-date");
+            const setDate = dateInput?.value || new Date().toISOString().split("T")[0];
+            const setId = ensureCurrentSetId(setDate);
+            if (!setId) {
+                setCloudAudioFolderStatus("Unable to resolve setId for this package.", true);
+                return;
+            }
+
+            const folderUrl = normalizeCloudAudioFolderUrl(input.value);
+            if (!folderUrl) {
+                setCloudAudioFolderStatus("Please enter a Cloudflare folder URL first.", true);
+                return;
+            }
+
+            setCloudAudioFolderStatus("Saving folder URL...");
+            try {
+                await saveSectionMeta();
+                await window.toeflStorage.setAudioFolderUrlForSet(setId, folderUrl);
+                input.value = folderUrl;
+                setCloudAudioFolderStatus("Folder URL saved for this package.");
+            } catch (error) {
+                setCloudAudioFolderStatus(`Failed to save folder URL: ${error?.message || "Unknown error"}`, true);
+            }
+            renderDerivedObjectKeysForCurrentSet();
+        }
+
+        async function createCloudAudioFolderForCurrentSet() {
+            const createButton = document.getElementById("create-cloud-audio-folder-btn");
+            const input = document.getElementById("cloud-audio-folder-url");
+            const dateInput = document.getElementById("set-date");
+            const setDate = dateInput?.value || new Date().toISOString().split("T")[0];
+            const setId = ensureCurrentSetId(setDate);
+
+            if (!setId) {
+                setCloudAudioFolderStatus("Unable to resolve setId for this package.", true);
+                return;
+            }
+            if (!window.toeflStorage || typeof window.toeflStorage.ensureAudioFolderForSet !== "function") {
+                setCloudAudioFolderStatus("Audio folder API is not available in this build.", true);
+                return;
+            }
+
+            if (createButton) createButton.disabled = true;
+            setCloudAudioFolderStatus("Creating Cloudflare folder...");
+            try {
+                await saveSectionMeta();
+                const payload = await window.toeflStorage.ensureAudioFolderForSet(setId);
+                const folderUrl = normalizeCloudAudioFolderUrl(String(payload?.folderUrl || ""));
+                if (input) input.value = folderUrl;
+                setCloudAudioFolderStatus("Folder created and linked. Use part_1.mp3, part_2.mp3, part_3.mp3 in this folder.");
+            } catch (error) {
+                setCloudAudioFolderStatus(`Failed to create folder: ${error?.message || "Unknown error"}`, true);
+            } finally {
+                if (createButton) createButton.disabled = false;
+            }
+            renderDerivedObjectKeysForCurrentSet();
+        }
+
+        async function validateCloudAudioFolderPartsForCurrentSet() {
+            const btn = document.getElementById("validate-cloud-audio-folder-btn");
+            const setId = String(currentSetId || "").trim();
+            if (!setId) {
+                setCloudAudioFolderStatus("No setId selected yet.", true);
+                return;
+            }
+
+            const input = document.getElementById("cloud-audio-folder-url");
+            const folderUrl = normalizeCloudAudioFolderUrl(input?.value || "");
+            const keys = window.toeflStorage.getDerivedObjectKeysForSet(setId, folderUrl, "mp3");
+            renderDerivedObjectKeysForCurrentSet();
+
+            if (btn) btn.disabled = true;
+            setCloudAudioFolderStatus("Validating part_1/part_2/part_3 in Cloudflare...");
+            try {
+                const apiBase = window.toeflStorage.getApiGatewayDebugInfo().apiBase;
+                const checks = await Promise.all([1, 2, 3].map(async (partId) => {
+                    const objectKey = String(keys[partId] || "").trim();
+                    const response = await fetch(`${apiBase}/api/developer/audio-exists?objectKey=${encodeURIComponent(objectKey)}`, { method: "GET" });
+                    if (!response.ok) return { partId, objectKey, exists: false, error: `HTTP ${response.status}` };
+                    const payload = await response.json().catch(() => ({}));
+                    return { partId, objectKey, exists: Boolean(payload?.exists), error: String(payload?.error || "") };
+                }));
+
+                let allGood = true;
+                checks.forEach((entry) => {
+                    setCloudAudioValidationStatus(entry.partId, entry.exists, entry.objectKey, entry.error);
+                    if (!entry.exists) allGood = false;
+                });
+                setCloudAudioFolderStatus(allGood ? "Validation passed: part_1, part_2, and part_3 are available." : "Validation found missing audio files. Check rows below.", !allGood);
+            } catch (error) {
+                setCloudAudioFolderStatus(`Validation failed: ${error?.message || "Unknown error"}`, true);
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function resolveSetRecordByDate(setDate) {
+            try {
+                if (window.toeflStorage && typeof toeflStorage.getSetRecords === "function") {
+                    const records = await toeflStorage.getSetRecords();
+                    const match = (records || [])
+                        .filter((item) => item && item.module === MODULE_ID && item.setDate === setDate)
+                        .sort((left, right) => new Date(right.updatedAt || 0).getTime() - new Date(left.updatedAt || 0).getTime())[0];
+                    if (match) return match;
+                }
+            } catch (error) {
+                console.warn("[ToeflSync] date-based lookup failed:", error);
+            }
+
+            const local = getStoredSetMap();
+            return Object.values(local)
+                .filter((item) => item && item.module === MODULE_ID && item.setDate === setDate)
+                .sort((left, right) => new Date(right.updatedAt || 0).getTime() - new Date(left.updatedAt || 0).getTime())[0] || null;
+        }
+
+        async function resolveLatestSetRecord() {
+            try {
+                if (window.toeflStorage && typeof toeflStorage.getSetRecords === "function") {
+                    const records = await toeflStorage.getSetRecords();
+                    const latest = (records || [])
+                        .filter((item) => item && item.module === MODULE_ID)
+                        .sort((left, right) => new Date(right.updatedAt || 0).getTime() - new Date(left.updatedAt || 0).getTime())[0];
+                    if (latest) return latest;
+                }
+            } catch (error) {
+                console.warn("[ToeflSync] latest-set lookup failed:", error);
+            }
+
+            const local = getStoredSetMap();
+            return Object.values(local)
+                .filter((item) => item && item.module === MODULE_ID)
+                .sort((left, right) => new Date(right.updatedAt || 0).getTime() - new Date(left.updatedAt || 0).getTime())[0] || null;
+        }
+
+        function clearSectionDraftInputs() {
+            PARTS.forEach((part) => {
+                const p = part.id;
+                const qEl = document.getElementById(`input-magic-questions-${p}`);
+                const aEl = document.getElementById(`input-answer-key-${p}`);
+                const eEl = document.getElementById(`input-explanation-${p}`);
+                const vEl = document.getElementById(`input-video-step-${p}`);
+                if (qEl) qEl.value = "";
+                if (aEl) aEl.value = "";
+                if (eEl) eEl.value = "";
+                if (vEl) vEl.value = "";
+            });
+            syncPartBRichEditorFromTextarea();
+        }
+
+        function parseIndexedLineMap(rawText) {
+            const output = {};
+            String(rawText || "").split('\n').forEach((line) => {
+                const match = line.match(/^\s*(\d+)[\.\)]?\s+(.+)$/);
+                if (!match) return;
+                const number = Number(match[1]);
+                const value = String(match[2] || "").trim();
+                if (!Number.isFinite(number) || !value) return;
+                output[number] = value;
+            });
+            return output;
+        }
+
+        async function handleSetDateChange() {
+            const dateInput = document.getElementById("set-date");
+            const selectedDate = dateInput?.value;
+            if (!selectedDate) return;
+
+            const existing = await resolveSetRecordByDate(selectedDate).catch(() => null);
+            if (existing?.setId) {
+                currentSetId = existing.setId;
+                upsertLocalRecord(existing);
+                updateEditorUrl(currentSetId, selectedDate);
+                updateHeaderPackageLabel(selectedDate);
+                await loadSectionDraft();
+                updateUserView();
+                return;
+            }
+
+            if (isDeveloperMode()) {
+                currentSetId = "";
+                clearSectionDraftInputs();
+                await saveSectionMeta();
+                updateUserView();
+                return;
+            }
+
+            // User mode: do not create empty package metadata for dates with no real content.
+            currentSetId = "";
+            clearSectionDraftInputs();
+            updateHeaderPackageLabel(selectedDate);
+            updateUserView();
+        }
+
+        function saveSectionDraft() {
+            syncPartBRichEditorToTextarea();
+            const draft = { parts: {} };
+            PARTS.forEach((part) => {
+                const p = part.id;
+                draft.parts[p] = {
+                    questions: (document.getElementById(`input-magic-questions-${p}`) || {}).value || "",
+                    answerKey: (document.getElementById(`input-answer-key-${p}`) || {}).value || "",
+                    explanation: (document.getElementById(`input-explanation-${p}`) || {}).value || "",
+                    videoStep: (document.getElementById(`input-video-step-${p}`) || {}).value || ""
+                };
+            });
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+            if (window.toeflStorage) {
+                const setDate = (document.getElementById("set-date") || {}).value || new Date().toISOString().split("T")[0];
+                const setId = ensureCurrentSetId(setDate);
+                toeflStorage.saveDraftBySetIdAndType(setId, MODULE_ID, draft, currentTestType).catch((e) => console.warn("[ToeflSync] draft save failed:", e));
+            }
+        }
+
+        async function loadSectionDraft() {
+            const params = new URLSearchParams(window.location.search);
+            const requestedDate = params.get("setDate");
+            const requestedSetId = params.get("setId");
+            
+            // Use setId from URL if provided
+            let setIdToUse = requestedSetId || currentSetId;
+            
+            // If no setId but we have a date, try to resolve it
+            if (!setIdToUse && requestedDate) {
+                try {
+                    const byDate = await resolveSetRecordByDate(requestedDate);
+                    if (byDate?.setId) {
+                        setIdToUse = byDate.setId;
+                        currentSetId = setIdToUse;
+                    }
+                } catch (error) {
+                    console.warn("[Draft] Failed to resolve set by date:", error);
+                }
+            }
+            
+            let draft = {};
+            
+            // Step 1: Try to load draft via toeflStorage if we have a setId
+            if (setIdToUse && window.toeflStorage) {
+                try {
+                    draft = await toeflStorage.getDraftBySetIdAndType(setIdToUse, currentTestType);
+                    if (draft && typeof draft === "object" && draft.parts) {
+                        console.log("[Draft] Loaded from toeflStorage with setId:", setIdToUse);
+                    }
+                } catch (error) {
+                    console.warn("[Draft] toeflStorage load failed:", error);
+                }
+            }
+            
+            // Step 2: Fallback to toeflStorage's localStorage if available
+            if ((!draft || typeof draft !== "object" || !draft.parts) && setIdToUse) {
+                try {
+                    // Check the localStorage key that toeflStorage uses
+                    const draftsLocalKey = currentTestType === "practicetest" 
+                        ? "toefl_developer_practicetest_drafts_v2"
+                        : "toefl_developer_mocktest_drafts_v2";
+                    const local = safeParse(localStorage.getItem(draftsLocalKey), {});
+                    if (local[setIdToUse]) {
+                        draft = local[setIdToUse];
+                        console.log("[Draft] Loaded from localStorage with key:", draftsLocalKey);
+                    }
+                } catch (error) {
+                    console.warn("[Draft] localStorage key fallback failed:", error);
+                }
+            }
+            
+            // Step 3: Final fallback to legacy DRAFT_KEY (for old single-draft storage)
+            if (!draft || typeof draft !== "object" || !draft.parts) {
+                try {
+                    const localDraft = safeParse(localStorage.getItem(DRAFT_KEY), {});
+                    if (localDraft && localDraft.parts) {
+                        draft = localDraft;
+                        console.log("[Draft] Loaded from legacy DRAFT_KEY (fallback)");
+                    }
+                } catch (error) {
+                    console.warn("[Draft] Legacy DRAFT_KEY fallback failed:", error);
+                }
+            }
+            
+            // Final check: if still no draft, return blank
+            if (!draft || typeof draft !== "object" || !draft.parts) {
+                console.warn("[Draft] No draft found - starting with blank questions");
+                return;
+            }
+
+            // Populate textareas with draft data
+            PARTS.forEach((part) => {
+                const p = part.id;
+                const row = draft.parts[p] || {};
+                const qEl = document.getElementById(`input-magic-questions-${p}`);
+                const aEl = document.getElementById(`input-answer-key-${p}`);
+                const eEl = document.getElementById(`input-explanation-${p}`);
+                const vEl = document.getElementById(`input-video-step-${p}`);
+                if (qEl && typeof row.questions === "string") qEl.value = row.questions;
+                if (aEl && typeof row.answerKey === "string") aEl.value = row.answerKey;
+                if (eEl && typeof row.explanation === "string") eEl.value = row.explanation;
+                if (vEl && typeof row.videoStep === "string") vEl.value = row.videoStep;
+            });
+
+            syncPartBRichEditorFromTextarea();
+        }
+
+        async function loadSectionMeta() {
+            const dateInput = document.getElementById("set-date");
+            const dateContainer = dateInput?.parentElement?.parentElement;
+            const difficultyInput = document.getElementById("set-difficulty");
+            const params = new URLSearchParams(window.location.search);
+            currentTestType = params.get("testType") || "mocktest";
+            
+            if (dateContainer) {
+                dateContainer.style.display = currentTestType === "practicetest" ? "none" : "flex";
+            }
+            const requestedDate = params.get("setDate");
+            currentSetId = params.get("setId") || "";
+            let stored = {};
+            if (!currentSetId && requestedDate) {
+                const byDate = await resolveSetRecordByDate(requestedDate);
+                if (byDate?.setId) {
+                    currentSetId = byDate.setId;
+                    stored = byDate;
+                }
+            }
+            if (!currentSetId && !requestedDate) {
+                const latest = await resolveLatestSetRecord();
+                if (latest?.setId) {
+                    currentSetId = latest.setId;
+                    stored = latest;
+                }
+            }
+            if (window.toeflStorage) {
+                try {
+                    if (currentSetId && typeof toeflStorage.getSetRecordById === "function") {
+                        stored = await toeflStorage.getSetRecordByIdAndType(currentSetId, currentTestType) || {};
+                    }
+                } catch { /* fallback below */ }
+            }
+            if (!stored.setDate) {
+                const local = getStoredSetMap();
+                if (currentSetId && local[currentSetId]) {
+                    stored = local[currentSetId];
+                }
+            }
+            const today = new Date().toISOString().split("T")[0];
+            const effectiveDate = requestedDate || stored.setDate || today;
+            currentPackageDate = effectiveDate;
+            if (dateInput) dateInput.value = effectiveDate;
+            if (difficultyInput) difficultyInput.value = stored.difficulty || "intermediate";
+            updateHeaderPackageLabel(effectiveDate);
+            updateExplanationLink();
+        }
+
+        async function saveSectionMeta() {
+            const dateInput = document.getElementById("set-date");
+            const difficultyInput = document.getElementById("set-difficulty");
+            const setDate = dateInput.value || new Date().toISOString().split("T")[0];
+            updateHeaderPackageLabel(setDate);
+            const setId = ensureCurrentSetId(setDate);
+            const record = {
+                setId,
+                module: MODULE_ID,
+                label: MODULE_LABEL,
+                setDate,
+                difficulty: difficultyInput.value || "intermediate",
+                updatedAt: new Date().toISOString()
+            };
+            upsertLocalRecord(record);
+            updateEditorUrl(setId, setDate);
+            updateExplanationLink();
+            if (window.toeflStorage && typeof toeflStorage.upsertSetRecord === "function") {
+                try {
+                    await toeflStorage.upsertSetRecordWithType(record, currentTestType);
+                } catch (error) {
+                    console.warn("[ToeflSync] set save failed:", error);
+                }
+            }
+        }
+
+        function emitSection2EditorApplySync() {
+            try {
+                localStorage.setItem(EDITOR_APPLY_SYNC_KEY, JSON.stringify({
+                    at: Date.now(),
+                    module: MODULE_ID,
+                    setId: currentSetId || "",
+                    setDate: ((document.getElementById("set-date") || {}).value || "")
+                }));
+            } catch (_) {
+                // Keep UI flow intact even when localStorage is blocked.
+            }
+        }
+
+        async function applyAndRefreshStructureView() {
+            try {
+                await saveSectionMeta();
+            } catch (error) {
+                console.warn("[Apply] saveSectionMeta failed:", error);
+            }
+            saveSectionDraft();
+            updateUserView(false);
+            persistPreviewSection2Result();
+            updateExplanationLink();
+            emitSection2EditorApplySync();
+            showAutoSaveStatus("Applied", true);
+        }
+
+        function persistPreviewSection2Result() {
+            const dateValue = ((document.getElementById("set-date") || {}).value || new Date().toISOString().split("T")[0]);
+            const questionUids = Object.keys(globalQuestions || {});
+            const answeredQs = questionUids.map((uid) => {
+                const pId = parseInt(uid.split("_")[0], 10);
+                const qNum = parseInt(uid.split("_")[1], 10);
+                const q = globalQuestions[uid] || {};
+                const part = PARTS.find((pt) => pt.id === pId) || {};
+
+                const normalizedOptions = {};
+                const optionMap = (q && q.options) || {};
+                const optionLetters = Object.keys(optionMap);
+                for (let i = 0; i < optionLetters.length; i += 1) {
+                    const upper = String(optionLetters[i] || "").toUpperCase();
+                    if (!upper) continue;
+                    normalizedOptions[upper] = String(optionMap[optionLetters[i]] || "").trim();
+                }
+
+                const correct = String(globalAnswerKey[uid] || "").trim().toUpperCase();
+                const radio = document.querySelector(`input[name="q_${uid}"]:checked`);
+                const userAnswer = (radio ? String(radio.value || "") : "").trim().toUpperCase();
+                const finalUserAnswer = userAnswer || correct;
+                const isCorrect = !!(finalUserAnswer && correct && finalUserAnswer === correct);
+
+                return {
+                    uid,
+                    number: Number.isFinite(qNum) ? qNum : 0,
+                    partId: Number.isFinite(pId) ? pId : 0,
+                    partName: part.name || "",
+                    questionText: String(q.questionText || `Question ${qNum}`),
+                    options: normalizedOptions,
+                    correctAnswer: correct,
+                    userAnswer: finalUserAnswer,
+                    isCorrect,
+                    isPartB: !!q.isPartB,
+                    explanation: String(globalExplanations[uid] || ""),
+                    setDate: dateValue
+                };
+            }).sort((a, b) => Number(a.number || 0) - Number(b.number || 0));
+
+            let rawScore = 0;
+            for (let i = 0; i < answeredQs.length; i += 1) {
+                if (answeredQs[i].isCorrect) rawScore += 1;
+            }
+
+            const total = Math.max(1, answeredQs.length);
+            const scaledScore = Math.round(31 + ((rawScore / total) * (68 - 31)));
+            const result = {
+                sectionTitle: "Section 2: Structure and Written Expression",
+                sectionKey: "structure",
+                totalQuestions: answeredQs.length,
+                rawScore,
+                scaledScore,
+                submittedAt: dateValue,
+                setDate: dateValue,
+                questions: answeredQs
+            };
+
+            try {
+                localStorage.setItem("toefl_section2_result", JSON.stringify(result));
+            } catch (_) {
+                // Ignore localStorage write failures and keep editor usable.
+            }
+        }
+
+        function updateHeaderPackageLabel(dateString) {
+            const label = document.getElementById("header-package-label");
+            if (!label) return;
+            if (!dateString) {
+                label.textContent = "Package";
+                return;
+            }
+            const date = new Date(dateString);
+            if (Number.isNaN(date.getTime())) {
+                label.textContent = "Package";
+                return;
+            }
+            const day = String(date.getDate()).padStart(2, "0");
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            label.textContent = `Package ${day} ${months[date.getMonth()]}`;
+        }
+
+        function updateHeaderProgress() {
+            const uids = Object.keys(globalQuestions || {});
+            const total = uids.length;
+            const partATotal = uids.filter((uid) => uid.startsWith("1_")).length;
+            const partBTotal = uids.filter((uid) => uid.startsWith("2_")).length;
+
+            let answered = 0;
+            let partAAnswered = 0;
+            let partBAnswered = 0;
+            uids.forEach((uid) => {
+                const checked = document.querySelector(`input[name="q_${uid}"]:checked`);
+                if (!checked) return;
+                answered += 1;
+                if (uid.startsWith("1_")) partAAnswered += 1;
+                if (uid.startsWith("2_")) partBAnswered += 1;
+            });
+
+            const label = document.getElementById("answered-count-label");
+            if (label) {
+                const activePart = document.querySelector("#user-view .sub-content.active")?.id;
+                if (activePart === "user-part-1") {
+                    label.textContent = `Answered ${partAAnswered}/${partATotal}`;
+                } else if (activePart === "user-part-2") {
+                    label.textContent = `Answered ${partATotal + partBAnswered}/${total}`;
+                } else {
+                    label.textContent = `Answered ${answered}/${total}`;
+                }
+            }
+
+            const setBar = (id, done, all) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (!all) {
+                    el.style.width = "8px";
+                    return;
+                }
+                const width = Math.max(8, Math.round((done / all) * 146));
+                el.style.width = `${width}px`;
+            };
+
+            setBar("progress-part-a", partAAnswered, partATotal);
+            setBar("progress-part-b", partBAnswered, partBTotal);
+        }
+
+        function initStructure() {
+            const userContainer = document.getElementById('user-passages-container');
+            const userNavContainer = document.getElementById('user-sub-nav-container');
+            const devContainer = document.getElementById('dev-panels-container');
+            const devNavContainer = document.getElementById('dev-sub-nav-container');
+
+            PARTS.forEach((part) => {
+                const p = part.id;
+                const directionsTitle = p === 1
+                    ? "Part A: Structure"
+                    : "Part B: Written Expression Questions";
+                const directionsBody = p === 1
+                    ? ": These questions are incomplete sentences. Beneath each sentence you will see four words or phrases, marked (A), (B), (C), and (D). Choose the one word or phrase that best completes the sentence."
+                    : ": In this section, each sentence has four underlined words or phrases marked (A), (B), (C), and (D). Identify the one underlined word or phrase that must be changed in order for the sentence to be grammatically correct.";
+                const instructionsMarkup = `<div class="structure-parta-directions" id="part${p === 1 ? 'a' : 'b'}-directions">
+                            <button class="structure-parta-directions__close" type="button" aria-label="Dismiss directions" onclick="dismissDirections(this)">
+                                <i class="ph ph-x-circle" aria-hidden="true"></i>
+                            </button>
+                            <div class="structure-parta-directions__title">${directionsTitle}</div>
+                            <div class="structure-parta-directions__text">
+                                <span class="structure-parta-directions__label">Directions</span>
+                                <span>${directionsBody}</span>
+                            </div>
+                        </div>`;
+                
+                // USER VIEW BUILDER
+                userContainer.innerHTML += `
+                <div id="user-part-${p}" class="sub-content ${p === 1 ? 'active' : ''}">
+                    <div class="user-main">
+                        ${instructionsMarkup}
+                        <div id="display-questions-${p}"></div>
+                    </div>
+                </div>`;
+
+                userNavContainer.innerHTML += `<button id="btn-nav-${p}" class="user-sub-btn ${p === 1 ? 'active' : ''}" onclick="openSubTab(event, 'user-part-${p}', 'user-sub-btn')">${part.name}</button>`;
+
+                // DEV VIEW BUILDER
+                const devBtn = document.createElement('button');
+                devBtn.className = `dev-sub-btn ${p === 1 ? 'active' : ''}`;
+                devBtn.onclick = (e) => openSubTab(e, `dev-part-${p}`, 'dev-sub-btn');
+                devBtn.innerText = `✏️ Edit ${part.name}`;
+                devNavContainer.appendChild(devBtn);
+
+                let hintHTML = p === 1 
+                    ? `💡 <strong>Hint:</strong> Gunakan garis bawah beruntun <code>____</code> untuk area yang kosong (rumpang) pada kalimat.`
+                    : `💡 <strong>Desain Buku Asli:</strong> Blok kata yang salah di kalimat, lalu klik <b>U Garis Bawah</b>. Jika Anda copy-paste dari Word/Docs dengan teks bold, sistem akan otomatis menyimpan bold menjadi <code>&lt;strong&gt;</code> agar opsi A-D terbaca tanpa klik tombol satu per satu.`;
+
+                let placeholderSoal = p === 1 
+                    ? `Contoh:\n1. The president _____ the election.\n(A) won\n(B) win\n(C) winning\n(D) is winning`
+                    : `Contoh:\n5. Electrical <u>disturbances</u> on Earth are <u>frequently</u> caused <u>with</u> storms on the surface <u>of the sun</u>.`;
+
+                devContainer.innerHTML += `
+                <div id="dev-part-${p}" class="sub-content ${p === 1 ? 'active' : ''}">
+                    <div class="dev-container">
+                        
+                        <div class="dev-card">
+                            <h3 class="dev-card-title">📝 Daftar Soal: ${part.name}</h3>
+                            <div class="dev-hint">${hintHTML}</div>
+                            
+                            <div class="format-toolbar header-soal">
+                                <span style="font-size:14px; font-weight:bold;">Input Teks Soal</span>
+                                ${p === 2 ? `<button class="format-btn" title="Tebalkan Teks Opsi" onclick="formatText('input-magic-questions-rich-${p}', '<strong>', '</strong>')" style="margin-left:auto; color:black;">B Bold Opsi</button><button class="format-btn" title="Garis Bawahi Teks" onclick="formatText('input-magic-questions-rich-${p}', '<u>', '</u>')" style="color:black;">U Garis Bawah (Ctrl+U)</button>` : ''}
+                            </div>
+                            ${p === 2
+                                ? `<div id="input-magic-questions-rich-${p}" class="smart-rich-editor" contenteditable="true" data-target-textarea="input-magic-questions-${p}" data-placeholder="${placeholderSoal.replace(/"/g, '&quot;')}"></div><textarea id="input-magic-questions-${p}" class="smart-textarea smart-textarea-hidden" placeholder="${placeholderSoal}"></textarea>`
+                                : `<textarea id="input-magic-questions-${p}" class="smart-textarea" placeholder="${placeholderSoal}"></textarea>`}
+                        </div>
+
+                        <div class="dev-card keys-card">
+                            <h3 class="dev-card-title">✔️ Setup Kunci Jawaban & Evaluasi</h3>
+                            <div style="display:flex; gap:20px; flex-wrap: wrap;">
+                                <div style="flex:1; min-width: 250px;">
+                                    <div class="format-toolbar header-kunci"><span style="font-weight:bold; font-size:14px;"><img src="../asset/icon/key.png" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;"> Kunci Jawaban</span></div>
+                                    <textarea id="input-answer-key-${p}" class="answer-textarea" placeholder="Format penulisan:\n5. c\n6. a"></textarea>
+                                </div>
+                                <div style="flex:2; min-width: 250px;">
+                                    <div class="format-toolbar header-bahas"><span style="font-weight:bold; font-size:14px;"><img src="../asset/icon/light.png" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;"> Teks Pembahasan (Opsional)</span></div>
+                                    <textarea id="input-explanation-${p}" class="explanation-textarea" placeholder="Format penulisan:\n5. Preposition yang tepat untuk caused adalah 'by', bukan 'with'."></textarea>
+                                </div>
+                            </div>
+                            <div style="margin-top:12px;">
+                                <div class="format-toolbar header-bahas"><span style="font-weight:bold; font-size:14px;"><img src="../asset/icon/video.png" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;"> Video Step-by-Step (Opsional)</span></div>
+                                <textarea id="input-video-step-${p}" class="explanation-textarea" placeholder="Format penulisan:\n${p === 1 ? '1' : '16'}. https://www.youtube.com/watch?v=...\n${p === 1 ? '2' : '17'}. https://drive.google.com/file/d/.../preview"></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>`;
+            });
+
+            // GUIDE TAB
+            const guideBtn = document.createElement('button');
+            guideBtn.className = 'dev-sub-btn btn-guide';
+            guideBtn.onclick = (e) => openSubTab(e, 'dev-guide', 'dev-sub-btn');
+            guideBtn.innerText = '📖 Panduan Syntax';
+            devNavContainer.appendChild(guideBtn);
+
+            devContainer.innerHTML += `
+            <div id="dev-guide" class="sub-content">
+                <div class="dev-container">
+                    <div class="dev-card guide-card">
+                        <h2 class="dev-card-title" style="font-size:22px; color:#d97706;">📖 Panduan Clickable Sentence</h2>
+                        
+                        <div style="background:#fef2f2; padding:20px; border-left:4px solid #ef4444; border-radius:4px; margin-bottom:20px;">
+                            <strong style="color:#b91c1c; font-size:16px;">🔥 Fitur Ajaib Part B (Written Expression):</strong><br><br>
+                            Sekarang Anda tidak perlu lelah mengetik ulang opsi A, B, C, D ke bawah. Cukup ketik kalimatnya, blok kata yang ingin dijadikan opsi, lalu tekan tombol <kbd>U Garis Bawah</kbd>.<br><br>
+                            Sistem akan otomatis mengatur jarak kalimat dan meletakkan huruf A, B, C, D persis di bawah garis bawah kata tersebut (seperti di kertas ujian asli).<br><br>
+                            
+                            <em>Contoh Pengetikan Anda:</em><br>
+                            <code>5. Electrical &lt;u&gt;disturbances&lt;/u&gt; on Earth are &lt;u&gt;frequently&lt;/u&gt; caused &lt;u&gt;with&lt;/u&gt; storms on the surface &lt;u&gt;of the sun&lt;/u&gt;.</code><br><br>
+                            
+                            <strong>TIPS:</strong> Jika Anda menandai kata/frasa opsi dengan <code>&lt;strong&gt;...&lt;/strong&gt;</code> pada format <code>(A)...(B)...(C)...(D)</code>, sistem akan membaca teks bold sebagai opsi jawaban yang bisa diklik (misal <code>(A) &lt;strong&gt;list&lt;/strong&gt; of items</code> maka opsi A adalah <strong>list</strong>).<br><br>
+                            Teks hasil *copy-paste* yang sudah ada huruf A, B, C manual seperti <code>(A) &lt;u&gt;word&lt;/u&gt;</code> atau <code>&lt;u&gt;word&lt;/u&gt; (A)</code> juga tetap dibersihkan otomatis agar tampilannya rapi.
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function openTab(evt, tabName) {
+            // In the developer editor, switching to the User tab should re-apply the
+            // latest edits so the exam preview always reflects current textarea content
+            // (mirrors the reference engine that keeps the user view live).
+            if (tabName === "user-view" && isDeveloperMode()) {
+                updateUserView(true);
+            }
+            document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+            document.querySelectorAll(".tab-button").forEach(b => b.classList.remove("active"));
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            if (tabName === "dev-view" || tabName === "user-view") {
+                const params = new URLSearchParams(window.location.search);
+                const query = params.toString();
+                const nextHash = `#${tabName}`;
+                window.history.replaceState({}, "", `${window.location.pathname}${query ? `?${query}` : ""}${nextHash}`);
+            }
+            updateOnboardingVisibility();
+            if (tabName === "user-view") window.scrollTo(0, 0);
+        }
+
+        // Apply the developer's current edits and jump to the User (exam) view so the
+        // developer can preview exactly what the test-taker sees, then use the top
+        // "Panel Developer" tab to return to the editor.
+        function openUserPreviewFromDeveloper() {
+            updateUserView(true);
+            document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+            document.querySelectorAll(".tab-button").forEach(b => b.classList.remove("active"));
+            const userView = document.getElementById("user-view");
+            if (userView) userView.classList.add("active");
+            const userButton = Array.from(document.querySelectorAll(".tab-button")).find((button) => (button.getAttribute("onclick") || "").includes("'user-view'"));
+            if (userButton) userButton.classList.add("active");
+            const params = new URLSearchParams(window.location.search);
+            const query = params.toString();
+            window.history.replaceState({}, "", `${window.location.pathname}${query ? `?${query}` : ""}#user-view`);
+            updateOnboardingVisibility();
+            window.scrollTo(0, 0);
+        }
+
+        function getOnboardingKey() {
+            const params = new URLSearchParams(window.location.search);
+            const setDateEl = document.getElementById("set-date");
+            const scopedDate = params.get("setDate") || (setDateEl ? setDateEl.value : "") || "";
+            const scope = scopedDate || currentSetId || "default";
+            return `${ONBOARDING_KEY_BASE}:${scope}`;
+        }
+
+        function shouldShowOnboarding() {
+            if (isDeveloperMode()) return false;
+            return localStorage.getItem(getOnboardingKey()) !== "1";
+        }
+
+        function setNavigatorPanelHidden(hidden) {
+            const nav = document.getElementById("question-navigator");
+            const layout = document.querySelector(".section2-layout");
+            if (!nav) return;
+            const isHidden = Boolean(hidden);
+            nav.classList.toggle("is-hidden", isHidden);
+            if (layout) layout.classList.toggle("is-nav-hidden", isHidden);
+        }
+
+        function updateFullScreenButton() {
+            const fullScreenButton = document.getElementById("fullscreen-btn");
+            if (!fullScreenButton) return;
+            const isFullScreen = Boolean(document.fullscreenElement);
+            fullScreenButton.setAttribute("aria-label", isFullScreen ? "Exit full screen" : "Enter full screen");
+            fullScreenButton.classList.toggle("is-active", isFullScreen);
+        }
+
+        function handleFullScreenStateChange() {
+            updateFullScreenButton();
+        }
+
+        async function toggleFullScreenMode() {
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (error) {
+                console.warn("[Fullscreen] Unable to toggle full screen:", error);
+            } finally {
+                handleFullScreenStateChange();
+            }
+        }
+
+        function applyDarkMode(enabled) {
+            const userView = document.getElementById("user-view");
+            const toggle = document.getElementById("darkmode-toggle");
+            if (userView) userView.classList.toggle("is-dark", enabled);
+            if (toggle) {
+                toggle.classList.toggle("is-dark", enabled);
+                toggle.setAttribute("aria-checked", enabled ? "true" : "false");
+            }
+            const timerElement = document.getElementById("time");
+            if (timerElement && timerElement.style.color !== "rgb(211, 47, 47)") {
+                timerElement.style.color = enabled ? "#E0F2FE" : "#005faa";
+            }
+        }
+
+        function setDarkMode(enabled) {
+            applyDarkMode(enabled);
+            try {
+                localStorage.setItem(DARK_MODE_KEY, enabled ? "1" : "0");
+            } catch (_) {}
+        }
+
+        function toggleDarkMode() {
+            const userView = document.getElementById("user-view");
+            const isDark = userView ? userView.classList.contains("is-dark") : false;
+            setDarkMode(!isDark);
+        }
+
+        function initDarkMode() {
+            let enabled = false;
+            try {
+                enabled = localStorage.getItem(DARK_MODE_KEY) === "1";
+            } catch (_) {}
+            applyDarkMode(enabled);
+        }
+
+        function applyTextSize(size) {
+            const normalized = ["s", "m", "l"].includes(size) ? size : "s";
+            const userView = document.getElementById("user-view");
+            const toggle = document.getElementById("textsize-toggle");
+            if (userView) {
+                userView.classList.remove("textsize-s", "textsize-m", "textsize-l");
+                userView.classList.add(`textsize-${normalized}`);
+            }
+            if (toggle) {
+                toggle.setAttribute("data-size", normalized);
+                toggle.querySelectorAll(".textsize-toggle__option").forEach((option) => {
+                    const isActive = option.getAttribute("data-size") === normalized;
+                    option.classList.toggle("is-active", isActive);
+                    option.setAttribute("aria-checked", isActive ? "true" : "false");
+                });
+            }
+        }
+
+        function setTextSize(size) {
+            applyTextSize(size);
+            try {
+                localStorage.setItem(TEXT_SIZE_KEY, size);
+            } catch (_) {}
+        }
+
+        function initTextSize() {
+            let size = "s";
+            try {
+                size = localStorage.getItem(TEXT_SIZE_KEY) || "s";
+            } catch (_) {}
+            applyTextSize(size);
+        }
+
+        function setFeaturesMenuOpen(open) {
+            const overlay = document.getElementById("features-overlay");
+            const triggerButton = document.getElementById("toggle-navigator-btn");
+            if (!overlay) return;
+            const shouldOpen = Boolean(open);
+            overlay.classList.toggle("is-open", shouldOpen);
+            overlay.setAttribute("aria-hidden", shouldOpen ? "false" : "true");
+            if (triggerButton) triggerButton.classList.toggle("is-active", shouldOpen);
+        }
+
+        function toggleFeaturesMenu(event) {
+            if (event) event.stopPropagation();
+            const overlay = document.getElementById("features-overlay");
+            if (!overlay) return;
+            setFeaturesMenuOpen(!overlay.classList.contains("is-open"));
+        }
+
+        function handleFeaturesOverlayClick(event) {
+            if (event.target === event.currentTarget) {
+                setFeaturesMenuOpen(false);
+            }
+        }
+
+        function handleFeaturesMenuKeydown(event) {
+            if (event.key === "Escape") {
+                setFeaturesMenuOpen(false);
+            }
+        }
+
+        function positionListeningHeaderTimer() {
+            const header = document.querySelector(".figma-header--listening");
+            const timer = header ? header.querySelector(".timer") : null;
+            const packageFrame = header ? header.querySelector(".test-package-frame") : null;
+            const progressBlock = header ? header.querySelector(".progressbar-final") : null;
+            if (!header || !timer || !packageFrame || !progressBlock) return;
+
+            const packageRight = packageFrame.offsetLeft + packageFrame.offsetWidth;
+            const progressLeft = progressBlock.offsetLeft;
+            const timerWidth = timer.offsetWidth || 0;
+            const sidePadding = 16;
+
+            const targetCenterX = (packageRight + progressLeft) / 2;
+            const minCenterX = packageRight + (timerWidth / 2) + sidePadding;
+            const maxCenterX = progressLeft - (timerWidth / 2) - sidePadding;
+            const defaultCenterX = header.offsetWidth / 2;
+            const clampedCenterX = maxCenterX < minCenterX
+                ? defaultCenterX
+                : Math.min(Math.max(targetCenterX, minCenterX), maxCenterX);
+
+            timer.style.left = `${clampedCenterX}px`;
+        }
+
+        function setOnboardingScrollLock(isLocked) {
+            const container = document.getElementById("user-passages-container");
+            if (!container) return;
+            container.classList.toggle("onboarding-open", Boolean(isLocked));
+        }
+
+        function updateOnboardingScale() {
+            const overlay = document.getElementById("onboarding-overlay");
+            const container = document.getElementById("user-passages-container");
+            if (!overlay || !container) return;
+            const baseWidth = 1373;
+            const baseHeight = 843;
+            const availableWidth = Math.max(320, container.clientWidth - 8);
+            const availableHeight = Math.max(320, container.clientHeight - 32);
+            const fitScale = Math.min(availableWidth / baseWidth, availableHeight / baseHeight, 1);
+            overlay.style.setProperty("--onboarding-scale", fitScale.toFixed(4));
+        }
+
+        function dismissOnboarding() {
+            const overlay = document.getElementById("onboarding-overlay");
+            if (!overlay) return;
+            overlay.classList.remove("is-visible");
+            overlay.setAttribute("aria-hidden", "true");
+            setOnboardingScrollLock(false);
+            localStorage.setItem(getOnboardingKey(), "1");
+        }
+
+        function updateOnboardingVisibility() {
+            const overlay = document.getElementById("onboarding-overlay");
+            if (!overlay) return;
+            if (shouldShowOnboarding()) {
+                overlay.classList.add("is-visible");
+                overlay.setAttribute("aria-hidden", "false");
+                setOnboardingScrollLock(true);
+                setNavigatorPanelHidden(true);
+                updateOnboardingScale();
+                return;
+            }
+            overlay.classList.remove("is-visible");
+            overlay.setAttribute("aria-hidden", "true");
+            setOnboardingScrollLock(false);
+        }
+
+        function isDeveloperMode() {
+            const params = new URLSearchParams(window.location.search);
+            const devViewActive = Boolean(document.getElementById("dev-view")?.classList.contains("active"));
+            return window.location.hash === "#dev-view" || params.get("mode") === "dev" || devViewActive;
+        }
+
+        function applyViewMode() {
+            if (isDeveloperMode()) return;
+            const tabNav = document.querySelector(".tab-navigation");
+            if (tabNav) tabNav.remove();
+            const devButton = Array.from(document.querySelectorAll(".tab-button")).find((button) => (button.getAttribute("onclick") || "").includes("'dev-view'"));
+            if (devButton) devButton.remove();
+            // Keep the dev-view in the DOM (just hidden) so its question/answer
+            // textareas survive for updateUserView() to parse. Removing it entirely
+            // breaks the user view (set-date and input-* fields become null).
+            const devView = document.getElementById("dev-view");
+            if (devView) devView.classList.remove("active");
+            const userButton = Array.from(document.querySelectorAll(".tab-button")).find((button) => (button.getAttribute("onclick") || "").includes("'user-view'"));
+            const userView = document.getElementById("user-view");
+            if (userView) userView.classList.add("active");
+            if (userButton) userButton.classList.add("active");
+            // Real users (opened via the student panel) navigate parts through the
+            // Question Navigator + "Next Section" button, so hide the bottom
+            // Part A / Part B sub-tab toggle. It stays for developer preview.
+            const userSubNav = document.getElementById("user-sub-nav-container");
+            if (userSubNav) userSubNav.style.display = "none";
+        }
+
+        function activateInitialTab() {
+            if (!isDeveloperMode()) return;
+            const devButton = Array.from(document.querySelectorAll(".tab-button")).find((button) => (button.getAttribute("onclick") || "").includes("'dev-view'"));
+            if (devButton) {
+                openTab({ currentTarget: devButton }, 'dev-view');
+            }
+        }
+
+        function openSubTab(evt, tabName, btnClass) {
+            const parent = document.getElementById(tabName).parentElement;
+            parent.querySelectorAll(".sub-content").forEach(c => c.classList.remove("active"));
+            const navContainer = btnClass.includes('user') ? document.getElementById('user-sub-nav-container') : document.getElementById('dev-sub-nav-container');
+            navContainer.querySelectorAll(`.${btnClass}`).forEach(b => b.classList.remove("active"));
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            if (btnClass.includes('user')) updateHeaderProgress();
+        }
+
+        function formatText(areaId, openTag, closeTag) {
+            const el = document.getElementById(areaId);
+            if (!el) return;
+
+            if (el.isContentEditable) {
+                el.focus();
+                if (openTag.toLowerCase() === '<strong>') {
+                    document.execCommand('bold', false, null);
+                } else if (openTag.toLowerCase() === '<u>') {
+                    document.execCommand('underline', false, null);
+                }
+                syncPartBRichEditorToTextarea();
+                return;
+            }
+
+            const start = el.selectionStart;
+            const end = el.selectionEnd;
+            const text = el.value;
+            el.value = text.substring(0, start) + openTag + text.substring(start, end) + closeTag + text.substring(end);
+            el.focus();
+        }
+
+        function insertTextAtCursor(textArea, insertText) {
+            if (!textArea) return;
+            const start = textArea.selectionStart || 0;
+            const end = textArea.selectionEnd || start;
+            const original = textArea.value || "";
+            textArea.value = original.slice(0, start) + insertText + original.slice(end);
+            const nextPos = start + insertText.length;
+            textArea.selectionStart = nextPos;
+            textArea.selectionEnd = nextPos;
+            textArea.focus();
+        }
+
+        function normalizeClipboardQuestionText(text) {
+            return (text || "")
+                .replace(/\r\n?/g, "\n")
+                .replace(/\u00a0/g, " ")
+                .replace(/[ \t]+\n/g, "\n")
+                .replace(/\n{3,}/g, "\n\n")
+                .trim();
+        }
+
+        function escapeHtml(value) {
+            return String(value || "").replace(/[&<>\"]/g, (ch) => {
+                if (ch === '&') return '&amp;';
+                if (ch === '<') return '&lt;';
+                if (ch === '>') return '&gt;';
+                return '&quot;';
+            });
+        }
+
+        function normalizePartBRichHtml(html) {
+            return String(html || "")
+                .replace(/<\/?span[^>]*>/gi, "")
+                .replace(/<\/?font[^>]*>/gi, "")
+                .replace(/<b\b[^>]*>/gi, "<strong>")
+                .replace(/<\/b>/gi, "</strong>")
+                .replace(/<div><br><\/div>/gi, "<div></div>");
+        }
+
+        function markupToRichEditorHtml(markupText) {
+            const safe = escapeHtml(String(markupText || ""));
+            const withFormatting = safe
+                .replace(/&lt;strong&gt;/gi, "<strong>")
+                .replace(/&lt;\/strong&gt;/gi, "</strong>")
+                .replace(/&lt;b&gt;/gi, "<strong>")
+                .replace(/&lt;\/b&gt;/gi, "</strong>")
+                .replace(/&lt;u&gt;/gi, "<u>")
+                .replace(/&lt;\/u&gt;/gi, "</u>");
+
+            const lines = withFormatting.split(/\n/);
+            return lines.map((line) => `<div>${line || "<br>"}</div>`).join("");
+        }
+
+        function stripLiteralTagTextToHtml(text) {
+            return String(text || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/&lt;\/?\s*strong\s*&gt;/gi, (m) => m.toLowerCase().includes('/strong') ? '</strong>' : '<strong>')
+                .replace(/&lt;\/?\s*b\s*&gt;/gi, (m) => m.toLowerCase().includes('/b') ? '</strong>' : '<strong>')
+                .replace(/&lt;\/?\s*u\s*&gt;/gi, (m) => m.toLowerCase().includes('/u') ? '</u>' : '<u>')
+                .replace(/\n/g, "<br>");
+        }
+
+        function syncPartBRichEditorToTextarea() {
+            const editor = document.getElementById('input-magic-questions-rich-2');
+            const textArea = document.getElementById('input-magic-questions-2');
+            if (!editor || !textArea) return;
+
+            let markup = '';
+            editor.childNodes.forEach((child) => {
+                markup += htmlNodeToQuestionMarkup(child);
+            });
+            textArea.value = normalizeClipboardQuestionText(markup);
+        }
+
+        function syncPartBRichEditorFromTextarea() {
+            const editor = document.getElementById('input-magic-questions-rich-2');
+            const textArea = document.getElementById('input-magic-questions-2');
+            if (!editor || !textArea) return;
+            editor.innerHTML = normalizePartBRichHtml(markupToRichEditorHtml(textArea.value || ''));
+        }
+
+        function getPartBRichOptionMap() {
+            const textArea = document.getElementById('input-magic-questions-2');
+            if (!textArea) return {};
+
+            const map = {};
+            const lines = String(textArea.value || '').split('\n');
+
+            lines.forEach((rawLine) => {
+                const line = String(rawLine || '').trim();
+                if (!line) return;
+
+                const qMatch = line.match(/^(\d+)[\.\)]?\s+(.*)$/);
+                if (!qMatch) return;
+
+                const qNum = qMatch[1];
+                const questionText = qMatch[2] || '';
+                const markerRegex = /\(([A-D])\)\s*/gi;
+                const markers = [];
+                let match;
+                while ((match = markerRegex.exec(questionText)) !== null) {
+                    markers.push({ letter: match[1].toUpperCase(), start: match.index, after: markerRegex.lastIndex });
+                }
+                if (markers.length !== 4) return;
+
+                map[qNum] = map[qNum] || {};
+                markers.forEach((marker, idx) => {
+                    const nextStart = idx < markers.length - 1 ? markers[idx + 1].start : questionText.length;
+                    const chunk = questionText.slice(marker.after, nextStart);
+                    const strongTexts = [];
+                    const strongRegex = /<(?:strong|b)>([\s\S]*?)<\/(?:strong|b)>/gi;
+                    let sm;
+                    while ((sm = strongRegex.exec(chunk)) !== null) {
+                        const val = normalizeClipboardQuestionText(String(sm[1] || '').replace(/<[^>]+>/g, ''));
+                        if (val) strongTexts.push(val);
+                    }
+
+                    if (strongTexts.length) {
+                        map[qNum][marker.letter] = strongTexts.join(' ').replace(/\s{2,}/g, ' ').trim();
+                    }
+                });
+            });
+
+            return map;
+        }
+
+        function elementStyleHasWeightBold(element) {
+            const style = (element.getAttribute("style") || "").toLowerCase();
+            return /font-weight\s*:\s*(bold|[6-9]00)/.test(style);
+        }
+
+        function elementStyleHasUnderline(element) {
+            const style = (element.getAttribute("style") || "").toLowerCase();
+            return /text-decoration[^;]*underline|text-decoration-line\s*:\s*underline/.test(style);
+        }
+
+        function htmlNodeToQuestionMarkup(node) {
+            if (!node) return "";
+            if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || "";
+            if (node.nodeType !== Node.ELEMENT_NODE) return "";
+
+            const tag = node.tagName.toLowerCase();
+            if (tag === "br") return "\n";
+
+            let inner = "";
+            node.childNodes.forEach((child) => {
+                inner += htmlNodeToQuestionMarkup(child);
+            });
+
+            const isBold = tag === "b" || tag === "strong" || elementStyleHasWeightBold(node);
+            const isUnderline = tag === "u" || elementStyleHasUnderline(node);
+
+            if (isUnderline) inner = `<u>${inner}</u>`;
+            if (isBold) inner = `<strong>${inner}</strong>`;
+
+            const blockLike = ["p", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6"];
+            if (blockLike.includes(tag)) return `${inner}\n`;
+            return inner;
+        }
+
+        function convertClipboardHtmlToQuestionMarkup(html, textFallback) {
+            const plainText = normalizeClipboardQuestionText(textFallback || "");
+            if (!html) {
+                return plainText.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+            }
+
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, "text/html");
+                const body = doc.body;
+                if (!body) return plainText;
+
+                body.querySelectorAll("script,style").forEach((el) => el.remove());
+                let markup = "";
+                body.childNodes.forEach((child) => {
+                    markup += htmlNodeToQuestionMarkup(child);
+                });
+
+                const normalized = normalizeClipboardQuestionText(markup);
+                return normalized || plainText;
+            } catch (_) {
+                return plainText;
+            }
+        }
+
+        function bindPartBRichPasteSupport() {
+            const editor = document.getElementById('input-magic-questions-rich-2');
+            const textArea = document.getElementById('input-magic-questions-2');
+            if (!editor || !textArea || editor.dataset.richPasteBound === '1') return;
+
+            editor.addEventListener('input', () => {
+                syncPartBRichEditorToTextarea();
+            });
+
+            editor.addEventListener('keydown', (event) => {
+                if ((event.ctrlKey || event.metaKey) && (event.key === 'u' || event.key === 'U')) {
+                    event.preventDefault();
+                    document.execCommand('underline', false, null);
+                    syncPartBRichEditorToTextarea();
+                }
+            });
+
+            editor.addEventListener('paste', (event) => {
+                const clipboard = event.clipboardData;
+                if (!clipboard) return;
+
+                event.preventDefault();
+                const html = clipboard.getData('text/html') || '';
+                const text = clipboard.getData('text/plain') || '';
+
+                let insertHtml = '';
+                if (html && /<(b|strong|u|span|div|p|li|br)\b/i.test(html)) {
+                    const converted = convertClipboardHtmlToQuestionMarkup(html, text);
+                    insertHtml = markupToRichEditorHtml(converted);
+                } else {
+                    insertHtml = stripLiteralTagTextToHtml(text);
+                }
+
+                document.execCommand('insertHTML', false, normalizePartBRichHtml(insertHtml));
+                syncPartBRichEditorToTextarea();
+            });
+
+            editor.dataset.richPasteBound = '1';
+        }
+
+        let globalAnswerKey = {};
+        let globalExplanations = {};
+        let globalQuestions = {};
+        let timerInterval;
+        let currentQuestionUid = "";
+
+        function refreshStructurePartAState() {
+            const partAContainer = document.getElementById("user-part-1");
+            if (!partAContainer) return;
+
+            partAContainer.querySelectorAll(".question-item").forEach((card) => {
+                const checked = card.querySelector('.radio-group input[type="radio"]:checked');
+                const badge = card.querySelector(".question-number-badge");
+                if (badge) badge.classList.toggle("is-answered", Boolean(checked));
+
+                card.querySelectorAll(".radio-group label").forEach((label) => {
+                    const radio = label.querySelector('input[type="radio"]');
+                    const selected = Boolean(radio && radio.checked);
+                    label.classList.toggle("selected", selected);
+                    label.classList.toggle("d-parent", selected);
+                    label.classList.toggle("a-parent", !selected);
+                });
+            });
+
+            updateQuestionNavigatorState();
+            updateHeaderProgress();
+        }
+
+        function getPartQuestionNumbers(partId) {
+            return Object.keys(globalQuestions)
+                .map((uid) => {
+                    const [part, number] = uid.split("_").map((token) => parseInt(token, 10));
+                    return { uid, part, number };
+                })
+                .filter((entry) => entry.part === partId && Number.isFinite(entry.number))
+                .sort((left, right) => left.number - right.number);
+        }
+
+        function scrollToQuestion(uid) {
+            if (!uid) return;
+            const card = document.getElementById(`q-container-${uid}`);
+            if (!card) return;
+            const tabName = uid.startsWith("1_") ? "user-part-1" : "user-part-2";
+            const navButton = uid.startsWith("1_") ? document.getElementById("btn-nav-1") : document.getElementById("btn-nav-2");
+            if (navButton) openSubTab({ currentTarget: navButton }, tabName, "user-sub-btn");
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+            currentQuestionUid = uid;
+            updateQuestionNavigatorState();
+        }
+
+        function buildQuestionNavigator() {
+            const partAGrid = document.getElementById("question-grid-part-a");
+            const partBGrid = document.getElementById("question-grid-part-b");
+            if (!partAGrid || !partBGrid) return;
+
+            partAGrid.innerHTML = "";
+            partBGrid.innerHTML = "";
+
+            getPartQuestionNumbers(1).forEach((entry, index) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "question-nav-btn";
+                btn.dataset.uid = entry.uid;
+                btn.textContent = String(index + 1);
+                btn.addEventListener("click", () => scrollToQuestion(entry.uid));
+                partAGrid.appendChild(btn);
+            });
+
+            getPartQuestionNumbers(2).forEach((entry) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "question-nav-btn";
+                btn.dataset.uid = entry.uid;
+                btn.textContent = String(entry.number);
+                btn.addEventListener("click", () => scrollToQuestion(entry.uid));
+                partBGrid.appendChild(btn);
+            });
+
+            const firstA = getPartQuestionNumbers(1)[0];
+            if (!currentQuestionUid && firstA) currentQuestionUid = firstA.uid;
+            updateQuestionNavigatorState();
+        }
+
+        function updateQuestionNavigatorState() {
+            document.querySelectorAll(".question-nav-btn").forEach((btn) => {
+                const uid = btn.dataset.uid;
+                if (!uid) return;
+                const checked = document.querySelector(`input[name="q_${uid}"]:checked`);
+                btn.classList.toggle("is-answered", Boolean(checked));
+                btn.classList.toggle("is-current", uid === currentQuestionUid);
+            });
+        }
+
+        function toggleSection2Navigator(event) {
+            if (event) event.stopPropagation();
+            const nav = document.getElementById("question-navigator");
+            const layout = document.querySelector(".section2-layout");
+            if (!nav) return;
+            const collapsed = !nav.classList.contains("is-collapsed");
+            nav.classList.toggle("is-collapsed", collapsed);
+            if (layout) layout.classList.toggle("is-nav-collapsed", collapsed);
+        }
+
+        function dismissDirections(btn) {
+            const box = btn ? btn.closest(".structure-parta-directions") : null;
+            if (box) box.remove();
+        }
+
+        function goToNextQuestion() {
+            const all = [
+                ...getPartQuestionNumbers(1).map((entry) => entry.uid),
+                ...getPartQuestionNumbers(2).map((entry) => entry.uid)
+            ];
+            if (!all.length) return;
+            const currentIndex = all.indexOf(currentQuestionUid);
+            const nextUid = currentIndex === -1 ? all[0] : all[Math.min(currentIndex + 1, all.length - 1)];
+            scrollToQuestion(nextUid);
+        }
+
+        function bindUserToolbarActions() {
+            const submitBtn = document.getElementById("submit-header-btn");
+            const nextQBtn = document.getElementById("navigator-next-question");
+            const nextSectionBtn = document.getElementById("navigator-next-section");
+            const userContainer = document.getElementById("user-passages-container");
+
+            if (submitBtn) submitBtn.addEventListener("click", submitAnswers);
+            if (nextQBtn) nextQBtn.addEventListener("click", goToNextQuestion);
+            if (nextSectionBtn) nextSectionBtn.addEventListener("click", () => {
+                const btn = document.getElementById("btn-nav-2");
+                if (btn) openSubTab({ currentTarget: btn }, "user-part-2", "user-sub-btn");
+                const firstB = getPartQuestionNumbers(2)[0];
+                if (firstB) scrollToQuestion(firstB.uid);
+            });
+            if (userContainer) {
+                userContainer.addEventListener("change", (event) => {
+                    const target = event.target;
+                    if (target && target.matches('input[type="radio"]')) {
+                        refreshStructurePartAState();
+                    }
+                });
+
+                userContainer.addEventListener("dblclick", (event) => {
+                    const clickableLabel = event.target.closest("label");
+                    if (!clickableLabel) return;
+
+                    let radio = null;
+                    if (clickableLabel.hasAttribute("for")) {
+                        radio = document.getElementById(clickableLabel.getAttribute("for"));
+                    } else {
+                        radio = clickableLabel.querySelector('input[type="radio"]');
+                    }
+
+                    if (!radio || radio.type !== "radio" || !radio.checked) return;
+
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    // Let native click/dblclick behavior finish first, then force clear.
+                    setTimeout(() => {
+                        radio.checked = false;
+                        refreshStructurePartAState();
+                    }, 0);
+                });
+            }
+        }
+
+        // ENGINE PARSER BARU UNTUK INLINE CLICKABLE & HURUF DI BAWAH
+        function updateUserView(shouldSaveMeta = false) {
+            if (shouldSaveMeta) {
+                saveSectionMeta();
+                saveSectionDraft();
+                persistPreviewSection2Result();
+                updateExplanationLink();
+                emitSection2EditorApplySync();
+            }
+            document.getElementById('global-score-board').style.display = 'none';
+            globalAnswerKey = {};
+            globalExplanations = {};
+            globalQuestions = {};
+
+            PARTS.forEach((part) => {
+                let p = part.id;
+
+                const answerKeyEl = document.getElementById(`input-answer-key-${p}`);
+                const explanationEl = document.getElementById(`input-explanation-${p}`);
+                const questionsEl = document.getElementById(`input-magic-questions-${p}`);
+                const displayEl = document.getElementById(`display-questions-${p}`);
+                if (!answerKeyEl || !explanationEl || !questionsEl || !displayEl) return;
+
+                if (p === 2) syncPartBRichEditorToTextarea();
+                const partBRichOptionMap = p === 2 ? getPartBRichOptionMap() : {};
+
+                answerKeyEl.value.split('\n').forEach(l => {
+                    let m = l.match(/^(\d+)[\.\)]?\s+(.*)/);
+                    if(m) globalAnswerKey[`${p}_${m[1]}`] = m[2].trim().toLowerCase();
+                });
+
+                let currentExpNum = null;
+                explanationEl.value.split('\n').forEach(l => {
+                    let m = l.match(/^(\d+)[\.\)]?\s+(.*)/);
+                    if(m) { currentExpNum = `${p}_${m[1]}`; globalExplanations[currentExpNum] = m[2].trim(); }
+                    else if(currentExpNum && l.trim()) globalExplanations[currentExpNum] += "<br>" + l.trim();
+                });
+
+                const lines = questionsEl.value.split('\n');
+                let cleanHtml = '';
+                let openDiv = false;
+                let currentUID = '';
+                let currentQuestionIsPartB = false;
+
+                for (let line of lines) {
+                    let rawLine = line.trim();
+                    if (!rawLine) continue;
+                    
+                    let qMatch = rawLine.match(/^(?:<[^>]+>)*(\d+)[\.\)]?\s+(.*)/);
+                    let isOption = rawLine.match(/^[\(]?([A-D])[\.\)]?\s+(.*)/i);
+
+                    if (qMatch && !isOption) {
+                        if (openDiv) cleanHtml += `</div><div class="feedback" id="feedback-${currentUID}"></div></div></div>`;
+                        let currentQuestionNum = qMatch[1];
+                        currentUID = `${p}_${currentQuestionNum}`;
+                        let questionText = qMatch[2];
+                        const hasUnderlinedMarkup = /<u>/i.test(questionText);
+                        const hasInlinePartBMarkers = /\(A\).*\(B\).*\(C\).*\(D\)/i.test(questionText);
+                        currentQuestionIsPartB = (p === 2) && (hasUnderlinedMarkup || hasInlinePartBMarkers);
+
+                        cleanHtml += `<div class="question-item frame-parent" id="q-container-${currentUID}">`;
+
+                        // CEK APAKAH INI SOAL PART B (Memiliki garis bawah <u>)
+                        if (currentQuestionIsPartB) {
+                            
+                            let parsedText = '';
+                            const partBOpts = {};
+
+                            if (hasUnderlinedMarkup) {
+                                // 1. Bersihkan pengetikan manual developer (A), (B), (C), (D) yang menempel sebelum/sesudah tag <u>
+                                // Contoh: <u>word</u> (A) atau (B) <u>word</u> akan dibersihkan A dan B nya.
+                                questionText = questionText.replace(/\s*\([A-D]\)\s*<u>/gi, ' <u>').replace(/<\/u>\s*\([A-D]\)\s*/gi, '</u> ');
+                                questionText = questionText.replace(/\s*[A-D]\.\s*<u>/gi, ' <u>').replace(/<\/u>\s*[A-D]\.\s*/gi, '</u> ');
+
+                                let optIndex = 0;
+                                const letters = ['A', 'B', 'C', 'D'];
+
+                                // 2. Ganti tag <u> menjadi kotak struktur berisikan huruf di bawahnya
+                                parsedText = questionText.replace(/<u>(.*?)<\/u>/gi, (match, word) => {
+                                    if (optIndex > 3) return match; // Maksimal D
+
+                                    // Bersihkan lagi jika (A) masuk di DALAM tag <u>
+                                    const cleanWord = word.replace(/^\([A-D]\)\s*/i, '').replace(/\s*\([A-D]\)$/i, '').trim();
+                                    const letter = letters[optIndex];
+                                    const val = letter.toLowerCase();
+                                    partBOpts[letter] = cleanWord;
+
+                                    const html = `<span class="inline-error-wrapper">
+                                                <input type="radio" name="q_${currentUID}" id="q_${currentUID}_${val}" value="${val}">
+                                                <label for="q_${currentUID}_${val}" class="error-label">
+                                                    <span class="word-text">${cleanWord}</span>
+                                                    <span class="letter-badge">${letter}</span>
+                                                </label>
+                                            </span>`;
+                                    optIndex++;
+                                    return html;
+                                });
+                            } else {
+                                // Support format: The (A) word ... (B) phrase ... (C) ... (D) ...
+                                const markerRegex = /\(([A-D])\)\s*/gi;
+                                const markers = [];
+                                let mm;
+                                while ((mm = markerRegex.exec(questionText)) !== null) {
+                                    markers.push({ letter: mm[1].toUpperCase(), start: mm.index, after: markerRegex.lastIndex });
+                                }
+
+                                if (markers.length === 4) {
+                                    let cursor = 0;
+                                    let htmlOut = '';
+                                    markers.forEach((marker, idx) => {
+                                        const nextStart = idx < markers.length - 1 ? markers[idx + 1].start : questionText.length;
+                                        const before = questionText.slice(cursor, marker.start);
+                                        const rawChunk = questionText.slice(marker.after, nextStart);
+                                        const cleanWord = rawChunk.trim().replace(/\s+/g, ' ');
+                                        const val = marker.letter.toLowerCase();
+                                        const domBoldText = (partBRichOptionMap[currentQuestionNum] && partBRichOptionMap[currentQuestionNum][marker.letter]) || '';
+                                        const boldSegments = [];
+                                        const boldRegex = /<(?:strong|b)>[\s\S]*?<\/(?:strong|b)>/gi;
+                                        let boldExec;
+                                        while ((boldExec = boldRegex.exec(rawChunk)) !== null) {
+                                            boldSegments.push({
+                                                start: boldExec.index,
+                                                end: boldRegex.lastIndex,
+                                                html: boldExec[0]
+                                            });
+                                        }
+
+                                        htmlOut += before;
+                                        if (domBoldText || boldSegments.length) {
+                                            let chunkPrefix = '';
+                                            let chunkBoldText = '';
+                                            let chunkSuffix = '';
+
+                                            if (domBoldText) {
+                                                chunkBoldText = domBoldText;
+                                                if (boldSegments.length) {
+                                                    const firstBold = boldSegments[0];
+                                                    const lastBold = boldSegments[boldSegments.length - 1];
+                                                    chunkPrefix = rawChunk.slice(0, firstBold.start);
+                                                    chunkSuffix = rawChunk.slice(lastBold.end);
+                                                } else {
+                                                    chunkSuffix = rawChunk;
+                                                }
+                                            } else {
+                                                const firstBold = boldSegments[0];
+                                                chunkPrefix = rawChunk.slice(0, firstBold.start);
+                                                chunkBoldText = firstBold.html
+                                                    .replace(/^<(?:strong|b)>/i, '')
+                                                    .replace(/<\/(?:strong|b)>$/i, '')
+                                                    .replace(/<[^>]+>/g, '')
+                                                    .trim();
+                                                chunkSuffix = rawChunk.slice(firstBold.end);
+                                            }
+
+                                            chunkPrefix = chunkPrefix.replace(/<\/?(?:strong|b)>/gi, '');
+                                            chunkSuffix = chunkSuffix.replace(/<\/?(?:strong|b)>/gi, '');
+                                            const safeBoldText = chunkBoldText || cleanWord.replace(/[\s.,;:!?]+$/g, '');
+                                            partBOpts[marker.letter] = safeBoldText;
+
+                                            htmlOut += chunkPrefix;
+                                            htmlOut += `<span class="inline-error-wrapper">
+                                                <input type="radio" name="q_${currentUID}" id="q_${currentUID}_${val}" value="${val}">
+                                                <label for="q_${currentUID}_${val}" class="error-label">
+                                                    <span class="word-text">${safeBoldText}</span>
+                                                    <span class="letter-badge">${marker.letter}</span>
+                                                </label>
+                                            </span>`;
+                                            htmlOut += chunkSuffix;
+                                        } else {
+                                            partBOpts[marker.letter] = cleanWord.replace(/[\s.,;:!?]+$/g, '');
+                                            htmlOut += `<span class="inline-error-wrapper">
+                                                <input type="radio" name="q_${currentUID}" id="q_${currentUID}_${val}" value="${val}">
+                                                <label for="q_${currentUID}_${val}" class="error-label">
+                                                    <span class="word-text">${cleanWord}</span>
+                                                    <span class="letter-badge">${marker.letter}</span>
+                                                </label>
+                                            </span>`;
+                                        }
+                                        cursor = nextStart;
+                                    });
+                                    htmlOut += questionText.slice(cursor);
+                                    parsedText = htmlOut.replace(/\s{2,}/g, ' ');
+                                } else {
+                                    // Fallback: render plain text jika format marker tidak lengkap
+                                    parsedText = questionText;
+                                }
+                            }
+
+                            const plainSentence = questionText
+                                .replace(/<u>/gi, '')
+                                .replace(/<\/u>/gi, '')
+                                .replace(/\([A-D]\)\s*/gi, '')
+                                .replace(/<[^>]+>/g, '')
+                                .replace(/\s{2,}/g, ' ')
+                                .trim();
+                            globalQuestions[currentUID] = { questionText: `${currentQuestionNum}. ${plainSentence}`, options: partBOpts, isPartB: true };
+
+                            cleanHtml += `<div class="question-number-badge">${currentQuestionNum}</div>`;
+                            cleanHtml += `<div class="question-content question-content--partb">`;
+                            cleanHtml += `<p class="inline-question-text">${parsedText}</p>`;
+                            cleanHtml += `</div>`;
+                            openDiv = true;
+                        } else {
+                            // SOAL PART A BIASA
+                            globalQuestions[currentUID] = { questionText: `${currentQuestionNum}. ${questionText}`, options: {}, isPartB: false };
+                            const displayQuestion = questionText.replace(/_{3,}/, '<span class="question-blank">_____</span>');
+                            cleanHtml += `<div class="question-number-badge">${currentQuestionNum}</div>`;
+                            cleanHtml += `<div class="question-content">`;
+                            cleanHtml += `<p class="question-stem">${displayQuestion}</p>`;
+                            cleanHtml += `<div class="radio-group">`;
+                            openDiv = true;
+                        }
+                    } else if (isOption && openDiv) {
+                        let letter = isOption[1].toUpperCase();
+                        if (globalQuestions[currentUID] && !globalQuestions[currentUID].isPartB) {
+                            globalQuestions[currentUID].options[letter] = isOption[2];
+                        }
+                        cleanHtml += `<label class="a-parent">
+                            <input type="radio" name="q_${currentUID}" value="${letter.toLowerCase()}" onchange="refreshStructurePartAState()"> 
+                            <span class="option-letter">(${letter})</span> 
+                            <span class="option-text">${isOption[2]}</span>
+                        </label>`;
+                    }
+                }
+                if (openDiv) cleanHtml += `</div><div class="feedback" id="feedback-${currentUID}"></div></div></div>`;
+
+                document.getElementById(`display-questions-${p}`).innerHTML = cleanHtml;
+            });
+            refreshStructurePartAState();
+            buildQuestionNavigator();
+            updateHeaderProgress();
+            startTimer();
+        }
+
+        function submitAnswers() {
+            let score = 0;
+            let total = Object.keys(globalAnswerKey).length;
+            const videoMapByPart = {
+                1: parseIndexedLineMap((document.getElementById('input-video-step-1') || {}).value || ''),
+                2: parseIndexedLineMap((document.getElementById('input-video-step-2') || {}).value || '')
+            };
+
+            if (total === 0) { alert("Data Kunci Jawaban masih kosong. Sistem tidak dapat melakukan penilaian."); return; }
+            if (!confirm("Yakin ingin mengakhiri Section 2 dan melihat skor?")) return;
+
+            clearInterval(timerInterval);
+
+            for (let uid in globalAnswerKey) {
+                const radio = document.querySelector(`input[name="q_${uid}"]:checked`);
+                const userAnswer = radio ? radio.value.trim().toLowerCase() : '';
+                if (userAnswer === globalAnswerKey[uid]) score++;
+            }
+
+            const scaledScore = Math.round(31 + ((score / total) * (68 - 31)));
+
+            const answeredQs = Object.keys(globalAnswerKey).map(uid => {
+                const pId = parseInt(uid.split('_')[0]);
+                const qNum = parseInt(uid.split('_')[1]);
+                const radio = document.querySelector(`input[name="q_${uid}"]:checked`);
+                const userAnswer = radio ? radio.value.trim().toLowerCase() : '';
+                const correct = globalAnswerKey[uid];
+                const q = globalQuestions[uid] || {};
+                const part = PARTS.find(pt => pt.id === pId) || {};
+                const videoStepUrl = (videoMapByPart[pId] && videoMapByPart[pId][qNum]) || '';
+                return { uid, number: qNum, partId: pId, partName: part.name || '', questionText: q.questionText || `Question ${qNum}`, options: q.options || {}, correctAnswer: correct, userAnswer, isCorrect: userAnswer === correct, isPartB: q.isPartB || false, explanation: globalExplanations[uid] || '', videoStepUrl };
+            }).sort((a, b) => a.number - b.number);
+
+            const result = { sectionTitle: "Section 2: Structure and Written Expression", sectionKey: "structure", totalQuestions: total, rawScore: score, scaledScore, submittedAt: new Date().toISOString().slice(0, 10), questions: answeredQs };
+            localStorage.setItem('toefl_section2_result', JSON.stringify(result));
+            window.location.href = 'section 2-answered.html';
+        }
+
+        function startTimer() {
+            let t = 1500; 
+            clearInterval(timerInterval);
+            const timerElement = document.getElementById('time');
+            const isDark = document.getElementById("user-view")?.classList.contains("is-dark");
+            timerElement.style.color = isDark ? "#E0F2FE" : "#005faa";
+            timerInterval = setInterval(() => {
+                let m = Math.floor(t/60), s = t%60;
+                document.getElementById('time').innerText = `${m<10?'0'+m:m}:${s<10?'0'+s:s}`;
+                if(t <= 180) {
+                    document.getElementById('time').style.animation = "blink 1s infinite";
+                    document.getElementById('time').style.color = "#d32f2f";
+                }
+                if(--t < 0) { 
+                    clearInterval(timerInterval); 
+                    alert("Waktu Habis! Jawaban Anda disubmit otomatis.");
+                    submitAnswers(); 
+                }
+            }, 1000);
+        }
+        // ===== AUTO-SAVE FUNCTIONALITY =====
+        let autoSaveTimeout = null;
+        let lastAutoSaveTime = 0;
+        const AUTO_SAVE_DELAY = 2000; // 2 second debounce
+
+        function showAutoSaveStatus(msg, isSuccess = true) {
+            let statusEl = document.getElementById("auto-save-status");
+            if (!statusEl) {
+                // Create the status element if it doesn't exist
+                statusEl = document.createElement("span");
+                statusEl.id = "auto-save-status";
+                statusEl.style.cssText = "font-size:12px; color:#64748b; margin-left:auto; padding:0 12px; transition:all 0.3s ease;";
+                const header = document.querySelector('header[style*="background:white"]');
+                if (header) {
+                    const actionDiv = header.querySelector('[style*="display: flex; gap"]');
+                    if (actionDiv) {
+                        actionDiv.insertBefore(statusEl, actionDiv.firstChild);
+                    }
+                }
+            }
+            if (!statusEl) return;
+            statusEl.textContent = msg;
+            statusEl.style.color = isSuccess ? "#16a34a" : "#dc2626";
+            statusEl.style.opacity = "1";
+            if (isSuccess) {
+                setTimeout(() => { statusEl.style.opacity = "0.5"; }, 2500);
+            }
+        }
+
+        async function performAutoSave() {
+            try {
+                syncPartBRichEditorToTextarea();
+                saveSectionDraft();
+                await saveSectionMeta();
+                lastAutoSaveTime = Date.now();
+                showAutoSaveStatus("? Auto-saved", true);
+            } catch (error) {
+                console.error("[Auto-save] Error:", error);
+                showAutoSaveStatus("? Save failed", false);
+            }
+        }
+
+        function triggerAutoSave() {
+            clearTimeout(autoSaveTimeout);
+            showAutoSaveStatus("? Saving...", true);
+            autoSaveTimeout = setTimeout(() => {
+                performAutoSave();
+            }, AUTO_SAVE_DELAY);
+        }
+
+        function initAutoSave() {
+            // Attach listeners to all input fields in developer view
+            const fields = [
+                'set-date',
+                'set-difficulty', 
+                'input-magic-questions-1',
+                'input-answer-key-1',
+                'input-explanation-1',
+                'input-video-step-1',
+                'input-magic-questions-2',
+                'input-answer-key-2',
+                'input-explanation-2',
+                'input-video-step-2'
+            ];
+
+            fields.forEach(fieldId => {
+                const el = document.getElementById(fieldId);
+                if (el) {
+                    el.addEventListener('input', triggerAutoSave);
+                    el.addEventListener('change', triggerAutoSave);
+                    if (el.isContentEditable) {
+                        el.addEventListener('blur', triggerAutoSave);
+                    }
+                }
+            });
+
+            // Also listen to the rich editor for Part B
+            const richEditor = document.getElementById('input-magic-questions-rich-2');
+            if (richEditor) {
+                richEditor.addEventListener('input', triggerAutoSave);
+                richEditor.addEventListener('blur', triggerAutoSave);
+            }
+
+            showAutoSaveStatus("Ready", true);
+        }
+        // ===== END AUTO-SAVE FUNCTIONALITY =====
+
+        function updateExplanationLink() {
+            const btn = document.getElementById('view-explanation-btn');
+            if (!btn) return;
+            
+            const dateInput = document.getElementById('set-date');
+            const dateValue = dateInput?.value || currentPackageDate;
+            
+            if (dateValue) {
+                // If there's a date, pass it to the answered page
+                const params = new URLSearchParams(window.location.search);
+                params.set('date', dateValue);
+                btn.href = 'section 2-answered.html?' + params.toString();
+            } else {
+                // Otherwise, just use the URL params from current page
+                const params = new URLSearchParams(window.location.search);
+                if (params.toString()) {
+                    btn.href = 'section 2-answered.html?' + params.toString();
+                } else {
+                    btn.href = 'section 2-answered.html';
+                }
+            }
+        }
+
+        
+
+        window.onload = async () => {
+            initAutoSave();
+            initStructure();
+            syncPartBRichEditorFromTextarea();
+            bindPartBRichPasteSupport();
+            applyViewMode();
+            activateInitialTab();
+            bindUserToolbarActions();
+            initDarkMode();
+            initTextSize();
+            updateFullScreenButton();
+            document.addEventListener("fullscreenchange", handleFullScreenStateChange);
+            try {
+                await loadSectionMeta();
+                await loadSectionDraft();
+                updateExplanationLink();
+                // Ensure user view renders even if coming from study-plan
+                // Call updateUserView with forced rendering to display questions
+                updateUserView();
+                // If in user mode and coming from study-plan, ensure user-view is shown
+                if (!isDeveloperMode()) {
+                    const userViewTab = document.getElementById("user-view");
+                    const userButton = Array.from(document.querySelectorAll(".tab-button")).find(
+                        (button) => (button.getAttribute("onclick") || "").includes("'user-view'")
+                    );
+                    if (userViewTab && userButton) {
+                        userViewTab.classList.add("active");
+                        userButton.classList.add("active");
+                        document.querySelectorAll(".tab-content").forEach(t => {
+                            if (t.id !== "user-view") t.classList.remove("active");
+                        });
+                        document.querySelectorAll(".tab-button").forEach(b => {
+                            if (!b.getAttribute("onclick").includes("'user-view'")) b.classList.remove("active");
+                        });
+                    }
+                }
+            } catch (error) {
+                console.warn("[Init] Failed to fully restore section data:", error);
+            }
+            positionListeningHeaderTimer();
+            setTimeout(positionListeningHeaderTimer, 60);
+            updateOnboardingVisibility();
+            updateOnboardingScale();
+            window.addEventListener("resize", () => {
+                updateOnboardingScale();
+                positionListeningHeaderTimer();
+            });
+            const featuresOverlay = document.getElementById("features-overlay");
+            if (featuresOverlay) {
+                featuresOverlay.addEventListener("click", handleFeaturesOverlayClick);
+            }
+            document.addEventListener("keydown", handleFeaturesMenuKeydown);
+            const setDateEl = document.getElementById("set-date");
+            const setDifficultyEl = document.getElementById("set-difficulty");
+            if (setDateEl) setDateEl.addEventListener("change", () => {
+                handleSetDateChange();
+                updateExplanationLink();
+            });
+            if (setDifficultyEl) setDifficultyEl.addEventListener("change", saveSectionMeta);
+        };
+    </script>
+</body>
+</html>
+
+

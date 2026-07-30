@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL ITP Simulator - Section 3: Reading Comprehension</title>
+    <link rel="stylesheet" href="css/editor.css">
+    <style>
+        .figma-header--listening {
+            gap: 20px;
+            justify-content: flex-start;
+            padding: 0 16px;
+            font-family: "Outfit", Arial, sans-serif;
+        }
+
+        .figma-header--listening .logo-test-package-timer {
+            width: auto;
+            flex: 0 1 auto;
+            min-width: 0;
+            gap: 18px;
+        }
+
+        .figma-header--listening .test-package-timer {
+            width: auto;
+            gap: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .figma-header--listening .test-package-frame {
+            width: 214px;
+            height: 32px;
+            gap: 8px;
+        }
+
+        .figma-header--listening .structure-writing {
+            font: 500 19px/32px "Outfit", Arial, sans-serif;
+            color: #000;
+            white-space: nowrap;
+        }
+
+        .figma-header--listening .package-01-jan {
+            font: 500 14px/32px "Outfit", Arial, sans-serif;
+            color: #7a8fa6;
+            margin-top: -8px;
+            white-space: nowrap;
+        }
+
+        .figma-header--listening .timer-header-parent {
+            padding: 12px 16px;
+        }
+
+        .figma-header--listening .timer {
+            position: static !important;
+            left: auto !important;
+            transform: none !important;
+            margin-right: 0;
+            flex-shrink: 0;
+        }
+
+        .figma-header--listening .progressbar-final {
+            width: auto;
+            flex: 0 1 auto;
+            min-width: 0;
+            margin-left: auto;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .figma-header--listening .features {
+            width: auto;
+            gap: 16px;
+            padding: 0;
+        }
+
+        .figma-header--listening .div {
+            font: 400 24px/32px "JetBrains Mono", Consolas, monospace;
+            color: #005faa;
+        }
+
+        .reading-part-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: auto;
+            max-width: none;
+            height: 64px;
+            overflow: visible;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            flex: 0 1 auto;
+            min-width: auto;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .reading-part-chip {
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            width: auto;
+            min-width: 33px;
+            height: 28px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .reading-part-chip.active {
+            width: 219px;
+            min-width: 219px;
+            height: 48px;
+            align-items: center;
+            cursor: default;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        .reading-part-title {
+            width: 100%;
+            text-align: center;
+            color: #000;
+            white-space: nowrap;
+        }
+
+        .reading-part-chip.active .reading-part-title {
+            height: 21px;
+            border-bottom: 1px solid #d1dce8;
+            font: 700 14px/18px "Plus Jakarta Sans", Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reading-part-chip:not(.active) .reading-part-title {
+            height: 16px;
+            border-bottom: 1px solid #d1dce8;
+            font: 700 10px/16px "Plus Jakarta Sans", Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reading-part-fraction {
+            margin-top: 2px;
+            font: 700 8px/1 "Plus Jakarta Sans", Arial, sans-serif;
+            color: #7a8fa6;
+            white-space: nowrap;
+        }
+
+        .reading-part-fraction small {
+            font-size: 5px;
+            color: #c7c7cc;
+        }
+
+        .reading-part-circles {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            margin-top: 6px;
+            flex-wrap: nowrap;
+        }
+
+        .reading-q-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            border: 1px solid #d1dce8;
+            background: #e8eef5;
+            color: #fff;
+            font: 400 10px/1 "Plus Jakarta Sans", Arial, sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 1px;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .reading-q-circle.is-answered {
+            background: #003560;
+            color: #fff;
+            border-color: #fff;
+            box-shadow: 0 0 2px #0ea5e9;
+        }
+
+        .reading-q-circle:not(.is-answered) {
+            background: #7a8fa6;
+            border-color: #d1dce8;
+            color: #fff;
+        }
+
+        .reading-q-circle:hover {
+            border-color: #0ea5e9;
+        }
+
+        .section3-layout #user-passages-container .question-item.is-focused {
+            border-color: #0ea5e9 !important;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+        }
+
+        .section3-layout #user-passages-container .user-main {
+            height: 100%;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+            gap: 10px;
+            padding: 10px 16px 14px;
+        }
+
+        .section3-layout #user-passages-container .passage-section,
+        .section3-layout #user-passages-container .question-section {
+            border-radius: 8px;
+            border: 1px solid #d1dce8;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .section3-layout #user-passages-container .passage-section {
+            width: auto;
+            min-width: 0;
+            max-width: none;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section3-layout #user-passages-container .question-section {
+            min-width: 0;
+            padding: 12px;
+            gap: 8px;
+            overflow-y: auto;
+        }
+
+        .section3-layout #user-passages-container .passage-header-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            padding: 18px 16px 10px;
+            border-bottom: 1px solid #d1dce8;
+            background: #fff;
+        }
+
+        .section3-layout #user-passages-container .passage-part-label {
+            font: 600 18px/1.2 "Outfit", Arial, sans-serif;
+            color: #000;
+        }
+
+        .section3-layout #user-passages-container .passage-heading {
+            position: static;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            border-bottom: 0;
+            color: #7a8fa6;
+            font: 500 14px/1.2 "Plus Jakarta Sans", Arial, sans-serif;
+        }
+
+        .section3-layout #user-passages-container .passage-shell {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr);
+            gap: 10px;
+            padding: 18px 16px 16px;
+            height: auto;
+            min-height: 0;
+            flex: 0 0 auto;
+            align-items: start;
+        }
+
+        .section3-layout #user-passages-container .passage-line-column {
+            position: relative;
+            min-height: 100%;
+            color: #000;
+            font-family: Arial, sans-serif;
+            font-style: italic;
+        }
+
+        .section3-layout #user-passages-container .passage-line-text,
+        .section3-layout #user-passages-container .passage-line-marker-fixed {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .section3-layout #user-passages-container .passage-line-text {
+            top: 0;
+            transform: translateY(-100%);
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .section3-layout #user-passages-container .passage-line-marker-fixed {
+            font-size: 18px;
+            transform: translateY(-50%);
+        }
+
+        .section3-layout #user-passages-container .passage-line-marker-fixed[data-marker-index="0"] { top: 25%; }
+        .section3-layout #user-passages-container .passage-line-marker-fixed[data-marker-index="1"] { top: 44%; }
+        .section3-layout #user-passages-container .passage-line-marker-fixed[data-marker-index="2"] { top: 63%; }
+
+        .section3-layout #user-passages-container .passage-box {
+            flex: none;
+            min-height: 0;
+            height: auto;
+            align-self: start;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid #000;
+            border-radius: 0;
+            background: #fff;
+            box-shadow: none;
+            color: #000;
+            font: 400 16px/1.55 Arial, sans-serif;
+            text-align: left;
+            overflow: visible;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .section3-layout #user-passages-container .passage-box p {
+            margin: 0 0 22px;
+        }
+
+        .section3-layout #user-passages-container .passage-box .line-marker {
+            display: none;
+        }
+
+        .section3-layout #user-passages-container .question-item {
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #e6edf5;
+            gap: 12px;
+            background: #fff;
+        }
+
+        .section3-layout #user-passages-container .question-item.is-answered {
+            border-color: #d1dce8;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .section3-layout #user-passages-container .question-head {
+            grid-template-columns: 36px minmax(0, 1fr);
+            column-gap: 20px;
+            align-items: center;
+        }
+
+        .section3-layout #user-passages-container .question-index-pill {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #d1dce8;
+            background: #fff;
+            color: #003560;
+            font: 500 18px/1 "Plus Jakarta Sans", Arial, sans-serif;
+        }
+
+        .section3-layout #user-passages-container .question-stem-text {
+            color: #000;
+            font: 500 18px/1.4 "Plus Jakarta Sans", Arial, sans-serif;
+        }
+
+        .section3-layout #user-passages-container .radio-group {
+            gap: 8px;
+        }
+
+        .section3-layout #user-passages-container .radio-group label {
+            gap: 12px;
+            min-height: 48px;
+            font-family: "Plus Jakarta Sans", Arial, sans-serif;
+        }
+
+        .section3-layout #user-passages-container .option-letter-badge {
+            flex: 0 0 30px;
+            width: 30px;
+            height: 30px;
+            font: 500 18px/1 "Plus Jakarta Sans", Arial, sans-serif;
+        }
+
+        .section3-layout #user-passages-container .option-card-text {
+            min-height: 48px;
+            border-radius: 8px;
+            border: 1px solid #d1dce8;
+            padding: 10px 14px;
+            color: #000;
+            font: 400 18px/1.42 "Plus Jakarta Sans", Arial, sans-serif;
+        }
+
+        .section3-layout #user-passages-container .radio-group label.selected .option-card-text,
+        .section3-layout #user-passages-container .radio-group input[type="radio"]:checked + .option-letter-badge + .option-card-text {
+            border-color: #003560;
+            background: rgba(14, 165, 233, 0.15);
+            box-shadow: none;
+        }
+
+        @media (max-width: 1100px) {
+            .figma-header--listening {
+                gap: 16px;
+                padding: 0 12px;
+            }
+
+            .figma-header--listening .logo-test-package-timer,
+            .figma-header--listening .test-package-timer,
+            .figma-header--listening .progressbar-final {
+                width: auto;
+                min-width: 0;
+            }
+
+            .reading-part-header {
+                gap: 12px;
+                width: auto;
+                margin-right: 10px;
+            }
+
+            .reading-part-chip.active {
+                min-width: 219px;
+            }
+
+            .section3-layout #user-passages-container .user-main {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .section3-layout #user-passages-container .passage-shell {
+                height: auto;
+                min-height: 420px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tab-navigation">
+        <button class="tab-button active" onclick="openTab(event, 'user-view')">Simulasi Ujian User</button>
+        <button class="tab-button" onclick="openTab(event, 'dev-view')">Panel Developer</button>
+    </div>
+
+    <div id="user-view" class="tab-content active section3-layout">
+        <div id="global-score-board"></div>
+        <header class="cbt-header figma-header figma-header--listening">
+            <div class="logo-test-package-timer">
+                <img class="logo-frame-icon" src="../asst/icon/QuickCheckLogo.png" alt="">
+                <div class="test-package-timer">
+                    <div class="test-package-frame">
+                        <div class="structure-writing">Reading Comprehension</div>
+                        <div class="package-01-jan" id="header-package-label">Package 01 Jan</div>
+                    </div>
+                </div>
+            </div>
+            <div class="timer">
+                <div class="timer-header-parent">
+                    <img class="timer-header-icon" src="../asst/icon/timer-header.svg" alt="">
+                    <div class="div" id="time">55:00</div>
+                </div>
+            </div>
+            <div class="progressbar-final">
+                <div class="reading-part-header" id="reading-part-header" aria-label="Section 3 part navigator"></div>
+                <div class="features">
+                    <button class="header-feature-btn nav-toggle-btn" type="button" id="fullscreen-btn" aria-label="Enter fullscreen" onclick="toggleFullScreenMode()">
+                        <i class="ph ph-frame-corners icon-regular" aria-hidden="true"></i>
+                        <i class="ph-fill ph-frame-corners icon-filled" aria-hidden="true"></i>
+                    </button>
+                    <button class="header-feature-btn nav-toggle-btn" type="button" id="toggle-navigator-btn" aria-label="Open test options" onclick="toggleFeaturesMenu(event)">
+                        <i class="ph ph-list icon-regular" aria-hidden="true"></i>
+                        <i class="ph-fill ph-list icon-filled" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <button class="submit-buttton submit-parent" id="submit-header-btn" type="button" onclick="submitAnswers()">
+                <div class="submit">Submit</div>
+                <img class="untouch-submiticon submit-icon" src="../asst/icon/untouch-submiticon.svg" alt="">
+            </button>
+        </header>
+
+        <div class="features-overlay" id="features-overlay" aria-hidden="true">
+            <div class="features-panel" role="dialog" aria-modal="true" aria-labelledby="features-title">
+                <div class="features-panel__header">
+                    <div class="features-title" id="features-title">TEST OPTIONS</div>
+                    <button class="features-close" id="features-close-btn" type="button" aria-label="Close test options" onclick="setFeaturesMenuOpen(false)">
+                        <i class="ph ph-x" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="features-panel__content">
+                    <div class="feature-quick-row">
+                        <div class="feature-card feature-card--dark">
+                            <div class="feature-label"><i class="ph ph-moon" aria-hidden="true"></i>Dark Mode</div>
+                            <div class="darkmode-toggle" aria-hidden="true">
+                                <div class="darkmode-toggle__option darkmode-toggle__option--light"><i class="ph ph-sun" aria-hidden="true"></i></div>
+                                <div class="darkmode-toggle__option darkmode-toggle__option--dark"><i class="ph ph-moon" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+
+                        <div class="feature-card feature-card--text-size">
+                            <div class="feature-label"><i class="ph ph-text-aa" aria-hidden="true"></i>Text Size</div>
+                            <div class="textsize-toggle" aria-hidden="true">
+                                <div class="textsize-toggle__option is-active">S</div>
+                                <div class="textsize-toggle__option">M</div>
+                                <div class="textsize-toggle__option">L</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card feature-card--audio">
+                        <div class="feature-label"><i class="ph ph-speaker-high" aria-hidden="true"></i>Audio Volume</div>
+                        <div class="volume-control" aria-hidden="true">
+                            <button class="volume-control__btn" type="button" tabindex="-1"><i class="ph ph-minus" aria-hidden="true"></i></button>
+                            <div class="volume-control__track">
+                                <div class="volume-control__fill"></div>
+                            </div>
+                            <button class="volume-control__btn" type="button" tabindex="-1"><i class="ph ph-plus" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+
+                    <button class="feature-link" type="button">
+                        <span class="feature-link__left"><i class="ph ph-book-open-text" aria-hidden="true"></i>Instruction</span>
+                        <i class="ph ph-caret-right feature-link__caret" aria-hidden="true"></i>
+                    </button>
+
+                    <button class="feature-link feature-link--warn" type="button">
+                        <span class="feature-link__left"><i class="ph ph-warning-circle" aria-hidden="true"></i>Report an Issue</span>
+                        <i class="ph ph-caret-right feature-link__caret" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="user-passages-container" style="display: flex; flex: 1; flex-direction: column; overflow: hidden;"></div>
+
+    </div>
+
+    <div id="dev-view" class="tab-content">
+        <header style="background:white; padding:10px 30px; display:flex; justify-content:space-between; border-bottom:1px solid #ccc; align-items: center;">
+            <h2 style="color: var(--dev-color); margin:0; font-size: 18px;">TOEFL ITP | Content Manager</h2>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <a href="section 3-answered.html" style="display:inline-flex; align-items:center; gap:8px; padding:11px 14px; border-radius:8px; background:#fff; color:#1e3a5f; border:1px solid #cbd5e1; text-decoration:none; font-weight:700; font-size:14px; cursor:pointer; transition:all 0.2s ease;" onmouseover="this.style.background='#f0f4f8'" onmouseout="this.style.background='#fff'">📖 View Explanation</a>
+                <button class="btn-save" style="width:auto; margin:0;" onclick="updateUserView(true)">🔄 Update Tampilan Ujian</button>
+            </div>
+        </header>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:end; padding:12px 30px; background:#f8fbff; border-bottom:1px solid #dbe7f2;">
+            <div style="min-width:220px; flex:1; display:grid; gap:6px;">
+                <label for="set-date" style="font-size:12px; font-weight:700; color:#1e3a5f; text-transform:uppercase; letter-spacing:0.04em;">Set Date</label>
+                <input id="set-date" type="date" style="padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit;">
+            </div>
+            <div style="min-width:220px; flex:1; display:grid; gap:6px;">
+                <label for="set-difficulty" style="font-size:12px; font-weight:700; color:#1e3a5f; text-transform:uppercase; letter-spacing:0.04em;">Difficulty</label>
+                <select id="set-difficulty" style="padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; background:white;">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="dev-sub-nav" id="dev-sub-nav-container">
+            <button class="dev-sub-btn btn-guide" onclick="openSubTab(event, 'dev-guide', 'dev-sub-btn')">📖 Panduan Format Soal</button>
+        </div>
+        
+        <div id="dev-panels-container"></div>
+    </div>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="toefl-storage-sync.js?v=20260730i"></script>
+    <script>
+        const TOTAL_PASSAGES = 5; 
+        const SETS_KEY = "toefl_developer_sets_v1";
+        const SETS_KEY_V2 = "toefl_developer_sets_v2";
+        const MODULE_ID = "reading";
+        const MODULE_LABEL = "Reading";
+        const DRAFT_KEY = "toefl_section3_dev_draft_v1";
+        let currentSetId = "";
+        let currentTestType = "mocktest";
+
+        function safeParse(raw, fallback) {
+            try {
+                return JSON.parse(raw) || fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function getStoredSetMap() {
+            const parsedV2 = safeParse(localStorage.getItem(SETS_KEY_V2), {});
+            const hasV2 = parsedV2 && typeof parsedV2 === "object" && Object.keys(parsedV2).length > 0;
+            const parsed = hasV2 ? parsedV2 : safeParse(localStorage.getItem(SETS_KEY), {});
+            if (Array.isArray(parsed)) {
+                return parsed.reduce((accumulator, item) => {
+                    const key = item?.setId || item?.module;
+                    if (item && key) accumulator[key] = item;
+                    return accumulator;
+                }, {});
+            }
+            return parsed && typeof parsed === "object" ? parsed : {};
+        }
+
+        function persistStoredSetMap(map) {
+            localStorage.setItem(SETS_KEY_V2, JSON.stringify(map));
+        }
+
+        function upsertLocalRecord(record) {
+            const map = getStoredSetMap();
+            map[record.setId] = record;
+            persistStoredSetMap(map);
+        }
+
+        function updateEditorUrl(setId, setDate) {
+            const params = new URLSearchParams(window.location.search);
+            params.set("setId", setId);
+            if (setDate) params.set("setDate", setDate);
+            const query = params.toString();
+            const hash = window.location.hash || "#dev-view";
+            window.history.replaceState({}, "", `${window.location.pathname}?${query}${hash}`);
+        }
+
+        function ensureCurrentSetId(setDate) {
+            if (currentSetId) return currentSetId;
+            if (window.toeflStorage && typeof toeflStorage.createSetId === "function") {
+                currentSetId = toeflStorage.createSetId(MODULE_ID, setDate, currentTestType);
+            } else {
+                currentSetId = `${MODULE_ID}_${Date.now()}`;
+            }
+            return currentSetId;
+        }
+
+        async function resolveSetRecordByDate(setDate) {
+            try {
+                if (window.toeflStorage && typeof toeflStorage.getSetRecords === "function") {
+                    const records = await toeflStorage.getSetRecords();
+                    const match = (records || [])
+                        .filter((item) => item && item.module === MODULE_ID && item.setDate === setDate)
+                        .sort((left, right) => new Date(right.updatedAt || 0).getTime() - new Date(left.updatedAt || 0).getTime())[0];
+                    if (match) return match;
+                }
+            } catch (error) {
+                console.warn("[ToeflSync] date-based lookup failed:", error);
+            }
+
+            const local = getStoredSetMap();
+            return Object.values(local)
+                .filter((item) => item && item.module === MODULE_ID && item.setDate === setDate)
+                .sort((left, right) => new Date(right.updatedAt || 0).getTime() - new Date(left.updatedAt || 0).getTime())[0] || null;
+        }
+
+        async function resolveLatestSetRecord() {
+            try {
+                if (window.toeflStorage && typeof toeflStorage.getSetRecords === "function") {
+                    const records = await toeflStorage.getSetRecords();
+                    const latest = (records || [])
+                        .filter((item) => item && item.module === MODULE_ID)
+                        .sort((left, right) => new Date(right.updatedAt || 0).getTime() - new Date(left.updatedAt || 0).getTime())[0];
+                    if (latest) return latest;
+                }
+            } catch (error) {
+                console.warn("[ToeflSync] latest-set lookup failed:", error);
+            }
+
+            const local = getStoredSetMap();
+            return Object.values(local)
+                .filter((item) => item && item.module === MODULE_ID)
+                .sort((left, right) => new Date(right.updatedAt || 0).getTime() - new Date(left.updatedAt || 0).getTime())[0] || null;
+        }
+
+        function clearSectionDraftInputs() {
+            for (let p = 1; p <= TOTAL_PASSAGES; p++) {
+                const titleEl = document.getElementById(`input-title-${p}`);
+                const passageEl = document.getElementById(`input-passage-${p}`);
+                const qEl = document.getElementById(`input-magic-questions-${p}`);
+                const aEl = document.getElementById(`input-answer-key-${p}`);
+                const eEl = document.getElementById(`input-explanation-${p}`);
+                if (titleEl) titleEl.value = "";
+                if (passageEl) passageEl.value = "";
+                if (qEl) qEl.value = "";
+                if (aEl) aEl.value = "";
+                if (eEl) eEl.value = "";
+            }
+        }
+
+        async function handleSetDateChange() {
+            const dateInput = document.getElementById("set-date");
+            const selectedDate = dateInput?.value;
+            if (!selectedDate) return;
+
+            const existing = await resolveSetRecordByDate(selectedDate).catch(() => null);
+            if (existing?.setId) {
+                currentSetId = existing.setId;
+                upsertLocalRecord(existing);
+                updateEditorUrl(currentSetId, selectedDate);
+                updateHeaderPackageLabel(selectedDate);
+                await loadSectionDraft();
+                updateUserView();
+                return;
+            }
+
+            if (isDeveloperMode()) {
+                currentSetId = "";
+                clearSectionDraftInputs();
+                await saveSectionMeta();
+                updateUserView();
+                return;
+            }
+
+            // User mode: do not create empty package metadata for dates with no real content.
+            currentSetId = "";
+            clearSectionDraftInputs();
+            updateHeaderPackageLabel(selectedDate);
+            updateUserView();
+        }
+
+        function saveSectionDraft() {
+            const draft = { passages: {} };
+            for (let p = 1; p <= TOTAL_PASSAGES; p++) {
+                draft.passages[p] = {
+                    title: (document.getElementById(`input-title-${p}`) || {}).value || "",
+                    passage: (document.getElementById(`input-passage-${p}`) || {}).value || "",
+                    questions: (document.getElementById(`input-magic-questions-${p}`) || {}).value || "",
+                    answerKey: (document.getElementById(`input-answer-key-${p}`) || {}).value || "",
+                    explanation: (document.getElementById(`input-explanation-${p}`) || {}).value || ""
+                };
+            }
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+            const setDate = (document.getElementById("set-date") || {}).value || new Date().toISOString().split("T")[0];
+            const setId = ensureCurrentSetId(setDate);
+            if (setId) {
+                localStorage.setItem(`${DRAFT_KEY}_${setId}`, JSON.stringify(draft));
+            }
+            if (window.toeflStorage) {
+                toeflStorage.saveDraftBySetIdAndType(setId, MODULE_ID, draft, currentTestType).catch((e) => console.warn("[ToeflSync] draft save failed:", e));
+            }
+        }
+
+        async function loadSectionDraft() {
+            let draft = {};
+            if (currentSetId && window.toeflStorage) {
+                try {
+                    draft = await toeflStorage.getDraftBySetIdAndType(currentSetId, currentTestType);
+                } catch { /* fallback below */ }
+            }
+
+            // Local fallback (per-set, then latest generic draft) so test tab always picks up updates.
+            if ((!draft || typeof draft !== "object" || !draft.passages) && currentSetId) {
+                draft = safeParse(localStorage.getItem(`${DRAFT_KEY}_${currentSetId}`), {});
+            }
+            if (!draft || typeof draft !== "object" || !draft.passages) {
+                draft = safeParse(localStorage.getItem(DRAFT_KEY), {});
+            }
+
+            if (!draft || typeof draft !== "object" || !draft.passages) return;
+
+            for (let p = 1; p <= TOTAL_PASSAGES; p++) {
+                const row = draft.passages[p] || {};
+                const titleEl = document.getElementById(`input-title-${p}`);
+                const passageEl = document.getElementById(`input-passage-${p}`);
+                const qEl = document.getElementById(`input-magic-questions-${p}`);
+                const aEl = document.getElementById(`input-answer-key-${p}`);
+                const eEl = document.getElementById(`input-explanation-${p}`);
+
+                if (titleEl && typeof row.title === "string") titleEl.value = row.title;
+                if (passageEl && typeof row.passage === "string") passageEl.value = row.passage;
+                if (qEl && typeof row.questions === "string") qEl.value = row.questions;
+                if (aEl && typeof row.answerKey === "string") aEl.value = row.answerKey;
+                if (eEl && typeof row.explanation === "string") eEl.value = row.explanation;
+            }
+        }
+
+        async function refreshFromStorageSync() {
+            try {
+                await loadSectionMeta();
+                await loadSectionDraft();
+                updateUserView();
+            } catch (error) {
+                console.warn("[Sync] live refresh failed:", error);
+            }
+        }
+
+        async function loadSectionMeta() {
+            const dateInput = document.getElementById("set-date");
+            const dateContainer = dateInput?.parentElement?.parentElement;
+            const difficultyInput = document.getElementById("set-difficulty");
+            const params = new URLSearchParams(window.location.search);
+            currentTestType = params.get("testType") || "mocktest";
+            
+            if (dateContainer) {
+                dateContainer.style.display = currentTestType === "practicetest" ? "none" : "flex";
+            }
+            const requestedDate = params.get("setDate");
+            currentSetId = params.get("setId") || "";
+            let stored = {};
+            if (!currentSetId && requestedDate) {
+                const byDate = await resolveSetRecordByDate(requestedDate);
+                if (byDate?.setId) {
+                    currentSetId = byDate.setId;
+                    stored = byDate;
+                }
+            }
+            if (!currentSetId && !requestedDate) {
+                const latest = await resolveLatestSetRecord();
+                if (latest?.setId) {
+                    currentSetId = latest.setId;
+                    stored = latest;
+                }
+            }
+            if (window.toeflStorage) {
+                try {
+                    if (currentSetId && typeof toeflStorage.getSetRecordById === "function") {
+                        stored = await toeflStorage.getSetRecordByIdAndType(currentSetId, currentTestType) || {};
+                    }
+                } catch { /* fallback below */ }
+            }
+            if (!stored.setDate) {
+                const local = getStoredSetMap();
+                if (currentSetId && local[currentSetId]) {
+                    stored = local[currentSetId];
+                }
+            }
+            const today = new Date().toISOString().split("T")[0];
+            dateInput.value = requestedDate || stored.setDate || today;
+            difficultyInput.value = stored.difficulty || "intermediate";
+            updateHeaderPackageLabel(dateInput.value);
+        }
+
+        async function saveSectionMeta() {
+            const dateInput = document.getElementById("set-date");
+            const difficultyInput = document.getElementById("set-difficulty");
+            const setDate = dateInput.value || new Date().toISOString().split("T")[0];
+            updateHeaderPackageLabel(setDate);
+            const setId = ensureCurrentSetId(setDate);
+            const record = {
+                setId,
+                module: MODULE_ID,
+                label: MODULE_LABEL,
+                setDate,
+                difficulty: difficultyInput.value || "intermediate",
+                updatedAt: new Date().toISOString()
+            };
+            upsertLocalRecord(record);
+            updateEditorUrl(setId, setDate);
+            if (window.toeflStorage && typeof toeflStorage.upsertSetRecord === "function") {
+                try {
+                    await toeflStorage.upsertSetRecordWithType(record, currentTestType);
+                } catch (error) {
+                    console.warn("[ToeflSync] set save failed:", error);
+                }
+            }
+        }
+
+        function updateHeaderPackageLabel(dateString) {
+            const label = document.getElementById("header-package-label");
+            if (!label) return;
+            if (!dateString) {
+                label.textContent = "Package";
+                return;
+            }
+            const date = new Date(dateString);
+            if (Number.isNaN(date.getTime())) {
+                label.textContent = "Package";
+                return;
+            }
+            const day = String(date.getDate()).padStart(2, "0");
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            label.textContent = `Package ${day} ${months[date.getMonth()]}`;
+        }
+
+        function getActivePassageNumber() {
+            const activePanel = document.querySelector('#user-passages-container .sub-content.active');
+            if (!activePanel) return 1;
+            const match = activePanel.id.match(/user-part-(\d+)/);
+            return match ? Number(match[1]) : 1;
+        }
+
+        function openUserPassage(passageNumber) {
+            const target = Math.min(Math.max(Number(passageNumber || 1), 1), TOTAL_PASSAGES);
+            document.querySelectorAll('#user-passages-container .sub-content').forEach((content) => {
+                content.classList.remove('active');
+            });
+            const targetPanel = document.getElementById(`user-part-${target}`);
+            if (targetPanel) targetPanel.classList.add('active');
+            updateHeaderProgress();
+            renderSection3NavigatorDrawer();
+        }
+
+        function getPassageQuestionUIDs(passageNumber) {
+            return Object.keys(globalQuestions || {})
+                .filter((uid) => uid.startsWith(`${passageNumber}_`))
+                .sort((left, right) => {
+                    const leftNum = Number(left.split('_')[1]) || 0;
+                    const rightNum = Number(right.split('_')[1]) || 0;
+                    return leftNum - rightNum;
+                });
+        }
+
+        function buildPartChip(passageNumber, activePassage, answered, total, questionUIDs) {
+            const isActive = passageNumber === activePassage;
+            if (!isActive) {
+                return `<button type="button" class="reading-part-chip" onclick="openUserPassage(${passageNumber})"><span class="reading-part-title">PART ${passageNumber}</span><span class="reading-part-fraction"><span>${answered}</span><small>/${total || 0}</small></span></button>`;
+            }
+
+            const circles = questionUIDs.map((uid, index) => {
+                const checked = document.querySelector(`input[name="q_${uid}"]:checked`);
+                const circleClass = checked ? 'reading-q-circle is-answered' : 'reading-q-circle';
+                const questionNumber = uid.split('_')[1] || String(index + 1);
+                return `<button type="button" class="${circleClass}" onclick="scrollToUserQuestion('${uid}')">${questionNumber}</button>`;
+            }).join('');
+
+            return `<div class="reading-part-chip active"><span class="reading-part-title">PART ${passageNumber}</span><div class="reading-part-circles">${circles}</div></div>`;
+        }
+
+        function updateHeaderProgress() {
+            const header = document.getElementById('reading-part-header');
+            if (!header) return;
+
+            const activePassage = getActivePassageNumber();
+            let html = '';
+
+            for (let passageNumber = 1; passageNumber <= TOTAL_PASSAGES; passageNumber++) {
+                const questionUIDs = getPassageQuestionUIDs(passageNumber);
+                const total = questionUIDs.length;
+                const answered = questionUIDs.reduce((count, uid) => {
+                    const checked = document.querySelector(`input[name="q_${uid}"]:checked`);
+                    return count + (checked ? 1 : 0);
+                }, 0);
+                html += buildPartChip(passageNumber, activePassage, answered, total, questionUIDs);
+            }
+
+            header.innerHTML = html;
+        }
+
+        function scrollToUserQuestion(uid) {
+            if (!uid) return;
+            const passageNumber = Number(uid.split('_')[0] || 1);
+            if (passageNumber !== getActivePassageNumber()) {
+                openUserPassage(passageNumber);
+            }
+
+            const card = document.getElementById(`q-container-${uid}`);
+            if (!card) return;
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            card.classList.add('is-focused');
+            setTimeout(() => card.classList.remove('is-focused'), 900);
+        }
+
+        function updateFullScreenButton() {
+            const fullScreenButton = document.getElementById("fullscreen-btn");
+            if (!fullScreenButton) return;
+            const isFullScreen = Boolean(document.fullscreenElement);
+            fullScreenButton.setAttribute("aria-label", isFullScreen ? "Exit full screen" : "Enter full screen");
+            fullScreenButton.classList.toggle("is-active", isFullScreen);
+        }
+
+        function handleFullScreenStateChange() {
+            updateFullScreenButton();
+        }
+
+        async function toggleFullScreenMode() {
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (error) {
+                console.warn("[Fullscreen] Unable to toggle full screen:", error);
+            } finally {
+                handleFullScreenStateChange();
+            }
+        }
+
+        function setSection3DrawerOpen(open) {
+            return;
+        }
+
+        function toggleSection3Drawer(event) {
+            if (event) event.stopPropagation();
+        }
+
+        function buildDrawerQuestionButton(uid, label) {
+            const checked = document.querySelector(`input[name="q_${uid}"]:checked`);
+            const buttonClass = checked ? 's3-nav-btn is-answered' : 's3-nav-btn';
+            return `<button type="button" class="${buttonClass}" onclick="scrollToUserQuestion('${uid}')">${label}</button>`;
+        }
+
+        function renderSection3NavigatorDrawer() {
+            return;
+        }
+
+        function focusNextQuestionInPassage() {
+            const activePassage = getActivePassageNumber();
+            const questionUIDs = getPassageQuestionUIDs(activePassage);
+            const nextUID = questionUIDs.find((uid) => !document.querySelector(`input[name="q_${uid}"]:checked`));
+            if (nextUID) {
+                scrollToUserQuestion(nextUID);
+                return;
+            }
+            if (questionUIDs.length) {
+                scrollToUserQuestion(questionUIDs[questionUIDs.length - 1]);
+            }
+        }
+
+        function setFeaturesMenuOpen(open) {
+            const overlay = document.getElementById("features-overlay");
+            const triggerButton = document.getElementById("toggle-navigator-btn");
+            if (!overlay) return;
+            const shouldOpen = Boolean(open);
+            overlay.classList.toggle("is-open", shouldOpen);
+            overlay.setAttribute("aria-hidden", shouldOpen ? "false" : "true");
+            if (triggerButton) triggerButton.classList.toggle("is-active", shouldOpen);
+        }
+
+        function toggleFeaturesMenu(event) {
+            if (event) event.stopPropagation();
+            const overlay = document.getElementById("features-overlay");
+            if (!overlay) return;
+            setFeaturesMenuOpen(!overlay.classList.contains("is-open"));
+        }
+
+        function handleFeaturesOverlayClick(event) {
+            if (event.target === event.currentTarget) {
+                setFeaturesMenuOpen(false);
+            }
+        }
+
+        function handleFeaturesMenuKeydown(event) {
+            if (event.key === "Escape") {
+                setFeaturesMenuOpen(false);
+            }
+        }
+
+        function positionListeningHeaderTimer() {
+            const header = document.querySelector(".figma-header--listening");
+            const timer = header ? header.querySelector(".timer") : null;
+            if (!timer) return;
+            timer.style.left = "";
+        }
+
+        function normalizeCloudAudioFolderUrl(value = "") {
+            return String(value || "").trim().replace(/\/+$/, "");
+        }
+
+        function setCloudAudioFolderStatus(message, isError = false) {
+            const statusElement = document.getElementById("cloud-audio-folder-status");
+            if (!statusElement) return;
+            statusElement.innerText = String(message || "");
+            statusElement.style.color = isError ? "#b91c1c" : "#1e3a5f";
+        }
+
+        function renderDerivedObjectKeysForCurrentSet() {
+            const pre = document.getElementById("cloud-audio-derived-keys");
+            if (!pre) return;
+            const input = document.getElementById("cloud-audio-folder-url");
+            const folderUrl = normalizeCloudAudioFolderUrl(input?.value || "");
+            const setId = String(currentSetId || "").trim();
+            if (!setId || !window.toeflStorage || typeof window.toeflStorage.getDerivedObjectKeysForSet !== "function") {
+                pre.textContent = "Waiting for setId...";
+                return;
+            }
+            const keys = window.toeflStorage.getDerivedObjectKeysForSet(setId, folderUrl, "mp3");
+            pre.textContent = [
+                `part_1 -> ${keys[1] || ""}`,
+                `part_2 -> ${keys[2] || ""}`,
+                `part_3 -> ${keys[3] || ""}`
+            ].join("\n");
+        }
+
+        function setCloudAudioValidationStatus(partId, exists, objectKey, errorText = "") {
+            const row = document.getElementById(`cloud-audio-check-${partId}`);
+            if (!row) return;
+            const icon = exists ? "OK" : "Missing";
+            const color = exists ? "#166534" : "#b91c1c";
+            const reason = errorText ? ` (${errorText})` : "";
+            row.innerText = `Part ${partId}: ${icon}${reason}\n${objectKey}`;
+            row.style.color = color;
+        }
+
+        async function syncCloudAudioFolderInputForCurrentSet() {
+            const input = document.getElementById("cloud-audio-folder-url");
+            if (!input) return;
+            if (!currentSetId) {
+                input.value = "";
+                setCloudAudioFolderStatus("Create/select a package first to bind a Cloudflare folder URL.");
+                renderDerivedObjectKeysForCurrentSet();
+                return;
+            }
+            try {
+                const folderUrl = await window.toeflStorage.getAudioFolderUrlForSet(currentSetId);
+                input.value = folderUrl || "";
+                setCloudAudioFolderStatus(folderUrl ? "Cloudflare folder linked for this package." : "No Cloudflare folder URL linked yet for this package.");
+            } catch (error) {
+                setCloudAudioFolderStatus(`Cannot load folder URL: ${error?.message || "Unknown error"}`, true);
+            }
+            renderDerivedObjectKeysForCurrentSet();
+        }
+
+        async function saveCloudAudioFolderUrlForCurrentSet() {
+            const input = document.getElementById("cloud-audio-folder-url");
+            if (!input) return;
+            const dateInput = document.getElementById("set-date");
+            const setDate = dateInput?.value || new Date().toISOString().split("T")[0];
+            const setId = ensureCurrentSetId(setDate);
+            if (!setId) {
+                setCloudAudioFolderStatus("Unable to resolve setId for this package.", true);
+                return;
+            }
+            const folderUrl = normalizeCloudAudioFolderUrl(input.value);
+            if (!folderUrl) {
+                setCloudAudioFolderStatus("Please enter a Cloudflare folder URL first.", true);
+                return;
+            }
+            setCloudAudioFolderStatus("Saving folder URL...");
+            try {
+                await saveSectionMeta();
+                await window.toeflStorage.setAudioFolderUrlForSet(setId, folderUrl);
+                input.value = folderUrl;
+                setCloudAudioFolderStatus("Folder URL saved for this package.");
+            } catch (error) {
+                setCloudAudioFolderStatus(`Failed to save folder URL: ${error?.message || "Unknown error"}`, true);
+            }
+            renderDerivedObjectKeysForCurrentSet();
+        }
+
+        async function createCloudAudioFolderForCurrentSet() {
+            const createButton = document.getElementById("create-cloud-audio-folder-btn");
+            const input = document.getElementById("cloud-audio-folder-url");
+            const dateInput = document.getElementById("set-date");
+            const setDate = dateInput?.value || new Date().toISOString().split("T")[0];
+            const setId = ensureCurrentSetId(setDate);
+
+            if (!setId) {
+                setCloudAudioFolderStatus("Unable to resolve setId for this package.", true);
+                return;
+            }
+            if (!window.toeflStorage || typeof window.toeflStorage.ensureAudioFolderForSet !== "function") {
+                setCloudAudioFolderStatus("Audio folder API is not available in this build.", true);
+                return;
+            }
+
+            if (createButton) createButton.disabled = true;
+            setCloudAudioFolderStatus("Creating Cloudflare folder...");
+            try {
+                await saveSectionMeta();
+                const payload = await window.toeflStorage.ensureAudioFolderForSet(setId);
+                const folderUrl = normalizeCloudAudioFolderUrl(String(payload?.folderUrl || ""));
+                if (input) input.value = folderUrl;
+                setCloudAudioFolderStatus("Folder created and linked. Use part_1.mp3, part_2.mp3, part_3.mp3 in this folder.");
+            } catch (error) {
+                setCloudAudioFolderStatus(`Failed to create folder: ${error?.message || "Unknown error"}`, true);
+            } finally {
+                if (createButton) createButton.disabled = false;
+            }
+            renderDerivedObjectKeysForCurrentSet();
+        }
+
+        async function validateCloudAudioFolderPartsForCurrentSet() {
+            const btn = document.getElementById("validate-cloud-audio-folder-btn");
+            const setId = String(currentSetId || "").trim();
+            if (!setId) {
+                setCloudAudioFolderStatus("No setId selected yet.", true);
+                return;
+            }
+
+            const input = document.getElementById("cloud-audio-folder-url");
+            const folderUrl = normalizeCloudAudioFolderUrl(input?.value || "");
+            const keys = window.toeflStorage.getDerivedObjectKeysForSet(setId, folderUrl, "mp3");
+            renderDerivedObjectKeysForCurrentSet();
+
+            if (btn) btn.disabled = true;
+            setCloudAudioFolderStatus("Validating part_1/part_2/part_3 in Cloudflare...");
+            try {
+                const apiBase = window.toeflStorage.getApiGatewayDebugInfo().apiBase;
+                const checks = await Promise.all([1, 2, 3].map(async (partId) => {
+                    const objectKey = String(keys[partId] || "").trim();
+                    const response = await fetch(`${apiBase}/api/developer/audio-exists?objectKey=${encodeURIComponent(objectKey)}`, { method: "GET" });
+                    if (!response.ok) return { partId, objectKey, exists: false, error: `HTTP ${response.status}` };
+                    const payload = await response.json().catch(() => ({}));
+                    return { partId, objectKey, exists: Boolean(payload?.exists), error: String(payload?.error || "") };
+                }));
+
+                let allGood = true;
+                checks.forEach((entry) => {
+                    setCloudAudioValidationStatus(entry.partId, entry.exists, entry.objectKey, entry.error);
+                    if (!entry.exists) allGood = false;
+                });
+                setCloudAudioFolderStatus(allGood ? "Validation passed: part_1, part_2, and part_3 are available." : "Validation found missing audio files. Check rows below.", !allGood);
+            } catch (error) {
+                setCloudAudioFolderStatus(`Validation failed: ${error?.message || "Unknown error"}`, true);
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function initStructure() {
+            const userContainer = document.getElementById('user-passages-container');
+            const devContainer = document.getElementById('dev-panels-container');
+            const devNavContainer = document.getElementById('dev-sub-nav-container');
+
+            for (let p = 1; p <= TOTAL_PASSAGES; p++) {
+                userContainer.innerHTML += `
+                <div id="user-part-${p}" class="sub-content ${p === 1 ? 'active' : ''}">
+                    <div class="user-main">
+                        <div class="passage-section">
+                            <div class="passage-header-block">
+                                <div class="passage-part-label">PART ${p}</div>
+                                <div class="passage-heading" id="display-title-${p}">Questions 1-10</div>
+                            </div>
+                            <div class="passage-shell">
+                                <div class="passage-line-column" aria-hidden="true">
+                                    <div class="passage-line-text">Line</div>
+                                    <div class="passage-line-marker-fixed" data-marker-index="0" id="line-marker-${p}-0">(5)</div>
+                                    <div class="passage-line-marker-fixed" data-marker-index="1" id="line-marker-${p}-1">(10)</div>
+                                    <div class="passage-line-marker-fixed" data-marker-index="2" id="line-marker-${p}-2">(15)</div>
+                                </div>
+                                <div class="passage-box" id="display-passage-${p}"></div>
+                            </div>
+                        </div>
+                        <div class="question-section">
+                            <div id="display-questions-${p}"></div>
+                            ${p === TOTAL_PASSAGES ? `<button class="btn-submit-all" onclick="submitAnswers()">Submit Section 3 (Finish Test)</button>` : `<button class="btn-submit-all" style="background:#7f8c8d" onclick="openUserPassage(${p + 1})">Next Passage</button>`}
+                        </div>
+                    </div>
+                </div>`;
+
+                const devBtn = document.createElement('button');
+                devBtn.className = `dev-sub-btn ${p === 1 ? 'active' : ''}`;
+                devBtn.onclick = (e) => openSubTab(e, `dev-part-${p}`, 'dev-sub-btn');
+                devBtn.innerText = `Edit P${p}`;
+                devNavContainer.insertBefore(devBtn, devNavContainer.lastElementChild);
+
+                // Hapus tombol insert marker manual, karena sekarang otomatis
+                devContainer.innerHTML += `
+                <div id="dev-part-${p}" class="sub-content ${p === 1 ? 'active' : ''}">
+                    <div class="dev-container">
+                        <h3 style="margin-top:0; color:#333;">Passage ${p} Setup</h3>
+                        <input type="text" id="input-title-${p}" placeholder="Judul Heading (Misal: Questions 34-43)" value="Questions 1-10" style="padding:10px; width:100%; box-sizing:border-box; margin-bottom:10px; font-weight:bold;">
+                        
+                        <div class="format-toolbar">
+                            <button class="format-btn" title="Bold" onclick="formatText('input-passage-${p}', '<b>', '</b>')">B</button>
+                            <button class="format-btn" title="Italic" onclick="formatText('input-passage-${p}', '<i>', '</i>')">I</button>
+                            <button class="format-btn" onclick="formatSource('${p}')" style="color:red; margin-left:10px;">📍 Highlight Lokasi Jawaban</button>
+                        </div>
+                        <textarea id="input-passage-${p}" class="passage-textarea" style="height:250px" placeholder="Masukkan teks Passage di sini...\n\nKetik (1), (5), (10) di awal paragraf untuk memunculkan nomor baris otomatis."></textarea>
+                        
+                        <div class="format-toolbar" style="background:var(--dev-color); color:white; padding:8px 10px; border-radius:5px 5px 0 0;">📝 Soal Pilihan Ganda (Bisa (A), A., A), dll)</div>
+                        <textarea id="input-magic-questions-${p}" class="smart-textarea" placeholder="Ketik soal...\nContoh:\n34. What does the passage mainly discuss?\n(A) The function...\n(B) The connection..."></textarea>
+                        
+                        <div style="display:flex; gap:15px; margin-top:15px;">
+                            <div style="flex:1;">
+                                <div class="format-toolbar" style="background:#27ae60; color:white; padding:8px 10px; border-radius:5px 5px 0 0;"><img src="../asset/icon/key.png" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;"> Kunci Jawaban</div>
+                                <textarea id="input-answer-key-${p}" class="answer-textarea" placeholder="Contoh: \n34. a\n35. b..."></textarea>
+                            </div>
+                            <div style="flex:2;">
+                                <div class="format-toolbar" style="background:#3498db; color:white; padding:8px 10px; border-radius:5px 5px 0 0;"><img src="../asset/icon/light.png" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;"> Pembahasan (Opsional)</div>
+                                <textarea id="input-explanation-${p}" class="explanation-textarea" placeholder="Contoh:\n34. Terdapat pada baris ke-4..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            devContainer.innerHTML += `
+            <div id="dev-guide" class="sub-content">
+                <div class="dev-container" style="max-width: 900px; padding-top: 10px;">
+                    <div style="background: #fff; padding: 25px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-top: 5px solid #004b87;">
+                        <h2 style="color: #004b87; margin-top: 0;">📖 Panduan Fitur Otomatis</h2>
+                        
+                        <div style="background:#e3f2fd; padding:15px; border-left:4px solid #3498db; margin-bottom:20px;">
+                            <strong style="color:#004b87;">Cara Memunculkan Nomor Baris Otomatis:</strong><br><br>
+                            Anda hanya perlu <strong>mengetikkan angka di dalam tanda kurung</strong> di awal paragraf atau awal baris pada kotak pengetikan teks (contoh: <code>(1)</code>, <code>(5)</code>, <code>(10)</code>).<br><br>
+                            Saat Anda mengklik "Update Tampilan", sistem akan <strong>secara ajaib</strong> memotong tanda kurung tersebut dan menjadikannya nomor baris yang melayang di margin kiri luar kotak, persis seperti yang Anda ketikkan di panel Developer!
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function openTab(evt, tabName) {
+            document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+            document.querySelectorAll(".tab-button").forEach(b => b.classList.remove("active"));
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function setupSection3Splitters() {
+            const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+            const rows = document.querySelectorAll('#user-passages-container .user-main');
+
+            rows.forEach((row, index) => {
+                const leftPanel = row.querySelector('.passage-section');
+                const divider = row.querySelector('.split-resizer');
+                if (!leftPanel || !divider || divider.dataset.bound === '1') return;
+
+                const storageKey = `toefl_section3_split_${index + 1}`;
+                const saved = parseFloat(localStorage.getItem(storageKey) || '');
+                if (!Number.isNaN(saved)) {
+                    leftPanel.style.width = `${clamp(saved, 30, 70)}%`;
+                }
+
+                let startX = 0;
+                let startWidth = 0;
+                let containerWidth = 0;
+
+                const setWidth = (nextPercent) => {
+                    const clamped = clamp(nextPercent, 30, 70);
+                    leftPanel.style.width = `${clamped}%`;
+                    localStorage.setItem(storageKey, String(Math.round(clamped * 10) / 10));
+                };
+
+                const onMove = (event) => {
+                    const deltaX = event.clientX - startX;
+                    const newWidthPx = startWidth + deltaX;
+                    const nextPercent = (newWidthPx / containerWidth) * 100;
+                    setWidth(nextPercent);
+                };
+
+                const onUp = () => {
+                    document.removeEventListener('mousemove', onMove);
+                    document.removeEventListener('mouseup', onUp);
+                    row.classList.remove('is-resizing');
+                    divider.classList.remove('is-resizing');
+                    document.body.style.userSelect = '';
+                };
+
+                divider.addEventListener('mousedown', (event) => {
+                    startX = event.clientX;
+                    startWidth = leftPanel.getBoundingClientRect().width;
+                    containerWidth = row.getBoundingClientRect().width;
+                    row.classList.add('is-resizing');
+                    divider.classList.add('is-resizing');
+                    document.body.style.userSelect = 'none';
+                    document.addEventListener('mousemove', onMove);
+                    document.addEventListener('mouseup', onUp);
+                });
+
+                divider.addEventListener('keydown', (event) => {
+                    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                    event.preventDefault();
+                    const current = parseFloat(leftPanel.style.width) || 48;
+                    const step = event.shiftKey ? 4 : 2;
+                    const next = event.key === 'ArrowLeft' ? current - step : current + step;
+                    setWidth(next);
+                });
+
+                divider.dataset.bound = '1';
+            });
+        }
+
+        function renumberPassageLineMarkers(passageId) {
+            const box = document.getElementById(`display-passage-${passageId}`);
+            if (!box) return;
+            const paragraphs = Array.from(box.querySelectorAll('p'));
+            const lineColumn = box.closest('.passage-shell')?.querySelector('.passage-line-column');
+            const lineTextLabel = lineColumn?.querySelector('.passage-line-text');
+            const fixedLabels = [
+                document.getElementById(`line-marker-${passageId}-0`),
+                document.getElementById(`line-marker-${passageId}-1`),
+                document.getElementById(`line-marker-${passageId}-2`)
+            ].filter(Boolean);
+
+            if (!fixedLabels.length || !paragraphs.length || !lineColumn) return;
+
+            const lineHeight = parseFloat(getComputedStyle(box).lineHeight) || 24;
+            const boxRect = box.getBoundingClientRect();
+            const boxTop = boxRect.top + 10;
+            const columnRect = lineColumn.getBoundingClientRect();
+
+            const syncLabelToParagraph = (label, paragraph) => {
+                if (!label || !paragraph) return;
+                const paragraphTop = paragraph.getBoundingClientRect().top;
+                const lineNumber = Math.max(1, Math.round((paragraphTop - boxTop) / lineHeight) + 1);
+                const relativeTop = paragraphTop - columnRect.top;
+                label.textContent = `(${lineNumber})`;
+                label.style.top = `${relativeTop}px`;
+                return relativeTop;
+            };
+
+            const syncFirstLabelToParagraphLine = (label, paragraph, targetLine) => {
+                if (!label || !paragraph) return;
+                const paragraphTop = paragraph.getBoundingClientRect().top;
+                const relativeTop = (paragraphTop - columnRect.top) + ((Math.max(1, targetLine) - 1) * lineHeight);
+                label.textContent = `(${targetLine})`;
+                label.style.top = `${relativeTop}px`;
+                return relativeTop;
+            };
+
+            const firstParagraph = paragraphs[0];
+            const secondParagraph = paragraphs[1];
+            const thirdParagraph = paragraphs[2];
+
+            const firstMarkerTop = syncFirstLabelToParagraphLine(fixedLabels[0], firstParagraph, 5);
+            syncLabelToParagraph(fixedLabels[1], secondParagraph);
+            syncLabelToParagraph(fixedLabels[2], thirdParagraph);
+
+            if (lineTextLabel && Number.isFinite(firstMarkerTop)) {
+                const lineTop = Math.max(0, firstMarkerTop - (lineHeight * 0.6));
+                lineTextLabel.style.top = `${lineTop}px`;
+            }
+        }
+
+        function renumberAllPassageMarkers() {
+            for (let p = 1; p <= TOTAL_PASSAGES; p++) {
+                renumberPassageLineMarkers(p);
+            }
+        }
+
+        function refreshSection3QuestionState() {
+            document.querySelectorAll('#user-passages-container .question-item').forEach((card) => {
+                const checked = card.querySelector('.radio-group input[type="radio"]:checked');
+                const badge = card.querySelector('.question-index-pill');
+                const isAnswered = Boolean(checked);
+
+                card.classList.toggle('is-answered', isAnswered);
+                if (badge) badge.classList.toggle('is-answered', isAnswered);
+
+                card.querySelectorAll('.radio-group label').forEach((label) => {
+                    const radio = label.querySelector('input[type="radio"]');
+                    const isSelected = Boolean(radio && radio.checked);
+                    const letterBadge = label.querySelector('.option-letter-badge');
+                    const optionCard = label.querySelector('.option-card-text');
+
+                    label.classList.toggle('selected', isSelected);
+
+                    if (letterBadge) {
+                        letterBadge.style.backgroundColor = isSelected ? '#003560' : 'transparent';
+                        letterBadge.style.borderColor = isSelected ? '#003560' : '#d1dce8';
+                        letterBadge.style.color = isSelected ? '#ffffff' : '#000000';
+                    }
+
+                    if (optionCard) {
+                        optionCard.style.backgroundColor = isSelected ? 'rgba(14, 165, 233, 0.14)' : '#ffffff';
+                        optionCard.style.borderColor = isSelected ? '#003560' : '#d1dce8';
+                        optionCard.style.boxShadow = isSelected ? '0 0 0 2px rgba(14, 165, 233, 0.18)' : 'none';
+                    }
+                });
+            });
+
+            updateHeaderProgress();
+            renderSection3NavigatorDrawer();
+        }
+
+        function isDeveloperMode() {
+            const params = new URLSearchParams(window.location.search);
+            return window.location.hash === "#dev-view" || params.get("mode") === "dev";
+        }
+
+        function applyViewMode() {
+            if (isDeveloperMode()) return;
+            const userButton = Array.from(document.querySelectorAll(".tab-button")).find((button) => (button.getAttribute("onclick") || "").includes("'user-view'"));
+            if (userButton) userButton.remove();
+            const userView = document.getElementById("user-view");
+            if (userView) userView.classList.add("active");
+        }
+
+        function activateInitialTab() {
+            if (!isDeveloperMode()) return;
+            const devButton = Array.from(document.querySelectorAll(".tab-button")).find((button) => (button.getAttribute("onclick") || "").includes("'dev-view'"));
+            if (devButton) {
+                openTab({ currentTarget: devButton }, 'dev-view');
+            }
+        }
+
+        function openSubTab(evt, tabName, btnClass) {
+            const parent = document.getElementById(tabName).parentElement;
+            parent.querySelectorAll(".sub-content").forEach(c => c.classList.remove("active"));
+            
+            const navContainer = btnClass.includes('user') ? document.getElementById('user-sub-nav-container') : document.getElementById('dev-sub-nav-container');
+            navContainer.querySelectorAll(`.${btnClass}`).forEach(b => b.classList.remove("active"));
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function formatText(areaId, openTag, closeTag) {
+            const textArea = document.getElementById(areaId);
+            const start = textArea.selectionStart;
+            const end = textArea.selectionEnd;
+            const text = textArea.value;
+            textArea.value = text.substring(0, start) + openTag + text.substring(start, end) + closeTag + text.substring(end);
+            textArea.focus();
+        }
+
+        function formatSource(p) {
+            const qNum = prompt("Tandai lokasi jawaban untuk soal nomor berapa? (contoh: 34)");
+            if (qNum) formatText(`input-passage-${p}`, `<span id="source-${p}_${qNum.trim()}" class="source-highlight">`, `</span>`);
+        }
+
+        function scrollToSource(uniqueID) {
+            const el = document.getElementById(`source-${uniqueID}`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.classList.add('active-highlight');
+                setTimeout(() => el.classList.remove('active-highlight'), 2500);
+            } else {
+                alert("Lokasi jawaban (Highlight) belum ditambahkan oleh instruktur di teks bacaan ini.");
+            }
+        }
+
+        let globalAnswerKey = {};
+        let globalExplanations = {};
+        let globalQuestions = {};
+        let globalPassages = {};
+        let timerInterval;
+
+        function updateUserView(shouldSaveMeta = false) {
+            if (shouldSaveMeta) {
+                saveSectionMeta();
+                saveSectionDraft();
+            }
+            document.getElementById('global-score-board').style.display = 'none';
+            globalAnswerKey = {};
+            globalExplanations = {};
+            globalQuestions = {};
+            globalPassages = {};
+
+            for(let p=1; p<=TOTAL_PASSAGES; p++) {
+                document.getElementById(`display-title-${p}`).innerText = document.getElementById(`input-title-${p}`).value || `Questions ${p}`;
+                let passageText = document.getElementById(`input-passage-${p}`).value;
+                
+                // SISTEM PENDETEKSI (AUTO-PARSE) NOMOR BARIS
+                passageText = passageText.split('\n\n').map(para => {
+                    if(para.trim() === '') return '';
+                    // 1. Ubah enter tunggal menjadi <br>
+                    let processedPara = para.trim().replace(/\n/g, '<br>');
+                    // 2. Deteksi teks (1), (5), (14) di awal paragraf atau setelah <br>, lalu jadikan span
+                    processedPara = processedPara.replace(/(^|<br>)\s*\((\d+)\)\s*/g, '$1<span class="line-marker" data-source-line="$2">($2)</span>');
+                    return `<p>${processedPara}</p>`;
+                }).join('');
+                document.getElementById(`display-passage-${p}`).innerHTML = passageText;
+                globalPassages[p] = { title: document.getElementById(`input-title-${p}`).value || `Passage ${p}`, content: passageText };
+
+                document.getElementById(`input-answer-key-${p}`).value.split('\n').forEach(l => {
+                    let m = l.match(/^(\d+)[\.\)]?\s+(.*)/);
+                    if(m) globalAnswerKey[`${p}_${m[1]}`] = m[2].trim().toLowerCase();
+                });
+
+                let currentExpNum = null;
+                document.getElementById(`input-explanation-${p}`).value.split('\n').forEach(l => {
+                    let m = l.match(/^(\d+)[\.\)]?\s+(.*)/);
+                    if(m) { currentExpNum = `${p}_${m[1]}`; globalExplanations[currentExpNum] = m[2].trim(); }
+                    else if(currentExpNum && l.trim()) globalExplanations[currentExpNum] += "<br>" + l.trim();
+                });
+
+                const lines = document.getElementById(`input-magic-questions-${p}`).value.split('\n');
+                let cleanHtml = '';
+                let openDiv = false;
+                let currentUID = '';
+
+                for (let line of lines) {
+                    let rawLine = line.trim();
+                    if (!rawLine) continue;
+                    
+                    let qMatch = rawLine.match(/^(?:<[^>]+>)*(\d+)[\.\)]?\s+(.*)/);
+                    let isOption = rawLine.match(/^[\(]?([A-D])[\.\)]?\s+(.*)/i);
+
+                    if (qMatch && !isOption) {
+                        if (openDiv) cleanHtml += `</div><div class="feedback" id="feedback-${currentUID}"></div></div>`;
+                        let currentQuestionNum = qMatch[1];
+                        currentUID = `${p}_${currentQuestionNum}`;
+                        globalQuestions[currentUID] = { questionText: qMatch[2], options: {}, passageId: p };
+                        cleanHtml += `<div class="question-item" id="q-container-${currentUID}">`;
+                        cleanHtml += `<div class="question-head">`;
+                        cleanHtml += `<div class="question-index-pill">${currentQuestionNum}</div>`;
+                        cleanHtml += `<div class="question-stem-text">${qMatch[2]}</div>`;
+                        cleanHtml += `</div>`;
+                        cleanHtml += `<div class="radio-group">`;
+                        openDiv = true;
+                    } else if (isOption && openDiv) {
+                        let letter = isOption[1].toUpperCase();
+                        if (globalQuestions[currentUID]) globalQuestions[currentUID].options[letter] = isOption[2];
+                        cleanHtml += `<label>
+                            <input type="radio" name="q_${currentUID}" value="${letter.toLowerCase()}"> 
+                            <span class="option-letter-badge">${letter}</span>
+                            <span class="option-card-text">${isOption[2]}</span>
+                        </label>`;
+                    }
+                }
+                if (openDiv) cleanHtml += `</div><div class="feedback" id="feedback-${currentUID}"></div></div>`;
+
+                document.getElementById(`display-questions-${p}`).innerHTML = cleanHtml;
+            }
+            renumberAllPassageMarkers();
+            refreshSection3QuestionState();
+            startTimer();
+        }
+
+        function submitAnswers() {
+            let score = 0;
+            let total = Object.keys(globalAnswerKey).length;
+
+            if (total === 0) { alert("Kunci jawaban belum dimasukkan oleh instruktur/developer."); return; }
+            if (!confirm("Yakin ingin mengakhiri ujian dan melihat skor?")) return;
+
+            clearInterval(timerInterval);
+
+            for (let uid in globalAnswerKey) {
+                const radio = document.querySelector(`input[name="q_${uid}"]:checked`);
+                const userAnswer = radio ? radio.value.trim().toLowerCase() : '';
+                if (userAnswer === globalAnswerKey[uid]) score++;
+            }
+
+            const scaledScore = Math.round(31 + ((score / total) * (67 - 31)));
+
+            const answeredQs = Object.keys(globalAnswerKey).map(uid => {
+                const pId = parseInt(uid.split('_')[0]);
+                const qNum = parseInt(uid.split('_')[1]);
+                const radio = document.querySelector(`input[name="q_${uid}"]:checked`);
+                const userAnswer = radio ? radio.value.trim().toLowerCase() : '';
+                const correct = globalAnswerKey[uid];
+                const q = globalQuestions[uid] || {};
+                return { uid, number: qNum, passageId: pId, questionText: q.questionText || `Question ${qNum}`, options: q.options || {}, correctAnswer: correct, userAnswer, isCorrect: userAnswer === correct, explanation: globalExplanations[uid] || '' };
+            }).sort((a, b) => a.number - b.number);
+
+            const passages = {};
+            for (let pid in globalPassages) passages[pid] = globalPassages[pid];
+
+            const result = { sectionTitle: "Section 3: Reading Comprehension", sectionKey: "reading", totalQuestions: total, rawScore: score, scaledScore, submittedAt: new Date().toISOString().slice(0, 10), questions: answeredQs, passages };
+            localStorage.setItem('toefl_section3_result', JSON.stringify(result));
+            window.location.href = 'section 3-answered.html';
+        }
+
+        function startTimer() {
+            let t = 3300; 
+            clearInterval(timerInterval);
+            const timeEl = document.getElementById('time');
+            if (timeEl) {
+                timeEl.style.color = "#005FAA";
+                timeEl.style.animation = "none";
+                const startMinutes = Math.floor(t / 60);
+                const startSeconds = t % 60;
+                timeEl.innerText = `${startMinutes < 10 ? '0' + startMinutes : startMinutes}:${startSeconds < 10 ? '0' + startSeconds : startSeconds}`;
+            }
+            timerInterval = setInterval(() => {
+                let m = Math.floor(t/60), s = t%60;
+                document.getElementById('time').innerText = `${m<10?'0'+m:m}:${s<10?'0'+s:s}`;
+                if(t <= 300) {
+                    document.getElementById('time').style.color = "#d32f2f";
+                    document.getElementById('time').style.animation = "blink 1s infinite";
+                } else {
+                    document.getElementById('time').style.color = "#005FAA";
+                    document.getElementById('time').style.animation = "none";
+                }
+                if(--t < 0) { 
+                    clearInterval(timerInterval); 
+                    alert("Waktu Habis! Jawaban Anda disubmit otomatis.");
+                    submitAnswers(); 
+                }
+            }, 1000);
+        }
+
+        function bindUserToolbarActions() {
+            const userContainer = document.getElementById("user-passages-container");
+            if (userContainer) {
+                userContainer.addEventListener("change", (event) => {
+                    const target = event.target;
+                    if (target && target.matches('input[type="radio"]')) {
+                        refreshSection3QuestionState();
+                    }
+                });
+
+                userContainer.addEventListener("dblclick", (event) => {
+                    const clickableLabel = event.target.closest('label');
+                    if (!clickableLabel) return;
+
+                    let radio = null;
+                    if (clickableLabel.hasAttribute('for')) {
+                        radio = document.getElementById(clickableLabel.getAttribute('for'));
+                    } else {
+                        radio = clickableLabel.querySelector('input[type="radio"]');
+                    }
+
+                    if (!radio || radio.type !== 'radio' || !radio.checked) return;
+
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    setTimeout(() => {
+                        radio.checked = false;
+                        refreshSection3QuestionState();
+                    }, 0);
+                });
+            }
+        }
+        // ===== AUTO-SAVE FUNCTIONALITY =====
+        let autoSaveTimeout = null;
+        let lastAutoSaveTime = 0;
+        const AUTO_SAVE_DELAY = 2000;
+
+        function showAutoSaveStatus(msg, isSuccess = true) {
+            let statusEl = document.getElementById("auto-save-status");
+            if (!statusEl) {
+                statusEl = document.createElement("span");
+                statusEl.id = "auto-save-status";
+                statusEl.style.cssText = "font-size:12px; color:#64748b; margin-left:auto; padding:0 12px; transition:all 0.3s ease;";
+                const header = document.querySelector('header[style*="background:white"]');
+                if (header) {
+                    const actionDiv = header.querySelector('[style*="display: flex; gap"]');
+                    if (actionDiv) {
+                        actionDiv.insertBefore(statusEl, actionDiv.firstChild);
+                    }
+                }
+            }
+            if (!statusEl) return;
+            statusEl.textContent = msg;
+            statusEl.style.color = isSuccess ? "#16a34a" : "#dc2626";
+            statusEl.style.opacity = "1";
+            if (isSuccess) {
+                setTimeout(() => { statusEl.style.opacity = "0.5"; }, 2500);
+            }
+        }
+
+        async function performAutoSave() {
+            try {
+                saveSectionDraft();
+                await saveSectionMeta();
+                lastAutoSaveTime = Date.now();
+                showAutoSaveStatus("? Auto-saved", true);
+            } catch (error) {
+                console.error("[Auto-save] Error:", error);
+                showAutoSaveStatus("? Save failed", false);
+            }
+        }
+
+        function triggerAutoSave() {
+            clearTimeout(autoSaveTimeout);
+            showAutoSaveStatus("? Saving...", true);
+            autoSaveTimeout = setTimeout(() => {
+                performAutoSave();
+            }, AUTO_SAVE_DELAY);
+        }
+
+        function initAutoSave() {
+            const fields = ['set-date', 'set-difficulty', 'input-magic-questions-1', 'input-answer-key-1', 'input-explanation-1', 'input-video-step-1'];
+            fields.forEach(fieldId => {
+                const el = document.getElementById(fieldId);
+                if (el) {
+                    el.addEventListener('input', triggerAutoSave);
+                    el.addEventListener('change', triggerAutoSave);
+                }
+            });
+            showAutoSaveStatus("Ready", true);
+        }
+        // ===== END AUTO-SAVE FUNCTIONALITY =====
+
+        
+
+        window.onload = async () => {
+            initAutoSave();
+            initStructure();
+            applyViewMode();
+            activateInitialTab();
+            bindUserToolbarActions();
+            updateFullScreenButton();
+            document.addEventListener("fullscreenchange", handleFullScreenStateChange);
+            try {
+                await loadSectionMeta();
+                await loadSectionDraft();
+                updateUserView();
+            } catch (error) {
+                console.warn("[Init] Failed to fully restore section data:", error);
+            }
+            const featuresOverlay = document.getElementById("features-overlay");
+            if (featuresOverlay) {
+                featuresOverlay.addEventListener("click", handleFeaturesOverlayClick);
+            }
+            document.addEventListener("keydown", handleFeaturesMenuKeydown);
+            window.addEventListener("resize", () => {
+                renumberAllPassageMarkers();
+            });
+            const setDateEl = document.getElementById("set-date");
+            const setDifficultyEl = document.getElementById("set-difficulty");
+            if (setDateEl) setDateEl.addEventListener("change", handleSetDateChange);
+            if (setDifficultyEl) setDifficultyEl.addEventListener("change", saveSectionMeta);
+
+            // Keep user test tab synced when developer tab updates draft/meta in another tab.
+            window.addEventListener("storage", (event) => {
+                const syncKeys = [
+                    DRAFT_KEY,
+                    SETS_KEY_V2,
+                    "toefl_developer_drafts_v2",
+                    "toefl_developer_sets_v2"
+                ];
+                if (event.key && syncKeys.includes(event.key)) {
+                    refreshFromStorageSync();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
+
+
