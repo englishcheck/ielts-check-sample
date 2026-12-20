@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 3 Review - Reading | TOEFL ITP</title>
+    <link rel="stylesheet" href="css/explaination.css" />
+    <style>
+        .explaination {
+            width: 100%;
+            min-height: 100vh;
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        .frame-parent9 {
+            width: 100%;
+            max-width: 1438px;
+            margin: 0 auto;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 0 24px;
+            border-bottom: 1px solid var(--line, #e2e8f0);
+            background: #ffffff;
+            box-sizing: border-box;
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 16px;
+            flex-wrap: nowrap;
+        }
+
+        .header-question-nav {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex-wrap: nowrap;
+        }
+
+        .header-part-block {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            align-items: flex-start;
+        }
+
+        .header-part-title {
+            font-size: 11px;
+            line-height: 1;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: 0;
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+        }
+
+        .header-question-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .header-question-row {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .q-chip {
+            width: 18px;
+            height: 18px;
+            border-radius: 100px;
+            border: 1px solid var(--chip-border, #ccfbf1);
+            background: var(--chip-fill, rgba(13, 148, 136, 0.8));
+            color: #fff;
+            font-size: 8px;
+            line-height: 1;
+            font-weight: 500;
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .q-chip-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .q-chip:hover {
+            transform: translateY(-1px);
+        }
+
+        .q-chip.active {
+            font-size: 8px;
+            border-color: #ffffff;
+            background: var(--chip-active-fill, #0d9488);
+            box-shadow: 0 0 4px var(--chip-glow, #0d9488);
+        }
+
+        .header-prev-btn {
+            height: 40px;
+            width: 40px;
+            border-radius: 12px;
+            border: 1px solid #d1dce8;
+            background: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: color 0.2s cubic-bezier(.2,0,0,1), background-color 0.2s cubic-bezier(.2,0,0,1), border-color 0.2s cubic-bezier(.2,0,0,1), box-shadow 0.2s cubic-bezier(.2,0,0,1), transform 0.2s cubic-bezier(.2,0,0,1), opacity 0.2s cubic-bezier(.2,0,0,1);
+        }
+
+        .header-prev-btn img {
+            width: 12px;
+            height: 20px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .header-prev-btn:hover:not(:disabled) {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .header-prev-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .header-next-btn {
+            height: 40px;
+            border: none;
+            border-radius: 12px;
+            background: #0d9488;
+            color: #fff;
+            font-size: 16px;
+            line-height: 1;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+            transition: color 0.2s cubic-bezier(.2,0,0,1), background-color 0.2s cubic-bezier(.2,0,0,1), border-color 0.2s cubic-bezier(.2,0,0,1), box-shadow 0.2s cubic-bezier(.2,0,0,1), transform 0.2s cubic-bezier(.2,0,0,1), opacity 0.2s cubic-bezier(.2,0,0,1);
+        }
+
+        .header-next-btn:hover:not(:disabled) {
+            background: #0b7a70;
+        }
+
+        .header-next-btn:disabled {
+            background: #8fb3ad;
+            cursor: not-allowed;
+        }
+
+        .component-34.section3-review-layout {
+            max-width: 1438px;
+            margin: 0 auto;
+            grid-template-rows: minmax(0, 1fr);
+            grid-template-columns: calc(16cm + 108px) minmax(320px, 1fr);
+            gap: 12px;
+            height: 836px;
+            padding: 12px 12px 14px;
+            background: #F4F7FB;
+            box-sizing: border-box;
+            display: grid;
+        }
+
+        .component-34.section3-review-layout > .section3-review-left,
+        .component-34.section3-review-layout > .section3-review-right {
+            align-self: stretch;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .section3-review-layout .left-col {
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section3-review-left {
+            background: transparent;
+            padding: 0;
+            display: flex;
+            justify-content: flex-start;
+            align-items: stretch;
+            min-height: 0;
+        }
+
+        .passage-section {
+            border-radius: 16px;
+            border: 1px solid #d1dce8;
+            background: #fff;
+            box-shadow: none;
+            position: relative;
+            width: calc(16cm + 108px);
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: none;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            scrollbar-width: none;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            height: auto;
+            box-sizing: border-box;
+        }
+
+        .passage-section::-webkit-scrollbar {
+            display: none;
+        }
+
+        .reading-passage-scrollbar-track {
+            position: absolute;
+            top: 4px;
+            right: 3px;
+            bottom: 4px;
+            width: 5px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.16);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 2;
+        }
+
+        .reading-passage-scrollbar-track.is-visible {
+            opacity: 1;
+        }
+
+        .reading-passage-scrollbar-thumb {
+            position: absolute;
+            left: 0;
+            right: 0;
+            border-radius: 999px;
+            background: rgba(100, 116, 139, 0.6);
+        }
+
+        .passage-section .passage-header-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            padding: 14px 18px;
+            border-bottom: 0;
+            background: #003560;
+            color: #fff;
+        }
+
+        .passage-section .passage-part-label {
+            font: 600 18px/1.2 "Outfit", Arial, sans-serif;
+            color: #fff;
+        }
+
+        .passage-section .passage-heading {
+            position: static;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            border-bottom: 0;
+            color: #fff;
+            font: 500 14px/1.2 "Plus Jakarta Sans", Arial, sans-serif;
+        }
+
+        .passage-section .passage-shell {
+            display: grid;
+            grid-template-columns: minmax(38px, max-content) minmax(0, calc(16cm + 22px));
+            gap: 10px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 18px 16px 16px;
+            height: auto;
+            min-height: 0;
+            flex: 0 0 auto;
+            align-items: start;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .passage-section .passage-line-column {
+            position: relative;
+            width: max-content;
+            min-width: 38px;
+            align-self: stretch;
+            min-height: 0;
+            color: #000;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        .passage-section .passage-line-text,
+        .passage-section .passage-line-marker-fixed {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .passage-section .passage-line-text {
+            top: 0;
+            transform: translateY(-100%);
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .passage-section .passage-line-marker-fixed {
+            font-size: 18px;
+            transform: translateY(-50%);
+        }
+
+        .passage-section .passage-line-marker-fixed[data-marker-index="0"] { top: 25%; }
+        .passage-section .passage-line-marker-fixed[data-marker-index="1"] { top: 44%; }
+        .passage-section .passage-line-marker-fixed[data-marker-index="2"] { top: 63%; }
+
+        .passage-section .passage-box {
+            flex: none;
+            min-height: 0;
+            height: auto;
+            align-self: start;
+            width: 16cm;
+            max-width: none;
+            justify-self: stretch;
+            box-sizing: content-box;
+            padding: 10px;
+            border: 1px solid #000;
+            border-radius: 0;
+            background: #fff;
+            box-shadow: none;
+            color: #000;
+            font: 300 18.67px "Aptos", Aptos, sans-serif;
+            text-align: justify;
+            overflow: visible;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .passage-section .passage-box p {
+            margin: 0 0 22px;
+        }
+
+        .passage-section .passage-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .passage-section .passage-source-line {
+            display: inline;
+        }
+
+        .passage-section .passage-box .line-marker {
+            display: none;
+        }
+
+        .passage-section .passage-box mark.passage-highlight {
+            background: #ffff00;
+            color: #0f172a;
+            text-decoration: none;
+            padding: 0 4px;
+            border-radius: 999px;
+        }
+
+        .section3-review-right {
+            border-radius: 16px;
+            border: 1px solid #d1dce8;
+            background: #fff;
+            box-shadow: none;
+            min-height: 0;
+            height: 100%;
+            padding: 24px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;      
+            justify-content: flex-start;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .section3-review-right .frame-parent17 {
+            width: 100%;
+            max-width: none;
+            border-radius: 0;
+            box-shadow: none;
+            border: 0;
+            background: transparent;
+            padding: 0;
+            gap: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section3-review-right .frame-parent18 {
+            width: 100%;
+            gap: 16px;
+            justify-content: flex-start;
+            align-items: flex-start;
+            display: flex;
+        }
+
+        .section3-review-right .frame-parent16 {
+            width: 100%;
+            gap: 16px;
+            align-items: flex-start;
+            display: flex;
+        }
+
+        .section3-review-right .wrapper {
+            --q-accent: #dc2626;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 8px;
+            box-shadow: 0 0 4px var(--q-accent);
+            background: var(--q-accent);
+            border: 1px solid #fff;
+            font: 600 15px/36px 'Plus Jakarta Sans', Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .section3-review-right .incorrect-parent {
+            gap: 4px;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .section3-review-right .incorrect {
+            font: 700 13px/1.2 'Plus Jakarta Sans', Arial, sans-serif;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .section3-review-right .what-does-the2 {
+            font: 500 18px/1.45 'Times New Roman', Times, serif;
+            letter-spacing: 0;
+            color: #0f172a;
+            text-align: left;
+        }
+
+        .section3-review-right .what-does-the2 .question-highlight {
+            background: #fef3c7;
+            border-radius: 999px;
+            padding: 0 6px;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 1px;
+        }
+
+        .section3-review-right .frame-parent20 {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            border: 0;
+            background: transparent;
+            padding: 0;
+            width: 100%;
+        }
+
+        .section3-option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .section3-option-row {
+            border: 1px solid #d1dce8;
+            border-radius: 10px;
+            padding: 14px 16px;
+            min-height: 62px;
+            display: grid;
+            grid-template-columns: 30px minmax(0, 1fr) auto;
+            gap: 16px;
+            align-items: center;
+            background: #ffffff;
+            color: #0f172a;
+            font: 400 18px/1.42 'Times New Roman', Times, serif;
+            transition: color 0.2s cubic-bezier(.2,0,0,1), background-color 0.2s cubic-bezier(.2,0,0,1), border-color 0.2s cubic-bezier(.2,0,0,1), box-shadow 0.2s cubic-bezier(.2,0,0,1), transform 0.2s cubic-bezier(.2,0,0,1), opacity 0.2s cubic-bezier(.2,0,0,1);
+            box-sizing: border-box;
+        }
+
+        .section3-option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            border: 1px solid #d1dce8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font: 400 18px/1 'Times New Roman', Times, serif;
+            flex: 0 0 30px;
+        }
+
+        .section3-option-text {
+            min-width: 0;
+            text-align: left;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .section3-option-status {
+            display: inline-flex;
+            align-items: center;
+            justify-self: end;
+            gap: 6px;
+            color: #0d9488;
+            white-space: nowrap;
+            font: 500 18px/25.6px Outfit, Arial, sans-serif;
+        }
+
+        .section3-option-row.is-user {
+            background: #d6f3ed;
+            border-color: #66cdbf;
+        }
+
+        .section3-option-row.is-user .section3-option-letter {
+            background: #0d9488;
+            border-color: #fff;
+            color: #fff;
+        }
+
+        .section3-option-row.is-correct .section3-option-letter {
+            background: #0d9488;
+            border-color: #0d9488;
+            color: #fff;
+        }
+
+        .section3-option-row.is-correct {
+            border-color: #0d9488;
+            background: #ccfbf1;
+        }
+
+        .section3-option-row.is-wrong-user {
+            border-color: #ff8989;
+            background: #ffe9e9;
+        }
+
+        .section3-option-row.is-wrong-user .section3-option-letter {
+            background: #ffe9e9;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        .section3-option-row.is-wrong-user .section3-option-status {
+            color: #dc2626;
+        }
+
+        @media (max-width: 900px) {
+            .section3-option-row {
+                grid-template-columns: 30px minmax(0, 1fr);
+            }
+
+            .section3-option-status {
+                grid-column: 2;
+                justify-self: start;
+                font-size: 15px;
+            }
+        }
+
+        .section3-explanation-panel {
+            border: 1px solid #d1dce8;
+            border-radius: 8px;
+            background: #fff;
+            overflow: hidden;
+            padding: 12px 16px;
+            margin-top: 4px;
+        }
+
+        .section3-explanation-head {
+            width: 100%;
+            border: 0;
+            background: #fff;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            color: #0f172a;
+            font: 600 14px/1.1 'Plus Jakarta Sans', Arial, sans-serif;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .section3-explanation-head .section-caret-toggle {
+            width: 17px;
+            height: 17px;
+            color: #7a8fa6;
+        }
+
+        .section3-explanation-body {
+            padding: 10px 0 0;
+            color: #1e293b;
+            font: 400 16px/1.45 'Plus Jakarta Sans', Arial, sans-serif;
+            white-space: normal;
+            border-top: 0;
+            margin-top: 0;
+        }
+
+        .section3-explanation-body .ex-line {
+            margin-bottom: 6px;
+        }
+
+        .section3-explanation-body .line-badge {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #1e3a8a;
+            border: 1px solid #c7d2fe;
+            font: 600 11px/1.2 Inter, Arial, sans-serif;
+            padding: 2px 8px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .section3-explanation-body .ex-key-title {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            font: 600 11px/1.2 Inter, Arial, sans-serif;
+            padding: 2px 8px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .section3-structured-explanation {
+            border: 1px solid #d1dce8;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .section3-structured-answer {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 20px;
+            background: #003d46;
+            color: #fff;
+            font: 600 16px/1.4 'Plus Jakarta Sans', Arial, sans-serif;
+        }
+
+        .section3-structured-answer__icon,
+        .section3-structured-option__letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            color: #fff;
+            flex: 0 0 auto;
+        }
+
+        .section3-structured-answer__icon { width: 30px; height: 30px; background: #09a982; }
+        .section3-structured-body { padding: 16px 20px; }
+        .section3-structured-evidence { padding: 12px 20px; border-radius: 16px; background: #fdf3d6; color: #3a4a5c; }
+        .section3-structured-evidence__head { display: flex; justify-content: space-between; gap: 10px; color: #b45309; font: 600 14px/1.45 'Plus Jakarta Sans', Arial, sans-serif; }
+        .section3-structured-evidence__label { font-size: 12px; font-weight: 700; white-space: nowrap; }
+        .section3-structured-evidence p, .section3-structured-reason { margin: 8px 0 0; font: 400 16px/1.48 'Plus Jakarta Sans', Arial, sans-serif; }
+        .section3-structured-heading { margin: 18px 0 0; padding-bottom: 10px; border-bottom: 1px solid #d1dce8; color: #7a8fa6; font: 700 16px/1.48 'Plus Jakarta Sans', Arial, sans-serif; }
+        .section3-structured-options { display: grid; gap: 14px; margin-top: 14px; }
+        .section3-structured-option { display: flex; gap: 18px; padding-bottom: 14px; border-bottom: 1px solid #e5e5ea; }
+        .section3-structured-option:last-child { border-bottom: 0; padding-bottom: 0; }
+        .section3-structured-option__letter { width: 32px; height: 32px; background: #e63862; font: 700 19px/1 'Plus Jakarta Sans', Arial, sans-serif; }
+        .section3-structured-option__title { color: #082f5e; font: 600 16px/1.35 'Plus Jakarta Sans', Arial, sans-serif; }
+        .section3-structured-option__rule { width: 38px; height: 4px; margin: 8px 0; border-radius: 999px; background: #e63862; }
+        .section3-structured-option__reason { color: #000; font: 400 16px/1.34 'Plus Jakarta Sans', Arial, sans-serif; }
+
+        .reading-passages-review .passage-box mark.passage-highlight {
+            background: #fef3c7;
+            color: #0f172a;
+            text-decoration: none;
+            padding: 0 4px;
+            border-radius: 999px;
+        }
+
+        .section3-explanation-body.is-collapsed {
+            display: none;
+        }
+
+        @media (max-width: 1200px) {
+            .reading-passages-review .passage-shell {
+                grid-template-columns: 38px minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="explaination">
+        <header class="frame-parent9">
+            <div class="frame-parent10">
+                <img class="frame-child" src="../asset/icon/logo.png" alt="QuickCheck logo">
+                <div class="listening-comprehension-parent">
+                    <div class="listening-comprehension">Reading Comprehension</div>
+                    <div class="package-01-jan" id="reviewPackageLabel">Package 01 Jan</div>
+                </div>
+            </div>
+            <div class="header-main">
+                <div class="header-score-ring" id="listeningScaledRing">
+                    <b class="header-score-ring-value" id="listeningScaledScore">31</b>
+                </div>
+                <div class="header-question-nav">
+                    <div class="header-part-block">
+                        <div class="header-part-title">PART 1</div>
+                        <div class="header-question-grid part-1" id="part1Chips"></div>
+                    </div>
+                    <div class="header-part-block">
+                        <div class="header-part-title">PART 2</div>
+                        <div class="header-question-grid part-2" id="part2Chips"></div>
+                    </div>
+                    <div class="header-part-block">
+                        <div class="header-part-title">PART 3</div>
+                        <div class="header-question-grid part-3" id="part3Chips"></div>
+                    </div>
+                    <div class="header-part-block">
+                        <div class="header-part-title">PART 4</div>
+                        <div class="header-question-grid part-4" id="part4Chips"></div>
+                    </div>
+                    <div class="header-part-block">
+                        <div class="header-part-title">PART 5</div>
+                        <div class="header-question-grid part-5" id="part5Chips"></div>
+                    </div>
+                </div>
+                <div class="features">
+                    <button class="header-feature-btn nav-toggle-btn" type="button" id="fullscreen-btn" aria-label="Enter fullscreen" onclick="toggleReviewFullScreenMode()">
+                        <i class="ph ph-frame-corners icon-regular" aria-hidden="true"></i>
+                        <i class="ph-fill ph-frame-corners icon-filled" aria-hidden="true"></i>
+                    </button>
+                    <button class="header-feature-btn nav-toggle-btn" type="button" id="toggle-navigator-btn" aria-label="Open test options" onclick="toggleFeaturesMenu(event)">
+                        <i class="ph ph-list icon-regular" aria-hidden="true"></i>
+                        <i class="ph-fill ph-list icon-filled" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <button class="header-prev-btn" type="button" id="headerPrevQuestionBtn" onclick="goToPreviousReviewQuestion()" aria-label="Previous question">
+                    <img src="../asst/icon/previousbutton.svg" alt="Previous">
+                </button>
+                <button class="header-next-btn" type="button" id="headerNextQuestionBtn" onclick="goToNextReviewQuestion()">
+                    Next
+                    <svg viewBox="0 0 16 24" width="12" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 2l10 10L2 22" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="features-overlay" id="features-overlay" aria-hidden="true">
+            <div class="features-panel" role="dialog" aria-modal="true" aria-labelledby="features-title">
+                <div class="features-panel__header">
+                    <div class="features-title" id="features-title">TEST OPTIONS</div>
+                    <button class="features-close" type="button" aria-label="Close test options" onclick="setFeaturesMenuOpen(false)">
+                        <i class="ph ph-x" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="features-panel__content">
+                    <div class="feature-card feature-card--audio section2-feature-card">
+                        <div class="feature-label"><i class="ph ph-book-open-text" aria-hidden="true"></i>Reading Review</div>
+                        <p class="section2-feature-copy">Review one question at a time. The passage stays fixed on the left while the explanation panel updates on the right.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="component-34 section3-review-layout">
+            <aside class="left-col section3-review-left">
+                <div class="passage-section" id="reviewPassageSection">
+                    <div class="passage-header-block">
+                        <div class="passage-part-label" id="reviewPartTitle">PART 1</div>
+                        <div class="passage-heading" id="reviewPassageHeading">Questions 1-10</div>
+                    </div>
+                    <div class="passage-shell">
+                        <div class="passage-line-column" aria-hidden="true">
+                            <div class="passage-line-text" id="reviewLineLabel">Line</div>
+                            <div class="passage-line-marker-fixed" data-marker-index="0" id="reviewLineMarker0">(5)</div>
+                            <div class="passage-line-marker-fixed" data-marker-index="1" id="reviewLineMarker1">(10)</div>
+                            <div class="passage-line-marker-fixed" data-marker-index="2" id="reviewLineMarker2">(15)</div>
+                        </div>
+                        <div class="passage-box" id="reviewPassageBox"></div>
+                    </div>
+                    <div class="reading-passage-scrollbar-track" aria-hidden="true"><div class="reading-passage-scrollbar-thumb"></div></div>
+                </div>
+            </aside>
+
+            <section class="center-col section3-review-right">
+                <div class="frame-parent17" id="questionReviewCard">
+                    <div class="frame-parent18">
+                        <div class="frame-parent16">
+                            <div class="wrapper"><div id="reviewQuestionNumber">1</div></div>
+                            <div class="incorrect-parent">
+                                <div class="incorrect" id="reviewStatusText">INCORRECT</div>
+                                <div class="what-does-the2" id="reviewQuestionText">Question text</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="frame-parent20" id="questionExplainBody">
+                        <div class="section3-option-list" id="reviewOptionList">
+                            <div class="section3-option-row">
+                                <span class="section3-option-letter">A</span>
+                                <span class="section3-option-text">Option text</span>
+                            </div>
+                        </div>
+
+                        <div class="section3-explanation-body" id="reviewExplanationText">No explanation provided.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="toefl-storage-sync.js?v=20261006a"></script>
+    <script src="js/reading-explanations.js?v=20261006b"></script>
+    <script>
+        var reviewResultData = null;
+        var reviewQuestionIndex = 0;
+        var reviewRefreshTimer = null;
+        var reviewRefreshInProgress = false;
+        var reviewPassageRanges = {};
+
+        function escapeHtml(value) {
+            return String(value || '').replace(/[&<>\"]/g, function (char) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[char];
+            });
+        }
+
+        function coerceText(value) {
+            if (value === null || value === undefined) return '';
+            if (typeof value === 'string') return value.trim();
+            if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+            if (Array.isArray(value)) {
+                return value
+                    .map(function (item) { return coerceText(item); })
+                    .filter(Boolean)
+                    .join('\n');
+            }
+            if (typeof value === 'object') {
+                var preferredKeys = ['text', 'content', 'value', 'passage', 'body', 'html', 'label', 'statement', 'questionText', 'title'];
+                for (var i = 0; i < preferredKeys.length; i += 1) {
+                    var key = preferredKeys[i];
+                    if (Object.prototype.hasOwnProperty.call(value, key)) {
+                        var nested = coerceText(value[key]);
+                        if (nested) return nested;
+                    }
+                }
+                if (Array.isArray(value.paragraphs)) {
+                    return value.paragraphs.map(function (p) { return coerceText(p); }).filter(Boolean).join('\n\n');
+                }
+                if (Array.isArray(value.lines)) {
+                    return value.lines.map(function (p) { return coerceText(p); }).filter(Boolean).join('\n');
+                }
+                return '';
+            }
+            return '';
+        }
+
+        function normalizeLetter(value) {
+            var text = String(value || '').trim().toUpperCase();
+            var match = text.match(/[A-D]/);
+            return match ? match[0] : '';
+        }
+
+        function questionIsCorrect(question) {
+            var user = normalizeLetter(question && question.userAnswer);
+            var correct = normalizeLetter(question && question.correctAnswer);
+            if (!user || !correct) return false;
+            return user === correct;
+        }
+
+        function questionStatus(question) {
+            var user = normalizeLetter(question && question.userAnswer);
+            if (!user) return 'unanswered';
+            return questionIsCorrect(question) ? 'correct' : 'wrong';
+        }
+
+        function getScaledListeningScore(rawScore, totalQuestions) {
+            var total = Math.max(1, Number(totalQuestions) || 50);
+            var raw = Number(rawScore);
+            if (!isFinite(raw)) raw = 0;
+            var normalizedRaw = Math.max(0, Math.min(50, Math.round((raw / total) * 50)));
+            var anchors = [
+                [0, 31], [5, 31], [10, 38], [15, 42], [20, 46], [25, 49],
+                [30, 52], [35, 55], [40, 58], [45, 62], [50, 68]
+            ];
+            for (var i = 1; i < anchors.length; i += 1) {
+                var left = anchors[i - 1];
+                var right = anchors[i];
+                if (normalizedRaw <= right[0]) {
+                    var ratio = (normalizedRaw - left[0]) / Math.max(1, right[0] - left[0]);
+                    return Math.round(left[1] + ((right[1] - left[1]) * ratio));
+                }
+            }
+            return 68;
+        }
+
+        function getScoreBand(scaledScore) {
+            if (scaledScore >= 62) return { color: '#0d9488', track: '#ccfbf1' };
+            if (scaledScore >= 47) return { color: '#faba0e', track: '#fef3c7' };
+            return { color: '#dc2626', track: '#fee2e2' };
+        }
+
+        function renderListeningScaledScore(result) {
+            var ring = document.getElementById('listeningScaledRing');
+            var scoreText = document.getElementById('listeningScaledScore');
+            if (!ring || !scoreText) return;
+
+            var questions = (result && result.questions) || [];
+            var totalQuestions = Number(result && result.totalQuestions) || questions.length || 50;
+            var rawScore = Number(result && result.rawScore);
+            if (!isFinite(rawScore)) {
+                rawScore = 0;
+                for (var i = 0; i < questions.length; i += 1) {
+                    if (questionIsCorrect(questions[i])) rawScore += 1;
+                }
+            }
+
+            var scaled = getScaledListeningScore(rawScore, totalQuestions);
+            var band = getScoreBand(scaled);
+            var progressPct = Math.max(0, Math.min(100, (scaled / 68) * 100));
+
+            ring.style.setProperty('--score-color', band.color);
+            ring.style.setProperty('--track-color', band.track);
+            ring.style.setProperty('--pct', String(progressPct));
+            scoreText.style.color = band.color;
+            scoreText.textContent = String(scaled);
+        }
+
+        function getChipPalette(status, isActive) {
+            var palette = {
+                fill: 'rgba(122, 143, 166, 0.8)',
+                border: '#d1dce8',
+                activeFill: '#7a8fa6',
+                glow: '#7a8fa6'
+            };
+            if (status === 'correct') {
+                palette = {
+                    fill: 'rgba(13, 148, 136, 0.8)',
+                    border: '#ccfbf1',
+                    activeFill: '#0d9488',
+                    glow: '#0d9488'
+                };
+            } else if (status === 'wrong') {
+                palette = {
+                    fill: 'rgba(220, 38, 38, 0.8)',
+                    border: '#fee2e2',
+                    activeFill: '#dc2626',
+                    glow: '#dc2626'
+                };
+            }
+            if (!isActive) return palette;
+            return {
+                fill: palette.activeFill,
+                border: '#ffffff',
+                activeFill: palette.activeFill,
+                glow: palette.glow
+            };
+        }
+
+        function buildQuestionChip(question, activeNumber) {
+            var qNum = Number(question.number);
+            if (!isFinite(qNum)) return '';
+            var active = qNum === Number(activeNumber);
+            var status = questionStatus(question);
+            var palette = getChipPalette(status, active);
+            var classes = 'q-chip ' + (active ? 'active' : '');
+            var style = '--chip-fill:' + palette.fill + ';--chip-border:' + palette.border + ';--chip-active-fill:' + palette.activeFill + ';--chip-glow:' + palette.glow + ';';
+            return '<button type="button" class="' + classes + '" style="' + style + '" onclick="selectReviewQuestion(' + qNum + ')"><span class="q-chip-label">' + qNum + '</span></button>';
+        }
+
+        function renderHeaderNavigator(result, activeQuestionNumber) {
+            var part1 = document.getElementById('part1Chips');
+            var part2 = document.getElementById('part2Chips');
+            var part3 = document.getElementById('part3Chips');
+            var part4 = document.getElementById('part4Chips');
+            var part5 = document.getElementById('part5Chips');
+            if (!part1 || !part2 || !part3 || !part4 || !part5) return;
+
+            var questions = (result && result.questions) || [];
+            var byNumber = {};
+            for (var i = 0; i < questions.length; i += 1) {
+                var qNum = Number(questions[i] && questions[i].number);
+                if (isFinite(qNum) && qNum >= 1 && qNum <= 50) byNumber[qNum] = questions[i];
+            }
+
+            function buildRange(start, end, perRow) {
+                var html = '';
+                var currentRow = '';
+                var count = 0;
+                var rowSize = Math.max(1, Number(perRow) || 1);
+
+                for (var num = start; num <= end; num += 1) {
+                    var q = byNumber[num] || { number: num, userAnswer: '', correctAnswer: '' };
+                    currentRow += buildQuestionChip(q, activeQuestionNumber);
+                    count += 1;
+
+                    if (count % rowSize === 0 || num === end) {
+                        html += '<div class="header-question-row">' + currentRow + '</div>';
+                        currentRow = '';
+                    }
+                }
+
+                return html;
+            }
+
+            part1.innerHTML = buildRange(1, 10, 5);
+            part2.innerHTML = buildRange(11, 20, 5);
+            part3.innerHTML = buildRange(21, 30, 5);
+            part4.innerHTML = buildRange(31, 40, 5);
+            part5.innerHTML = buildRange(41, 50, 5);
+        }
+
+        function buildPassageQuestionRanges(result) {
+            reviewPassageRanges = {};
+            var questions = (result && result.questions) || [];
+            for (var i = 0; i < questions.length; i += 1) {
+                var q = questions[i] || {};
+                var pid = Number(q.passageId);
+                var qNum = Number(q.number);
+                if (!isFinite(pid) || pid <= 0 || !isFinite(qNum) || qNum <= 0) continue;
+                if (!reviewPassageRanges[pid]) {
+                    reviewPassageRanges[pid] = { min: qNum, max: qNum };
+                } else {
+                    reviewPassageRanges[pid].min = Math.min(reviewPassageRanges[pid].min, qNum);
+                    reviewPassageRanges[pid].max = Math.max(reviewPassageRanges[pid].max, qNum);
+                }
+            }
+        }
+
+        function updateHeaderNavButtons() {
+            if (!reviewResultData || !Array.isArray(reviewResultData.questions)) return;
+            var prevBtn = document.getElementById('headerPrevQuestionBtn');
+            var nextBtn = document.getElementById('headerNextQuestionBtn');
+            var atStart = reviewQuestionIndex <= 0;
+            var atEnd = reviewQuestionIndex >= reviewResultData.questions.length - 1;
+            if (prevBtn) prevBtn.disabled = atStart;
+            if (nextBtn) nextBtn.disabled = atEnd;
+        }
+
+        function renderPassageParagraphHtml(paragraph, lineState) {
+            var lines = String(paragraph || '').split('\n');
+            var renderedLines = [];
+            for (var i = 0; i < lines.length; i += 1) {
+                var rawLine = lines[i];
+                var line = rawLine.trim();
+                if (!line) continue;
+                var markerMatch = line.match(/^\s*(?:\*\*)?\((\d+)\)(?:\*\*)?\s*/);
+                if (markerMatch) {
+                    lineState.nextLine = Number(markerMatch[1]) || lineState.nextLine;
+                    line = line.slice(markerMatch[0].length);
+                }
+                renderedLines.push('<span class="passage-source-line" data-source-line="' + lineState.nextLine + '">' + escapeHtml(line) + '</span>');
+                lineState.nextLine += 1;
+            }
+            return renderedLines.length ? '<p>' + renderedLines.join('<br>') + '</p>' : '';
+        }
+
+        function renderPassageHtml(rawPassage) {
+            var text = coerceText(rawPassage);
+            if (!text) return '<p>No passage stored for this question.</p>';
+
+            var appearsHtml = /<\s*(p|div|span|strong|em|ul|ol|li|br|h[1-6])\b/i.test(text);
+            if (appearsHtml) return text;
+
+            var passageLineState = { nextLine: 1 };
+            return text
+                .split(/\n\s*\n/)
+                .map(function (block) {
+                    return renderPassageParagraphHtml(block, passageLineState);
+                })
+                .filter(Boolean)
+                .join('');
+        }
+
+        function escapeRegExp(value) {
+            return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function applyPhraseHighlightsToHtml(html, phrases) {
+            var nextHtml = String(html || '');
+            if (!nextHtml || !Array.isArray(phrases) || !phrases.length) return nextHtml;
+
+            for (var i = 0; i < phrases.length; i += 1) {
+                var fragments = coerceText(phrases[i])
+                    .split(/\s*(?:\[\s*\.\.\.\s*\]|\.\.\.)\s*/)
+                    .map(function(fragment) {
+                        return fragment.replace(/^\.{2,}\s*/, '').replace(/\s*\.{2,}$/, '').trim();
+                    })
+                    .filter(function(fragment) { return fragment.length >= 3; });
+                fragments.forEach(function(phrase) {
+                    var pattern = new RegExp('(' + escapeRegExp(phrase) + ')', 'gi');
+                    nextHtml = nextHtml.replace(pattern, '<mark class="passage-highlight">$1</mark>');
+                });
+            }
+
+            return nextHtml;
+        }
+
+        function extractHighlightPhrases(question) {
+            var phrases = [];
+            var rawList = question && question.highlightPhrases;
+            if (Array.isArray(rawList)) {
+                for (var i = 0; i < rawList.length; i += 1) {
+                    var item = coerceText(rawList[i]);
+                    if (item) phrases.push(item);
+                }
+            }
+
+            var explanationText = coerceText(question && question.explanation);
+            var indicatorMatch = explanationText.match(/(?:^|\n)\s*(?:[-*]\s*)?\*\*(?:kalimat\s+indikator|indicator\s+sentence)\s*:\*\*\s*([\s\S]*?)(?=\n\s*(?:[-*]\s*)?\*\*[^*\n]+:\*\*|$)/i);
+            var indicatorText = indicatorMatch ? indicatorMatch[1] : '';
+            var quoted = indicatorText.match(/"([^"]+)"/g) || [];
+            for (var q = 0; q < quoted.length; q += 1) {
+                var phrase = quoted[q].replace(/^"|"$/g, '').trim();
+                if (phrase && phrase.length >= 8 && phrase.length <= 1200) phrases.push(phrase);
+            }
+
+            var unique = [];
+            var seen = {};
+            for (var p = 0; p < phrases.length; p += 1) {
+                var key = phrases[p].toLowerCase();
+                if (!seen[key]) {
+                    seen[key] = true;
+                    unique.push(phrases[p]);
+                }
+            }
+            unique.sort(function (a, b) { return a.length - b.length; });
+            return unique;
+        }
+
+        function highlightInlinePhrase(text, phrase, className) {
+            var safeText = escapeHtml(text || '');
+            var rawPhrase = coerceText(phrase);
+            if (!rawPhrase) return safeText;
+            var pattern = new RegExp('(' + escapeRegExp(rawPhrase) + ')', 'i');
+            return safeText.replace(pattern, '<span class="' + className + '">$1</span>');
+        }
+
+        function renderQuestionTextHtml(question) {
+            var text = coerceText(question && question.questionText) || '(No question text)';
+            var phrase = '';
+            if (Array.isArray(question && question.questionHighlightPhrases) && question.questionHighlightPhrases.length) {
+                phrase = coerceText(question.questionHighlightPhrases[0]);
+            }
+            if (!phrase && /main topic/i.test(text)) phrase = 'main topic';
+            return highlightInlinePhrase(text, phrase, 'question-highlight');
+        }
+
+        function renderExplanationHtml(rawExplanation, question) {
+            var text = coerceText(rawExplanation);
+            if (!text) return 'No explanation provided.';
+
+            var normalized = text
+                .replace(/\*\*\s*kalimat\s+indikator\s*:\s*\*\*/gi, '**Kalimat Indikator:**')
+                .replace(/\*\*\s*kenapa\s+opsi\s+lain\s+salah\s*:\s*\*\*/gi, '**Kenapa opsi lain salah:**');
+            var fields = {};
+            var fieldMatches = Array.from(normalized.matchAll(/(?:^|\n)\s*(?:[-*]\s*)?\*\*([^*:\n]+):\*\*\s*/gim));
+            for (var fieldIndex = 0; fieldIndex < fieldMatches.length; fieldIndex += 1) {
+                var fieldName = fieldMatches[fieldIndex][1].replace(/\s+/g, ' ').trim().toLowerCase();
+                var fieldStart = fieldMatches[fieldIndex].index + fieldMatches[fieldIndex][0].length;
+                var fieldEnd = fieldIndex + 1 < fieldMatches.length ? fieldMatches[fieldIndex + 1].index : normalized.length;
+                fields[fieldName] = normalized.slice(fieldStart, fieldEnd).trim();
+            }
+            if (fields['kalimat indikator'] || fields['alasan'] || fields['kenapa opsi lain salah']) {
+                var answer = fields['jawaban'] || (normalizeLetter(question && question.correctAnswer) + ' - ' + findOptionText(question && question.options, normalizeLetter(question && question.correctAnswer)));
+                var paragraph = fields['paragraf'] || 'Reading passage';
+                var indicator = fields['kalimat indikator'] || '';
+                var reason = fields['alasan'] || '';
+                var incorrect = fields['kenapa opsi lain salah'] || '';
+                var optionMatches = Array.from(incorrect.matchAll(/(?:^|\n)\s*(?:[-*o]\s*)?\(?(?:opsi\s*)?([A-D])\)?\s*[:.-]+\s*([^\n]+(?:\n(?!\s*(?:[-*o]\s*)?\(?(?:opsi\s*)?[A-D]\)?\s*[:.-]))*)/gim));
+                var optionsHtml = optionMatches.map(function(match) {
+                    var letter = match[1].toUpperCase();
+                    return '<div class="section3-structured-option"><span class="section3-structured-option__letter">' + letter + '</span><div><div class="section3-structured-option__title">' + escapeHtml(findOptionText(question && question.options, letter)) + '</div><div class="section3-structured-option__rule"></div><div class="section3-structured-option__reason">' + escapeHtml(match[2].trim()) + '</div></div></div>';
+                }).join('');
+                return '<section class="section3-structured-explanation"><div class="section3-structured-answer"><span class="section3-structured-answer__icon">&#10003;</span><span>' + escapeHtml(answer) + '</span></div><div class="section3-structured-body">' + (indicator ? '<div class="section3-structured-evidence"><div class="section3-structured-evidence__head"><span>' + escapeHtml(paragraph) + '</span><span class="section3-structured-evidence__label">KALIMAT INDIKATOR</span></div><p>' + escapeHtml(indicator) + '</p></div>' : '') + (reason ? '<div class="section3-structured-heading">PENJELASAN</div><div class="section3-structured-reason">' + escapeHtml(reason) + '</div>' : '') + (optionsHtml ? '<div class="section3-structured-heading">KENAPA OPSI LAIN SALAH</div><div class="section3-structured-options">' + optionsHtml + '</div>' : '') + '</div></section>';
+            }
+
+            var lines = text.split(/\n+/).map(function (line) { return line.trim(); }).filter(Boolean);
+            if (!lines.length) return 'No explanation provided.';
+
+            return lines.map(function (line) {
+                var safeLine = escapeHtml(line);
+                var lineMatch = line.match(/^pada\s+line\s*([\d\-\u2013]+)/i);
+                if (lineMatch) {
+                    var body = safeLine.replace(/^pada\s+line\s*[\d\-\u2013]+\s*:\s*/i, '');
+                    return '<div class="ex-line"><span class="line-badge">Line ' + escapeHtml(lineMatch[1].replace('�', '-')) + '</span>' + body + '</div>';
+                }
+                if (/^penjelasan\s*:/i.test(line)) {
+                    var keyBody = safeLine.replace(/^penjelasan\s*:\s*/i, '');
+                    return '<div class="ex-line"><span class="ex-key-title">Key Explanation</span>' + keyBody + '</div>';
+                }
+                return '<div class="ex-line">' + safeLine + '</div>';
+            }).join('');
+        }
+
+        function getPassageVisualLineTops(box) {
+            var tops = [];
+            var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, {
+                acceptNode: function(node) {
+                    return String(node.nodeValue || '').trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                }
+            });
+            var range = document.createRange();
+            var node;
+
+            while ((node = walker.nextNode())) {
+                var text = String(node.nodeValue || '');
+                for (var index = 0; index < text.length; index += 1) {
+                    if (!text[index].trim()) continue;
+                    range.setStart(node, index);
+                    range.setEnd(node, index + 1);
+                    var rect = Array.from(range.getClientRects()).find(function(item) { return item && item.height > 0; });
+                    if (!rect) continue;
+                    if (!tops.some(function(top) { return Math.abs(top - rect.top) < 2; })) tops.push(rect.top);
+                }
+            }
+
+            range.detach();
+            return tops.sort(function(left, right) { return left - right; });
+        }
+
+        function renumberPassageLineMarkers() {
+            var box = document.getElementById('reviewPassageBox');
+            if (!box) return;
+
+            var lineColumn = box.closest('.passage-shell') && box.closest('.passage-shell').querySelector('.passage-line-column');
+            var lineTextLabel = document.getElementById('reviewLineLabel');
+
+            if (!lineColumn) return;
+
+            lineColumn.querySelectorAll('.passage-line-marker-fixed').forEach(function(marker) { marker.remove(); });
+
+            var lineHeight = parseFloat(getComputedStyle(box).lineHeight) || 24;
+            var columnRect = lineColumn.getBoundingClientRect();
+            var visualLineTops = getPassageVisualLineTops(box);
+            var firstMarkerTop = null;
+
+            for (var sourceLine = 5; sourceLine <= visualLineTops.length; sourceLine += 5) {
+                var lineTop = visualLineTops[sourceLine - 1];
+                if (!Number.isFinite(lineTop)) continue;
+                var label = document.createElement('div');
+                label.className = 'passage-line-marker-fixed';
+                label.dataset.markerIndex = String(sourceLine - 1);
+                label.textContent = '(' + sourceLine + ')';
+                lineColumn.appendChild(label);
+                var relativeTop = lineTop - columnRect.top + (lineHeight / 2);
+                label.style.top = relativeTop + 'px';
+                if (firstMarkerTop === null) firstMarkerTop = relativeTop;
+            }
+
+            if (lineTextLabel && Number.isFinite(firstMarkerTop)) {
+                var lineTopPos = Math.max(0, firstMarkerTop - (lineHeight * 0.6));
+                lineTextLabel.style.top = lineTopPos + 'px';
+            }
+        }
+
+        function isReadingPassageScrollable(section) {
+            return Boolean(section && section.scrollHeight > section.clientHeight + 1);
+        }
+
+        function updateReadingPassageScrollThumb(section) {
+            var track = section && section.querySelector('.reading-passage-scrollbar-track');
+            var thumb = section && section.querySelector('.reading-passage-scrollbar-thumb');
+            if (!section || !track || !thumb) return;
+            if (!isReadingPassageScrollable(section)) {
+                track.classList.remove('is-visible');
+                return;
+            }
+            var trackHeight = track.clientHeight;
+            var thumbHeight = Math.max(24, (section.clientHeight / section.scrollHeight) * trackHeight);
+            var maxThumbTop = Math.max(0, trackHeight - thumbHeight);
+            var scrollRange = section.scrollHeight - section.clientHeight;
+            var scrollRatio = scrollRange > 0 ? section.scrollTop / scrollRange : 0;
+            thumb.style.height = thumbHeight + 'px';
+            thumb.style.top = (maxThumbTop * scrollRatio) + 'px';
+        }
+
+        function showReadingPassageScrollbar(section) {
+            var track = section && section.querySelector('.reading-passage-scrollbar-track');
+            if (!section || !track) return;
+            if (!isReadingPassageScrollable(section)) {
+                track.classList.remove('is-visible');
+                return;
+            }
+            updateReadingPassageScrollThumb(section);
+            track.classList.add('is-visible');
+            if (section._readingScrollHideTimer) clearTimeout(section._readingScrollHideTimer);
+            section._readingScrollHideTimer = setTimeout(function() {
+                track.classList.remove('is-visible');
+            }, 1000);
+        }
+
+        function refreshReadingPassageScrollbars() {
+            document.querySelectorAll('.passage-section').forEach(function(section) {
+                updateReadingPassageScrollThumb(section);
+            });
+        }
+
+        function initReadingPassageScrollbars() {
+            document.querySelectorAll('.passage-section').forEach(function(section) {
+                if (!section || section.dataset.scrollbarBound === '1') return;
+                section.addEventListener('scroll', function() { showReadingPassageScrollbar(section); });
+                section.addEventListener('mouseenter', function() { showReadingPassageScrollbar(section); });
+                section.dataset.scrollbarBound = '1';
+                updateReadingPassageScrollThumb(section);
+            });
+        }
+
+        function setSectionCaretIcon(toggleEl, isOpen) {
+            if (!toggleEl) return;
+            toggleEl.innerHTML = isOpen
+                ? '<i class="ph ph-caret-circle-down" aria-hidden="true"></i>'
+                : '<i class="ph ph-caret-circle-up" aria-hidden="true"></i>';
+            toggleEl.classList.toggle('is-open', !!isOpen);
+            toggleEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function toggleSectionBody(bodyId, toggleId) {
+            var body = document.getElementById(bodyId);
+            var toggle = document.getElementById(toggleId);
+            if (!body || !toggle) return;
+            var isOpen = !body.classList.contains('is-collapsed');
+            body.classList.toggle('is-collapsed', isOpen);
+            setSectionCaretIcon(toggle, !isOpen);
+        }
+
+        function setFeaturesMenuOpen(open) {
+            var overlay = document.getElementById('features-overlay');
+            var triggerButton = document.getElementById('toggle-navigator-btn');
+            if (!overlay) return;
+            overlay.classList.toggle('is-open', !!open);
+            overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+            if (triggerButton) triggerButton.classList.toggle('is-active', !!open);
+        }
+
+        function toggleFeaturesMenu(event) {
+            if (event) event.preventDefault();
+            var overlay = document.getElementById('features-overlay');
+            if (!overlay) return;
+            setFeaturesMenuOpen(!overlay.classList.contains('is-open'));
+        }
+
+        function toggleReviewFullScreenMode() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(function () {});
+            } else {
+                document.exitFullscreen().catch(function () {});
+            }
+        }
+
+        function updatePackageLabel(result) {
+            var labelEl = document.getElementById('reviewPackageLabel');
+            if (!labelEl) return;
+            var params = new URLSearchParams(window.location.search || '');
+            var dateValue = String(
+                (result && (result.setDate || result.date)) ||
+                params.get('setDate') ||
+                params.get('date') ||
+                (result && result.submittedAt) ||
+                ''
+            ).trim();
+            if (!dateValue) return;
+            var normalized = normalizeDateKey(dateValue);
+            if (!normalized) return;
+            var parsed = new Date(normalized + 'T00:00:00');
+            if (isNaN(parsed.getTime())) return;
+            var day = String(parsed.getDate()).padStart(2, '0');
+            var monthName = parsed.toLocaleString('en-US', { month: 'long' }) || 'January';
+            labelEl.textContent = 'Package ' + day + ' ' + monthName + ' ' + parsed.getFullYear();
+        }
+
+        function findOptionText(options, letter) {
+            if (!options || !letter) return '-';
+            var keys = Object.keys(options);
+            for (var i = 0; i < keys.length; i += 1) {
+                if (normalizeLetter(keys[i]) === letter) return coerceText(options[keys[i]]) || '-';
+            }
+            return '-';
+        }
+
+        function parseReadingDraftQuestions(rawQuestions, passageId) {
+            var questions = [];
+            var current = null;
+            String(rawQuestions || '').split('\n').forEach(function(line) {
+                var text = String(line || '').trim();
+                if (!text) return;
+                var questionMatch = text.match(/^(?:<[^>]+>)*(\d+)[.)]?\s+(.+)/);
+                var optionMatch = text.match(/^\(?([A-D])[.)]?\s+(.+)/i);
+                if (questionMatch && !optionMatch) {
+                    current = { number: Number(questionMatch[1]), passageId: Number(passageId), questionText: questionMatch[2], options: {} };
+                    questions.push(current);
+                } else if (optionMatch && current) {
+                    current.options[optionMatch[1].toUpperCase()] = optionMatch[2];
+                }
+            });
+            return questions;
+        }
+
+        function parseReadingAnswerKey(rawAnswerKey) {
+            var answers = {};
+            String(rawAnswerKey || '').split('\n').forEach(function(line) {
+                var match = String(line || '').trim().match(/^(\d+)[.)]?\s+([A-D])\b/i);
+                if (match) answers[Number(match[1])] = match[2].toLowerCase();
+            });
+            return answers;
+        }
+
+        function parseReadingBulkExplanations(rawText, passageId) {
+            var text = String(rawText || '').replace(/\r/g, '');
+            var blocks = {};
+            var matches = Array.from(text.matchAll(/^\s*(?:\*\*\s*)?question\s+(\d+)\s*(?:\*\*)?\s*$/gim));
+            matches.forEach(function(match, index) {
+                var start = match.index + match[0].length;
+                var end = index + 1 < matches.length ? matches[index + 1].index : text.length;
+                blocks[Number(match[1])] = text.slice(start, end).trim();
+            });
+            return blocks;
+        }
+
+        function parseAllReadingBulkExplanations(rawText) {
+            return readingExplanations.parseAll(rawText);
+        }
+
+        async function hydrateReviewFromFirebase(result) {
+            var params = new URLSearchParams(window.location.search);
+            var setId = String(params.get('setId') || '').trim();
+            var testType = String(params.get('testType') || 'mocktest').toLowerCase();
+            var answerKeyMode = params.get('answerKey') === 'true';
+            var requestedDateValue = params.get('setDate') || params.get('date') || '';
+            var requestedDate = requestedDateValue ? normalizeDateKey(requestedDateValue) : '';
+
+            if (!setId && answerKeyMode && requestedDate && window.toeflStorage && typeof window.toeflStorage.getSetRecordsByTestType === 'function') {
+                try {
+                    var records = await window.toeflStorage.getSetRecordsByTestType(testType);
+                    var matchingRecord = (records || []).find(function(record) {
+                        return record
+                            && String(record.module || '').toLowerCase() === 'reading'
+                            && normalizeDateKey(record.setDate || record.date) === requestedDate;
+                    });
+                    if (matchingRecord && matchingRecord.setId) setId = String(matchingRecord.setId);
+                } catch (error) {
+                    console.error('[Reading Review] Unable to resolve the selected reading set:', error);
+                }
+            }
+
+            if (setId && (result?.setId !== setId || result?.testType !== testType)) result = null;
+            if (!setId && answerKeyMode && result) {
+                var resultDate = normalizeDateKey(result.setDate || result.submittedAt || '');
+                if ((requestedDate && resultDate !== requestedDate) || String(result.testType || '').toLowerCase() !== testType) result = null;
+            }
+            if (!setId || !window.toeflStorage || typeof window.toeflStorage.getDraftBySetIdAndType !== 'function') return result;
+
+            var draft = await window.toeflStorage.getDraftBySetIdAndType(setId, testType).catch(function(error) { console.error("[Reading Review] Draft load failed:", error); return null; });
+            if (!draft || !draft.passages) return null;
+
+            var previousAnswers = {};
+            ((result && result.questions) || []).forEach(function(question) {
+                previousAnswers[String(question.passageId) + '_' + String(question.number)] = question.userAnswer || '';
+            });
+
+            var questions = [];
+            var passages = {};
+            var allBahasa = parseAllReadingBulkExplanations(readingExplanations.getDraftBulkText(draft, "id"));
+            var allEnglish = parseAllReadingBulkExplanations(readingExplanations.getDraftBulkText(draft, "en"));
+            Object.keys(draft.passages).forEach(function(passageKey) {
+                var passageId = Number(passageKey);
+                var passage = draft.passages[passageKey] || {};
+                var answers = parseReadingAnswerKey(passage.answerKey);
+                var bahasa = parseReadingBulkExplanations(passage.bulkExplanationId, passageId);
+                var english = parseReadingBulkExplanations(passage.bulkExplanationEn, passageId);
+                passages[passageId] = { title: passage.title || ('Passage ' + passageId), content: passage.passage || '' };
+                parseReadingDraftQuestions(passage.questions, passageId).forEach(function(question) {
+                    var key = String(passageId) + '_' + String(question.number);
+                    question.uid = key;
+                    question.correctAnswer = answers[question.number] || '';
+                    question.userAnswer = previousAnswers[key] || '';
+                    question.isCorrect = Boolean(question.userAnswer && question.correctAnswer && question.userAnswer === question.correctAnswer);
+                    question.explanation = allBahasa[key] || bahasa[question.number] || '';
+                    question.explanationEnglish = allEnglish[key] || english[question.number] || '';
+                    questions.push(question);
+                });
+            });
+
+            if (!questions.length) return null;
+            return Object.assign({}, result || {}, { setId: setId, testType: testType, totalQuestions: questions.length, questions: questions, passages: passages });
+        }
+
+        function normalizeDateKey(value) {
+            var raw = String(value || '').trim();
+            if (!raw) return '';
+            if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+            if (/^\d{4}-\d{2}-\d{2}T/.test(raw)) return raw.slice(0, 10);
+            var parsed = new Date(raw);
+            if (isNaN(parsed.getTime())) return '';
+            return parsed.toISOString().slice(0, 10);
+        }
+
+        function applyOctoberFirstSample(result) {
+            if (!result || !Array.isArray(result.questions)) return;
+            var dateKey = normalizeDateKey(result.submittedAt);
+            if (!dateKey.endsWith('-10-01')) return;
+
+            var firstQuestion = null;
+            for (var i = 0; i < result.questions.length; i += 1) {
+                if (Number(result.questions[i] && result.questions[i].number) === 1) {
+                    firstQuestion = result.questions[i];
+                    break;
+                }
+            }
+            if (!firstQuestion) return;
+
+            firstQuestion.questionText = OCT_FIRST_SAMPLE.questionText;
+            firstQuestion.options = Object.assign({}, OCT_FIRST_SAMPLE.options);
+            firstQuestion.correctAnswer = OCT_FIRST_SAMPLE.correctAnswer;
+            firstQuestion.explanation = OCT_FIRST_SAMPLE.explanation;
+            firstQuestion.passageId = Number(firstQuestion.passageId) || 1;
+
+            result.passages = result.passages || {};
+            if (!String(result.passages['1'] || '').trim()) {
+                result.passages['1'] = OCT_FIRST_SAMPLE.passage;
+            }
+        }
+
+        function ensureQuestionOneFallback(result) {
+            if (!result || !Array.isArray(result.questions)) return;
+            var firstQuestion = null;
+            for (var i = 0; i < result.questions.length; i += 1) {
+                if (Number(result.questions[i] && result.questions[i].number) === 1) {
+                    firstQuestion = result.questions[i];
+                    break;
+                }
+            }
+            if (!firstQuestion) return;
+
+            var questionText = coerceText(firstQuestion.questionText);
+            if (!questionText) firstQuestion.questionText = OCT_FIRST_SAMPLE.questionText;
+
+            var optionLetters = ['A', 'B', 'C', 'D'];
+            var hasAnyOptionText = false;
+            firstQuestion.options = firstQuestion.options && typeof firstQuestion.options === 'object' ? firstQuestion.options : {};
+            for (var j = 0; j < optionLetters.length; j += 1) {
+                if (findOptionText(firstQuestion.options, optionLetters[j]) !== '-') {
+                    hasAnyOptionText = true;
+                    break;
+                }
+            }
+            if (!hasAnyOptionText) firstQuestion.options = Object.assign({}, OCT_FIRST_SAMPLE.options);
+
+            var explanationText = coerceText(firstQuestion.explanation);
+            if (!explanationText) firstQuestion.explanation = OCT_FIRST_SAMPLE.explanation;
+
+            firstQuestion.passageId = Number(firstQuestion.passageId) || 1;
+            result.passages = result.passages || {};
+            var passageCandidate = result.passages[String(firstQuestion.passageId)] || result.passages['1'];
+            if (!coerceText(passageCandidate)) {
+                result.passages[String(firstQuestion.passageId)] = OCT_FIRST_SAMPLE.passage;
+            }
+        }
+
+        function renderOptionRows(question) {
+            var optionList = document.getElementById('reviewOptionList');
+            if (!optionList) return;
+
+            var options = question && question.options ? question.options : {};
+            var userLetter = normalizeLetter(question && question.userAnswer);
+            var correctLetter = normalizeLetter(question && question.correctAnswer);
+            var letters = ['A', 'B', 'C', 'D'];
+            var html = '';
+
+            for (var i = 0; i < letters.length; i += 1) {
+                var letter = letters[i];
+                var text = findOptionText(options, letter);
+                var classes = ['section3-option-row'];
+                if (letter === userLetter) classes.push('is-user');
+                if (letter === correctLetter) classes.push('is-correct');
+                if (letter === userLetter && userLetter && correctLetter && userLetter !== correctLetter) classes.push('is-wrong-user');
+
+                var statusHtml = '';
+                if (letter === userLetter && letter === correctLetter) {
+                    statusHtml = '<span class="section3-option-status">Your Answer <i class="ph ph-check" aria-hidden="true"></i></span>';
+                } else if (letter === userLetter) {
+                    statusHtml = '<span class="section3-option-status">Your Answer <i class="ph ph-x" aria-hidden="true"></i></span>';
+                } else if (letter === correctLetter) {
+                    statusHtml = '<span class="section3-option-status">Correct Answer <i class="ph ph-check" aria-hidden="true"></i></span>';
+                }
+
+                html += '<div class="' + classes.join(' ') + '">'
+                    + '<span class="section3-option-letter">' + letter + '</span>'
+                    + '<span class="section3-option-text">' + escapeHtml(text) + '</span>'
+                    + statusHtml
+                    + '</div>';
+            }
+
+            optionList.innerHTML = html;
+        }
+
+        function renderQuestion(question, indexHint) {
+            if (!question) return;
+            var status = questionStatus(question);
+
+            var statusText = document.getElementById('reviewStatusText');
+            var questionNumberText = document.getElementById('reviewQuestionNumber');
+            var questionText = document.getElementById('reviewQuestionText');
+            var explanationEl = document.getElementById('reviewExplanationText');
+            var questionBadge = document.querySelector('.section3-review-right .wrapper');
+
+            if (questionNumberText) questionNumberText.textContent = String(question.number || '-');
+            if (questionText) questionText.innerHTML = renderQuestionTextHtml(question);
+            if (statusText) {
+                if (status === 'correct') {
+                    statusText.textContent = 'CORRECT';
+                    statusText.style.color = '#0d9488';
+                    if (questionBadge) questionBadge.style.setProperty('--q-accent', '#0d9488');
+                } else if (status === 'wrong') {
+                    statusText.textContent = 'INCORRECT';
+                    statusText.style.color = '#dc2626';
+                    if (questionBadge) questionBadge.style.setProperty('--q-accent', '#dc2626');
+                } else {
+                    statusText.textContent = 'UNANSWERED';
+                    statusText.style.color = '#7a8fa6';
+                    if (questionBadge) questionBadge.style.setProperty('--q-accent', '#dc2626');
+                }
+            }
+
+            renderOptionRows(question);
+            if (explanationEl) explanationEl.innerHTML = renderExplanationHtml(question.explanation || question.explanationEnglish, question);
+
+            if (reviewResultData && Array.isArray(reviewResultData.questions)) {
+                reviewQuestionIndex = typeof indexHint === 'number' ? indexHint : reviewQuestionIndex;
+                renderHeaderNavigator(reviewResultData, Number(question.number || 0));
+                updateHeaderNavButtons();
+            }
+
+            renderPassageForQuestion(question);
+        }
+
+        function renderPassageForQuestion(question) {
+            var passageBox = document.getElementById('reviewPassageBox');
+            var heading = document.getElementById('reviewPassageHeading');
+            var partTitle = document.getElementById('reviewPartTitle');
+            if (!passageBox || !heading) return;
+
+            var passageId = Number(question && question.passageId);
+            var passages = (reviewResultData && reviewResultData.passages) || {};
+            var passageRaw = passages[String(passageId)] || passages[passageId] || '';
+            var highlightPhrases = extractHighlightPhrases(question);
+
+            if (partTitle) {
+                partTitle.textContent = passageId > 0 ? ('PART ' + passageId) : 'PART 1';
+            }
+
+            var range = reviewPassageRanges[passageId];
+            if (range && isFinite(range.min) && isFinite(range.max)) {
+                heading.textContent = 'Questions ' + range.min + '-' + range.max;
+            } else if (passageId > 0) {
+                heading.textContent = 'Questions ' + (Number(question && question.number) || 1) + '-' + (Number(question && question.number) || 1);
+            } else {
+                heading.textContent = 'Reading Passage';
+            }
+
+            var passageHtml = renderPassageHtml(passageRaw);
+            passageBox.innerHTML = applyPhraseHighlightsToHtml(passageHtml, highlightPhrases);
+            requestAnimationFrame(function () {
+                renumberPassageLineMarkers();
+                refreshReadingPassageScrollbars();
+            });
+        }
+
+        function selectReviewQuestion(questionNumber) {
+            if (!reviewResultData || !Array.isArray(reviewResultData.questions)) return;
+            for (var i = 0; i < reviewResultData.questions.length; i += 1) {
+                if (Number(reviewResultData.questions[i].number || 0) === Number(questionNumber)) {
+                    renderQuestion(reviewResultData.questions[i], i);
+                    return;
+                }
+            }
+        }
+
+        function goToNextReviewQuestion() {
+            if (!reviewResultData || !Array.isArray(reviewResultData.questions)) return;
+            var nextIndex = reviewQuestionIndex + 1;
+            if (nextIndex >= reviewResultData.questions.length) return;
+            renderQuestion(reviewResultData.questions[nextIndex], nextIndex);
+        }
+
+        function goToPreviousReviewQuestion() {
+            if (!reviewResultData || !Array.isArray(reviewResultData.questions)) return;
+            var prevIndex = reviewQuestionIndex - 1;
+            if (prevIndex < 0) return;
+            renderQuestion(reviewResultData.questions[prevIndex], prevIndex);
+        }
+
+        async function refreshReviewFromFirebase() {
+            if (reviewRefreshInProgress) return;
+            reviewRefreshInProgress = true;
+            try {
+            if (!reviewResultData) {
+                await init();
+                return;
+            }
+            var refreshed = await hydrateReviewFromFirebase(reviewResultData);
+            if (!refreshed || !Array.isArray(refreshed.questions) || !refreshed.questions.length) {
+                reviewResultData = null;
+                await init();
+                return;
+            }
+
+            var currentSignature = JSON.stringify([reviewResultData.questions, reviewResultData.passages]);
+            var refreshedSignature = JSON.stringify([refreshed.questions, refreshed.passages]);
+            if (currentSignature === refreshedSignature) return;
+
+            var activeQuestionNumber = Number(reviewResultData.questions[reviewQuestionIndex] && reviewResultData.questions[reviewQuestionIndex].number);
+            reviewResultData = refreshed;
+            buildPassageQuestionRanges(reviewResultData);
+            renderListeningScaledScore(reviewResultData);
+            var nextIndex = reviewResultData.questions.findIndex(function(question) {
+                return Number(question.number) === activeQuestionNumber;
+            });
+            renderQuestion(reviewResultData.questions[nextIndex >= 0 ? nextIndex : 0], nextIndex >= 0 ? nextIndex : 0);
+            } finally {
+                reviewRefreshInProgress = false;
+            }
+        }
+
+        async function init() {
+            if (!reviewRefreshTimer && new URLSearchParams(window.location.search).get('setId')) {
+                reviewRefreshTimer = window.setInterval(refreshReviewFromFirebase, 3000);
+            }
+            var result = null;
+            try {
+                var raw = localStorage.getItem('toefl_section3_result');
+                if (raw) result = JSON.parse(raw);
+            } catch (_) {
+                result = null;
+            }
+
+            result = await hydrateReviewFromFirebase(result);
+
+            if (!result || !Array.isArray(result.questions) || !result.questions.length) {
+                var answerKeyMode = new URLSearchParams(window.location.search).get('answerKey') === 'true';
+                document.getElementById('reviewQuestionText').textContent = answerKeyMode
+                    ? 'No saved question set was found for this section.'
+                    : 'No review data found. Complete Section 3 first.';
+                document.getElementById('reviewExplanationText').textContent = 'No explanation available.';
+                document.getElementById('reviewOptionList').innerHTML = '';
+                document.getElementById('reviewPassageBox').innerHTML = '';
+                renderHeaderNavigator({ questions: [] }, 1);
+                document.getElementById('headerPrevQuestionBtn').disabled = true;
+                document.getElementById('headerNextQuestionBtn').disabled = true;
+                return;
+            }
+
+
+            result.questions = result.questions.slice().sort(function (a, b) {
+                return Number(a.number || 0) - Number(b.number || 0);
+            });
+
+            reviewResultData = result;
+            buildPassageQuestionRanges(reviewResultData);
+            renderListeningScaledScore(reviewResultData);
+            updatePackageLabel(reviewResultData);
+
+            var firstQuestion = reviewResultData.questions[0];
+            var firstIndex = 0;
+            for (var i = 0; i < reviewResultData.questions.length; i += 1) {
+                if (!questionIsCorrect(reviewResultData.questions[i])) {
+                    firstQuestion = reviewResultData.questions[i];
+                    firstIndex = i;
+                    break;
+                }
+            }
+            renderQuestion(firstQuestion, firstIndex);
+            initReadingPassageScrollbars();
+
+            var featuresOverlay = document.getElementById('features-overlay');
+            if (featuresOverlay) {
+                featuresOverlay.addEventListener('click', function (event) {
+                    if (event.target === featuresOverlay) setFeaturesMenuOpen(false);
+                });
+            }
+
+            window.addEventListener('resize', function () {
+                renumberPassageLineMarkers();
+                refreshReadingPassageScrollbars();
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+    <script src="site-footer.js" defer></script>
+</body>
+</html>

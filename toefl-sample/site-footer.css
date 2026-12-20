@@ -1,0 +1,319 @@
+.qcsite-footer,
+.qcsite-footer * {
+  box-sizing: border-box;
+}
+
+.qcsite-footer {
+  --qc-footer-ink: #f5fbfa;
+  --qc-footer-muted: #c2d4d2;
+  --qc-footer-line: rgb(231 245 243 / 18%);
+  width: 100%;
+  margin-top: 72px;
+  padding: 54px clamp(24px, 5vw, 76px) 22px;
+  background: #123537;
+  color: var(--qc-footer-ink);
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.qcsite-footer--dashboard {
+  width: calc(100% + 2 * clamp(20px, 3vw, 40px));
+  margin-top: 32px;
+  margin-left: calc(-1 * clamp(20px, 3vw, 40px));
+}
+
+.qcsite-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.qcsite-footer a:hover {
+  color: #8ee0ca;
+}
+
+.qcsite-footer a:focus-visible {
+  outline: 2px solid #8ee0ca;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.qcsite-footer__main {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(440px, 1.9fr) minmax(210px, 0.9fr);
+  gap: clamp(32px, 5vw, 76px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-bottom: 42px;
+}
+
+.qcsite-footer__brand {
+  max-width: 310px;
+}
+
+.qcsite-footer__logo {
+  display: inline-flex;
+  width: min(100%, 205px);
+  margin-bottom: 16px;
+}
+
+.qcsite-footer__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.qcsite-footer__brand p,
+.qcsite-footer__legal p {
+  margin: 0 0 16px;
+  color: var(--qc-footer-muted);
+}
+
+.qcsite-footer__contact {
+  color: #8ee0ca !important;
+  overflow-wrap: anywhere;
+}
+
+.qcsite-footer__contact-title {
+  margin: 8px 0 6px;
+  color: var(--qc-footer-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.qcsite-footer__brand .qcsite-footer__contact-line {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 18px;
+}
+
+.qcsite-footer__social {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qcsite-footer__social span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--qc-footer-line);
+  border-radius: 8px;
+  color: var(--qc-footer-muted);
+}
+
+.qcsite-footer__social svg {
+  width: 18px;
+  height: 18px;
+}
+
+.qcsite-footer__legal-links {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.qcsite-footer__legal-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--qc-footer-muted);
+}
+
+.qcsite-footer__legal-links svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #8ee0ca;
+}
+
+/* Columns match the PCI (285px) and SSL (201px) image widths so both badges share one row at equal height. */
+.qcsite-footer__badges {
+  display: grid;
+  grid-template-columns: 285fr 201fr;
+  gap: 8px;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.qcsite-footer__badges img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #f7fbfa;
+}
+
+.qcsite-footer__pse {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 48px;
+  border-radius: 8px;
+  background: #f7fbfa;
+}
+
+.qcsite-footer__payment-list {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qcsite-footer__payment {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 34px;
+  padding: 4px 6px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 6px;
+  background: #f7fbfa;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .qcsite-footer__payment:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.qcsite-footer__payment img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.qcsite-footer__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.qcsite-footer__link-group,
+.qcsite-footer__legal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.qcsite-footer__link-group h2,
+.qcsite-footer__legal h2 {
+  margin: 0 0 18px;
+  color: var(--qc-footer-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.qcsite-footer__link-group a {
+  margin: 0 0 10px;
+  color: var(--qc-footer-muted);
+}
+
+.qcsite-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 36px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--qc-footer-line);
+  color: var(--qc-footer-muted);
+  font-size: 12px;
+}
+
+.qcsite-footer__bottom p {
+  margin: 0;
+}
+
+.qcsite-footer__disclaimer {
+  max-width: 720px;
+}
+
+.qcsite-footer__copyright {
+  flex: none;
+}
+
+@media (max-width: 1050px) {
+  .qcsite-footer__main {
+    grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.8fr);
+  }
+
+  .qcsite-footer__legal {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 780px) {
+  .qcsite-footer {
+    margin-top: 48px;
+    padding: 38px 24px calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .qcsite-footer--dashboard {
+    width: calc(100% + 32px);
+    margin-top: 32px;
+    margin-left: -16px;
+  }
+
+  .qcsite-footer__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-bottom: 30px;
+  }
+
+  .qcsite-footer__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .qcsite-footer__legal {
+    grid-column: auto;
+  }
+
+  .qcsite-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .qcsite-footer {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .qcsite-footer__links {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qcsite-footer *,
+  .qcsite-footer *::before,
+  .qcsite-footer *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-theme="dark"] .qcsite-footer { background: #0f2a2c; border-top: 1px solid #22343a; }

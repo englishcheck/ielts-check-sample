@@ -1,0 +1,549 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "tutor_course_stats": {
+      "$course": {
+        "students": { ".read": true },
+        "reserved": { ".read": true },
+        ".write": false
+      }
+    },
+    "tutor_public_teachers": {
+      "$uid": {
+        ".read": true,
+        ".write": false
+      }
+    },
+    "tutor_verification": {
+      ".indexOn": ["status"],
+      ".read": false,
+      ".write": false
+    },
+    "tutor_security": {
+      ".read": false,
+      ".write": false
+    },
+    "tutor_roles": {
+      "$uid": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === $uid && newData.exists()",
+        ".validate": "newData.val() === 'student' || newData.val() === 'teacher'"
+      }
+    },
+    "tutor_profiles": {
+      "$uid": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === $uid && root.child('tutor_roles').child(auth.uid).val() === 'teacher'",
+        ".validate": "newData.hasChildren(['experience','qualification','about','imageURL','updatedAt'])",
+        "experience": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 80 && newData.val() % 1 === 0" },
+        "qualification": { ".validate": "newData.isString() && newData.val().length <= 120" },
+        "about": { ".validate": "newData.isString() && newData.val().length <= 3000" },
+        "imageURL": { ".validate": "newData.isString() && newData.val().length <= 2000 && (newData.val() === '' || newData.val().beginsWith('https://'))" },
+        "updatedAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    },
+    "tutor_drafts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$draft": {
+          ".write": "auth != null && auth.uid === $uid && root.child('tutor_roles').child(auth.uid).val() === 'teacher'",
+          ".validate": "newData.hasChildren(['teacherId','courseId','teacherName','title','summary','whatYouLearn','curriculum','schedule','category','type','price','originalPrice','coverURL','previewURL','previewPath','previewType','published','createdAt','updatedAt'])",
+          "teacherId": { ".validate": "newData.val() === $uid" },
+          "courseId": { ".validate": "newData.isString() && (newData.val() === '' || (root.child('tutor_courses').child(newData.val()).child('teacherId').val() === $uid && root.child('tutor_courses').child(newData.val()).child('archived').val() !== true))" },
+          "teacherName": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "title": { ".validate": "newData.isString() && newData.val().length <= 120" },
+          "summary": { ".validate": "newData.isString() && newData.val().length <= 500" },
+          "whatYouLearn": { ".validate": "newData.isString() && newData.val().length <= 1200" },
+          "curriculum": { ".validate": "newData.isString() && newData.val().length <= 5000" },
+          "schedule": { ".validate": "newData.isString() && newData.val().length <= 300" },
+          "faqCustomized": { ".validate": "newData.isBoolean()" },
+          "faq": {
+            ".validate": "newData.hasChildren() && newData.numChildren() <= 20 && newData.parent().child('faqCustomized').val() === true",
+            "$entry": {
+              ".validate": "$entry.matches('^([0-9]|1[0-9])$') && newData.hasChildren(['question','answer'])",
+              "question": { ".validate": "newData.isString() && newData.val().length <= 200" },
+              "answer": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+              "$other": { ".validate": false }
+            }
+          },
+          "category": { ".validate": "newData.val() === 'ielts' || newData.val() === 'speaking' || newData.val() === 'listening' || newData.val() === 'reading' || newData.val() === 'writing' || newData.val() === 'general' || newData.val() === 'business' || newData.val() === 'others'" },
+          "type": { ".validate": "newData.val() === 'live' || newData.val() === 'self' || newData.val() === 'package'" },
+          "price": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000 && newData.val() % 1 === 0" },
+          "originalPrice": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0 && newData.val() <= 100000000 && (newData.val() === 0 || newData.val() > newData.parent().child('price').val())" },
+          "coverURL": { ".validate": "newData.isString() && newData.val().length <= 2000 && (newData.val() === '' || newData.val().beginsWith('https://'))" },
+          "previewURL": { ".validate": "newData.isString() && newData.val().length <= 2000 && (newData.val() === '' || newData.val().beginsWith('https://'))" },
+          "previewPath": { ".validate": "newData.isString() && newData.val().length <= 500 && (newData.val() === '' || newData.val().beginsWith('tutor-drafts/' + $uid + '/') || newData.val().beginsWith('tutor-courses/' + $uid + '/'))" },
+          "previewType": { ".validate": "newData.val() === '' || newData.val() === 'image' || newData.val() === 'video'" },
+          "scheduleDays": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "startTime": { ".validate": "newData.isString() && (newData.val() === '' || (newData.val().length === 5 && newData.val().matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')))" },
+          "endTime": { ".validate": "newData.isString() && (newData.val() === '' || (newData.val().length === 5 && newData.val().matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')))" },
+          "startDate": { ".validate": "newData.isString() && (newData.val() === '' || (newData.val().length === 10 && newData.val().matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))" },
+          "mode": { ".validate": "newData.val() === '' || newData.val() === 'online' || newData.val() === 'offline'" },
+          "maxStudents": { ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 500" },
+          "agreementEnabled": { ".validate": "newData.isBoolean()" },
+          "sessionCount": { ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 100" },
+          "sessionDurationMinutes": { ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 480" },
+          "completionDeadline": { ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))" },
+          "cancellationTerms": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+          "published": { ".validate": "newData.val() === false" },
+          "createdAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+          "updatedAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "tutor_courses": {
+      ".read": true,
+      ".indexOn": ["teacherId", "published"],
+      "$course": {
+        ".write": "auth != null && root.child('tutor_roles').child(auth.uid).val() === 'teacher' && newData.exists() && newData.child('teacherId').val() === auth.uid && (!data.exists() || data.child('teacherId').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['teacherId','teacherName','title','summary','whatYouLearn','curriculum','schedule','category','type','price','originalPrice','coverURL','previewURL','previewPath','previewType','published','createdAt','updatedAt']) && (newData.child('archived').val() !== true || newData.child('published').val() === false) && (newData.child('agreementEnabled').val() !== true || (newData.hasChildren(['sessionCount','sessionDurationMinutes','completionDeadline','cancellationTerms']) && newData.child('sessionCount').val() >= 1 && newData.child('sessionDurationMinutes').val() >= 1 && newData.child('completionDeadline').val() !== '' && newData.child('cancellationTerms').val().length > 0))",
+        "teacherId": { ".validate": "newData.isString() && (!data.exists() || newData.val() === data.val())" },
+        "teacherName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+        "title": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+        "summary": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500" },
+        "whatYouLearn": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1200" },
+        "curriculum": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 5000" },
+        "schedule": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300" },
+        "faqCustomized": { ".validate": "newData.isBoolean()" },
+        "faq": {
+          ".validate": "newData.hasChildren() && newData.numChildren() <= 20 && newData.parent().child('faqCustomized').val() === true",
+          "$entry": {
+            ".validate": "$entry.matches('^([0-9]|1[0-9])$') && newData.hasChildren(['question','answer'])",
+            "question": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200 && newData.val().matches('^[\\s\\S]*\\S[\\s\\S]*$')" },
+            "answer": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000 && newData.val().matches('^[\\s\\S]*\\S[\\s\\S]*$')" },
+            "$other": { ".validate": false }
+          }
+        },
+        "category": { ".validate": "newData.val() === 'ielts' || newData.val() === 'speaking' || newData.val() === 'listening' || newData.val() === 'reading' || newData.val() === 'writing' || newData.val() === 'general' || newData.val() === 'business' || newData.val() === 'others'" },
+        "type": { ".validate": "newData.val() === 'live' || newData.val() === 'self' || newData.val() === 'package'" },
+        "price": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000 && newData.val() % 1 === 0" },
+        "originalPrice": { ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() <= 100000000 && (newData.val() === 0 || newData.val() > newData.parent().child('price').val())" },
+        "coverURL": { ".validate": "newData.isString() && newData.val().length <= 2000 && (newData.val() === '' || newData.val().beginsWith('https://'))" },
+        "previewURL": { ".validate": "newData.isString() && newData.val().length <= 2000 && (newData.val() === '' || newData.val().beginsWith('https://'))" },
+        "previewPath": { ".validate": "newData.isString() && newData.val().length <= 500 && (newData.val() === '' || newData.val().beginsWith('tutor-courses/' + newData.parent().child('teacherId').val() + '/'))" },
+        "previewType": { ".validate": "newData.val() === '' || newData.val() === 'image' || newData.val() === 'video'" },
+        "scheduleDays": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "startTime": { ".validate": "newData.isString() && (newData.val() === '' || (newData.val().length === 5 && newData.val().matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')))" },
+        "endTime": { ".validate": "newData.isString() && (newData.val() === '' || (newData.val().length === 5 && newData.val().matches('^([01][0-9]|2[0-3]):[0-5][0-9]$')))" },
+        "startDate": { ".validate": "newData.isString() && (newData.val() === '' || (newData.val().length === 10 && newData.val().matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))" },
+        "mode": { ".validate": "newData.val() === '' || newData.val() === 'online' || newData.val() === 'offline'" },
+        "maxStudents": { ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 500" },
+        "agreementEnabled": { ".validate": "newData.isBoolean()" },
+        "sessionCount": { ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 100" },
+        "sessionDurationMinutes": { ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 480" },
+        "completionDeadline": { ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))" },
+        "cancellationTerms": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+        "published": { ".validate": "newData.isBoolean()" },
+        "archived": { ".validate": "newData.isBoolean() && (newData.val() === false || newData.parent().child('published').val() === false)" },
+        "createdAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+        "updatedAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    },
+    "tutor_library": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$kind": {
+          "$course": {
+            ".write": "auth != null && auth.uid === $uid && ($kind === 'cart' || $kind === 'favorites') && (!newData.exists() || root.child('tutor_courses').child($course).child('published').val() === true)",
+            ".validate": "newData.val() === true"
+          }
+        }
+      }
+    },
+    "tutor_requests": {
+      ".indexOn": ["studentId", "teacherId", "courseId"],
+      ".read": "auth != null && ((query.orderByChild === 'studentId' && query.equalTo === auth.uid) || (query.orderByChild === 'teacherId' && query.equalTo === auth.uid))",
+      "$request": {
+        ".write": false,
+        ".validate": "newData.hasChildren(['courseId','studentId','teacherId','studentName','price','status','createdAt','updatedAt'])",
+        "courseId": { ".validate": "newData.isString() && (!data.exists() || newData.val() === data.val())" },
+        "studentId": { ".validate": "newData.isString() && (!data.exists() || newData.val() === data.val())" },
+        "teacherId": { ".validate": "newData.isString() && (!data.exists() || newData.val() === data.val())" },
+        "studentName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100 && (!data.exists() || newData.val() === data.val())" },
+        "price": { ".validate": "newData.isNumber() && (!data.exists() || newData.val() === data.val())" },
+        "status": { ".validate": "newData.val() === 'pending' || newData.val() === 'accepted' || newData.val() === 'declined' || newData.val() === 'cancelled'" },
+        "agreement": {
+          ".validate": "newData.hasChildren(['version','sessionCount','sessionDurationMinutes','completionDeadline','cancellationTerms','courseTitle','teacherId','price','currency','acceptedAt'])"
+        },
+        "createdAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+        "updatedAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    },
+    "tutor_reviews": {
+      ".read": true,
+      "$course": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && newData.exists() && root.child('tutor_requests').child($course + '_' + $uid).child('status').val() === 'accepted'",
+          ".validate": "newData.hasChildren(['rating','text','studentName','updatedAt'])",
+          "rating": { ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 5" },
+          "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000" },
+          "studentName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+          "updatedAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "user_history_summaries": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true))",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)",
+        ".indexOn": ["timestamp"]
+      }
+    },
+
+    "user_submission_details": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true))",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      }
+    },
+
+    "user_test_history": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".indexOn": ["recordedAt"]
+      }
+    },
+
+    "message_contacts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$peer": {
+          ".write": "auth != null && $uid !== $peer && (auth.uid === $uid || auth.uid === $peer) && ((data.exists() && !newData.exists() && !newData.parent().parent().child($peer).child($uid).exists()) || (!data.exists() && !root.child('message_contacts').child($peer).child($uid).exists() && newData.child('status').val() === (auth.uid === $uid ? 'outgoing' : 'incoming') && newData.parent().parent().child($peer).child($uid).child('status').val() === (auth.uid === $uid ? 'incoming' : 'outgoing') && root.child('partnerDirectory').child(auth.uid === $uid ? $peer : $uid).exists()) || (data.child('status').val() === (auth.uid === $uid ? 'incoming' : 'outgoing') && newData.child('status').val() === 'connected' && newData.parent().parent().child($peer).child($uid).child('status').val() === 'connected'))",
+          ".validate": "newData.hasChildren(['status', 'updatedAt', 'requesterId'])",
+          "status": { ".validate": "newData.isString() && (newData.val() === 'outgoing' || newData.val() === 'incoming' || newData.val() === 'connected')" },
+          "updatedAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+          "requesterId": { ".validate": "newData.isString() && newData.val() === (newData.parent().child('status').val() === 'outgoing' ? $uid : newData.parent().child('status').val() === 'incoming' ? $peer : data.parent().child('status').val() === 'outgoing' ? $uid : $peer)" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+
+    "community_profiles": {
+      "$uid": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['bio', 'location', 'interests', 'shareConnections'])",
+        "bio": { ".validate": "newData.isString() && newData.val().length <= 500" },
+        "location": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "interests": { ".validate": "newData.isString() && newData.val().length <= 240" },
+        "shareConnections": { ".validate": "newData.isBoolean()" },
+        "$other": { ".validate": false }
+      }
+    },
+    "community_connections": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('community_profiles').child($uid).child('shareConnections').val() === true)",
+        "$peer": {
+          ".write": "auth != null && $uid !== $peer && (auth.uid === $uid || auth.uid === $peer) && (!newData.exists() || (newData.val() === true && newData.parent().parent().parent().child('message_contacts').child($uid).child($peer).child('status').val() === 'connected' && newData.parent().parent().parent().child('message_contacts').child($peer).child($uid).child('status').val() === 'connected'))",
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "community_blocks": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$blockedUid": {
+          ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid && $uid !== $blockedUid && (newData.val() === true || !newData.exists())",
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "community_reports": {
+      ".read": "auth != null && auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true",
+      ".write": false,
+      ".indexOn": ["status"]
+    },
+    "community_security": {
+      ".read": false,
+      ".write": false
+    },
+    "notification_state": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['acceptedSeenAt'])",
+        "acceptedSeenAt": { ".validate": "newData.isNumber() && newData.val() <= now" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "user_messages": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$peer": {
+          ".indexOn": ["sentAt"],
+          "$message": {
+            ".write": "auth != null && newData.exists() && $uid !== $peer && newData.child('senderId').val() === auth.uid && ((auth.uid === $uid && newData.child('recipientId').val() === $peer) || (auth.uid === $peer && newData.child('recipientId').val() === $uid)) && ((!data.exists() && root.child('message_contacts').child(auth.uid).child(newData.child('recipientId').val()).child('status').val() === 'connected' && !newData.child('editedAt').exists() && !newData.child('deletedAt').exists()) || (data.child('senderId').val() === auth.uid && newData.child('recipientId').val() === data.child('recipientId').val() && newData.child('sentAt').val() === data.child('sentAt').val() && !data.child('deletedAt').exists() && ((newData.child('deletedAt').val() === now && newData.child('text').val() === 'Message deleted' && newData.child('editedAt').val() === data.child('editedAt').val()) || (!newData.child('deletedAt').exists() && newData.child('editedAt').val() === now))))",
+            ".validate": "newData.hasChildren(['senderId', 'recipientId', 'text', 'sentAt']) && newData.child('senderId').val() === newData.parent().parent().parent().child($peer).child($uid).child($message).child('senderId').val() && newData.child('recipientId').val() === newData.parent().parent().parent().child($peer).child($uid).child($message).child('recipientId').val() && newData.child('text').val() === newData.parent().parent().parent().child($peer).child($uid).child($message).child('text').val() && newData.child('sentAt').val() === newData.parent().parent().parent().child($peer).child($uid).child($message).child('sentAt').val() && newData.child('editedAt').val() === newData.parent().parent().parent().child($peer).child($uid).child($message).child('editedAt').val() && newData.child('deletedAt').val() === newData.parent().parent().parent().child($peer).child($uid).child($message).child('deletedAt').val()",
+            "senderId": { ".validate": "newData.isString() && newData.val() === auth.uid" },
+            "recipientId": { ".validate": "newData.isString()" },
+            "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000" },
+            "sentAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+            "editedAt": { ".validate": "newData.isNumber() && (newData.val() === now || (data.exists() && newData.val() === data.val()))" },
+            "deletedAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+
+    "message_receipts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$peer": {
+          ".write": "auth != null && auth.uid === $peer && $uid !== $peer && root.child('user_messages').child($peer).child($uid).exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['readAt'])",
+          "readAt": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now && (!data.exists() || newData.val() >= data.val())" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+
+    "message_preferences": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$peer": {
+          ".write": "auth != null && auth.uid === $uid && $uid !== $peer",
+          "favorite": { ".validate": "newData.isBoolean()" },
+          "archived": { ".validate": "newData.isBoolean()" },
+          "deleted": { ".validate": "newData.isBoolean()" },
+          "readAt": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+
+    "explore_preferences": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": false }
+    },
+    "explore_user_actions": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": false }
+    },
+    "explore_practice_profiles": { ".read": false, ".write": false },
+    "explore_signals": { ".read": false, ".write": false },
+    "community_posts": {
+      ".read": "auth != null",
+      ".indexOn": ["createdAt"],
+      "$post": {
+        ".write": "auth != null && auth.token.email_verified === true && newData.exists() && data.exists() && !data.child('deletedAt').exists() && ((data.child('authorId').val() === auth.uid && (!newData.child('deletedAt').exists() || newData.child('deletedAt').val() === now)) || (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && newData.child('deletedAt').val() === now && newData.child('title').val() === data.child('title').val() && newData.child('body').val() === data.child('body').val() && newData.child('category').val() === data.child('category').val() && newData.child('groupId').val() === data.child('groupId').val() && newData.child('updatedAt').val() === data.child('updatedAt').val()))",
+        ".validate": "newData.hasChildren(['authorId', 'title', 'body', 'category', 'groupId', 'createdAt', 'mediaURL', 'mediaPath', 'mediaType'])",
+        "authorId": { ".validate": "newData.isString() && (data.exists() ? newData.val() === data.val() : newData.val() === auth.uid)" },
+        "title": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+        "body": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 4000" },
+        "category": { ".validate": "newData.isString() && (newData.val() === 'questions' || newData.val() === 'tips' || newData.val() === 'buddies' || (newData.val() === 'announcements' && ((data.exists() && newData.val() === data.val()) || (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true))))" },
+        "groupId": { ".validate": "newData.isString() && (newData.val() === '' || newData.val() === 'general' || newData.val() === 'speaking' || newData.val() === 'writing' || newData.val() === 'listening' || newData.val() === 'reading')" },
+        "visibility": { ".validate": "newData.val() === 'public'" },
+        "imageFormat": { ".validate": "newData.val() === 'auto' || newData.val() === 'portrait' || newData.val() === 'square' || newData.val() === 'landscape'" },
+        "keywords": {
+          ".validate": "newData.hasChildren(['0']) && (!newData.child('2').exists() || newData.child('1').exists())",
+          "$tag": { ".validate": "($tag === '0' || $tag === '1' || $tag === '2') && newData.isString() && newData.val().matches(/^(IELTS|TOEFL|TOEIC|PTE|Duolingo English Test|Speaking|Listening|Reading|Writing|Grammar|Vocabulary|Pronunciation|English Conversation|Daily English|Academic English|Business English|English for Beginners|English for Intermediate|English for Advanced|English Study Tips|Learning Strategies|English Quiz|English Practice|Mock Test|Exam Preparation|English Resources|English Books|English Movies|English Podcasts|Study Motivation|Learning Progress|Study Partner|Practice Partner|Language Exchange|English Community|Tutor & Teacher|Online Course|Scholarship|Study Abroad|Education & Learning)$/) && ($tag === '0' || newData.val() !== newData.parent().child('0').val()) && ($tag === '1' || newData.val() !== newData.parent().child('1').val()) && ($tag === '2' || newData.val() !== newData.parent().child('2').val())" }
+        },
+        "imageFit": { ".validate": "newData.val() === 'contain' || newData.val() === 'cover'" },
+        "imageX": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+        "imageY": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+        "mediaKey": { ".validate": "newData.val() === ''" },
+        "mediaIV": { ".validate": "newData.val() === ''" },
+        "createdAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+        "updatedAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() || newData.val() === now : newData.val() === now)" },
+        "deletedAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+        "mediaURL": { ".validate": "newData.isString() && newData.val().length <= 2048 && (data.exists() ? newData.val() === data.val() : newData.val() === '' || newData.val().beginsWith('https://firebasestorage.googleapis.com/'))" },
+        "mediaPath": { ".validate": "newData.isString() && (data.exists() ? newData.val() === data.val() : newData.val() === '' || newData.val() === 'community/' + auth.uid + '/' + $post + '/attachment')" },
+        "mediaType": { ".validate": "newData.isString() && (data.exists() ? newData.val() === data.val() : (newData.val() === '' && newData.parent().child('mediaURL').val() === '' && newData.parent().child('mediaPath').val() === '') || ((newData.val() === 'image' || newData.val() === 'video') && newData.parent().child('mediaURL').val() !== '' && newData.parent().child('mediaPath').val() !== ''))" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "community_likes": {
+      "$post": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid && root.child('community_posts').child($post).exists() && !root.child('community_posts').child($post).child('deletedAt').exists() && !root.child('community_blocks').child(auth.uid).child(root.child('community_posts').child($post).child('authorId').val()).exists() && !root.child('community_blocks').child(root.child('community_posts').child($post).child('authorId').val()).child(auth.uid).exists()",
+          ".validate": "newData.val() === true || (newData.isNumber() && newData.val() > 0 && (newData.val() === now || newData.val() === data.val()))"
+        }
+      }
+    },
+
+    "community_comments": {
+      "$post": {
+        ".read": "auth != null",
+        ".indexOn": ["createdAt", "authorId"],
+        "$comment": {
+          ".write": "auth != null && auth.token.email_verified === true && data.exists() && !newData.exists() && (data.child('authorId').val() === auth.uid || (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)) && !root.child('community_blocks').child(auth.uid).child(root.child('community_posts').child($post).child('authorId').val()).exists() && !root.child('community_blocks').child(root.child('community_posts').child($post).child('authorId').val()).child(auth.uid).exists()",
+          ".validate": "newData.hasChildren(['authorId', 'body', 'createdAt'])",
+          "authorId": { ".validate": "newData.isString() && newData.val() === auth.uid" },
+          "body": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000" },
+          "createdAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+
+    "community_private_posts": {
+      "$author": {
+        ".read": "auth != null && (auth.uid === $author || (root.child('message_contacts').child($author).child(auth.uid).child('status').val() === 'connected' && root.child('message_contacts').child(auth.uid).child($author).child('status').val() === 'connected' && !root.child('community_blocks').child($author).child(auth.uid).exists() && !root.child('community_blocks').child(auth.uid).child($author).exists()))",
+        ".indexOn": ["createdAt"],
+        "$post": {
+          ".write": "auth != null && auth.token.email_verified === true && auth.uid === $author && newData.exists() && data.exists() && !data.child('deletedAt').exists()",
+          ".validate": "newData.hasChildren(['authorId', 'title', 'body', 'category', 'groupId', 'visibility', 'createdAt', 'mediaURL', 'mediaPath', 'mediaType', 'mediaKey', 'mediaIV', 'mediaMime']) && newData.child('visibility').val() === 'friends' && ((newData.child('mediaType').val() === '' && newData.child('mediaURL').val() === '' && newData.child('mediaPath').val() === '' && newData.child('mediaKey').val() === '' && newData.child('mediaIV').val() === '' && newData.child('mediaMime').val() === '') || (newData.child('mediaType').val() !== '' && newData.child('mediaKey').val().length === 44 && newData.child('mediaIV').val().length === 16 && newData.child('mediaPath').val() === 'community-private/' + $author + '/' + $post + '/attachment' && newData.child('mediaURL').val().beginsWith('https://firebasestorage.googleapis.com/')))",
+          "authorId": { ".validate": "newData.val() === $author" },
+          "title": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+          "body": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 4000" },
+          "category": { ".validate": "newData.val() === 'questions' || newData.val() === 'tips' || newData.val() === 'buddies' || (newData.val() === 'announcements' && ((data.exists() && data.val() === newData.val()) || (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)))" },
+          "groupId": { ".validate": "newData.isString() && (newData.val() === '' || newData.val() === 'general' || newData.val() === 'speaking' || newData.val() === 'writing' || newData.val() === 'listening' || newData.val() === 'reading')" },
+          "visibility": { ".validate": "newData.val() === 'friends'" },
+          "imageFormat": { ".validate": "newData.val() === 'auto' || newData.val() === 'portrait' || newData.val() === 'square' || newData.val() === 'landscape'" },
+          "keywords": {
+            ".validate": "newData.hasChildren(['0']) && (!newData.child('2').exists() || newData.child('1').exists())",
+            "$tag": { ".validate": "($tag === '0' || $tag === '1' || $tag === '2') && newData.isString() && newData.val().matches(/^(IELTS|TOEFL|TOEIC|PTE|Duolingo English Test|Speaking|Listening|Reading|Writing|Grammar|Vocabulary|Pronunciation|English Conversation|Daily English|Academic English|Business English|English for Beginners|English for Intermediate|English for Advanced|English Study Tips|Learning Strategies|English Quiz|English Practice|Mock Test|Exam Preparation|English Resources|English Books|English Movies|English Podcasts|Study Motivation|Learning Progress|Study Partner|Practice Partner|Language Exchange|English Community|Tutor & Teacher|Online Course|Scholarship|Study Abroad|Education & Learning)$/) && ($tag === '0' || newData.val() !== newData.parent().child('0').val()) && ($tag === '1' || newData.val() !== newData.parent().child('1').val()) && ($tag === '2' || newData.val() !== newData.parent().child('2').val())" }
+          },
+          "imageFit": { ".validate": "newData.val() === 'contain' || newData.val() === 'cover'" },
+          "imageX": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+          "imageY": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+          "createdAt": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+          "updatedAt": { ".validate": "data.parent().exists() && newData.isNumber() && newData.val() === now" },
+          "deletedAt": { ".validate": "data.parent().exists() && newData.isNumber() && newData.val() === now" },
+          "mediaURL": { ".validate": "newData.isString() && newData.val().length <= 2048 && (!data.exists() || data.val() === newData.val())" },
+          "mediaPath": { ".validate": "newData.isString() && (!data.exists() || data.val() === newData.val())" },
+          "mediaType": { ".validate": "(newData.val() === '' || newData.val() === 'image' || newData.val() === 'video') && (!data.exists() || data.val() === newData.val())" },
+          "mediaKey": { ".validate": "newData.isString() && (!data.exists() || data.val() === newData.val())" },
+          "mediaIV": { ".validate": "newData.isString() && (!data.exists() || data.val() === newData.val())" },
+          "mediaMime": { ".validate": "(newData.val() === '' || newData.val() === 'image/png' || newData.val() === 'image/jpeg' || newData.val() === 'image/webp' || newData.val() === 'video/mp4' || newData.val() === 'video/webm') && (!data.exists() || data.val() === newData.val())" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "community_private_likes": {
+      "$author": {
+        "$post": {
+          ".read": "auth != null && (auth.uid === $author || (root.child('message_contacts').child($author).child(auth.uid).child('status').val() === 'connected' && root.child('message_contacts').child(auth.uid).child($author).child('status').val() === 'connected' && !root.child('community_blocks').child($author).child(auth.uid).exists() && !root.child('community_blocks').child(auth.uid).child($author).exists()))",
+          "$uid": {
+            ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid && root.child('community_private_posts').child($author).child($post).exists() && !root.child('community_private_posts').child($author).child($post).child('deletedAt').exists() && (auth.uid === $author || (root.child('message_contacts').child($author).child(auth.uid).child('status').val() === 'connected' && root.child('message_contacts').child(auth.uid).child($author).child('status').val() === 'connected' && !root.child('community_blocks').child($author).child(auth.uid).exists() && !root.child('community_blocks').child(auth.uid).child($author).exists()))",
+            ".validate": "newData.val() === true || (newData.isNumber() && newData.val() > 0 && (newData.val() === now || newData.val() === data.val()))"
+          }
+        }
+      }
+    },
+    "community_private_comments": {
+      "$author": {
+        "$post": {
+          ".read": "auth != null && (auth.uid === $author || (root.child('message_contacts').child($author).child(auth.uid).child('status').val() === 'connected' && root.child('message_contacts').child(auth.uid).child($author).child('status').val() === 'connected' && !root.child('community_blocks').child($author).child(auth.uid).exists() && !root.child('community_blocks').child(auth.uid).child($author).exists()))",
+          ".indexOn": ["createdAt"],
+          "$comment": {
+            ".write": "auth != null && auth.token.email_verified === true && (auth.uid === $author || (root.child('message_contacts').child($author).child(auth.uid).child('status').val() === 'connected' && root.child('message_contacts').child(auth.uid).child($author).child('status').val() === 'connected' && !root.child('community_blocks').child($author).child(auth.uid).exists() && !root.child('community_blocks').child(auth.uid).child($author).exists())) && data.exists() && !newData.exists() && (data.child('authorId').val() === auth.uid || auth.uid === $author)",
+            ".validate": "newData.hasChildren(['authorId', 'body', 'createdAt'])",
+            "authorId": { ".validate": "newData.val() === auth.uid" },
+            "body": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000" },
+            "createdAt": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+    "community_members": {
+      ".read": "auth != null",
+      "$group": {
+        "$uid": {
+          ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid && ($group === 'general' || $group === 'speaking' || $group === 'writing' || $group === 'listening' || $group === 'reading')",
+          ".validate": "newData.isBoolean() && newData.val() === true"
+        }
+      }
+    },
+
+    "partnerDirectory": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['displayName', 'nationality', 'level', 'photoURL'])",
+        "displayName": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "nationality": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "level": {
+          ".validate": "newData.isString() && newData.val().length <= 16"
+        },
+        "photoURL": {
+          ".validate": "newData.isString() && newData.val().length <= 2048"
+        },
+        "presence": {
+          "$connectionId": {
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true))",
+        ".write": "auth != null && (auth.uid === $uid || (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true))"
+      }
+    },
+
+    "subscriptions": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true))",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      }
+    },
+
+    "toefl_itp": {
+      "cloudflare_audio_folders": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "materials_library": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "sets_v2": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "drafts_v2": {
+        ".read": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "sets_v1": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "drafts_v1": {
+        ".read": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "mocktest": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "practicetest": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "archive": {
+        ".read": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "audio_urls": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "transcript_urls": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      }
+    }
+  }
+}

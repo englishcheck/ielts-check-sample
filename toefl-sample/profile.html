@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f6fa">
+    <title>Community Profile | Quick Check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap">
+    <script src="qc-preferences.js?v=20261106-transitions"></script>
+    <link rel="stylesheet" href="site-navbar.css?v=20261107-responsive">
+    <link rel="stylesheet" href="toefl-base.css?v=20261107-responsive">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="profile.css?v=20261106-transitions">
+    <link rel="stylesheet" href="profile-community.css?v=20261031-settings-panel">
+    <link rel="stylesheet" href="profile-teacher.css?v=20261101-sidebar">
+    <link rel="stylesheet" href="tutor-brand.css?v=20261107-cleannav">
+</head>
+<body>
+    <script src="site-navbar.js?v=20261107-cart"></script>
+    <main class="profile-page" aria-label="Community profile">
+        <header class="profile-banner">
+            <div class="profile-portrait" id="profilePortrait" aria-hidden="true">QC</div>
+            <div class="profile-identity">
+                <div class="profile-name-row"><h1 id="profileDisplayName">Community profile</h1><span class="profile-tag" id="profileLevel">English learner</span></div>
+                <p class="profile-location"><i class="ti ti-map-pin" aria-hidden="true"></i><span id="profileLocation">Location not shared</span></p>
+                <p id="profileIntro">Loading profile...</p>
+                <div class="profile-stats" id="studentProfileStats">
+                    <div><strong id="profilePostCount">0</strong><span>Recent posts</span></div>
+                    <div><strong id="profileConnectionCount">0</strong><span>Connections</span></div>
+                    <div><strong id="profileMutualCount">0</strong><span>Mutual connections</span></div>
+                </div>
+                <div id="teacherHeadline" hidden></div>
+            </div>
+            <div class="profile-actions">
+                <button class="profile-button profile-button-primary" id="profileConnect" type="button" hidden><i class="ti ti-user-plus" aria-hidden="true"></i><span>Connect</span></button>
+                <a class="profile-button" id="profileMessage" hidden><i class="ti ti-message-circle" aria-hidden="true"></i>Message</a>
+                <button class="profile-button" id="profileSettings" type="button" aria-haspopup="dialog" aria-controls="acctSettingsDialog" hidden><i class="ti ti-settings" aria-hidden="true"></i>Account settings</button>
+                <a class="profile-button" id="profileBack" href="social.html"><i class="ti ti-arrow-left" aria-hidden="true"></i>Explore</a>
+            </div>
+            <div id="teacherMetrics" class="teacher-metrics" hidden></div>
+        </header>
+        <p id="profileSocialStatus" class="profile-status" role="status" aria-live="polite"></p>
+        <section id="teacherProfile" aria-label="Teacher profile" hidden>
+            <div class="teacher-tabs" role="tablist" aria-label="Teacher profile sections">
+                <button id="teacherTabOverview" role="tab" aria-selected="true" aria-controls="teacherOverview" data-teacher-tab="teacherOverview">Overview</button>
+                <button id="teacherTabCourses" role="tab" aria-selected="false" aria-controls="teacherCourses" tabindex="-1" data-teacher-tab="teacherCourses">Courses</button>
+                <button id="teacherTabReviews" role="tab" aria-selected="false" aria-controls="teacherReviews" tabindex="-1" data-teacher-tab="teacherReviews">Reviews</button>
+                <button id="teacherTabAbout" role="tab" aria-selected="false" aria-controls="teacherAbout" tabindex="-1" data-teacher-tab="teacherAbout">About</button>
+                <button id="teacherTabCommunity" role="tab" aria-selected="false" aria-controls="communityProfileLayout" tabindex="-1" data-teacher-tab="communityProfileLayout">Community</button>
+            </div>
+            <p id="teacherStatus" class="profile-status" role="status" aria-live="polite">Loading teacher information...</p>
+            <div class="teacher-layout" id="teacherContent">
+                <div class="teacher-main">
+                    <section id="teacherOverview" role="tabpanel" aria-labelledby="teacherTabOverview">
+                        <div id="teacherBioSlot"></div>
+                        <div class="profile-card teacher-introduction" id="teacherIntroduction"></div>
+                        <div class="profile-card-heading teacher-course-heading"><h2>My courses</h2><button id="teacherViewCourses" class="profile-link" type="button">View all courses →</button></div>
+                        <div id="teacherCoursePreview" class="teacher-course-grid"></div>
+                    </section>
+                    <section id="teacherCourses" role="tabpanel" aria-labelledby="teacherTabCourses" hidden><h2>Available courses</h2><div id="teacherCourseList" class="teacher-course-grid"></div></section>
+                    <section id="teacherReviews" class="profile-card" role="tabpanel" aria-labelledby="teacherTabReviews" hidden><h2>Learner reviews</h2><div id="teacherReviewList"></div></section>
+                    <section id="teacherAbout" class="profile-card" role="tabpanel" aria-labelledby="teacherTabAbout" hidden>
+                        <div class="profile-card-heading"><h2>Teaching background</h2><button id="teacherEdit" class="profile-button" type="button" hidden>Edit teaching profile</button></div>
+                        <button id="teacherClear" class="profile-button" type="button" hidden>Clear teaching details</button>
+                        <div id="teacherBackground"></div>
+                        <form id="teacherForm" class="teacher-form" hidden>
+                            <label>Years of teaching experience<input name="experience" type="number" min="0" max="80" step="1" required></label>
+                            <label>Qualification (optional)<input name="qualification" maxlength="120" placeholder="For example: TESOL certificate"></label>
+                            <label>Teaching approach<textarea name="about" maxlength="3000" rows="6"></textarea></label>
+                            <label>Introduction image URL (optional)<input name="imageURL" type="url" maxlength="2000" placeholder="https://..."></label>
+                            <p class="profile-muted">These details are public and self-reported, not platform-verified. Use only images you have permission to share.</p>
+                            <p id="teacherFormError" class="profile-status" role="alert" hidden></p>
+                            <div class="profile-actions"><button class="profile-button profile-button-primary" type="submit">Save teaching profile</button><button id="teacherCancel" class="profile-button" type="button">Cancel</button></div>
+                        </form>
+                    </section>
+                </div>
+                <aside class="teacher-sidebar" aria-label="Teacher enrollment">
+                    <section class="profile-card"><h2 id="teacherBookingTitle">Book a class</h2><div id="teacherBooking"></div></section>
+                    <section class="profile-card"><h2>Learning with this teacher</h2><div id="teacherTrust"></div></section>
+                    <section class="profile-card"><details><summary>How teacher information works</summary><p class="profile-muted">Teacher accounts are self-registered. Qualifications and experience are self-reported. Ratings are based on reviews from accepted learners.</p></details><a id="teacherStudioLink" class="profile-button" href="tutor-check.html?studio=1" hidden>Open teacher studio</a></section>
+                </aside>
+            </div>
+        </section>
+        <div class="profile-layout" id="communityProfileLayout">
+            <div class="profile-main">
+                <div class="profile-tabs" role="tablist" aria-label="Profile sections">
+                    <button id="profileTabPosts" role="tab" aria-selected="true" aria-controls="profilePosts" tabindex="0" data-profile-tab="profilePosts">Posts</button>
+                    <button id="profileTabAbout" role="tab" aria-selected="false" aria-controls="profileAbout" tabindex="-1" data-profile-tab="profileAbout">About</button>
+                    <button id="profileTabActivity" role="tab" aria-selected="false" aria-controls="profileActivity" tabindex="-1" data-profile-tab="profileActivity">Activity</button>
+                    <button id="profileTabConnections" role="tab" aria-selected="false" aria-controls="profileConnections" tabindex="-1" data-profile-tab="profileConnections">Connections</button>
+                    <button id="profileTabAchievements" role="tab" aria-selected="false" aria-controls="profileAchievements" tabindex="-1" data-profile-tab="profileAchievements">Achievements</button>
+                </div>
+                <section id="profilePosts" role="tabpanel" aria-labelledby="profileTabPosts">
+                    <iframe id="profileFeed" class="profile-feed" title="Profile posts and composer"></iframe>
+                </section>
+                <section id="profileAbout" class="profile-card" role="tabpanel" aria-labelledby="profileTabAbout" hidden><h2>About</h2><p id="profileAboutText">No bio shared yet.</p><div id="profileAboutInterests" class="profile-tags"></div></section>
+                <section id="profileActivity" class="profile-card" role="tabpanel" aria-labelledby="profileTabActivity" hidden><h2>Recent activity</h2><div id="profileActivityList"></div></section>
+                <section id="profileConnections" class="profile-card" role="tabpanel" aria-labelledby="profileTabConnections" hidden><h2>Connections</h2><div id="profileConnectionList"></div></section>
+                <section id="profileAchievements" class="profile-card" role="tabpanel" aria-labelledby="profileTabAchievements" hidden><h2>Community achievements</h2><p class="profile-muted">Milestones based on posts and connections visible to you.</p><div id="profileAchievementList"></div></section>
+            </div>
+            <aside class="profile-sidebar" aria-label="Profile details and connections">
+                <section class="profile-card">
+                    <div class="profile-card-heading"><h2>About me</h2><button class="profile-button profile-button-small" id="profileEditAbout" type="button" hidden><i class="ti ti-pencil" aria-hidden="true"></i>Edit</button></div>
+                    <p id="profileBio">No bio shared yet.</p><div id="profileInterests" class="profile-tags"></div>
+                    <form id="profileBioForm" hidden>
+                        <label for="profileBioInput">Bio</label><textarea id="profileBioInput" maxlength="500" rows="4"></textarea>
+                        <label for="profileLocationInput">Location (optional)</label><input id="profileLocationInput" maxlength="100">
+                        <label for="profileInterestsInput">Interests (comma separated, up to 8)</label><input id="profileInterestsInput" maxlength="240">
+                        <label class="profile-checkbox"><input id="profileShareConnections" type="checkbox">Share my connections on my profile</label>
+                        <p class="profile-muted">These details are public. Do not include your email or other private information.</p>
+                        <div class="profile-actions"><button class="profile-button profile-button-primary" id="profileBioSave" type="submit">Save</button><button class="profile-button" id="profileBioCancel" type="button">Cancel</button></div>
+                    </form>
+                </section>
+                <section class="profile-card" id="profileRequestsCard" hidden><div class="profile-card-heading"><h2>Connection requests <span class="profile-tag" id="profileRequestCount">0</span></h2><a href="message.html">View all</a></div><div id="profileRequests"></div></section>
+                <section class="profile-card"><div class="profile-card-heading"><h2 id="profileMutualHeading">Mutual connections</h2><button class="profile-link" id="profileViewConnections" type="button">View all</button></div><div id="profileMutualList"></div></section>
+            </aside>
+        </div>
+    </main>
+    <dialog id="teacherClearDialog" class="acct-dialog" aria-labelledby="teacherClearTitle">
+        <div class="acct-dialog-body">
+            <h2 id="teacherClearTitle">Clear teaching details?</h2>
+            <p>This removes your public experience, qualification, introduction and introduction image. Your account, bio, courses, learners and reviews stay unchanged. You can add teaching details again.</p>
+            <p id="teacherClearError" class="acct-error" role="alert" hidden></p>
+            <div class="acct-form-actions"><button id="teacherClearCancel" class="profile-button" type="button">Cancel</button><button id="teacherClearConfirm" class="profile-button profile-button-primary" type="button">Clear details</button></div>
+        </div>
+    </dialog>
+    <dialog class="acct-settings-dialog" id="acctSettingsDialog" aria-labelledby="acctSettingsTitle">
+        <header class="acct-settings-header">
+            <div><span class="acct-settings-eyebrow" data-i18n>Private account</span><h2 id="acctSettingsTitle" data-i18n>Account settings</h2></div>
+            <button class="acct-settings-close" id="acctSettingsClose" type="button" aria-label="Close account settings" data-i18n-attr="aria-label" autofocus><i class="ti ti-x" aria-hidden="true"></i></button>
+        </header>
+        <section class="acct-page" id="acctPage" aria-label="Account settings" aria-busy="true" hidden>
+        <p class="acct-status" id="acctStatus" role="status" aria-live="polite"></p>
+
+        <section class="acct-card" aria-labelledby="acctProfileHeading">
+            <h2 class="acct-heading" id="acctProfileHeading">My Profile</h2>
+            <div class="acct-photo-row">
+                <div class="acct-photo" id="acctPhoto" aria-hidden="true"><span class="acct-skeleton"></span></div>
+                <div class="acct-photo-actions">
+                    <div class="acct-photo-buttons">
+                        <label class="acct-btn acct-btn--primary" for="acctPhotoInput">
+                            <i data-lucide="plus"></i><span>Change Image</span>
+                        </label>
+                        <input class="acct-visually-hidden" id="acctPhotoInput" type="file" accept="image/png,image/jpeg,image/gif">
+                        <button class="acct-btn" id="acctPhotoRemove" type="button">Remove Image</button>
+                    </div>
+                    <p class="acct-help">PNG, JPEG or GIF. Photos over 2MB are compressed automatically.</p>
+                </div>
+            </div>
+
+            <form class="acct-name-form" id="acctNameForm" novalidate>
+                <div class="acct-field">
+                    <label for="acctFirstName">First Name</label>
+                    <input id="acctFirstName" name="firstName" type="text" autocomplete="given-name" maxlength="60" required>
+                </div>
+                <div class="acct-field">
+                    <label for="acctLastName">Last Name</label>
+                    <input id="acctLastName" name="lastName" type="text" autocomplete="family-name" maxlength="60">
+                </div>
+                <p class="acct-error" id="acctNameError" role="alert" hidden></p>
+                <div class="acct-form-actions">
+                    <button class="acct-btn acct-btn--primary" id="acctNameSave" type="submit" disabled>Save changes</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="acct-card" aria-labelledby="acctLearningHeading">
+            <h2 class="acct-heading" id="acctLearningHeading">Learning preferences</h2>
+            <div class="acct-row">
+                <div class="acct-row-copy">
+                    <span class="acct-row-label">Practice matching and privacy</span>
+                    <span class="acct-row-value">Update your goals, level, practice skills, learning style and optional personalization.</span>
+                </div>
+                <a class="acct-btn" href="learning-setup.html?from=profile">Edit preferences</a>
+            </div>
+        </section>
+        <section class="acct-card" aria-labelledby="acctSecurityHeading">
+            <h2 class="acct-heading" id="acctSecurityHeading">Account Security</h2>
+            <div class="acct-row">
+                <div class="acct-row-copy">
+                    <span class="acct-row-label">Email</span>
+                    <span class="acct-row-value" id="acctEmail">Loading...</span>
+                </div>
+                <span class="acct-verified" id="acctEmailVerified" hidden><i data-lucide="badge-check"></i>Verified</span>
+            </div>
+            <div class="acct-row">
+                <div class="acct-row-copy">
+                    <span class="acct-row-label">Password</span>
+                    <span class="acct-row-value" id="acctPasswordHint">We will email you a secure link to set a new password.</span>
+                </div>
+                <button class="acct-btn" id="acctPasswordBtn" type="button">Change password</button>
+            </div>
+        </section>
+
+        <section class="acct-card" aria-labelledby="acctAccountHeading">
+            <h2 class="acct-heading" id="acctAccountHeading">Account</h2>
+            <div class="acct-row">
+                <div class="acct-row-copy">
+                    <span class="acct-row-label">Support</span>
+                    <span class="acct-row-value">Questions about your account or payments.</span>
+                </div>
+                <a class="acct-btn" href="mailto:support@quickcheck.id"><i data-lucide="headset"></i><span>Contact support</span></a>
+            </div>
+            <div class="acct-row">
+                <div class="acct-row-copy">
+                    <span class="acct-row-label">Log out</span>
+                    <span class="acct-row-value">Sign out of Quick Check on this device.</span>
+                </div>
+                <button class="acct-btn" id="acctLogoutBtn" type="button"><i data-lucide="log-out"></i><span>Log out</span></button>
+            </div>
+            <div class="acct-row">
+                <div class="acct-row-copy">
+                    <span class="acct-row-label acct-danger-text">Delete my account</span>
+                    <span class="acct-row-value">Permanently delete your account and profile data.</span>
+                </div>
+                <button class="acct-btn acct-btn--danger" id="acctDeleteBtn" type="button">Delete account</button>
+            </div>
+        </section>
+        </section>
+    </dialog>
+
+    <dialog class="acct-dialog" id="acctDeleteDialog" aria-labelledby="acctDeleteTitle">
+        <form method="dialog" class="acct-dialog-body" id="acctDeleteForm">
+            <h2 id="acctDeleteTitle">Delete your account?</h2>
+            <p>This removes your sign-in and profile. It cannot be undone. Type <b>DELETE</b> to confirm.</p>
+            <div class="acct-field">
+                <label for="acctDeleteConfirm">Confirmation</label>
+                <input id="acctDeleteConfirm" type="text" autocomplete="off" spellcheck="false">
+            </div>
+            <p class="acct-error" id="acctDeleteError" role="alert" hidden></p>
+            <div class="acct-form-actions">
+                <button class="acct-btn" value="cancel" type="submit" formnovalidate>Cancel</button>
+                <button class="acct-btn acct-btn--danger" id="acctDeleteConfirmBtn" type="button" disabled>Delete account</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="profile.js?v=20261031-settings-panel"></script>
+    <script type="module" src="profile-community.js?v=20261101-add-course"></script>
+    <script src="site-footer.js" defer></script>
+</body>
+</html>

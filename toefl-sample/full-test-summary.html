@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Test Results | TOEFL ITP Mock Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="toefl-navigation.css?v=20260918b">
+    <script src="qc-preferences.js?v=20261106-transitions"></script>
+    <link rel="stylesheet" href="site-navbar.css?v=20261107-responsive">
+    <link rel="stylesheet" href="toefl-base.css?v=20261107-responsive">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #152437;
+            --muted: #7a8fa6;
+            --navy: #08265f;
+            --blue: #0a6cff;
+            --teal: #0d9488;
+            --green: #0d8f7e;
+            --purple: #6b3cf5;
+            --red: #e5484d;
+            --line: #d1dce8;
+            --surface: #f4f7fb;
+            --white: #ffffff;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-width: 320px; min-height: 100vh; color: var(--ink); background: var(--surface); font-family: "Inter", sans-serif; }
+        button { font: inherit; }
+        .app-shell { min-height: calc(100vh - 64px); }
+        .topbar { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: 218px minmax(0, 1fr); background: var(--white); border-bottom: 1px solid var(--line); }
+        .brand-area { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; border-right: 1px solid var(--line); }
+        .brand { display: inline-flex; align-items: center; gap: 6px; color: var(--teal); text-decoration: none; font-size: 15px; font-weight: 800; white-space: nowrap; }
+        .brand img { width: 25px; height: 25px; object-fit: contain; }
+        .collapse-button, .icon-button { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #475569; cursor: pointer; }
+        .topbar-main { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 0; padding: 0 24px; }
+        .top-links, .top-actions { display: flex; align-items: center; gap: 10px; }
+        .top-link { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 1px solid transparent; border-radius: 22px; color: #0e7067; text-decoration: none; font-size: 12px; font-weight: 600; white-space: nowrap; }
+        .top-link.is-current { border-color: #e3edf0; box-shadow: 0 1px 4px rgba(14,112,103,.1); }
+        .upgrade-link { display: inline-flex; align-items: center; min-height: 34px; padding: 0 15px; border-radius: 20px; color: #fff; background: var(--teal); text-decoration: none; font-size: 12px; font-weight: 600; }
+        .top-avatar { width: 32px; height: 32px; border: 2px solid #e7eef4; border-radius: 50%; object-fit: cover; }
+        .sidebar { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; justify-content: space-between; min-height: calc(100vh - 70px); padding: 18px 12px 20px; background: var(--white); border-right: 1px solid var(--line); }
+        .side-groups { display: grid; align-content: start; gap: 22px; }
+        .side-group { display: grid; gap: 5px; }
+        .side-heading { margin: 0 8px 3px; color: #475569; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+        .side-link { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 10px; border-radius: 8px; color: #1c1c1c; text-decoration: none; font-size: 12px; }
+        .side-link i { display: inline-grid; place-items: center; width: 18px; color: #344b62; }
+        .side-link:hover, .side-link.is-active { color: #005faa; background: #f0f7fd; }
+        .side-link.is-active { font-weight: 600; }
+        .side-profile { display: flex; align-items: center; gap: 10px; padding: 15px 7px 0; border-top: 1px solid #e6eef7; }
+        .side-profile img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+        .side-profile strong, .side-profile small { display: block; }
+        .side-profile strong { font-size: 12px; font-weight: 600; }
+        .side-profile small { margin-top: 3px; color: #8495a7; font-size: 10px; }
+
+        .summary-main { grid-column: 2; grid-row: 2; min-width: 0; padding: 24px clamp(18px, 3vw, 40px) 48px; }
+        .summary-content { width: min(1176px, 100%); margin: 0 auto; display: grid; gap: 24px; }
+        .hero { display: grid; grid-template-columns: minmax(0, 1fr) 170px; align-items: center; gap: 24px; min-height: 150px; padding: 18px 28px; border-radius: 16px; background: linear-gradient(100deg, #fff 0%, #e8f4ff 100%); }
+        .breadcrumbs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+        .breadcrumbs a { color: var(--muted); text-decoration: none; }
+        .breadcrumbs strong { color: var(--navy); font-weight: 600; }
+        h1 { margin: 0; color: var(--navy); font: 800 38px/1.1 "Outfit", sans-serif; }
+        .hero-copy { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+        .hero-art { width: 170px; height: 130px; object-fit: contain; }
+
+        .score-panel { display: grid; grid-template-columns: 1.1fr repeat(3, minmax(0, 1fr)); gap: 16px; padding: 18px; border-radius: 18px; background: linear-gradient(120deg, #0a5fc0, #1786f0); }
+
+.score-panel { 
+  display: grid; 
+  grid-template-columns: 1.1fr repeat(3, minmax(0, 1fr)); 
+  gap: 16px; 
+  padding: 18px; 
+  border-radius: 18px; 
+  background: linear-gradient(120deg, #0a5fc0, #1786f0); 
+}
+.score-panel.is-single-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+/* Total Card Container */
+.total-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: linear-gradient(222.3deg, #005FAA 0%, #033C6F 57.21%);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 1. Upper-Left Rectangle Light Accent */
+.rectangle-div {
+  position: absolute;
+  top: -10px;
+  left: -40px;
+  width: 220px;
+  height: 60px;
+  background-color: #56d8df;
+  filter: blur(80px);
+  transform: rotate(-16.1deg);
+  transform-origin: 0 0;
+  mix-blend-mode: screen; /* Replaced linear-dodge for standard CSS compliance */
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 2. Bottom-Right Circle SVG Accent */
+.background-circle {
+  position: absolute;
+  bottom: -30px;
+  right: -30px;
+  width: 197px;
+  height: 197px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.background-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Wrapper to stack text content cleanly over absolute background glows */
+.total-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Typography & Layout Adjustments */
+.total-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.total-head img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.total-score {
+  font-family: "Outfit", sans-serif;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.total-score small {
+  font-size: 32px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  margin-left: 4px;
+}
+
+.total-note {
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.section-score { 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.section-score.listening { 
+  background: #eafaf5; 
+  --accent: #2e8b75; 
+  --bar-bg: #d3f3e9;
+}
+
+.section-score.structure { 
+  background: #f0f5fe; 
+  --accent: #2f61ad; 
+  --bar-bg: #dbe6fa;
+}
+
+.section-score.reading { 
+  background: #f5f0ff; 
+  --accent: #7c4dff; 
+  --bar-bg: #e6d8ff;
+}
+
+/* Header & Titles */
+.score-head { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: flex-start; 
+  margin-bottom: 12px;
+}
+
+.score-head img { 
+  width: 48px; 
+  height: 48px; 
+  object-fit: contain; 
+  margin-bottom: 12px;
+}
+
+.section-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: #12284c;
+  line-height: 1.2;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #4a5d78;
+  line-height: 1.3;
+}
+
+/* Big Score Display (e.g. 68 / 68) */
+.score-value { 
+  font-family: "Outfit", sans-serif;
+  font-size: 40px; 
+  font-weight: 800; 
+  line-height: 1; 
+  color: #12284c;
+  margin-bottom: 12px;
+}
+
+.score-value small { 
+  font-size: 28px; 
+  color: #4a5d78; 
+  font-weight: 700; 
+  margin-left: 4px;
+}
+
+/* Correct Answers Subtext */
+.score-correct {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+/* Progress Bar Row */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar { 
+  flex: 1;
+  height: 8px; 
+  border-radius: 999px; 
+  background: var(--bar-bg); 
+  overflow: hidden; 
+}
+
+.bar span { 
+  display: block; 
+  height: 100%; 
+  border-radius: inherit; 
+  background: var(--accent); 
+}
+
+.accuracy-percent {
+  font-size: 13px;
+  font-weight: 800;
+  color: #12284c;
+}
+
+/* Missing State */
+.missing { 
+  color: #6a7f96; 
+  font-size: 13px; 
+}
+
+        .ai-box { padding: 22px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+        /* AI Header Layout */
+.ai-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #12284c;
+}
+
+/* Circular Icon Badge Wrapper */
+.ai-icon-wrapper {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4299e1 0%, #667eea 50%, #7f53ac 100%);
+  box-shadow: 0px 4px 16px rgba(103, 108, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Explicit SVG Icon Styling */
+.ai-icon-svg {
+  width: 20px;
+  height: 20px;
+  fill: #ffffff;
+  display: block;
+  flex-shrink: 0;
+  stroke-width: 1.5px;
+}
+.ai-copy { 
+  margin: 0 0 18px; 
+  color: var(--muted); 
+  font-size: 13px; 
+  line-height: 1.5; 
+}        
+.priority-row { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+
+        .priority-arrow { 
+            display: grid; 
+            place-items: center; 
+            color: #4A5568; 
+        }
+
+        .priority-arrow svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .priority-card { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+            padding: 16px; 
+            border-radius: 20px; 
+            border: 2px solid var(--line); 
+            background: #ffffff; 
+        }
+
+        .priority-card.p1 { 
+            border-color: var(--teal, #4A8B82); 
+            background: #EBF8F5; 
+        }
+
+        .priority-card.p2 { 
+            border-color: #E2E8F0; 
+            background: #FFFFFF;
+        }
+
+        .priority-card.p3 { 
+            border-color: #E2E0FF; 
+            background: #F8F7FF; 
+        }
+
+        .priority-top { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 8px; 
+        }
+
+        .priority-pill { 
+            padding: 4px 14px; 
+            border-radius: 999px; 
+            font-size: 12px; 
+            font-weight: 700; 
+            color: #fff; 
+        }
+
+        .priority-card.p1 .priority-pill { background-color: var(--teal, #4A8B82); }
+        .priority-card.p2 .priority-pill { background-color: #3B5998; }
+        .priority-card.p3 .priority-pill { background-color: #6C5CE7; }
+
+        .highest-badge { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 4px; 
+            padding: 3px 10px; 
+            border-radius: 999px; 
+            border: 1px solid var(--teal, #4A8B82); 
+            background: #ffffff; 
+            color: var(--teal, #4A8B82); 
+            font-size: 11px; 
+            font-weight: 700; 
+        }
+
+        .highest-badge svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .priority-body {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .priority-icon {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+        }
+
+        .priority-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .section-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: #8C98A9;
+        }
+
+        .priority-card h3 { 
+            margin: 0; 
+            color: var(--navy, #2D3748); 
+            font-size: 15px; 
+            font-weight: 800;
+        }
+
+        .level-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #E6A23C;
+            margin-top: 2px;
+        }
+
+        .level-tag svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .priority-stats { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 8px; 
+        }
+
+        .stat-box {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+
+        .stat-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .stat-icon.target { color: var(--teal, #4A8B82); }
+        .stat-icon.alert { color: #E55353; }
+
+        .stat-val {
+            font: 800 15px "Outfit", system-ui, sans-serif;
+            color: var(--navy, #2D3748);
+            line-height: 1;
+        }
+
+        .stat-lbl {
+            font-size: 9px;
+            font-weight: 600;
+            color: #8C98A9;
+        }
+
+        .why { 
+            margin: 0; 
+            color: #718096; 
+            font-size: 11px; 
+            line-height: 1.4; 
+        }
+
+        .start-link { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 6px; 
+            height: 38px; 
+            padding: 0 16px; 
+            border-radius: 999px; 
+            color: #ffffff; 
+            text-decoration: none; 
+            font-size: 13px; 
+            font-weight: 700; 
+            width: 100%;
+            box-sizing: border-box;
+            transition: opacity 0.2s ease;
+        }
+
+        .start-link:hover {
+            opacity: 0.9;
+        }
+
+        .priority-card.p1 .start-link { background-color: var(--teal, #4A8B82); }
+        .priority-card.p2 .start-link { background-color: #3B5998; }
+        .priority-card.p3 .start-link { background-color: #6C5CE7; }
+
+        .detail-title { margin: 0; color: var(--navy); font: 700 22px "Outfit", sans-serif; }
+        .detail-card { padding: 22px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+        .detail-card.listening { --accent: var(--teal); --btn: var(--blue); }
+        .detail-card.structure { --accent: var(--blue); --btn: var(--green); }
+        .detail-card.reading { --accent: var(--purple); --btn: var(--purple); }
+        .detail-head { display: grid; grid-template-columns: 52px minmax(0, 1fr) 220px auto; align-items: center; gap: 16px; }
+        .detail-head img { width: 52px; height: 52px; object-fit: contain; }
+        .detail-head h3 { margin: 0 0 4px; color: var(--navy); font-size: 17px; }
+        .detail-head p { margin: 0; color: #6a7f96; font-size: 12px; }
+        .acc-tag { padding: 6px 12px; border-radius: 20px; background: #f0f5fb; color: var(--navy); font-size: 12px; font-weight: 700; white-space: nowrap; }
+        .part-tabs { display: flex; gap: 6px; margin: 18px 0 16px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+        .part-tab { padding: 10px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+        .part-tab.is-active { border-bottom-color: var(--accent); color: var(--accent); }
+
+        .section-filter-nav {
+            display: flex;
+            gap: 10px;
+            margin: 12px 0 20px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 12px;
+        }
+
+        .section-filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--white);
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s cubic-bezier(.2,0,0,1), background-color 0.2s cubic-bezier(.2,0,0,1), border-color 0.2s cubic-bezier(.2,0,0,1), box-shadow 0.2s cubic-bezier(.2,0,0,1), transform 0.2s cubic-bezier(.2,0,0,1), opacity 0.2s cubic-bezier(.2,0,0,1);
+        }
+
+        .section-filter-btn:hover {
+            background: var(--surface);
+            border-color: #b0c4de;
+        }
+
+        .section-filter-btn.is-active {
+            background: var(--navy);
+            color: #ffffff;
+            border-color: var(--navy);
+        }
+
+        /* UPDATED: 1-Column Flex Grid */
+        .chip-grid { 
+            display: flex;
+            width: 100%;
+        }
+
+        .chip-column {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .chip-column[data-cols="1"] {
+            flex: 1 1 100%;
+        }
+
+        /* Chip Card Item */
+        .chip { 
+            display: grid; 
+            grid-template-columns: 22px 1fr 1px 1fr 18px; 
+            align-items: center; 
+            gap: 4px; 
+            padding: 8px 12px; 
+            border-radius: 999px;
+            border: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .chip.is-odd {
+            background-color: #FBFCFE;
+        }
+
+        .chip.is-even {
+            background-color: #F4F7FB;
+        }
+
+        .chip-num { 
+            display: grid; 
+            place-items: center; 
+            width: 22px; 
+            height: 22px; 
+            border-radius: 50%; 
+            color: #FFFFFF; 
+            font-size: 12px; 
+            font-weight: 700; 
+        }
+
+        .chip-num.is-ok {
+            background-color: #4A8B82;
+        }
+
+        .chip-num.is-bad {
+            background-color: #D86B6B;
+        }
+
+        .chip-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .chip-val {
+            font-size: 16px;
+            font-weight: 700;
+            color: #4A8B82;
+            line-height: 1;
+        }
+
+        .chip-lbl {
+            font-size: 8px;
+            font-weight: 700;
+            color: #8C98A9;
+            letter-spacing: 0.1px;
+            margin-top: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .chip-separator {
+            width: 1px;
+            height: 18px;
+            background-color: #D1DBE5;
+        }
+
+        .chip-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-foot { display: flex; justify-content: flex-end; margin-top: 16px; }
+        .explain-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 10px; background: var(--btn); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; }
+
+        .retake-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 16px; background: #08265f; color: #fff; }
+        .retake-bar p { margin: 0; font-size: 13px; color: #c8dcfb; }
+        .retake-bar strong { display: block; margin-bottom: 4px; color: #fff; font-size: 15px; }
+        .retake-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 10px; background: #fff; color: var(--navy); text-decoration: none; font-size: 13px; font-weight: 700; white-space: nowrap; }
+        .empty-state { padding: 48px 20px; border-radius: 16px; background: #fff; text-align: center; color: var(--muted); }
+        .empty-state h2 { color: var(--navy); }
+
+        @media (max-width: 1180px) {
+            .score-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .total-card { grid-column: 1 / -1; }
+            .score-panel.is-single-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .score-panel.is-single-section .total-card { grid-column: auto; }
+            .detail-head { grid-template-columns: 52px minmax(0, 1fr) auto; }
+            .detail-head .bar { grid-column: 1 / -1; grid-row: 2; }
+        }
+        @media (max-width: 900px) {
+            .app-shell, .topbar { grid-template-columns: 76px minmax(0, 1fr); }
+            .brand-area { justify-content: center; padding: 0; }
+            .brand span, .collapse-button, .side-heading, .side-link span, .side-profile > div { display: none; }
+            .sidebar { align-items: center; padding: 16px 10px; }
+            .side-group { justify-items: center; }
+            .side-link { justify-content: center; width: 42px; padding: 0; }
+            .side-profile { justify-content: center; width: 100%; padding-left: 0; padding-right: 0; }
+            .summary-main { padding: 20px 16px 32px; }
+            .priority-row { flex-direction: column; }
+            .priority-arrow { transform: rotate(90deg); }
+        }
+        @media (max-width: 620px) {
+            .app-shell { grid-template-columns: 1fr; grid-template-rows: 58px auto minmax(0, 1fr); }
+            .topbar { grid-template-columns: 1fr; }
+            .brand-area, .upgrade-link, .side-profile { display: none; }
+            .topbar-main { padding: 0 12px; }
+            .top-link { padding: 0 8px; font-size: 10px; }
+            .sidebar { grid-row: 2; min-height: 0; padding: 6px 8px; border-right: 0; border-bottom: 1px solid var(--line); }
+            .side-groups { display: flex; justify-content: space-around; gap: 4px; }
+            .side-group { display: flex; }
+            .summary-main { grid-column: 1; grid-row: 3; padding: 16px 12px 28px; }
+            .hero { grid-template-columns: minmax(0, 1fr) 80px; padding: 14px 16px; }
+            .hero-art { width: 80px; height: 80px; }
+            h1 { font-size: 28px; }
+            .score-panel { grid-template-columns: 1fr; }
+            .retake-bar { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <script src="site-navbar.js?v=20261107-cart"></script>
+    <div class="app-shell">
+        <main class="summary-main">
+            <div class="summary-content">
+                <section class="hero" aria-labelledby="pageTitle">
+                    <div>
+                        <p class="breadcrumbs"><a href="history.html">Test History</a><span>/</span><a href="history.html">Mock Test</a><span>/</span><strong>Test Results</strong></p>
+                        <h1 id="pageTitle">Test Results</h1>
+                        <p class="hero-copy" id="heroCopy">Your TOEFL ITP Mock Test performance overview.</p>
+                    </div>
+                    <img class="hero-art" src="../asset/figma/test-history-hero.png" alt="">
+                </section>
+                <div id="summaryContent" class="summary-content" aria-live="polite"></div>
+            </div>
+        </main>
+    </div>
+    <script src="vendor/lucide/lucide.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+
+    <script>
+        (() => {
+            const SECTIONS = [
+                { key: "listening", num: 1, name: "Listening Comprehension", storage: "toefl_section1_result", max: 68, icon: "mock-listening.png", test: "section 1.html", review: "section 1-answered.html", group: "partId", groupNames: { 1: "Part A: Short Conversations", 2: "Part B: Long Conversations", 3: "Part C: Short Talks" } },
+                { key: "structure", num: 2, name: "Structure & Written Expression", storage: "toefl_section2_result", max: 68, icon: "mock-structure.png", test: "section 2.html", review: "section 2-answered.html", group: "partId", groupNames: { 1: "Structure", 2: "Written Expression" } },
+                { key: "reading", num: 3, name: "Reading Comprehension", storage: "toefl_section3_result", max: 67, icon: "mock-reading.png", test: "section 3.html", review: "section 3-answered.html", group: "passageId", groupNames: {} }
+            ];
+            const content = document.getElementById("summaryContent");
+            const params = new URLSearchParams(window.location.search);
+            const requestedSection = params.get("section");
+            const focusedSection = SECTIONS.find((section) => section.key === requestedSection) || null;
+            const isPracticeTest = String(params.get("testType") || "").toLowerCase() === "practicetest";
+            const isPracticeSectionResult = isPracticeTest && Boolean(focusedSection);
+            const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+            const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+
+            function readResult(key) {
+                try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { return null; }
+            }
+
+            function normalizeAttemptDate(value) {
+                const dateText = String(value || "").trim();
+                const isoDate = dateText.match(/^\d{4}-\d{2}-\d{2}/);
+                if (isoDate) return isoDate[0];
+                const date = new Date(dateText);
+                return Number.isNaN(date.getTime()) ? dateText : date.toISOString().slice(0, 10);
+            }
+
+            function matchesRequestedPracticeAttempt(section) {
+                if (!isPracticeSectionResult || !section) return Boolean(section);
+
+                const requestedSetId = params.get("setId");
+                if (requestedSetId && String(section.result.setId || "") !== requestedSetId) return false;
+
+                const requestedSetDate = params.get("setDate");
+                if (requestedSetDate) {
+                    const savedSetDate = section.result.setDate || section.result.submittedAt;
+                    if (normalizeAttemptDate(savedSetDate) !== normalizeAttemptDate(requestedSetDate)) return false;
+                }
+
+                const requestedRunMode = String(params.get("runMode") || "").toLowerCase();
+                if (requestedRunMode && String(section.result.runMode || "full").toLowerCase() !== requestedRunMode) return false;
+
+                return true;
+            }
+
+            function setUserName() {
+                try {
+                    const payload = (localStorage.getItem("toefl_firebase_id_token") || "").split(".")[1];
+                    if (!payload) return;
+                    const claims = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
+                    const name = claims.name || (claims.email ? String(claims.email).split("@")[0] : "");
+                    const nameEl = document.querySelector(".qcnav-sidebar .sidebar-profile-name");
+                    if (name && nameEl) nameEl.textContent = name;
+                } catch (_) {}
+            }
+
+            function groupLabel(cfg, id, q, index) {
+                if (cfg.key === "reading") return `Passage ${index + 1}`;
+                return cfg.groupNames[id] || q.partName || `Part ${index + 1}`;
+            }
+
+            function buildSection(cfg) {
+                const result = readResult(cfg.storage);
+                if (!result || !Array.isArray(result.questions)) return null;
+                const requestedSessionId = params.get("mockSessionId");
+                if (requestedSessionId && result.mockSessionId !== requestedSessionId) return null;
+                const questions = result.questions;
+                const total = Number(result.totalQuestions) || questions.length;
+                const correct = Number.isFinite(Number(result.rawScore)) ? Number(result.rawScore) : questions.filter((q) => q.isCorrect).length;
+                const groupMap = new Map();
+                questions.forEach((q) => {
+                    const id = q[cfg.group] ?? q.partId ?? 1;
+                    if (!groupMap.has(id)) groupMap.set(id, []);
+                    groupMap.get(id).push(q);
+                });
+                const groups = [...groupMap.entries()].map(([id, qs], i) => {
+                    const ok = qs.filter((q) => q.isCorrect).length;
+                    return { id, label: groupLabel(cfg, id, qs[0], i), questions: qs, correct: ok, total: qs.length, accuracy: pct(ok, qs.length) };
+                });
+                return { cfg, result, total, correct, scaled: Number(result.scaledScore) || 0, accuracy: pct(correct, total), groups };
+            }
+
+            function totalNote(score) {
+                if (score >= 600) return "Excellent! You are performing at an advanced level.";
+                if (score >= 500) return "Good progress. A bit more practice will push you higher.";
+                return "Keep practicing — focus on your priority areas below.";
+            }
+
+            // function renderScores(sections) {
+            //     const complete = sections.every(Boolean);
+            //     const total = complete ? Math.round(sections.reduce((s, x) => s + x.scaled, 0) * 10 / 3) : null;
+            //     const cards = SECTIONS.map((cfg, i) => {
+            //         const s = sections[i];
+            //         if (!s) return `<article class="section-score ${cfg.key}"><div class="score-head"><img src="../asset/figma/${cfg.icon}" alt="">${esc(cfg.name)}</div><p class="missing">Not completed yet.</p></article>`;
+            //         return `<article class="section-score ${cfg.key}">
+            //             <div class="score-head"><img src="../asset/figma/${cfg.icon}" alt="">${esc(cfg.name)}</div>
+            //             <div class="score-value">${s.scaled} <small>/ ${cfg.max}</small></div>
+            //             <div class="score-meta"><span>${s.correct} / ${s.total} correct</span><strong>${s.accuracy}%</strong></div>
+            //             <div class="bar"><span style="width:${s.accuracy}%"></span></div>
+            //         </article>`;
+            //     }).join("");
+
+            //     return `<section class="score-panel" aria-label="Score overview">
+            //         <article class="total-card">
+            //             <div class="rectangle-div"></div>
+            //             <div class="background-circle"><img src="../asset/figma/total-card-circle-back.svg" alt=""></div>
+            //             <div class="total-content">
+            //                 <div class="total-head"><img src="../asset/figma/test-history-trophy.png" alt="">Total Score</div>
+            //                 <div class="total-score">${total ?? "—"} <small>/ 677</small></div>
+            //                 <p class="total-note">${complete ? esc(totalNote(total)) : "Complete all three sections to see your total score."}</p>
+            //             </div>
+            //         </article>${cards}
+            //     </section>`;
+            // }
+
+            function renderScores(sections, focusedResult = null) {
+    const complete = !focusedSection && sections.every(Boolean);
+    const total = focusedResult
+        ? focusedResult.scaled
+        : complete ? Math.round(sections.reduce((s, x) => x ? s + x.scaled : s, 0) * 10 / 3) : null;
+
+    const renderSectionScore = (s, cfg, i) => {
+        if (!s) {
+            return `<article class="section-score ${cfg.key}">
+                <div class="score-head">
+                    <img src="../asset/figma/${cfg.icon}" alt="">
+                    <span class="section-label">Section ${i + 1}</span>
+                    <span class="section-title">${esc(cfg.name)}</span>
+                </div>
+                <p class="missing">Not completed yet.</p>
+            </article>`;
+        }
+
+        const answered = s.result.questions.filter((q) => String(q.userAnswer || "").trim()).length;
+        return `<article class="section-score ${cfg.key}">
+            <div class="score-head">
+                <img src="../asset/figma/${cfg.icon}" alt="">
+                <span class="section-label">Section ${i + 1}${isPracticeSectionResult ? " · Practice Test" : ""}</span>
+                <span class="section-title">${esc(cfg.name)}</span>
+            </div>
+            <div class="score-value">${s.scaled} <small>/ ${cfg.max}</small></div>
+            <div class="score-correct">${isPracticeSectionResult ? `${answered} / ${s.total} answered · ${s.correct} correct` : `${s.correct} / ${s.total} correct`}</div>
+            <div class="progress-row">
+                <div class="bar"><span style="width:${s.accuracy}%"></span></div>
+                <span class="accuracy-percent">${s.accuracy}%</span>
+            </div>
+        </article>`;
+    };
+
+    const cards = isPracticeSectionResult && focusedResult
+        ? renderSectionScore(focusedResult, focusedSection, focusedSection.num - 1)
+        : focusedSection ? "" : SECTIONS.map((cfg, i) => {
+        const s = sections[i];
+        return renderSectionScore(s, cfg, i);
+    }).join("");
+
+    return `<section class="score-panel${isPracticeSectionResult ? " is-single-section" : ""}" aria-label="${isPracticeSectionResult ? "Practice test section score" : "Score overview"}">
+        <article class="total-card">
+            <div class="rectangle-div"></div>
+            <div class="background-circle"><img src="../asset/figma/total-card-circle-back.svg" alt=""></div>
+            <div class="total-content">
+                <div class="total-head"><img src="../asset/figma/test-history-trophy.png" alt="">${focusedSection ? `${isPracticeSectionResult ? "Practice Test · " : ""}Section ${focusedSection.num} Score` : "Total Score"}</div>
+                <div class="total-score">${total ?? "—"} <small>/ ${focusedSection ? focusedSection.max : 677}</small></div>
+                <p class="total-note">${focusedResult ? (isPracticeSectionResult ? `${focusedResult.result.questions.filter((q) => String(q.userAnswer || "").trim()).length} of ${focusedResult.total} questions answered · ${focusedResult.correct} correct.` : `${focusedResult.correct} of ${focusedResult.total} questions correct.`) : complete ? esc(totalNote(total)) : "Complete all three sections to see your total score."}</p>
+            </div>
+        </article>${cards}
+    </section>`;
+}
+
+            function practiceUrl(section, weakest) {
+                const practiceParams = new URLSearchParams({
+                    recommendSection: section.cfg.key,
+                    recommendLabel: weakest.label
+                });
+                const groupNumber = Number(weakest.id);
+                const focusLetter = section.cfg.key === "listening"
+                    ? ["a", "b", "c"][groupNumber - 1]
+                    : section.cfg.key === "structure"
+                        ? (groupNumber === 2 ? "b" : "a")
+                        : "";
+                if (focusLetter) practiceParams.set("recommendFocus", `part${focusLetter}`);
+                return `study-plan.html?${practiceParams.toString()}`;
+            }
+
+            function renderPriorities(sections) {
+                const ranked = sections.filter(Boolean).map((s) => {
+                    const weakest = [...s.groups].sort((a, b) => a.accuracy - b.accuracy)[0];
+                    return { s, weakest };
+                }).sort((a, b) => a.weakest.accuracy - b.weakest.accuracy);
+                
+                if (!ranked.length) return "";
+
+                const PRIORITY_CLASSES = ["p1", "p2", "p3"];
+
+                const cards = ranked.map(({ s, weakest }, i) => {
+                    const priorityClass = PRIORITY_CLASSES[i] || `p${i + 1}`;
+                    const iconSrc = s.cfg.icon ? `../asset/figma/${s.cfg.icon}` : "";
+
+                    const textToSearch = `${weakest.label || ""} ${s.cfg?.level || ""}`;
+                    const levelMatch = textToSearch.match(/Beginner|Intermediate|Advanced/i);
+                    const levelText = levelMatch ? levelMatch[0] : null;
+
+                    return `${i ? '<div class="priority-arrow"><i data-lucide="play" class="fill-current"></i></div>' : ""}
+                    <article class="priority-card ${priorityClass}">
+                        <div class="priority-top">
+                            <span class="priority-pill">Priority ${i + 1}</span>
+                            ${i === 0 ? '<span class="highest-badge"><i data-lucide="crown"></i> Highest Priority</span>' : ""}
+                        </div>
+                        
+                        <div class="priority-body">
+                            ${iconSrc ? `<img class="priority-icon" src="${iconSrc}" alt="" />` : ""}
+                            <div class="priority-info">
+                                <span class="section-tag">${esc(s.cfg.name)}</span>
+                                <h3 class="group-title">${esc(weakest.label)}</h3>
+                                ${levelText ? `
+                                    <div class="level-tag">
+                                        <i data-lucide="timer"></i> ${esc(levelText)}
+                                    </div>
+                                ` : ""}
+                            </div>
+                        </div>
+
+                        <div class="priority-stats">
+                            <div class="stat-box">
+                                <i data-lucide="locate-fixed" class="stat-icon target"></i>
+                                <div>
+                                    <div class="stat-val">${weakest.accuracy}%</div>
+                                    <div class="stat-lbl">Accuracy</div>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <i data-lucide="triangle-alert" class="stat-icon alert"></i>
+                                <div>
+                                    <div class="stat-val">${100 - weakest.accuracy}</div>
+                                    <div class="stat-lbl">Weakness Score</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="why">
+                            <strong>Why:</strong> ${focusedSection
+                                ? `This was your lowest-accuracy area in ${esc(s.cfg.name)}.`
+                                : "Your accuracy here is the lowest among your completed results, making it the top priority for your next session."}
+                        </p>
+
+                        <a class="start-link" href="${practiceUrl(s, weakest)}">
+                            Start Practice <i data-lucide="arrow-right"></i>
+                        </a>
+                    </article>`;
+                }).join("");
+
+                return `<section class="ai-box" aria-label="Recommended focus">
+                    <div class="ai-head">
+                        <div class="ai-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ai-icon-svg">
+                                <path d="M17.964 2.733c.156 .563 .312 1 .484 1.353c.342 .71 .758 1.125 1.47 1.467c.353 .17 .79 .326 1.352 .484c.98 .276 .97 1.668 -.013 1.93a8.3 8.3 0 0 0 -1.34 .481c-.71 .342 -1.127 .757 -1.463 1.453a8 8 0 0 0 -.486 1.352c-.258 .988 -1.658 1 -1.932 .015c-.156 -.565 -.312 -1.002 -.484 -1.354c-.342 -.71 -.758 -1.124 -1.458 -1.46a8 8 0 0 0 -1.374 -.495a.4 .4 0 0 1 -.06 -.02l-.044 -.017l-.045 -.02l-.049 -.025l-.035 -.02a.4 .4 0 0 1 -.049 -.03l-.032 -.023l-.043 -.034l-.033 -.028l-.036 -.035l-.034 -.035l-.028 -.033l-.035 -.043l-.022 -.032a.4 .4 0 0 1 -.032 -.049l-.02 -.035l-.025 -.05l-.02 -.044l-.017 -.043a.4 .4 0 0 1 -.02 -.06l-.01 -.034a.5 .5 0 0 1 -.02 -.098l-.006 -.065l-.005 -.035v-.05a.4 .4 0 0 1 .003 -.085a.5 .5 0 0 1 .013 -.093a.5 .5 0 0 1 .024 -.103a.4 .4 0 0 1 .02 -.06l.017 -.044l.02 -.045l.025 -.049l.02 -.035a.4 .4 0 0 1 .03 -.049l.023 -.032l.043 -.043l.028 -.033l.035 -.036l.035 -.034q .015 -.015 .033 -.028l.043 -.035l.032 -.022a.4 .4 0 0 1 .049 -.032l.035 -.02l.05 -.025l.044 -.02l.043 -.017a.4 .4 0 0 1 .06 -.02l.027 -.008a8.3 8.3 0 0 0 1.339 -.48c.71 -.342 1.127 -.757 1.47 -1.466c.17 -.354 .327 -.792 .483 -1.355c.272 -.976 1.657 -.976 1.928 0" />
+                                <path d="M10.965 6.737q .219 .801 .503 1.574c.856 2.28 1.945 3.363 4.23 4.22q .708 .265 1.571 .506c.976 .272 .974 1.656 -.002 1.927q -.798 .221 -1.568 .504c-2.288 .858 -3.376 1.94 -4.229 4.216a19 19 0 0 0 -.505 1.579c-.268 .983 -1.662 .983 -1.93 0a19 19 0 0 0 -.503 -1.574c-.856 -2.281 -1.944 -3.363 -4.226 -4.219a20 20 0 0 0 -1.594 -.513a.4 .4 0 0 1 -.054 -.018l-.044 -.017l-.043 -.02a.3 .3 0 0 1 -.048 -.024l-.036 -.02a.4 .4 0 0 1 -.048 -.03l-.032 -.024l-.044 -.034l-.033 -.029l-.037 -.034l-.034 -.037l-.03 -.033l-.033 -.044l-.023 -.032a.4 .4 0 0 1 -.03 -.048l-.021 -.036a.3 .3 0 0 1 -.024 -.048l-.02 -.043l-.017 -.044a.4 .4 0 0 1 -.018 -.054a.2 .2 0 0 1 -.01 -.039a.4 .4 0 0 1 -.014 -.059l-.007 -.04l-.007 -.056l-.003 -.044l-.002 -.05v-.05q 0 -.023 .004 -.044q .001 -.03 .007 -.057l.007 -.04a.4 .4 0 0 1 .017 -.076l.007 -.021a.4 .4 0 0 1 .018 -.054l.017 -.044l.02 -.043a.3 .3 0 0 1 .024 -.048l.02 -.036a.4 .4 0 0 1 .03 -.048l.024 -.032l.034 -.044l.029 -.033l.034 -.037l.037 -.034l.033 -.03l.044 -.033l.032 -.023a.4 .4 0 0 1 .048 -.03l.036 -.021a.3 .3 0 0 1 .048 -.024l.043 -.02l.044 -.017a.4 .4 0 0 1 .054 -.018l.021 -.007a20 20 0 0 0 1.568 -.504c2.287 -.858 3.375 -1.94 4.229 -4.216a19 19 0 0 0 .505 -1.579c.268 -.983 1.662 -.983 1.93 0" />
+                            </svg>
+                        </div>
+                        <span>AI RECOMMENDATION</span>
+                    </div>
+                    <p class="ai-copy">${focusedSection
+                        ? `Review your answers in ${esc(focusedSection.name)} and focus on this section's least accurate area.`
+                        : "Based on everything you've completed so far, here is where to focus next — ordered by your weakest areas."}</p>
+                    <div class="priority-row">${cards}</div>
+                </section>`;
+            }
+
+            // UPDATED: Standard Single-Column Layout
+            function renderChips(group) {
+                const questions = group.questions || [];
+                const total = questions.length;
+                if (!total) return "";
+
+                return `
+                    <div class="chip-column" data-cols="1">
+                        ${questions.map((q, globalIdx) => {
+                            const user = q.userAnswer ? String(q.userAnswer).toUpperCase() : "—";
+                            const right = String(q.correctAnswer || "").toUpperCase();
+                            const displayNum = q.number ?? (globalIdx + 1);
+                            const zebraClass = (globalIdx % 2 === 0) ? "is-odd" : "is-even";
+
+                            return `<div class="chip ${q.isCorrect ? "" : "is-wrong"} ${zebraClass}">
+                                <div class="chip-num ${q.isCorrect ? "is-ok" : "is-bad"}">
+                                    ${esc(displayNum)}
+                                </div>
+                                
+                                <div class="chip-section">
+                                    <span class="chip-val">${esc(user)}</span>
+                                    <span class="chip-lbl">YOUR ANSWER</span>
+                                </div>
+                                
+                                <div class="chip-separator"></div>
+                                
+                                <div class="chip-section">
+                                    <span class="chip-val">${esc(right)}</span>
+                                    <span class="chip-lbl">CORRECT</span>
+                                </div>
+                                
+                                <div class="chip-status">
+                                    <i data-lucide="${q.isCorrect ? "check-circle-2" : "x-circle"}" class="${q.isCorrect ? "ok" : "bad"}"></i>
+                                </div>
+                            </div>`;
+                        }).join("")}
+                    </div>
+                `;
+            }
+
+            function reviewUrl(s) {
+                const p = new URLSearchParams();
+                if (s.result.setId) p.set("setId", s.result.setId);
+                if (s.result.setDate) p.set("setDate", s.result.setDate);
+                p.set("testType", s.result.testType || "mocktest");
+                p.set("runMode", s.result.runMode || "full");
+                if (s.cfg.key === "reading" && String(s.result.testType || "").toLowerCase() === "practicetest") {
+                    p.set("reviewResult", "true");
+                    p.set("attemptDate", s.result.setDate || s.result.submittedAt || "");
+                    return `section%203.html?${p.toString()}`;
+                }
+                return `${encodeURI(s.cfg.review)}?${p.toString()}`;
+            }
+
+            function groupsForDetail(s) {
+                if (!isPracticeSectionResult || s.cfg.key === "reading") return s.groups;
+                return s.groups.filter((group) =>
+                    group.questions.some((q) => String(q.userAnswer || "").trim())
+                );
+            }
+
+            function renderDetail(s) {
+                const groups = groupsForDetail(s);
+                const tabs = groups.map((g, i) => `<button class="part-tab ${i ? "" : "is-active"}" type="button" data-group="${i}">${esc(g.label)}</button>`).join("");
+                const activeGroup = groups[0];
+
+                return `<article class="detail-card ${s.cfg.key}" data-section="${s.cfg.key}">
+                    <div class="detail-head">
+                        <img src="../asset/figma/${s.cfg.icon}" alt="">
+                        <div><h3>Section ${s.cfg.num}: ${esc(s.cfg.name)}${isPracticeSectionResult ? " · Practice Test" : ""}</h3><p>${isPracticeSectionResult ? `${s.result.questions.filter((q) => String(q.userAnswer || "").trim()).length} / ${s.total} answered · ${s.correct} correct` : `${s.correct} / ${s.total} correct answers`}</p></div>
+                        <div class="bar"><span style="width:${s.accuracy}%"></span></div>
+                        <span class="acc-tag">${s.accuracy} / 100</span>
+                    </div>
+                    <div class="part-tabs" role="tablist">${tabs}</div>
+                    
+                    <div class="chip-grid">
+                        ${activeGroup ? renderChips(activeGroup) : ""}
+                    </div>
+                    
+                    <div class="detail-foot"><a class="explain-btn" href="${reviewUrl(s)}">View Explanation <i data-lucide="arrow-right"></i></a></div>
+                </article>`;
+            }
+
+            function render() {
+                setUserName();
+                const sections = SECTIONS.map(buildSection);
+                const validSections = sections.filter(Boolean);
+                const loadedFocusedResult = focusedSection
+                    ? sections.find((section) => section?.cfg.key === focusedSection.key) || null
+                    : null;
+                const focusedResult = matchesRequestedPracticeAttempt(loadedFocusedResult) ? loadedFocusedResult : null;
+                const displayedSections = focusedSection ? (focusedResult ? [focusedResult] : []) : validSections;
+
+                if (!displayedSections.length) {
+                    const startHref = focusedSection
+                        ? `${encodeURI(focusedSection.test)}?testType=${isPracticeSectionResult ? "practicetest" : "mocktest"}`
+                        : "section%201.html?fullTest=true&testType=mocktest";
+                    content.innerHTML = focusedSection
+                        ? `<div class="empty-state"><h2>${isPracticeSectionResult ? "Practice result unavailable" : "No section result found"}</h2><p>${isPracticeSectionResult ? "The saved result for this practice attempt is not available on this device. You can start another practice attempt." : `Complete Section ${focusedSection.num}: ${esc(focusedSection.name)} to view your score and explanation.`}</p><a class="retake-btn" href="${startHref}">${isPracticeSectionResult ? "Start another practice test" : "Start this section"}</a></div>`
+                        : `<div class="empty-state"><h2>No results yet</h2><p>Finish a mock test to see your results here.</p><a class="retake-btn" href="${startHref}">Start Mock Test</a></div>`;
+                    if (focusedSection) {
+                        document.getElementById("pageTitle").textContent = isPracticeSectionResult ? "Practice Test Results" : "Section Results";
+                        document.getElementById("heroCopy").textContent = `Section ${focusedSection.num}: ${focusedSection.name}`;
+                        const breadcrumbs = document.querySelector(".breadcrumbs");
+                        if (breadcrumbs) breadcrumbs.innerHTML = `<a href="history.html">Test History</a><span>/</span>${isPracticeSectionResult ? "<strong>Practice Test</strong><span>/</span>" : ""}<strong>Section ${focusedSection.num} Results</strong>`;
+                    }
+                    if (isPracticeSectionResult) document.title = "Practice Test Results | TOEFL ITP";
+                    lucide.createIcons({ attrs: { "stroke-width": 1.7 } });
+                    return;
+                }
+
+                const latest = displayedSections.map((s) => s.result.submittedAt).filter(Boolean).sort().pop();
+                if (latest) {
+                    const d = new Date(latest);
+                    if (!Number.isNaN(d.getTime())) document.getElementById("heroCopy").textContent = `Completed on ${d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}`;
+                }
+                if (focusedSection) {
+                    document.getElementById("pageTitle").textContent = isPracticeSectionResult ? "Practice Test Results" : "Section Results";
+                    document.getElementById("heroCopy").textContent = `Section ${focusedSection.num}: ${focusedSection.name}${latest ? ` · Completed ${new Date(latest).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}` : ""}`;
+                    const breadcrumbs = document.querySelector(".breadcrumbs");
+                    if (breadcrumbs) breadcrumbs.innerHTML = `<a href="history.html">Test History</a><span>/</span>${isPracticeSectionResult ? "<strong>Practice Test</strong><span>/</span>" : ""}<strong>Section ${focusedSection.num} Results</strong>`;
+                }
+                if (isPracticeSectionResult) document.title = "Practice Test Results | TOEFL ITP";
+
+                const filterTabsHTML = focusedSection ? "" : `
+                    <h2 class="detail-title">Detailed Result</h2>
+                    <div class="section-filter-nav" role="tablist">
+                        <button class="section-filter-btn is-active" type="button" data-section-filter="all">All Sections</button>
+                        ${validSections.map((s) => `
+                            <button class="section-filter-btn" type="button" data-section-filter="${s.cfg.key}">
+                                ${esc(s.cfg.name)}
+                            </button>
+                        `).join("")}
+                    </div>
+                `;
+
+                const sectionDetails = focusedSection ? [focusedResult] : validSections;
+                const retakeParams = new URLSearchParams({ testType: isPracticeSectionResult ? "practicetest" : "mocktest" });
+                if (focusedResult?.result.setId) retakeParams.set("setId", focusedResult.result.setId);
+                if (focusedResult?.result.setDate) retakeParams.set("setDate", focusedResult.result.setDate);
+                if (isPracticeSectionResult && focusedResult?.result.runMode) retakeParams.set("runMode", focusedResult.result.runMode);
+                const retakeBar = focusedSection
+                    ? `<section class="retake-bar"><p><strong>Want another attempt?</strong>Retake ${esc(focusedSection.name)} to track your progress.</p><a class="retake-btn" href="${encodeURI(focusedSection.test)}?${retakeParams.toString()}"><i data-lucide="rotate-ccw"></i>Retake Section</a></section>`
+                    : `<section class="retake-bar"><p><strong>Ready for another attempt?</strong>Retake the full mock test to track your improvement.</p><a class="retake-btn" href="section%201.html?fullTest=true&testType=mocktest"><i data-lucide="rotate-ccw"></i>Retake Mock Test</a></section>`;
+                content.innerHTML = renderScores(sections, focusedResult)
+                    + (isPracticeSectionResult ? "" : renderPriorities(sectionDetails))
+                    + filterTabsHTML
+                    + sectionDetails.map(renderDetail).join("")
+                    + retakeBar;
+
+                content.querySelectorAll(".section-filter-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const filterKey = btn.dataset.sectionFilter;
+
+                        content.querySelectorAll(".section-filter-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+
+                        content.querySelectorAll(".detail-card").forEach((card) => {
+                            if (filterKey === "all" || card.dataset.section === filterKey) {
+                                card.style.display = "block";
+                            } else {
+                                card.style.display = "none";
+                            }
+                        });
+                    });
+                });
+
+                content.querySelectorAll(".detail-card").forEach((card) => {
+                    const s = sectionDetails.find((x) => x && x.cfg.key === card.dataset.section);
+                    card.querySelectorAll(".part-tab").forEach((tab) => tab.addEventListener("click", () => {
+                        card.querySelectorAll(".part-tab").forEach((t) => t.classList.toggle("is-active", t === tab));
+                        card.querySelector(".chip-grid").innerHTML = renderChips(groupsForDetail(s)[Number(tab.dataset.group)]);
+                        lucide.createIcons({ attrs: { "stroke-width": 1.7 } });
+                    }));
+                });
+
+                lucide.createIcons({ attrs: { "stroke-width": 1.7 } });
+            }
+
+            render();
+        })();
+    </script>
+    <script src="site-footer.js" defer></script>
+</body>
+</html>

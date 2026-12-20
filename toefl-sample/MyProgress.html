@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Progress | TOEFL ITP</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+	<script src="qc-preferences.js?v=20261106-transitions"></script>
+	<link rel="stylesheet" href="site-navbar.css?v=20261107-responsive">
+	<link rel="stylesheet" href="toefl-base.css?v=20261107-responsive">
+	<style>
+		:root { --ink: #182544; --text: #18212f; --muted: #7a8fa6; --line: #d1dce8; --blue: #0ea5e9; --teal: #0d9488; --lavender: #eee5ff; --mint: #d9f4ea; --sky: #dff3ff; }
+		* { box-sizing: border-box; }
+		body { margin: 0; min-width: 320px; background: #ffffff; color: var(--text); font-family: "Outfit", sans-serif; }
+		button { font: inherit; }
+		.app { min-height: calc(100vh - 64px); }
+		.sidebar { position: sticky; top: 0; height: 100vh; padding: 12px 9px; display: flex; flex-direction: column; background: #edf7ff; border-right: 1px solid #deebf5; }
+		.brand { display: grid; place-items: center; height: 38px; margin-bottom: 12px; }
+		.brand img { width: 78px; height: 36px; object-fit: contain; }
+		.search { height: 23px; display: flex; align-items: center; gap: 4px; padding: 0 7px; border: 1px solid #d3e2ed; border-radius: 5px; color: #9bb0c1; }
+		.search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 12px; }
+		.nav { display: grid; gap: 4px; margin-top: 12px; }
+		.nav-label { margin: 8px 8px 0; color: #596f86; font-size: 12px; font-weight: 700; }
+		.nav a { min-height: 25px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 5px; color: #273544; text-decoration: none; font-size: 12px; }
+		.nav a:hover, .nav a.active { color: #005faa; background: #ffffff; }
+		.nav .ti { font-size: 13px; }
+		.sidebar-bottom { display: grid; gap: 4px; margin-top: auto; }
+		.profile { display: flex; align-items: center; gap: 6px; padding: 10px 5px 0; border-top: 1px solid #dceaf4; }
+		.profile img { width: 27px; height: 27px; border-radius: 50%; object-fit: cover; }
+		.profile p { margin: 0; color: #273544; font-size: 12px; line-height: 1.2; }
+		.profile small { color: var(--muted); font-size: 12px; }
+		.main {
+			container-type: inline-size;
+			width: calc(100% - 96px);
+			margin: 0 48px;
+			padding: 32px 0 48px;
+		}
+		.panel { border: 1px solid var(--line); border-radius: 5px; background: #ffffff; }
+		.progress-banner { position: relative; min-height: 91px; padding: 11px 12px 27px; border: 0; border-radius: 5px; color: #ffffff; background: var(--ink); overflow: hidden; }
+		.banner-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 18px; }
+		.eyebrow { margin: 0 0 2px; color: #d1dce8; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+		.banner-score { margin: 0; font-size: 25px; line-height: .9; }
+		.banner-copy { margin: 3px 0 0; max-width: 130px; color: #a8b6c7; font-size: 12px; line-height: 1.2; }
+		.goal-row { display: flex; align-items: baseline; gap: 6px; margin-top: 3px; font-size: 12px; }
+		.goal-row strong { font-size: 12px; }
+		.banner-stat { display: flex; gap: 5px; align-items: start; }
+		.banner-stat .ti { margin-top: 1px; color: #00aaff; font-size: 12px; }
+		.banner-stat strong { display: block; margin-top: 3px; font-size: 20px; line-height: .9; }
+		.banner-stat small { color: #a8b6c7; font-size: 12px; }
+		.progress-track { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 6px; border-radius: 8px; background: #d9f0fb; }
+		.progress-track span { display: block; width: 65%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #09b9de, #0d9488); }
+		.progress-meta { position: absolute; left: 12px; right: 12px; bottom: 4px; display: flex; justify-content: space-between; color: #ffffff; font-size: 12px; }
+		.standings { margin-top: 15px; padding: 11px 12px 10px; }
+		.panel-title { margin: 0; color: #54708c; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+		.radar-wrap { display: grid; place-items: center; min-height: 155px; }
+		.radar { position: relative; width: 190px; height: 150px; }
+		.radar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+		.radar-label { position: absolute; white-space: nowrap; font-size: 12px; }
+		.radar-label strong { color: #ff8a82; font-weight: 500; }
+		.radar-label.listening { top: 5px; left: 51px; color: #ef4444; }
+		.radar-label.structure { top: 58px; right: -8px; }
+		.radar-label.reading { top: 58px; left: -18px; }
+		.radar-label.writing { bottom: 5px; left: 57px; }
+		.standings-foot { display: grid; gap: 7px; }
+		.legend { display: flex; justify-content: center; gap: 15px; color: #33485e; font-size: 12px; }
+		.legend span::before { content: ""; display: inline-block; width: 21px; margin-right: 4px; vertical-align: middle; border-top: 1px solid #f0a34a; }
+		.legend span:last-child::before { border-top: 1px solid #0b83de; }
+		.standings-note { margin: 0; color: #e14b61; text-align: center; font-size: 12px; }
+		.standings-note span { color: #536b83; }
+		.divider { height: 1px; background: #e6edf4; }
+		.gaps { display: grid; gap: 5px; }
+		.gaps-title { margin: 0; color: #9aafc4; font-size: 12px; }
+		.gap-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+		.gap-tags span { padding: 4px 8px; border-radius: 8px; color: #f08b5a; background: #fff0e4; font-size: 12px; }
+		.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+		.result-card { min-width: 0; padding: 11px 12px 14px; }
+		.card-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+		.type-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; color: #ffffff; background: var(--ink); font-size: 12px; }
+		.type-pill.outline { color: #4a7196; background: #ffffff; border: 1px solid #b9d0e4; }
+		.dots { color: #b6c7d6; letter-spacing: 2px; font-size: 12px; }
+		.date-box { display: grid; gap: 3px; margin: 7px 0 12px; justify-content: end; text-align: center; }
+		.date-box span { padding: 4px 5px; color: #7a8fa6; background: #f2f7fc; font-size: 12px; }
+		.date-box strong { padding: 4px 5px; border: 1px solid #e5edf4; font-size: 12px; }
+		.score-label { margin: 0; color: #52718f; font-size: 12px; }
+		.score { margin: 2px 0 13px; font-size: 23px; line-height: 1; }
+		.metric-list { display: grid; gap: 9px; }
+		.metric { display: grid; grid-template-columns: 29px minmax(0, 1fr); gap: 7px; align-items: center; }
+		.metric-icon { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 50%; background: var(--sky); }
+		.metric-icon.green { background: var(--mint); }
+		.metric-icon.purple { background: var(--lavender); }
+		.metric-icon img { width: 16px; height: 16px; object-fit: contain; }
+		.metric-copy { min-width: 0; }
+		.metric-copy header { display: flex; justify-content: space-between; gap: 4px; color: #18212f; font-size: 12px; font-weight: 600; }
+		.metric-copy header span { color: #0ea5e9; font-weight: 500; }
+		.metric-bar { height: 5px; margin-top: 4px; overflow: hidden; border-radius: 5px; background: #dff1fb; }
+		.metric-bar span { display: block; width: 72%; height: 100%; border-radius: inherit; background: #0ea5e9; }
+		.metric-bar.green span { width: 58%; background: #00a86b; }
+		.metric-bar.purple span { width: 58%; background: #914cff; }
+		.recommendations { margin-top: 15px; padding: 11px 12px 13px; }
+		.recommendation-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; color: #8a4fff; font-size: 12px; }
+		.recommendation-head a { color: #7a8fa6; font-size: 12px; text-decoration: none; }
+		.recommendation-list { display: grid; gap: 5px; margin-top: 9px; }
+		.recommendation { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 7px; align-items: center; min-height: 37px; padding: 5px 7px; border-radius: 6px; background: var(--mint); }
+		.recommendation:nth-child(2) { background: #e8f7fc; }
+		.recommendation:nth-child(3) { background: #eff1ff; }
+		.recommendation .metric-icon { width: 28px; height: 28px; }
+		.recommendation h3 { margin: 0; font-size: 12px; }
+		.recommendation p { margin: 2px 0 0; color: #617991; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.recommendation small { color: #7a8fa6; font-size: 12px; }
+		.start-button { padding: 6px 8px; border: 0; border-radius: 5px; color: #31435a; background: #fff5c9; font-size: 12px; cursor: pointer; }
+		.chart-panel, .skills-panel { margin-top: 15px; padding: 11px 12px; }
+		.chart-head, .skills-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+		.chart-title { margin: 0; font-size: 12px; }
+		.toggle { display: inline-flex; overflow: hidden; border: 1px solid #d8e2ec; border-radius: 3px; }
+		.toggle button { padding: 4px 7px; border: 0; color: #687e94; background: #ffffff; font-size: 12px; cursor: pointer; }
+		.toggle button.active { color: #ffffff; background: var(--ink); }
+		.chart { height: 150px; margin-top: 8px; padding: 0 4px; border-bottom: 1px solid #dfe7ef; background: repeating-linear-gradient(to bottom, transparent 0, transparent 35px, #e9eef3 36px); }
+		.chart svg { width: 100%; height: 100%; }
+		.history { display: grid; gap: 0; margin-top: 5px; }
+		.history-row { display: grid; grid-template-columns: 35px 1fr 35px; gap: 4px; padding: 4px 0; border-top: 1px solid #edf1f5; color: #31435a; font-size: 12px; }
+		.history-row b { color: #566e87; font-weight: 500; }
+		.history-row strong { text-align: right; }
+		.skills-head small { color: #7a8fa6; font-size: 12px; }
+		.skills-tabs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 11px; overflow: hidden; border-radius: 5px; background: #f2f6fa; }
+		.skills-tabs button { padding: 5px; border: 0; color: #667b90; background: transparent; font-size: 12px; cursor: pointer; }
+		.skills-tabs button.active { color: #1d354e; background: #ffffff; }
+		.skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 12px; }
+		.skill-column h3 { margin: 0 0 6px; color: #5f7890; font-size: 12px; text-transform: uppercase; }
+		.skill-column h3 .ti { width: 22px; height: 22px; display: inline-grid; place-items: center; margin-right: 5px; border-radius: 50%; color: #ffffff; background: #8299b0; font-size: 12px; vertical-align: middle; }
+		.skill-item { display: grid; gap: 3px; padding: 5px; margin-bottom: 5px; border: 1px solid #e0eaf2; border-radius: 4px; }
+		.skill-item header { display: flex; justify-content: space-between; gap: 3px; color: #334b63; font-size: 12px; }
+		.skill-item header > span:first-child { display: inline-flex; align-items: center; min-width: 0; color: #334b63; }
+		.skill-item header > span:first-child .ti { width: 14px; height: 14px; display: inline-grid; place-items: center; flex: 0 0 auto; margin-right: 4px; border-radius: 3px; color: #007cc2; background: #dff1fb; font-size: 12px; }
+		.skill-item header span { color: #7a8fa6; }
+		.skill-bar { height: 4px; border-radius: 4px; background: #e5f3fb; }
+		.skill-bar span { display: block; width: 64%; height: 100%; border-radius: inherit; background: #0ea5e9; }
+		.skill-item small { width: max-content; padding: 2px 4px; border-radius: 3px; color: #7a8fa6; background: #eaf2f8; font-size: 12px; }
+		@media (max-width: 900px) { main { width: auto; margin: 0 18px; } }
+		@media (max-width: 700px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; padding: 8px 12px; } .brand { justify-content: start; } .nav { display: flex; overflow-x: auto; } .nav-label, .sidebar-bottom { display: none; } .nav a { flex: 0 0 auto; padding: 7px 8px; } main { margin: 0; padding: 12px; } .skill-grid { grid-template-columns: repeat(2, 1fr); } .standings, .recommendations, .chart-panel, .skills-panel { overflow: hidden; } }
+		@media (max-width: 500px) { .banner-grid { gap: 8px; grid-template-columns: 1.4fr 1fr 1fr; } .result-grid { grid-template-columns: 1fr; } .skill-grid { grid-template-columns: 1fr; } .banner-stat small { display: none; } .radar-wrap { min-height: 142px; transform: scale(.92); } .recommendation { grid-template-columns: 28px minmax(0, 1fr); } .recommendation .start-button, .recommendation > small { grid-column: 2; justify-self: start; } }
+		
+		:root{
+    --bg:#EEF1F6;
+    --surface:#FFFFFF;
+    --surface-sunken:#F5F7FB;
+    --border:#DFE4EE;
+    --border-strong:#C9D0DE;
+    --ink:#141B2E;
+    --ink-soft:#4B5468;
+    --ink-mute:#8A93A6;
+
+    --blue:#2F5FE0;
+    --blue-dim:#E7EDFC;
+    --teal:#0E8F82;
+    --teal-dim:#E2F4F1;
+    --green:#1E9E6B;
+    --green-dim:#E4F5EC;
+    --amber:#C2570F;
+    --amber-dim:#FBEBE0;
+    --red:#D14343;
+    --red-dim:#FAE7E7;
+    --purple:#6E56CF;
+    --purple-dim:#EEEAFB;
+
+    --radius-s:8px;
+    --radius-m:14px;
+    --radius-l:20px;
+    --shadow:none;
+
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+	}
+	@media (prefers-color-scheme: dark){
+		:root:not([data-theme="light"]){
+		--bg:#0E1420;
+		--surface:#161D2C;
+		--surface-sunken:#121826;
+		--border:#28324A;
+		--border-strong:#39445E;
+		--ink:#EDF0F7;
+		--ink-soft:#B7BFD3;
+		--ink-mute:#7C859C;
+		--blue-dim:#1B2545;
+		--teal-dim:#0E2A28;
+		--green-dim:#0F2A20;
+		--amber-dim:#33200F;
+		--red-dim:#3A1919;
+		--purple-dim:#241C3F;
+		color-scheme: dark;
+		}
+	}
+	:root[data-theme="dark"]{
+		--bg:#0E1420;
+		--surface:#161D2C;
+		--surface-sunken:#121826;
+		--border:#28324A;
+		--border-strong:#39445E;
+		--ink:#EDF0F7;
+		--ink-soft:#B7BFD3;
+		--ink-mute:#7C859C;
+		--blue-dim:#1B2545;
+		--teal-dim:#0E2A28;
+		--green-dim:#0F2A20;
+		--amber-dim:#33200F;
+		--red-dim:#3A1919;
+		--purple-dim:#241C3F;
+		color-scheme: dark;
+	}
+
+	*{box-sizing:border-box;}
+	html,body{margin:0;padding:0;}
+	html{scroll-padding-top:env(safe-area-inset-top,0px);}
+	body{
+		background:var(--bg);
+		color:var(--ink);
+		font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+		-webkit-font-smoothing:antialiased;
+		min-height:100%;
+	}
+	.serif{font-family:'Source Serif 4', Georgia, serif;}
+	.page{max-width:1180px;margin:0 auto;padding:20px 24px 64px;}
+	@media (max-width:640px){ .page{padding:14px 14px 48px;} }
+
+	a{color:inherit;}
+	button{font-family:inherit;}
+
+	/* ---------- top bar ---------- */
+	.topbar{
+		display:flex;align-items:center;gap:14px;
+		padding:6px 0 20px;
+	}
+	.back-btn{
+		display:flex;align-items:center;gap:6px;
+		background:none;border:none;color:var(--ink-soft);
+		font-size:14px;font-weight:600;cursor:pointer;padding:6px 4px;
+		border-radius:var(--radius-s);
+	}
+	.back-btn:hover{color:var(--ink);}
+	.back-btn:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+		outline:2px solid var(--blue); outline-offset:2px;
+	}
+	.topbar .divider{width:1px;height:20px;background:var(--border-strong);}
+	.identity{display:flex;align-items:center;gap:12px;flex:1;min-width:0;}
+	.avatar{
+		width:40px;height:40px;border-radius:50%;
+		background:linear-gradient(135deg,#F4A896,#D9667F);
+		flex-shrink:0;
+		display:flex;align-items:center;justify-content:center;
+		color:#fff;font-weight:700;font-size:15px;
+	}
+	.identity h1{font-size:16px;margin:0;font-weight:700;}
+	.identity .sub{font-size:12.5px;color:var(--ink-mute);}
+	.streak-chip{
+		display:flex;align-items:center;gap:6px;
+		background:var(--surface-sunken);border:1px solid var(--border);
+		padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink-soft);
+		white-space:nowrap;
+	}
+	.streak-chip strong{color:var(--ink);}
+
+	/* ---------- section shell ---------- */
+	.card{
+		background:var(--surface);
+		border:1px solid var(--border);
+		border-radius:var(--radius-l);
+		padding:24px;
+	}
+	section.block{margin-top:22px;}
+	.block-head{
+		display:flex;align-items:baseline;justify-content:space-between;
+		gap:12px;margin-bottom:14px;flex-wrap:wrap;
+	}
+	.block-head h2{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em;}
+	.block-head .desc{font-size:13px;color:var(--ink-mute);margin-top:3px;}
+	.block-head-left{max-width:70%;}
+
+	/* ---------- insight banner ---------- */
+	.insight{
+		display:flex;gap:16px;
+		background:linear-gradient(180deg,#182449,#101A38);
+		color:#EDF1FF;
+		border-radius:var(--radius-l);
+		padding:20px 24px;
+		position:relative;
+		overflow:hidden;
+	}
+	.insight::after{
+		content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+		background:radial-gradient(circle,rgba(90,130,255,.35),transparent 70%);
+	}
+	.insight .icon{
+		width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);
+		display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;
+	}
+	.insight-body{position:relative;z-index:1;}
+	.insight-tag{font-size:12px;font-weight:700;letter-spacing:.02em;color:#9FB4FF;margin-bottom:6px;}
+	.insight p{margin:0;font-size:14.5px;line-height:1.55;color:#DCE3F7;max-width:70ch;}
+	.insight p strong{color:#fff;}
+	.insight-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1;}
+	.pill-btn{
+		border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);
+		color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;
+	}
+	.pill-btn.primary{background:#fff;color:#16224A;border-color:#fff;}
+
+	/* ---------- hero: two score cards + ring ---------- */
+	.hero-grid{
+		display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;margin-top:22px;
+	}
+	@media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+	.ring-card{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;}
+	.ring-wrap{position:relative;width:168px;height:168px;margin:6px 0 12px;}
+	.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+	.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+	.ring-center .num{font-size:34px;font-weight:700;line-height:1;}
+	.ring-center .lbl{font-size:12px;color:var(--ink-mute);margin-top:4px;}
+	.ring-caption{font-size:13px;color:var(--ink-soft);}
+	.ring-caption b{color:var(--green);}
+
+	.score-card .card-top{display:flex;justify-content:space-between;align-items:flex-start;}
+	.score-card .kicker{
+		display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink-soft);
+	}
+	.kicker .dot{width:8px;height:8px;border-radius:50%;}
+	.score-card .badge{
+		font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;
+	}
+	.score-card .big{font-size:38px;font-weight:700;margin:12px 0 2px;line-height:1;}
+	.score-card .big small{font-size:15px;font-weight:600;color:var(--ink-mute);}
+	.score-card .delta{font-size:12.5px;font-weight:600;margin-bottom:14px;}
+	.score-card .delta.up{color:var(--green);}
+	.score-card .delta.flat{color:var(--ink-mute);}
+	.sparkline{width:100%;height:38px;margin:6px 0 14px;}
+	.goal-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-mute);margin-bottom:5px;}
+	.goal-bar{height:7px;border-radius:999px;background:var(--surface-sunken);overflow:hidden;border:1px solid var(--border);}
+	.goal-bar > div{height:100%;border-radius:999px;}
+	.mini-rows{margin-top:16px;display:flex;flex-direction:column;gap:10px;}
+	.mini-row{display:flex;align-items:center;gap:10px;font-size:12.5px;}
+	.mini-row .name{flex:0 0 128px;color:var(--ink-soft);font-weight:600;}
+	.mini-row .track{flex:1;height:6px;border-radius:999px;background:var(--surface-sunken);overflow:hidden;border:1px solid var(--border);}
+	.mini-row .track>div{height:100%;border-radius:999px;}
+	.mini-row .val{flex:0 0 30px;text-align:right;font-weight:700;}
+	.mini-row.na .val, .mini-row.na .name{color:var(--ink-mute);font-weight:500;}
+	.card-foot-note{font-size:12px;color:var(--ink-mute);margin-top:14px;border-top:1px dashed var(--border);padding-top:10px;}
+
+	/* ---------- tabs ---------- */
+	.tabs{display:inline-flex;background:var(--surface-sunken);border:1px solid var(--border);padding:3px;border-radius:999px;}
+	.tabs button{
+		border:none;background:none;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;
+		color:var(--ink-mute);cursor:pointer;
+	}
+	.tabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--border);}
+	.subtabs{display:flex;gap:6px;flex-wrap:wrap;}
+
+	/* ---------- main section tabs ---------- */
+	.main-tabs{
+		position:sticky;
+		top:env(safe-area-inset-top,0px);
+		z-index:20;
+		display:flex;gap:6px;
+		background:var(--bg);
+		padding:10px 2px 12px;
+		margin:0 -2px 4px;
+		overflow-x:auto;
+		-webkit-overflow-scrolling:touch;
+		scrollbar-width:none;
+		border-bottom:1px solid var(--border);
+	}
+	.main-tabs::-webkit-scrollbar{display:none;}
+	.main-tabs button{
+		flex:0 0 auto;
+		display:flex;align-items:center;gap:7px;
+		border:1px solid var(--border);background:var(--surface);color:var(--ink-soft);
+		padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;
+		white-space:nowrap;
+	}
+	.main-tabs button[aria-pressed="true"]{
+		background:var(--blue);color:#fff;border-color:var(--blue);
+	}
+	.tabpanel[hidden]{display:none;}
+	@media (max-width:640px){
+		.main-tabs button{padding:9px 13px;font-size:13px;}
+	}
+
+	/* ---------- activity timeline ---------- */
+	.timeline-card .chart-row{display:flex;align-items:flex-end;gap:10px;height:180px;margin:18px 0 6px;padding:0 4px;}
+	.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:8px;position:relative;}
+	.bar-track{width:100%;max-width:34px;height:100%;display:flex;align-items:flex-end;border-radius:6px;overflow:hidden;background:var(--surface-sunken);}
+	.bar-fill{width:100%;border-radius:6px 6px 0 0;transition:height .35s ease;}
+	.bar-fill.risk{background:repeating-linear-gradient(135deg,var(--red),var(--red) 4px,#e77 4px,#e77 8px);}
+	.bar-col .bar-label{font-size:12px;color:var(--ink-mute);font-weight:600;}
+	.bar-col .bar-flag{
+		position:absolute;top:-6px;transform:translateY(-100%);
+		font-size:12px;font-weight:700;color:#fff;background:var(--red);
+		padding:2px 6px;border-radius:6px;white-space:nowrap;
+	}
+	.legend-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink-mute);}
+	.legend-row .item{display:flex;align-items:center;gap:6px;}
+	.legend-row .sw{width:10px;height:10px;border-radius:3px;}
+	.streak-strip{
+		display:flex;justify-content:space-between;gap:14px;margin-top:16px;flex-wrap:wrap;
+		background:var(--surface-sunken);border:1px solid var(--border);border-radius:var(--radius-m);padding:14px 16px;
+	}
+	.streak-strip .stat b{display:block;font-size:18px;}
+	.streak-strip .stat span{font-size:12px;color:var(--ink-mute);}
+	.streak-strip .stat.risk b{color:var(--red);}
+
+	/* ---------- trajectory chart ---------- */
+	.traj-wrap{position:relative;margin-top:16px;}
+	.traj-wrap svg{width:100%;height:220px;display:block;overflow:visible;}
+	.traj-legend{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);}
+	.traj-legend .item{display:flex;align-items:center;gap:6px;}
+	.traj-legend .ln{width:14px;height:3px;border-radius:2px;}
+	.traj-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px;}
+	.traj-table th{text-align:left;font-size:12px;color:var(--ink-mute);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--border);}
+	.traj-table td{padding:9px 6px;border-bottom:1px solid var(--border);}
+	.traj-table tr:last-child td{border-bottom:none;}
+	.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;}
+	.tag.mock{background:var(--blue-dim);color:var(--blue);}
+	.tag.practice{background:var(--purple-dim);color:var(--purple);}
+	.traj-table td.score{text-align:right;font-weight:700;}
+
+	/* ---------- breakdown ---------- */
+	.breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;}
+	@media (max-width:900px){.breakdown-grid{grid-template-columns:1fr;}}
+	.radar-wrap{display:flex;flex-direction:column;align-items:center;}
+	.radar-wrap svg{width:100%;max-width:280px;height:auto;}
+	.radar-key{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--ink-soft);}
+	.radar-key .item{display:flex;align-items:center;gap:6px;}
+	.radar-key .ln{width:14px;height:0;border-top:2px solid;}
+	.radar-key .ln.dash{border-top-style:dashed;}
+
+	.comp-list{display:flex;flex-direction:column;gap:10px;}
+	.comp-row{
+		display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px 14px;
+		border:1px solid var(--border);border-left:4px solid var(--border-strong);
+		border-radius:10px;padding:11px 14px;background:var(--surface-sunken);
+	}
+	.comp-row .name{font-size:13.5px;font-weight:700;}
+	.comp-row .evidence{font-size:12px;color:var(--ink-mute);margin-top:2px;}
+	.comp-row .acc{font-size:16px;font-weight:700;text-align:right;}
+	.comp-row .cat{font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap;}
+	.comp-row.cat-priority{border-left-color:var(--red);}
+	.comp-row.cat-needs{border-left-color:var(--amber);}
+	.comp-row.cat-developing{border-left-color:var(--blue);}
+	.comp-row.cat-mastered{border-left-color:var(--green);}
+	.cat-priority .cat{background:var(--red-dim);color:var(--red);}
+	.cat-needs .cat{background:var(--amber-dim);color:var(--amber);}
+	.cat-developing .cat{background:var(--blue-dim);color:var(--blue);}
+	.cat-mastered .cat{background:var(--green-dim);color:var(--green);}
+	.foundation-note{grid-column:1/-1;font-size:12px;color:var(--ink-mute);display:flex;align-items:center;gap:8px;margin-top:2px;}
+	.foundation-note .fbar{flex:1;max-width:160px;height:5px;border-radius:999px;background:var(--border);overflow:hidden;}
+	.foundation-note .fbar>div{height:100%;background:var(--blue);}
+
+	/* ---------- recommendations ---------- */
+	.rec-list{display:flex;flex-direction:column;gap:12px;}
+	.rec-card{
+		display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;
+		border:1px solid var(--border);border-radius:var(--radius-m);padding:16px;
+		background:var(--surface-sunken);
+	}
+	.rec-rank{
+		width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--border-strong);
+		display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--ink-soft);
+	}
+	.rec-card:first-child .rec-rank{background:var(--red);color:#fff;border-color:var(--red);}
+	.rec-card:nth-child(2) .rec-rank{background:var(--amber);color:#fff;border-color:var(--amber);}
+	.rec-card:nth-child(3) .rec-rank{background:#E3A21A;color:#fff;border-color:#E3A21A;}
+	.rec-title{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+	.rec-title .priority-score{font-size:12px;font-weight:700;color:var(--ink-mute);background:var(--surface);border:1px solid var(--border);padding:2px 8px;border-radius:6px;}
+	.rec-why{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.5;max-width:56ch;}
+	.rec-time{font-size:12px;color:var(--ink-mute);margin-top:6px;}
+	.rec-cta{
+		background:var(--ink);color:#fff;border:none;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;
+		cursor:pointer;white-space:nowrap;
+	}
+	@media (max-width:600px){
+		.rec-card{grid-template-columns:auto 1fr;}
+		.rec-cta{grid-column:1/-1;}
+	}
+	.secondary-title{font-size:12.5px;font-weight:700;color:var(--ink-mute);margin:18px 0 10px;text-transform:uppercase;letter-spacing:.03em;}
+	.sec-row{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--border);font-size:13px;}
+	.sec-row:last-child{border-bottom:none;}
+	.sec-row .name{font-weight:600;}
+	.sec-row .why{color:var(--ink-mute);font-size:12px;margin-top:2px;}
+
+	details.method{margin-top:18px;border-top:1px solid var(--border);padding-top:14px;}
+	details.method summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--blue);list-style:none;}
+	details.method summary::-webkit-details-marker{display:none;}
+	details.method summary::before{content:"▸ ";}
+	details.method[open] summary::before{content:"▾ ";}
+	.method-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px;}
+	.method-table th{text-align:left;color:var(--ink-mute);font-weight:700;font-size:12px;padding:6px;border-bottom:1px solid var(--border);}
+	.method-table td{padding:7px 6px;border-bottom:1px solid var(--border);}
+
+	/* ---------- modules ---------- */
+	.module-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+	.module-tabs button{
+		border:1px solid var(--border);background:var(--surface);color:var(--ink-soft);
+		padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;
+	}
+	.module-tabs button[aria-pressed="true"]{border-color:var(--blue);color:var(--blue);background:var(--blue-dim);}
+	.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
+	.module-card{border:1px solid var(--border);border-radius:10px;padding:12px 13px;background:var(--surface-sunken);}
+	.module-card .m-name{font-size:12.5px;font-weight:700;margin-bottom:8px;line-height:1.35;}
+	.module-card .m-track{height:5px;border-radius:999px;background:var(--border);overflow:hidden;}
+	.module-card .m-track>div{height:100%;background:var(--blue);}
+	.module-card .m-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-mute);margin-top:6px;}
+	.module-card.done .m-track>div{background:var(--green);}
+	.module-card.pending .m-track>div{background:var(--border-strong);}
+	.view-all{font-size:12.5px;font-weight:700;color:var(--blue);background:none;border:none;cursor:pointer;margin-top:14px;}
+
+	.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+	:root{
+		--bg:#f2f7fa;
+		--surface:#ffffff;
+		--surface-sunken:#f4f9fb;
+		--border:rgba(121,164,183,.24);
+		--border-strong:rgba(101,151,174,.4);
+		--ink:#183247;
+		--ink-soft:#4d687a;
+		--ink-mute:#71899a;
+		--blue:#347db8;
+		--blue-dim:#e6f2f8;
+		--teal:#27988b;
+		--teal-dim:#e4f4f0;
+		--green:#258a6d;
+		--green-dim:#e4f3ed;
+		--amber:#ad672f;
+		--amber-dim:#f8eee5;
+		--purple:#7567b4;
+		--purple-dim:#efedf8;
+		--page-glow:#dff2f3;
+		--motion-curve:cubic-bezier(.22,1,.36,1);
+	}
+	@media (prefers-color-scheme: dark){
+		:root:not([data-theme="light"]){--page-glow:rgba(44,132,139,.14);}
+	}
+	:root[data-theme="dark"]{--page-glow:rgba(44,132,139,.14);}
+	body{
+		background:radial-gradient(ellipse at 8% 0%,var(--page-glow),transparent 42%),var(--bg);
+		color:var(--ink);
+		font-family:"Outfit","Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+	}
+	.serif{font-family:"Outfit","Plus Jakarta Sans",sans-serif;}
+	main{width:min(100% - 48px,1180px);padding:24px 0 64px;}
+	.topbar{gap:16px;padding:6px 0 20px;}
+	.back-btn,.pill-btn,.main-tabs button,.tabs button,.module-tabs button,.rec-cta,.view-all{
+		transition:background-color .42s var(--motion-curve),color .42s var(--motion-curve),border-color .42s var(--motion-curve),box-shadow .42s var(--motion-curve),transform .5s var(--motion-curve);
+	}
+	.back-btn:hover{transform:translateX(-2px);}
+	.avatar{border-radius:14px;background:linear-gradient(145deg,#55b9b1,#367fb9);box-shadow:0 5px 14px rgba(38,132,153,.2);}
+	.identity h1{font-size:22px;letter-spacing:-.035em;}
+	.identity .sub{margin-top:3px;font-size:13px;}
+	.streak-chip{
+		padding:8px 13px;border-color:#d2ebe6;background:#e9f7f3;color:#347c75;
+	}
+	.streak-chip strong{color:#247e75;}
+	.card{
+		border-color:var(--border);border-radius:22px;
+		box-shadow:0 0 0 4px rgba(255,255,255,.64),inset 0 1px 0 rgba(255,255,255,.88),0 18px 42px rgba(40,103,130,.075);
+	}
+	.insight{
+		isolation:isolate;gap:16px;padding:22px 24px;
+		border:1px solid rgba(255,255,255,.38);border-radius:20px;
+		background:linear-gradient(112deg,#287fae 0%,#36a8b2 54%,#51bca8 100%);
+		box-shadow:0 0 0 4px rgba(255,255,255,.62),inset 0 1px 0 rgba(255,255,255,.36),0 20px 42px rgba(41,133,153,.16);
+	}
+	.insight::before,.insight::after{content:"";position:absolute;pointer-events:none;z-index:0;}
+	.insight::before{
+		width:62%;height:155%;right:-6%;bottom:-103%;
+		border:1px solid rgba(255,255,255,.2);border-radius:50%;
+		box-shadow:0 -16px 0 -15px rgba(255,255,255,.17),0 -33px 0 -32px rgba(255,255,255,.15),0 -51px 0 -50px rgba(255,255,255,.11);
+		transform:rotate(-9deg);
+	}
+	.insight::after{
+		right:4%;top:-100px;width:250px;height:250px;
+		background:radial-gradient(circle,rgba(226,255,247,.24),rgba(226,255,247,0) 70%);
+	}
+	.insight .icon{
+		width:44px;height:44px;border:1px solid rgba(255,255,255,.3);
+		border-radius:15px;background:rgba(255,255,255,.17);
+	}
+	.insight-body,.insight .icon,.insight-actions{position:relative;z-index:1;}
+	.insight-tag{color:#e2fffa;}
+	.insight p{max-width:76ch;color:rgba(255,255,255,.9);}
+	.insight p strong{color:#fff;}
+	.pill-btn{padding:8px 8px 8px 15px;}
+	.insight-actions .pill-btn{white-space:nowrap;}
+	.insight-actions .pill-btn.primary{display:inline-flex;align-items:center;gap:12px;}
+	.insight-actions .pill-btn.primary::after{
+		content:"↗";width:28px;height:28px;display:grid;place-items:center;flex:0 0 auto;
+		border:1px solid rgba(39,109,121,.1);border-radius:50%;background:rgba(39,109,121,.09);
+		transition:transform .55s var(--motion-curve),background-color .45s var(--motion-curve);
+	}
+	.pill-btn.primary{color:#246d79;}
+	.pill-btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.18);}
+	.pill-btn.primary:hover{background:#effcf9;}
+	.pill-btn.primary:hover::after{transform:translate(2px,-2px) scale(1.06);background:rgba(39,109,121,.14);}
+	.pill-btn:active,.main-tabs button:active,.tabs button:active,.module-tabs button:active,.rec-cta:active{transform:scale(.98);}
+	.main-tabs{
+		gap:7px;margin:18px 0 5px;padding:8px;
+		border:1px solid var(--border);border-radius:999px;
+		background:rgba(255,255,255,.82);
+		box-shadow:0 7px 20px rgba(40,103,130,.06);
+		backdrop-filter:blur(12px);
+	}
+	.main-tabs button{
+		border-color:transparent;border-radius:999px;background:transparent;
+		padding:9px 16px;color:var(--ink-soft);
+	}
+	.main-tabs button:hover:not([aria-pressed="true"]){background:var(--surface-sunken);color:var(--ink);}
+	.main-tabs button[aria-pressed="true"]{
+		border-color:transparent;background:linear-gradient(110deg,var(--teal),var(--blue));
+		box-shadow:0 4px 10px rgba(38,132,153,.2);
+	}
+	.hero-grid{grid-template-columns:minmax(230px,.9fr) minmax(280px,1.12fr) minmax(280px,1.12fr);gap:16px;margin-top:16px;}
+	@media (min-width:981px){
+		.hero-grid{grid-template-columns:minmax(240px,.82fr) minmax(300px,1.13fr) minmax(300px,1.05fr);gap:20px;}
+		.hero-grid>.ring-card{translate:0 8px;}
+	}
+	.hero-grid>.card{padding:22px;}
+	.ring-card{
+		position:relative;overflow:hidden;
+		background:radial-gradient(ellipse at 50% 8%,#e6f6f5 0,rgba(230,246,245,0) 65%),var(--surface);
+	}
+	.ring-wrap{width:156px;height:156px;}
+	.ring-center .num{font-family:"Outfit","Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em;}
+	.score-card .big{font-variant-numeric:tabular-nums;letter-spacing:-.04em;}
+	.score-card .kicker{font-size:12px;letter-spacing:.015em;}
+	.score-card .card-foot-note,.ring-card .card-foot-note{line-height:1.55;}
+	.block-head h2{color:var(--ink);font-size:21px;letter-spacing:-.025em;}
+	.block-head .desc{color:var(--ink-mute);line-height:1.5;}
+	section.block{margin-top:18px;}
+	.comp-row,.rec-card,.module-card{border-radius:16px;}
+	.module-card{transition:transform .55s var(--motion-curve),border-color .42s var(--motion-curve),box-shadow .55s var(--motion-curve);}
+	.module-card:hover{transform:translateY(-3px);border-color:var(--border-strong);box-shadow:0 10px 24px rgba(40,103,130,.1);}
+	.bar-fill{transition:height .65s var(--motion-curve),transform .55s var(--motion-curve);}
+	.rec-cta{background:linear-gradient(110deg,var(--teal),var(--blue));}
+	.rec-cta:hover{box-shadow:0 6px 14px rgba(38,132,153,.2);transform:translateY(-1px);}
+	.reveal-ready .topbar.is-visible,.reveal-ready .insight.is-visible,.reveal-ready .main-tabs.is-visible,.reveal-ready .tabpanel.is-visible{
+		animation:progress-enter .8s var(--motion-curve);
+	}
+	@keyframes progress-enter{
+		from{transform:translateY(16px);}
+		to{transform:translateY(0);}
+	}
+	.reveal-ready .hero-grid>.card{transition-delay:var(--reveal-delay,0ms);}
+	@media (prefers-color-scheme:dark){
+		:root:not([data-theme="light"]) .card{
+			box-shadow:0 0 0 4px rgba(220,239,245,.045),inset 0 1px 0 rgba(220,239,245,.06),0 18px 42px rgba(0,30,40,.2);
+		}
+	}
+	:root[data-theme="dark"] .card{
+		box-shadow:0 0 0 4px rgba(220,239,245,.045),inset 0 1px 0 rgba(220,239,245,.06),0 18px 42px rgba(0,30,40,.2);
+	}
+	@media (prefers-reduced-motion:reduce){
+		.reveal-ready .topbar.is-visible,.reveal-ready .insight.is-visible,.reveal-ready .main-tabs.is-visible,.reveal-ready .tabpanel.is-visible{animation:none;}
+	}
+	.back-btn:focus-visible,.pill-btn:focus-visible,.main-tabs button:focus-visible,.tabs button:focus-visible,.module-tabs button:focus-visible,.rec-cta:focus-visible,.view-all:focus-visible{
+		outline:3px solid #54a9b8;outline-offset:3px;
+	}
+	@media (max-width:980px){.hero-grid{grid-template-columns:1fr;}}
+	@media (max-width:640px){
+		main{width:auto;margin:0;padding:16px 14px 48px;}
+		.topbar{gap:7px;padding-bottom:16px;}
+		.topbar .divider{display:none;}
+		.avatar{width:36px;height:36px;}
+		.identity{gap:8px;}
+		.identity h1{font-size:17px;white-space:nowrap;}
+		.identity .sub{font-size:12px;}
+		.streak-chip{gap:4px;padding:6px 8px;font-size:12px;}
+		.insight{gap:12px;padding:18px 16px;}
+		.insight p{font-size:13.5px;}
+		.insight-actions{gap:8px;}
+		.pill-btn{padding:8px 11px;font-size:12px;}
+		.insight-actions .pill-btn.primary{gap:7px;padding-left:11px;}
+		.insight-actions .pill-btn.primary::after{width:24px;height:24px;}
+		.main-tabs{border-radius:16px;padding:6px;}
+		.main-tabs button{padding:8px 11px;font-size:12px;}
+		.hero-grid>.card,.card{padding:18px;}
+		.hero-grid>.ring-card{translate:none;}
+		.block-head{align-items:flex-start;}
+		.block-head-left{max-width:100%;}
+		.rec-card{gap:11px;padding:13px;}
+	}
+	@media (prefers-color-scheme:dark){
+		:root:not([data-theme="light"]) .main-tabs{background:rgba(22,29,44,.9);}
+		:root:not([data-theme="light"]) .streak-chip{border-color:var(--border);background:var(--surface-sunken);color:var(--ink-soft);}
+		:root:not([data-theme="light"]) .streak-chip strong{color:var(--ink);}
+		:root:not([data-theme="light"]) .ring-card{background:radial-gradient(ellipse at 50% 8%,rgba(48,146,143,.14),transparent 65%),var(--surface);}
+	}
+	:root[data-theme="dark"] .main-tabs{background:rgba(22,29,44,.9);}
+	:root[data-theme="dark"] .streak-chip{border-color:var(--border);background:var(--surface-sunken);color:var(--ink-soft);}
+	:root[data-theme="dark"] .streak-chip strong{color:var(--ink);}
+	:root[data-theme="dark"] .ring-card{background:radial-gradient(ellipse at 50% 8%,rgba(48,146,143,.14),transparent 65%),var(--surface);}
+	/* Progress dashboard refresh: share the Today page's typography and blue palette. */
+	:root{
+		--bg:#f3f8fd;
+		--surface:#fff;
+		--surface-sunken:#f3f8fd;
+		--border:rgba(111,157,190,.2);
+		--border-strong:rgba(58,126,184,.34);
+		--ink:#10243a;
+		--ink-soft:#536b83;
+		--ink-mute:#7890a7;
+		--blue:#1d72bf;
+		--blue-dim:#e8f5ff;
+		--teal:#078c9d;
+		--teal-dim:#e5f6f5;
+		--green:#0f9f7f;
+		--page-glow:rgba(127,195,145,.27);
+	}
+	body{font-family:"Plus Jakarta Sans",sans-serif;background:radial-gradient(circle at 14% -8%,var(--page-glow),transparent 30%),linear-gradient(180deg,#ebf7ee 0%,#f4fbf6 40%,#ffffff 100%);}
+	.serif,.ring-center .num{font-family:"Plus Jakarta Sans",sans-serif;}
+	main{width:calc(100% - 96px);max-width:none;margin:0 48px;padding:34px 0 80px;}
+	.topbar{padding:8px 0 24px;}
+	.identity h1{font-size:26px;font-weight:700;letter-spacing:-.045em;}
+	.insight{background:linear-gradient(118deg,#0a3560 0%,#1463ad 54%,#078c9d 100%);box-shadow:0 0 0 4px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.25),0 22px 46px rgba(10,53,96,.14);}
+	.main-tabs{margin:24px 0 8px;}
+	.hero-grid{grid-template-columns:minmax(220px,.78fr) minmax(280px,1.08fr) minmax(280px,1.08fr);gap:18px;}
+	.hero-grid>.card,.card{border-radius:22px;}
+	.card{box-shadow:0 0 0 4px rgba(255,255,255,.68),inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px rgba(10,53,96,.065);}
+	.block-head h2{font-size:20px;letter-spacing:-.035em;}
+	.progress-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,rgba(71,177,221,.2),transparent 46%),linear-gradient(145deg,#0a3560,#1463ad 65%,#078c9d);color:#fff;}
+	.progress-hero::after{content:"";position:absolute;z-index:-1;width:82%;height:75%;right:-25%;bottom:-47%;border:1px solid rgba(255,255,255,.17);border-radius:50%;box-shadow:0 -18px 0 -17px rgba(255,255,255,.13),0 -38px 0 -37px rgba(255,255,255,.1);transform:rotate(-14deg);}
+	.progress-hero .kicker,.progress-hero .card-foot-note{color:rgba(236,246,255,.76);}
+	.progress-hero .ring-center .num{color:#fff;}
+	.progress-hero .ring-center .lbl,.progress-hero .ring-caption{color:rgba(236,246,255,.82);}
+	.progress-hero .ring-caption b{color:#a6eee2;}
+	.progress-hero .ring-wrap svg circle:first-child{stroke:rgba(255,255,255,.16);}
+	.progress-hero .ring-wrap svg circle:last-child{stroke:#7be0d0;}
+	.score-card .big{font-size:40px;font-weight:700;letter-spacing:-.06em;}
+	.score-card .kicker{font-size:12px;letter-spacing:.075em;}
+	.score-card .mini-rows{gap:9px;}
+	.score-card .mini-row .track{background:#e8f1f8;}
+	.block.card{padding:24px;}
+	.chart-row{min-height:205px;}
+	.bar-track{background:rgba(29,114,191,.08);}
+	.bar-fill{border-radius:999px 999px 7px 7px!important;background:linear-gradient(180deg,#48a1df,#1d72bf)!important;}
+	.bar-label{font-size:12px;}
+	.streak-strip{border-radius:15px;background:var(--surface-sunken);}
+	.comp-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;}
+	.comp-row .cat{grid-column:1/-1;justify-self:start;}
+	.comp-row .evidence{color:var(--ink-mute);}
+	.rec-card{grid-template-columns:32px minmax(0,1fr) auto;}
+	.rec-cta{border-radius:999px;padding:10px 15px;}
+	.module-tabs button,.tabs button,.main-tabs button{font-family:inherit;}
+	.traj-table{width:100%;}
+	.traj-table tbody tr:hover{background:rgba(29,114,191,.035);}
+	.empty-state{padding:30px 18px;text-align:center;color:var(--ink-mute);background:var(--surface-sunken);border-radius:16px;line-height:1.6;}
+	.empty-state strong{display:block;margin-bottom:5px;color:var(--ink);font-size:14px;}
+	.metric-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;}
+	.metric-progress .track{grid-column:1/-1;height:6px;overflow:hidden;border-radius:99px;background:var(--blue-dim);}
+	.metric-progress .track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1d72bf,#078c9d);}
+	.performance-card{min-width:0;padding:17px 18px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(180deg,var(--surface),var(--surface-sunken));}
+	#sectionPerformance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+	.performance-head{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+	.performance-latest{color:var(--ink-mute);font-size:12px;text-align:right;}
+	.performance-value{margin-top:20px;color:var(--ink);font-size:34px;font-weight:700;letter-spacing:-.055em;font-variant-numeric:tabular-nums;}
+	.performance-evidence{margin:6px 0;color:var(--ink-mute);font-size:12px;line-height:1.5;}
+	.performance-card .metric-progress{display:block;margin:14px 0 10px;}
+	.performance-card .metric-progress .track{height:7px;}
+	#trajEmpty{min-height:220px;display:grid;place-content:center;}
+	#trajSvg[hidden]{display:none;}
+	.history-label{display:inline-flex;padding:4px 8px;border-radius:999px;background:var(--blue-dim);color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.04em;}
+	@container (max-width:980px){.hero-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.hero-grid>.progress-hero{grid-column:1/-1;}}
+	@container (max-width:980px){#sectionPerformance{grid-template-columns:repeat(2,minmax(0,1fr));}}
+	@container (max-width:640px){.identity h1{font-size:21px;}.hero-grid{grid-template-columns:minmax(0,1fr);gap:14px;}.hero-grid>.progress-hero{grid-column:auto;}.block.card{padding:18px;}.streak-strip{grid-template-columns:1fr 1fr;}#sectionPerformance{grid-template-columns:1fr;}.rec-card{grid-template-columns:28px minmax(0,1fr);}.rec-card .rec-cta{grid-column:2;justify-self:start;}.main-tabs{overflow-x:auto;justify-content:flex-start;}.main-tabs button{white-space:nowrap;}}
+	@media (prefers-color-scheme:dark){
+		:root:not([data-theme="light"]){--page-glow:rgba(70,150,125,.15);}
+		:root:not([data-theme="light"]) body{background:radial-gradient(circle at 14% -8%,var(--page-glow),transparent 30%),var(--bg);}
+	}
+	:root[data-theme="dark"]{--page-glow:rgba(70,150,125,.15);}
+	:root[data-theme="dark"] body{background:radial-gradient(circle at 14% -8%,var(--page-glow),transparent 30%),var(--bg);}
+	@media (prefers-reduced-motion:reduce){
+		*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+	}
+	</style>
+</head>
+<body>
+	<script src="site-navbar.js?v=20261107-cart"></script>
+	<script src="toefl-test-history.js?v=20261028a"></script>
+	<div class="app">
+		<main class="main">
+					<!-- top bar -->
+		<div class="topbar">
+			<button class="back-btn" aria-label="Back" onclick="location.href='../index.html'"><i class="ti ti-chevron-left" aria-hidden="true"></i>Back</button>
+			<div class="divider"></div>
+			<div class="identity">
+			<div class="avatar"><i class="ti ti-chart-dots-3"></i></div>
+			<div>
+				<h1>Your progress</h1>
+				<div class="sub">A clear view of the work you’ve completed.</div>
+			</div>
+			</div>
+			<div class="streak-chip"><i class="ti ti-flame"></i> <strong id="streakValue">0 days</strong> streak</div>
+		</div>
+
+		<!-- Today's focus is derived from the learner's recorded section results. -->
+		<section class="insight">
+			<div class="icon"><i class="ti ti-sparkles"></i></div>
+			<div class="insight-body">
+			<div class="insight-tag" id="focusEyebrow">YOUR PROGRESS</div>
+			<p id="focusCopy"><strong>Every practice attempt counts.</strong> Your activity and section results will appear here as you complete TOEFL practice.</p>
+			<div class="insight-actions">
+				<a class="pill-btn primary" id="focusAction" href="study-plan.html">Start a practice</a>
+				<a class="pill-btn" href="study-plan.html">See today’s plan</a>
+			</div>
+			</div>
+		</section>
+
+		<!-- main section tabs -->
+		<nav class="main-tabs" id="mainTabs" role="tablist" aria-label="Progress sections">
+			<button role="tab" aria-pressed="true" data-panel="overview"><i class="ti ti-layout-dashboard"></i> Overview</button>
+			<button role="tab" aria-pressed="false" data-panel="activity"><i class="ti ti-calendar-stats"></i> Activity</button>
+			<button role="tab" aria-pressed="false" data-panel="trajectory"><i class="ti ti-chart-line"></i> Score trend</button>
+			<button role="tab" aria-pressed="false" data-panel="modules"><i class="ti ti-list-check"></i> Attempts</button>
+		</nav>
+
+		<!-- Real activity summary -->
+		<section class="hero-grid tabpanel" data-panel="overview">
+			<div class="card ring-card progress-hero">
+			<div class="kicker" style="align-self:flex-start;"><span class="dot" style="background:var(--blue)"></span>OVERALL PROGRESS</div>
+			<div class="ring-wrap">
+				<svg viewBox="0 0 160 160">
+				<circle cx="80" cy="80" r="68" fill="none" stroke="var(--surface-sunken)" stroke-width="14"/>
+				<circle id="overallRing" cx="80" cy="80" r="68" fill="none" stroke="var(--blue)" stroke-width="14" stroke-linecap="round"/>
+				</svg>
+				<div class="ring-center">
+				<div class="num serif" id="overallScore">—</div>
+				<div class="lbl" id="overallLabel">Complete a full mock</div>
+				</div>
+			</div>
+			<div class="ring-caption" id="overallCaption"><b>TOEFL ITP</b> composite score</div>
+			<div class="card-foot-note" id="overallNote" style="width:100%;text-align:left;">A composite appears when all three sections from the same full mock are complete.</div>
+			</div>
+
+			<div class="card score-card">
+			<div class="card-top">
+				<div class="kicker"><span class="dot" style="background:var(--blue)"></span>LATEST MOCK</div>
+				<span class="badge" id="mockBadge" style="background:var(--blue-dim);color:var(--blue);">No attempts</span>
+			</div>
+			<div class="big" id="latestMockScore">— <small>/ 677</small></div>
+			<div class="delta flat" id="mockSummary">Composite from a complete mock attempt</div>
+			<div class="mini-rows" id="mockSections">
+				<div class="empty-state"><strong>No complete mock yet</strong>Complete Listening, Structure &amp; Writing, and Reading from the same mock.</div>
+			</div>
+			<div class="card-foot-note">Section scores come from saved test results. No scores are estimated from missing sections.</div>
+			</div>
+
+			<div class="card score-card">
+			<div class="card-top">
+				<div class="kicker"><span class="dot" style="background:var(--teal)"></span>SECTION ACCURACY</div>
+				<span class="badge" id="attemptCountBadge" style="background:var(--teal-dim);color:var(--teal);">0 attempts</span>
+			</div>
+			<div class="big" id="overallAccuracy">—<small>%</small></div>
+			<div class="delta flat" id="accuracySummary">Weighted accuracy across recorded questions</div>
+			<div class="goal-row"><span>Correct answers</span><span id="accuracyBasis">No questions recorded</span></div>
+			<div class="goal-bar"><div id="accuracyBar" style="width:0%;background:var(--teal);"></div></div>
+			<div class="mini-rows" id="sectionAccuracyRows">
+				<div class="empty-state"><strong>Your section breakdown</strong>Complete a practice attempt to see accuracy by section.</div>
+			</div>
+			<div class="card-foot-note">Accuracy is calculated from raw correct answers and question counts saved with each attempt.</div>
+			</div>
+		</section>
+
+		<!-- activity timeline -->
+		<section class="block card timeline-card tabpanel" data-panel="activity" hidden>
+			<div class="block-head">
+			<div class="block-head-left">
+				<h2>Your practice activity</h2>
+				<div class="desc">Completed section attempts, based on your saved test history.</div>
+			</div>
+			<div class="tabs" id="activityTabs" role="tablist" aria-label="Activity timeframe">
+				<button role="tab" aria-pressed="true" data-range="day">Day</button>
+				<button role="tab" aria-pressed="false" data-range="week">Week</button>
+				<button role="tab" aria-pressed="false" data-range="month">Month</button>
+				<button role="tab" aria-pressed="false" data-range="year">Year</button>
+			</div>
+			</div>
+
+			<div class="chart-row" id="activityChart"></div>
+
+			<div class="legend-row">
+			<div class="item"><span class="sw" style="background:var(--blue);"></span>Section attempts</div>
+			</div>
+
+			<div class="streak-strip" id="activityStats">
+			<div class="stat"><b id="weekAttempts">0</b><span>attempts this week</span></div>
+			<div class="stat"><b id="activeDays">0</b><span>active days this week</span></div>
+			<div class="stat"><b id="activityStreak">0</b><span>day streak</span></div>
+			</div>
+		</section>
+
+		<!-- score trajectory -->
+		<section class="block card tabpanel" data-panel="trajectory" hidden>
+			<div class="block-head">
+			<div class="block-head-left">
+				<h2>Score trajectory</h2>
+				<div class="desc">Scores recorded from your actual attempts. Incomplete mock sets are not combined.</div>
+			</div>
+			<div style="display:flex;gap:10px;flex-wrap:wrap;">
+				<div class="tabs" id="trajRangeTabs" role="tablist" aria-label="Trajectory timeframe">
+				<button role="tab" aria-pressed="false" data-range="week">Week</button>
+				<button role="tab" aria-pressed="false" data-range="month">Month</button>
+				<button role="tab" aria-pressed="true" data-range="year">All time</button>
+				</div>
+				<div class="tabs" id="trajViewTabs" role="tablist" aria-label="Composite or by section">
+				<button role="tab" aria-pressed="true" data-view="composite">Composite</button>
+				<button role="tab" aria-pressed="false" data-view="section">By section</button>
+				</div>
+			</div>
+			</div>
+
+			<div class="traj-wrap">
+			<svg id="trajSvg" viewBox="0 0 720 220" preserveAspectRatio="none"></svg>
+			</div>
+			<div class="traj-legend" id="trajLegend"></div>
+
+			<table class="traj-table">
+			<thead><tr><th>Type</th><th>Attempt</th><th>Date</th><th style="text-align:right;">Score</th></tr></thead>
+			<tbody id="trajectoryHistory"></tbody>
+			</table>
+		</section>
+
+		<!-- Section accuracy is calculated from recorded raw scores and question totals. -->
+		<section class="block card tabpanel" data-panel="overview">
+			<div class="block-head">
+			<div class="block-head-left">
+			<h2>Section performance</h2>
+			<div class="desc">A weighted view across your recorded Listening, Structure &amp; Writing, and Reading attempts.</div>
+			</div>
+			</div>
+			<div class="breakdown-grid" id="sectionPerformance"></div>
+		</section>
+
+		<!-- recommendations -->
+		<section class="block card tabpanel" data-panel="overview">
+			<div class="block-head">
+			<div class="block-head-left">
+				<h2>A useful next step</h2>
+				<div class="desc">Suggested from your lowest recorded section accuracy.</div>
+			</div>
+			</div>
+			<div class="rec-list" id="recommendationList">
+				<div class="empty-state"><strong>Build your first progress signal</strong>Complete a section to get a recommendation based on your results.</div>
+			</div>
+		</section>
+
+		<!-- Attempts are listed from the current user's saved test-history key. -->
+		<section class="block card tabpanel" data-panel="modules" hidden>
+			<div class="block-head">
+			<div class="block-head-left">
+				<h2>Your attempt history</h2>
+				<div class="desc">Every saved section attempt, newest first. This browser only shows the signed-in user’s history.</div>
+			</div>
+			</div>
+			<div class="module-tabs" id="moduleTabs">
+			<button aria-pressed="true" data-cat="all">All attempts</button>
+			<button aria-pressed="false" data-cat="mocktest">Mock tests</button>
+			<button aria-pressed="false" data-cat="practicetest">Practice tests</button>
+			</div>
+			<div class="module-grid" id="moduleGrid"></div>
+		</section>
+
+		</div>
+
+		<script type="text/plain" data-legacy-prototype>
+		(function(){
+		"use strict";
+
+		/* ---------------- Activity data ---------------- */
+		var activityData = {
+			day:  {unit:"min", items:[
+			{label:"Mon",val:35},{label:"Tue",val:48},{label:"Wed",val:0,risk:true},
+			{label:"Thu",val:0,risk:true},{label:"Fri",val:30},{label:"Sat",val:52},{label:"Sun",val:18}
+			]},
+			week: {unit:"min", items:[
+			{label:"W1",val:120},{label:"W2",val:95},{label:"W3",val:140},{label:"W4",val:60,risk:true},
+			{label:"W5",val:110},{label:"W6",val:130},{label:"W7",val:20,risk:true},{label:"W8",val:85}
+			]},
+			month:{unit:"min", items:[
+			{label:"Jun",val:40},{label:"Jul",val:260},{label:"Aug",val:410},{label:"Sep",val:380},
+			{label:"Oct",val:300},{label:"Nov",val:0},{label:"Dec",val:0}
+			]},
+			year: {unit:"min", items:[
+			{label:"Q1",val:0},{label:"Q2",val:180},{label:"Q3",val:690},{label:"Q4",val:300}
+			]}
+		};
+
+		function renderActivity(range){
+			var d = activityData[range];
+			var max = Math.max.apply(null, d.items.map(function(i){return i.val;})) || 1;
+			var wrap = document.getElementById("activityChart");
+			wrap.innerHTML = "";
+			d.items.forEach(function(item){
+			var col = document.createElement("div");
+			col.className = "bar-col";
+			var pct = Math.max((item.val / max) * 100, item.val === 0 ? 4 : 6);
+			var flag = item.risk ? '<div class="bar-flag">RISK</div>' : "";
+			col.innerHTML =
+				flag +
+				'<div class="bar-track"><div class="bar-fill' + (item.risk ? " risk" : "") + '" style="height:' + pct + '%;' + (item.risk ? "" : "background:var(--blue);") + '"></div></div>' +
+				'<div class="bar-label">' + item.label + '</div>';
+			wrap.appendChild(col);
+			});
+		}
+
+		function wireTabs(containerId, onChange){
+			var el = document.getElementById(containerId);
+			el.addEventListener("click", function(e){
+			var btn = e.target.closest("button");
+			if(!btn) return;
+			el.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+			btn.setAttribute("aria-pressed","true");
+			onChange(btn.dataset.range || btn.dataset.view);
+			});
+		}
+
+		wireTabs("activityTabs", renderActivity);
+		renderActivity("day");
+
+		/* ---------------- Trajectory chart ---------------- */
+		var trajData = {
+			week:  {composite:[[0,505],[1,505],[2,505],[3,505],[4,505],[5,517],[6,517]], labels:["M","T","W","T","F","S","S"]},
+			month: {composite:[[0,493],[1,493],[2,505],[3,505],[4,517]], labels:["Oct 1","Oct 4","Oct 8","Oct 11","Oct 15"]},
+			year:  {composite:[[0,493],[1,505],[2,517]], labels:["Mock #1\\nOct 1","Mock #2\\nOct 8","Mock #3\\nOct 15"]}
+		};
+		var sectionData = {
+			year: {
+			series:[
+				{name:"Listening", color:"var(--blue)", pts:[[0,54],[1,58],[2,62]]},
+				{name:"Structure", color:"var(--teal)", pts:[[0,68],[1,74],[2,80]]},
+				{name:"Writing", color:"var(--purple)", pts:[[0,64],[1,70],[2,75]]},
+				{name:"Reading", color:"var(--amber)", pts:[[0,58],[1,63],[2,68]]}
+			], labels:["Mock #1","Mock #2","Mock #3"]
+			},
+			month:{
+			series:[
+				{name:"Listening", color:"var(--blue)", pts:[[0,52],[1,55],[2,58],[3,60],[4,62]]},
+				{name:"Structure", color:"var(--teal)", pts:[[0,66],[1,70],[2,74],[3,77],[4,80]]},
+				{name:"Writing", color:"var(--purple)", pts:[[0,60],[1,64],[2,70],[3,72],[4,75]]},
+				{name:"Reading", color:"var(--amber)", pts:[[0,55],[1,58],[2,63],[3,65],[4,68]]}
+			], labels:["Oct 1","Oct 4","Oct 8","Oct 11","Oct 15"]
+			},
+			week:{
+			series:[
+				{name:"Listening", color:"var(--blue)", pts:[[0,60],[1,60],[2,61],[3,61],[4,62],[5,62],[6,62]]},
+				{name:"Structure", color:"var(--teal)", pts:[[0,77],[1,77],[2,78],[3,78],[4,79],[5,80],[6,80]]},
+				{name:"Writing", color:"var(--purple)", pts:[[0,72],[1,73],[2,73],[3,74],[4,74],[5,75],[6,75]]},
+				{name:"Reading", color:"var(--amber)", pts:[[0,66],[1,66],[2,67],[3,67],[4,68],[5,68],[6,68]]}
+			], labels:["M","T","W","T","F","S","S"]
+			}
+		};
+
+		var trajState = {range:"year", view:"composite"};
+		var W=720,H=220,PAD_L=34,PAD_R=14,PAD_T=16,PAD_B=28;
+
+		function scaleX(i, n){ return PAD_L + (i/(Math.max(n-1,1))) * (W-PAD_L-PAD_R); }
+		function scaleY(v, min, max){ return H-PAD_B - ((v-min)/(max-min || 1)) * (H-PAD_T-PAD_B); }
+
+		function drawTrajectory(){
+			var svg = document.getElementById("trajSvg");
+			var legend = document.getElementById("trajLegend");
+			var range = trajState.range, view = trajState.view;
+			var svgns = "http://www.w3.org/2000/svg";
+			while(svg.firstChild) svg.removeChild(svg.firstChild);
+			legend.innerHTML = "";
+
+			var seriesList, allVals=[], labels;
+			if(view === "composite"){
+			var d = trajData[range] || trajData.year;
+			labels = d.labels;
+			seriesList = [{name:"Composite score", color:"var(--blue)", pts:d.composite}];
+			d.composite.forEach(function(p){ allVals.push(p[1]); });
+			} else {
+			var sd = sectionData[range] || sectionData.year;
+			labels = sd.labels;
+			seriesList = sd.series;
+			seriesList.forEach(function(s){ s.pts.forEach(function(p){ allVals.push(p[1]); }); });
+			}
+			var min = Math.min.apply(null, allVals), max = Math.max.apply(null, allVals);
+			var pad = (max-min)*0.15 || 10;
+			min -= pad; max += pad;
+
+			// gridlines
+			for(var g=0; g<=3; g++){
+			var y = PAD_T + (g/3)*(H-PAD_T-PAD_B);
+			var line = document.createElementNS(svgns,"line");
+			line.setAttribute("x1",PAD_L); line.setAttribute("x2",W-PAD_R);
+			line.setAttribute("y1",y); line.setAttribute("y2",y);
+			line.setAttribute("stroke","var(--border)"); line.setAttribute("stroke-width","1");
+			svg.appendChild(line);
+			}
+
+			seriesList.forEach(function(s){
+			var n = s.pts.length;
+			var pts = s.pts.map(function(p){ return scaleX(p[0], n) + "," + scaleY(p[1], min, max); }).join(" ");
+			var poly = document.createElementNS(svgns,"polyline");
+			poly.setAttribute("points", pts);
+			poly.setAttribute("fill","none");
+			poly.setAttribute("stroke", s.color);
+			poly.setAttribute("stroke-width", view==="composite" ? "3.5" : "2.5");
+			poly.setAttribute("stroke-linecap","round");
+			poly.setAttribute("stroke-linejoin","round");
+			svg.appendChild(poly);
+			s.pts.forEach(function(p){
+				var c = document.createElementNS(svgns,"circle");
+				c.setAttribute("cx", scaleX(p[0], n)); c.setAttribute("cy", scaleY(p[1], min, max));
+				c.setAttribute("r", view==="composite" ? 4.5 : 3);
+				c.setAttribute("fill", s.color);
+				svg.appendChild(c);
+			});
+			var leg = document.createElement("div");
+			leg.className = "item";
+			leg.innerHTML = '<span class="ln" style="background:'+s.color+';"></span>' + s.name;
+			legend.appendChild(leg);
+			});
+
+			labels.forEach(function(lbl, i){
+			var t = document.createElementNS(svgns,"text");
+			t.setAttribute("x", scaleX(i, labels.length));
+			t.setAttribute("y", H-6);
+			t.setAttribute("text-anchor","middle");
+			t.setAttribute("font-size","11");
+			t.setAttribute("fill","var(--ink-mute)");
+			t.textContent = lbl.split("\\n")[0];
+			svg.appendChild(t);
+			});
+		}
+
+		wireTabs("trajRangeTabs", function(r){ trajState.range = r; drawTrajectory(); });
+		wireTabs("trajViewTabs", function(v){ trajState.view = v; drawTrajectory(); });
+		drawTrajectory();
+
+		/* ---------------- overall ring ---------------- */
+		var ring = document.getElementById("overallRing");
+		var R = 68, C = 2*Math.PI*R;
+		var pct = (517-310)/(550-310); // progress within band
+		ring.setAttribute("stroke-dasharray", C);
+		ring.setAttribute("stroke-dashoffset", C*(1-pct));
+
+		/* ---------------- modules ---------------- */
+		var moduleData = {
+			listening:[
+			{name:"1.1 Missing Subjects & Verbs", pct:78, state:"progress"},
+			{name:"1.2 Appositives (Noun Phrase Distractors)", pct:0, state:"pending"},
+			{name:"1.3 Reduced Relative Clauses", pct:0, state:"pending"},
+			{name:"1.4 Signal Words & Note-taking", pct:0, state:"pending"},
+			{name:"1.5 Number & Date Details", pct:0, state:"pending"},
+			{name:"1.6 Speaker Attitude / Tone", pct:0, state:"pending"}
+			],
+			structure:[
+			{name:"2.1 Coordinate Connectors", pct:100, state:"done"},
+			{name:"2.2 Adverb Clauses", pct:0, state:"pending"},
+			{name:"2.3 Noun Clauses", pct:64, state:"progress"},
+			{name:"2.4 Subject–Verb Agreement", pct:0, state:"pending"},
+			{name:"2.5 Parallel Structure", pct:0, state:"pending"},
+			{name:"2.6 Comparatives & Superlatives", pct:0, state:"pending"}
+			],
+			reading:[
+			{name:"3.1 Main Idea & Purpose", pct:82, state:"progress"},
+			{name:"3.2 Vocabulary in Context", pct:70, state:"progress"},
+			{name:"3.3 Reference Words", pct:0, state:"pending"},
+			{name:"3.4 Inference Questions", pct:0, state:"pending"},
+			{name:"3.5 Sentence Insertion", pct:0, state:"pending"},
+			{name:"3.6 Fact vs. Negative Fact", pct:0, state:"pending"}
+			]
+		};
+
+		function renderModules(cat){
+			var grid = document.getElementById("moduleGrid");
+			grid.innerHTML = "";
+			moduleData[cat].forEach(function(m){
+			var card = document.createElement("div");
+			card.className = "module-card " + m.state;
+			var statusLabel = m.state === "done" ? "Mastered" : (m.state === "progress" ? "In progress" : "Not attempted");
+			card.innerHTML =
+				'<div class="m-name">'+m.name+'</div>' +
+				'<div class="m-track"><div style="width:'+m.pct+'%;"></div></div>' +
+				'<div class="m-meta"><span>'+statusLabel+'</span><span>'+m.pct+'%</span></div>';
+			grid.appendChild(card);
+			});
+		}
+		document.getElementById("moduleTabs").addEventListener("click", function(e){
+			var btn = e.target.closest("button");
+			if(!btn) return;
+			this.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+			btn.setAttribute("aria-pressed","true");
+			renderModules(btn.dataset.cat);
+		});
+		renderModules("listening");
+
+		/* ---------------- main section tabs ---------------- */
+		var mainTabs = document.getElementById("mainTabs");
+		var panels = document.querySelectorAll(".tabpanel");
+		var trajDrawnOnce = false;
+		var revealObserver = null;
+
+		function showPanel(name){
+			panels.forEach(function(p){
+			p.hidden = (p.dataset.panel !== name);
+			if(!p.hidden) p.classList.add("is-visible");
+			});
+			if(name === "trajectory" && !trajDrawnOnce){
+			// redraw once visible so the SVG has real layout dimensions
+			drawTrajectory();
+			trajDrawnOnce = true;
+			}
+			mainTabs.querySelectorAll("button").forEach(function(b){
+			b.setAttribute("aria-pressed", b.dataset.panel === name ? "true" : "false");
+			});
+			window.scrollTo({top: mainTabs.offsetTop - 8, behavior:"smooth"});
+		}
+
+		mainTabs.addEventListener("click", function(e){
+			var btn = e.target.closest("button");
+			if(!btn) return;
+			showPanel(btn.dataset.panel);
+		});
+
+		if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+			var revealTargets = document.querySelectorAll(".topbar,.insight,.main-tabs,.tabpanel");
+			document.body.classList.add("reveal-ready");
+			document.querySelectorAll(".hero-grid>.card").forEach(function(card,index){
+				card.style.setProperty("--reveal-delay",(index*90)+"ms");
+			});
+			revealObserver = new IntersectionObserver(function(entries){
+				entries.forEach(function(entry){
+					if(entry.isIntersecting){
+						entry.target.classList.add("is-visible");
+						revealObserver.unobserve(entry.target);
+					}
+				});
+			},{threshold:.08});
+			revealTargets.forEach(function(target){revealObserver.observe(target);});
+		}
+
+		})();
+</script>
+	<script>
+	(function () {
+		"use strict";
+
+		const SECTION_INFO = {
+			listening: { label: "Listening", color: "#1d72bf", href: "section 1.html" },
+			structure: { label: "Structure & Writing", color: "#078c9d", href: "section 2.html" },
+			reading: { label: "Reading", color: "#7567b4", href: "section 3.html" }
+		};
+		const SECTION_ORDER = ["listening", "structure", "reading"];
+		const state = { attempts: [], activityRange: "day", trajectoryRange: "year", trajectoryView: "composite", historyFilter: "all" };
+		const $ = (selector, root = document) => root.querySelector(selector);
+		const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+		const setText = (id, value) => {
+			const node = document.getElementById(id);
+			if (node) node.textContent = String(value);
+		};
+		const dateKey = (value) => {
+			if (!value) return "";
+			const direct = String(value).match(/^(\d{4}-\d{2}-\d{2})/);
+			if (direct) return direct[1];
+			const date = new Date(value);
+			return Number.isNaN(date.getTime()) ? "" : localDateKey(date);
+		};
+		const localDateKey = (date) => {
+			const year = date.getFullYear();
+			const month = String(date.getMonth() + 1).padStart(2, "0");
+			const day = String(date.getDate()).padStart(2, "0");
+			return `${year}-${month}-${day}`;
+		};
+		const dateFromKey = (key) => {
+			const [year, month, day] = key.split("-").map(Number);
+			return new Date(year, month - 1, day);
+		};
+		const dateLabel = (key, options = { month: "short", day: "numeric" }) => {
+			const date = dateFromKey(key);
+			return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleDateString(undefined, options);
+		};
+		const attemptTimestamp = (attempt) => Date.parse(attempt.recordedAt || attempt.submittedAt || 0) || 0;
+		const getAttempts = () => {
+			if (!window.toeflTestHistory || typeof window.toeflTestHistory.readAttempts !== "function") return [];
+			return window.toeflTestHistory.readAttempts()
+				.filter((item) => item && SECTION_INFO[item.sectionKey] && Number.isFinite(Number(item.totalQuestions)) && Number(item.totalQuestions) > 0)
+				.map((item) => ({
+					...item,
+					sectionKey: String(item.sectionKey).toLowerCase(),
+					rawScore: Number(item.rawScore),
+					scaledScore: Number(item.scaledScore),
+					totalQuestions: Number(item.totalQuestions),
+					date: dateKey(item.submittedAt || item.recordedAt),
+					testType: String(item.testType || "mocktest").toLowerCase(),
+					runMode: String(item.runMode || "full").toLowerCase()
+				}))
+				.filter((item) => item.date && Number.isFinite(item.rawScore) && item.rawScore >= 0);
+		};
+		const orderedAttempts = () => state.attempts.slice().sort((a, b) => attemptTimestamp(b) - attemptTimestamp(a));
+		const sectionStats = (section) => {
+			const attempts = state.attempts.filter((item) => item.sectionKey === section);
+			const valid = attempts.filter((item) => item.totalQuestions > 0 && item.rawScore >= 0);
+			const totalQuestions = valid.reduce((sum, item) => sum + item.totalQuestions, 0);
+			const correct = valid.reduce((sum, item) => sum + Math.min(item.rawScore, item.totalQuestions), 0);
+			const latest = attempts.slice().sort((a, b) => attemptTimestamp(b) - attemptTimestamp(a))[0] || null;
+			return {
+				attempts,
+				totalQuestions,
+				correct,
+				accuracy: totalQuestions ? Math.round((correct / totalQuestions) * 100) : null,
+				latest
+			};
+		};
+		const completeMockAttempts = () => {
+			const grouped = new Map();
+			state.attempts.filter((item) => item.testType === "mocktest" && item.mockSessionId).forEach((item) => {
+				const key = item.mockSessionId;
+				if (!grouped.has(key)) grouped.set(key, {});
+				const group = grouped.get(key);
+				if (!group[item.sectionKey] || attemptTimestamp(item) > attemptTimestamp(group[item.sectionKey])) group[item.sectionKey] = item;
+			});
+			return Array.from(grouped.values())
+				.filter((group) => SECTION_ORDER.every((section) => group[section] && Number.isFinite(group[section].scaledScore) && group[section].scaledScore > 0))
+				.map((group) => {
+					const sections = Object.fromEntries(SECTION_ORDER.map((section) => [section, group[section]]));
+					const scores = SECTION_ORDER.map((section) => sections[section].scaledScore);
+					return {
+						date: SECTION_ORDER.map((section) => sections[section].date).sort().pop(),
+						setId: sections.listening.setId,
+						sections,
+						score: Math.round((scores.reduce((sum, value) => sum + value, 0) / scores.length) * 10),
+						timestamp: Math.max(...SECTION_ORDER.map((section) => attemptTimestamp(sections[section])))
+					};
+				})
+				.sort((a, b) => b.timestamp - a.timestamp);
+		};
+		const create = (tag, className, text) => {
+			const node = document.createElement(tag);
+			if (className) node.className = className;
+			if (text !== undefined) node.textContent = text;
+			return node;
+		};
+
+		function renderHero() {
+			const allAttempts = orderedAttempts();
+			const mocks = completeMockAttempts();
+			const latestMock = mocks[0];
+			const previousMock = mocks[1];
+			const ring = $("#overallRing");
+			const circumference = 2 * Math.PI * 68;
+			if (ring) {
+				ring.setAttribute("stroke-dasharray", String(circumference));
+				const ratio = latestMock ? Math.max(0, Math.min(1, (latestMock.score - 310) / (677 - 310))) : 0;
+				ring.setAttribute("stroke-dashoffset", String(circumference * (1 - ratio)));
+			}
+			if (latestMock) {
+				setText("overallScore", latestMock.score);
+				setText("overallLabel", "TOEFL ITP composite");
+				setText("overallCaption", "Score from a complete mock");
+				setText("overallNote", `${latestMock.setId} · ${dateLabel(latestMock.date, { month: "long", day: "numeric", year: "numeric" })}`);
+				setText("latestMockScore", `${latestMock.score} / 677`);
+				setText("mockBadge", dateLabel(latestMock.date));
+				const delta = previousMock ? latestMock.score - previousMock.score : null;
+				setText("mockSummary", delta === null ? "First complete mock in your history" : `${delta >= 0 ? "+" : ""}${delta} points since the previous complete mock`);
+				const rows = $("#mockSections");
+				rows.replaceChildren();
+				SECTION_ORDER.forEach((section) => {
+					const info = SECTION_INFO[section];
+					const score = latestMock.sections[section].scaledScore;
+					const row = create("div", "mini-row");
+					row.append(create("span", "name", info.label));
+					const track = create("div", "track");
+					const fill = create("div");
+					fill.style.width = `${Math.max(0, Math.min(100, (score / 68) * 100))}%`;
+					fill.style.background = info.color;
+					track.append(fill);
+					row.append(track, create("span", "val", score));
+					rows.append(row);
+				});
+			} else {
+				setText("overallScore", "—");
+				setText("overallLabel", "Complete a full mock");
+				setText("overallCaption", allAttempts.length ? `${allAttempts.length} section attempt${allAttempts.length === 1 ? "" : "s"} recorded` : "Your TOEFL ITP composite");
+				setText("overallNote", "A composite appears when all three sections from the same full mock are complete.");
+				setText("latestMockScore", "— / 677");
+				setText("mockBadge", "No complete mock");
+				setText("mockSummary", "Section results are not combined until all sections are complete");
+				const rows = $("#mockSections");
+				rows.replaceChildren();
+				const empty = create("div", "empty-state");
+				empty.append(create("strong", "", "No complete mock yet"), document.createTextNode("Complete Listening, Structure & Writing, and Reading from the same mock."));
+				rows.append(empty);
+			}
+
+			const questionTotal = state.attempts.reduce((sum, item) => sum + item.totalQuestions, 0);
+			const correctTotal = state.attempts.reduce((sum, item) => sum + Math.min(item.rawScore, item.totalQuestions), 0);
+			const overallAccuracy = questionTotal ? Math.round((correctTotal / questionTotal) * 100) : null;
+			setText("overallAccuracy", overallAccuracy === null ? "—%" : `${overallAccuracy}%`);
+			setText("accuracyBasis", questionTotal ? `${correctTotal} / ${questionTotal}` : "No questions recorded");
+			setText("attemptCountBadge", `${allAttempts.length} attempt${allAttempts.length === 1 ? "" : "s"}`);
+			const accuracyBar = $("#accuracyBar");
+			if (accuracyBar) accuracyBar.style.width = `${overallAccuracy || 0}%`;
+			const rows = $("#sectionAccuracyRows");
+			rows.replaceChildren();
+			if (!questionTotal) {
+				rows.append(create("div", "empty-state", "Complete a practice attempt to see accuracy by section."));
+			} else {
+				SECTION_ORDER.forEach((section) => {
+					const info = SECTION_INFO[section];
+					const stats = sectionStats(section);
+					const row = create("div", "mini-row");
+					row.append(create("span", "name", info.label));
+					const track = create("div", "track");
+					const fill = create("div");
+					fill.style.width = `${stats.accuracy || 0}%`;
+					fill.style.background = info.color;
+					track.append(fill);
+					row.append(track, create("span", "val", stats.accuracy === null ? "—" : `${stats.accuracy}%`));
+					rows.append(row);
+				});
+			}
+			renderFocus();
+		}
+
+		function renderFocus() {
+			const priority = SECTION_ORDER
+				.map((section) => ({ section, ...sectionStats(section) }))
+				.filter((item) => item.accuracy !== null)
+				.sort((a, b) => a.accuracy - b.accuracy)[0];
+			const copy = $("#focusCopy");
+			const action = $("#focusAction");
+			if (!priority) {
+				setText("focusEyebrow", "YOUR PROGRESS");
+				if (copy) copy.textContent = "Complete a section of TOEFL practice to build a progress picture based on your own results.";
+				if (action) {
+					action.textContent = "Start a practice";
+					action.href = "study-plan.html";
+				}
+				return;
+			}
+			const info = SECTION_INFO[priority.section];
+			setText("focusEyebrow", "A PLACE TO FOCUS");
+			if (copy) {
+				copy.replaceChildren();
+				const strong = create("strong", "", `${info.label} is currently your lowest section.`);
+				copy.append(strong, document.createTextNode(` Your weighted accuracy is ${priority.accuracy}% across ${priority.totalQuestions} questions. Use this as a guide, then keep building evidence with more attempts.`));
+			}
+			if (action) {
+				action.textContent = `Practice ${info.label}`;
+				action.href = "study-plan.html";
+			}
+		}
+
+		function renderSectionPerformance() {
+			const grid = $("#sectionPerformance");
+			grid.replaceChildren();
+			SECTION_ORDER.forEach((section) => {
+				const info = SECTION_INFO[section];
+				const stats = sectionStats(section);
+				const card = create("article", "performance-card");
+				const head = create("div", "performance-head");
+				head.append(create("span", "history-label", info.label));
+				const latestScore = stats.latest && stats.latest.scaledScore > 0 ? `Latest scale score ${stats.latest.scaledScore}` : "No scaled score";
+				head.append(create("span", "performance-latest", latestScore));
+				card.append(head);
+				if (stats.accuracy === null) {
+					card.append(create("div", "empty-state", "No recorded attempts for this section yet."));
+				} else {
+					const value = create("div", "performance-value", `${stats.accuracy}%`);
+					card.append(value, create("p", "performance-evidence", `${stats.correct} correct answers across ${stats.totalQuestions} questions`));
+					const track = create("div", "metric-progress");
+					const bar = create("div", "track");
+					const fill = create("span");
+					fill.style.width = `${stats.accuracy}%`;
+					fill.style.background = info.color;
+					bar.append(fill);
+					track.append(bar);
+					card.append(track);
+					card.append(create("p", "performance-evidence", `${stats.attempts.length} attempt${stats.attempts.length === 1 ? "" : "s"} · Latest ${dateLabel(stats.latest.date)}`));
+				}
+				grid.append(card);
+			});
+
+			const list = $("#recommendationList");
+			list.replaceChildren();
+			const weakest = SECTION_ORDER.map((section) => ({ section, ...sectionStats(section) }))
+				.filter((item) => item.accuracy !== null)
+				.sort((a, b) => a.accuracy - b.accuracy)[0];
+			if (!weakest) {
+				list.append(create("div", "empty-state", "Complete a section to get a recommendation grounded in your results."));
+				return;
+			}
+			const info = SECTION_INFO[weakest.section];
+			const card = create("div", "rec-card");
+			card.append(create("div", "rec-rank", "↗"));
+			const content = create("div");
+			content.append(create("div", "rec-title", `Next up: ${info.label}`));
+			content.append(create("div", "rec-why", `This section has your lowest weighted accuracy at ${weakest.accuracy}% (${weakest.correct} of ${weakest.totalQuestions} questions correct).`));
+			content.append(create("div", "rec-time", "Suggested from your saved attempt history."));
+			const link = create("a", "rec-cta", "Open study plan");
+			link.href = "study-plan.html";
+			card.append(content, link);
+			list.append(card);
+		}
+
+		function weekStart(date) {
+			const start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+			start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+			return start;
+		}
+
+		function activityBuckets(range) {
+			const now = new Date();
+			const buckets = [];
+			if (range === "day") {
+				for (let offset = 6; offset >= 0; offset -= 1) {
+					const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
+					buckets.push({ key: localDateKey(date), label: date.toLocaleDateString(undefined, { weekday: "short" }) });
+				}
+			} else if (range === "week") {
+				const current = weekStart(now);
+				for (let offset = 7; offset >= 0; offset -= 1) {
+					const date = new Date(current);
+					date.setDate(date.getDate() - offset * 7);
+					buckets.push({ key: localDateKey(date), end: localDateKey(new Date(date.getFullYear(), date.getMonth(), date.getDate() + 7)), label: `W${8 - offset}` });
+				}
+			} else if (range === "month") {
+				for (let offset = 11; offset >= 0; offset -= 1) {
+					const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+					buckets.push({ key: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`, label: date.toLocaleDateString(undefined, { month: "short" }) });
+				}
+			} else {
+				for (let offset = 4; offset >= 0; offset -= 1) {
+					const year = now.getFullYear() - offset;
+					buckets.push({ key: String(year), label: String(year) });
+				}
+			}
+			const counts = new Map(buckets.map((bucket) => [bucket.key, 0]));
+			state.attempts.forEach((item) => {
+				let key = item.date;
+				if (range === "month") key = item.date.slice(0, 7);
+				if (range === "year") key = item.date.slice(0, 4);
+				if (range === "week") {
+					const monday = localDateKey(weekStart(dateFromKey(item.date)));
+					key = buckets.some((bucket) => bucket.key === monday) ? monday : "";
+				}
+				if (counts.has(key)) counts.set(key, counts.get(key) + 1);
+			});
+			return buckets.map((bucket) => ({ ...bucket, value: counts.get(bucket.key) || 0 }));
+		}
+
+		function renderActivity(range = state.activityRange) {
+			state.activityRange = range;
+			const chart = $("#activityChart");
+			chart.replaceChildren();
+			const buckets = activityBuckets(range);
+			const max = Math.max(1, ...buckets.map((item) => item.value));
+			buckets.forEach((item) => {
+				const col = create("div", "bar-col");
+				const track = create("div", "bar-track");
+				const fill = create("div", "bar-fill");
+				const height = item.value ? Math.max(12, (item.value / max) * 100) : 4;
+				fill.style.height = `${height}%`;
+				fill.setAttribute("aria-label", `${item.value} attempts`);
+				track.append(fill);
+				col.append(track, create("div", "bar-label", item.label));
+				col.title = `${item.value} section attempt${item.value === 1 ? "" : "s"}`;
+				chart.append(col);
+			});
+			const today = new Date();
+			const monday = weekStart(today);
+			const weekKey = localDateKey(monday);
+			const sundayExclusive = localDateKey(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7));
+			const weekAttempts = state.attempts.filter((item) => item.date >= weekKey && item.date < sundayExclusive).length;
+			const activeDays = new Set(state.attempts.filter((item) => item.date >= weekKey && item.date < sundayExclusive).map((item) => item.date)).size;
+			const active = new Set(state.attempts.map((item) => item.date));
+			const todayKey = localDateKey(today);
+			const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+			let cursor = active.has(todayKey) ? today : (active.has(localDateKey(yesterday)) ? yesterday : null);
+			let streak = 0;
+			while (cursor && active.has(localDateKey(cursor))) {
+				streak += 1;
+				cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+			}
+			setText("weekAttempts", weekAttempts);
+			setText("activeDays", activeDays);
+			setText("activityStreak", streak);
+			setText("streakValue", `${streak} day${streak === 1 ? "" : "s"}`);
+		}
+
+		function trajectoryPoints() {
+			const now = new Date();
+			const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+			if (state.trajectoryRange === "week") cutoff.setDate(cutoff.getDate() - 7);
+			else if (state.trajectoryRange === "month") cutoff.setMonth(cutoff.getMonth() - 3);
+			else if (state.trajectoryRange === "year") cutoff.setFullYear(cutoff.getFullYear() - 10);
+			const minDate = localDateKey(cutoff);
+			if (state.trajectoryView === "composite") {
+				return completeMockAttempts().filter((item) => item.date >= minDate).map((item) => ({
+					label: dateLabel(item.date),
+					value: item.score,
+					date: item.date,
+					name: item.setId
+				})).sort((a, b) => a.date.localeCompare(b.date));
+			}
+			return SECTION_ORDER.flatMap((section) => {
+				const attempts = state.attempts
+					.filter((item) => item.sectionKey === section && item.date >= minDate && item.scaledScore > 0)
+					.sort((a, b) => attemptTimestamp(a) - attemptTimestamp(b));
+				return attempts.map((item) => ({
+					label: dateLabel(item.date),
+					value: item.scaledScore,
+					date: item.date,
+					name: SECTION_INFO[section].label,
+					section
+				}));
+			}).sort((a, b) => a.date.localeCompare(b.date));
+		}
+
+		function renderTrajectory() {
+			const svg = $("#trajSvg");
+			const legend = $("#trajLegend");
+			const body = $("#trajectoryHistory");
+			const chartWrap = $(".traj-wrap");
+			const previousEmpty = $("#trajEmpty");
+			if (previousEmpty) previousEmpty.remove();
+			svg.hidden = false;
+			svg.replaceChildren();
+			legend.replaceChildren();
+			body.replaceChildren();
+			const points = trajectoryPoints();
+			const composite = state.trajectoryView === "composite";
+			const series = composite
+				? [{ name: "Complete mock composite", color: "#1d72bf", points }]
+				: SECTION_ORDER.map((section) => ({
+					name: SECTION_INFO[section].label,
+					color: SECTION_INFO[section].color,
+					points: points.filter((point) => point.section === section)
+				})).filter((item) => item.points.length);
+			const ns = "http://www.w3.org/2000/svg";
+			const W = 720, H = 220, left = 42, right = 16, top = 18, bottom = 32;
+			if (points.length) {
+				const values = points.map((point) => point.value);
+				const min = Math.min(...values) - 5;
+				const max = Math.max(...values) + 5;
+				const minTime = dateFromKey(points[0].date).getTime();
+				const maxTime = dateFromKey(points[points.length - 1].date).getTime();
+				const xForDate = (key) => left + ((dateFromKey(key).getTime() - minTime) / Math.max(maxTime - minTime, 1)) * (W - left - right);
+				for (let index = 0; index <= 3; index += 1) {
+					const y = top + (index / 3) * (H - top - bottom);
+					const line = document.createElementNS(ns, "line");
+					line.setAttribute("x1", left); line.setAttribute("x2", W - right);
+					line.setAttribute("y1", y); line.setAttribute("y2", y);
+					line.setAttribute("stroke", "var(--border)");
+					svg.append(line);
+				}
+				series.forEach((item) => {
+					const valuesForSeries = item.points;
+					if (!valuesForSeries.length) return;
+					const coordinates = valuesForSeries.map((point) => {
+						const x = composite
+							? left + ((dateFromKey(point.date).getTime() - minTime) / Math.max(maxTime - minTime, 1)) * (W - left - right)
+							: xForDate(point.date);
+						const y = H - bottom - ((point.value - min) / Math.max(max - min, 1)) * (H - top - bottom);
+						return { x, y, point };
+					});
+					if (coordinates.length > 1) {
+						const line = document.createElementNS(ns, "polyline");
+						line.setAttribute("points", coordinates.map(({ x, y }) => `${x},${y}`).join(" "));
+						line.setAttribute("fill", "none");
+						line.setAttribute("stroke", item.color);
+						line.setAttribute("stroke-width", composite ? "3.5" : "2.5");
+						line.setAttribute("stroke-linecap", "round");
+						line.setAttribute("stroke-linejoin", "round");
+						svg.append(line);
+					}
+					coordinates.forEach(({ x, y, point }) => {
+						const circle = document.createElementNS(ns, "circle");
+						circle.setAttribute("cx", x); circle.setAttribute("cy", y);
+						circle.setAttribute("r", composite ? "4.5" : "3.5");
+						circle.setAttribute("fill", item.color);
+						circle.setAttribute("aria-label", `${point.name}: ${point.value}, ${point.label}`);
+						svg.append(circle);
+					});
+					const label = create("div", "item");
+					const swatch = create("span", "ln");
+					swatch.style.background = item.color;
+					label.append(swatch, document.createTextNode(item.name));
+					legend.append(label);
+				});
+				const labelsByDate = Array.from(new Map(points.map((point) => [point.date, point])).values());
+				const labelPoints = labelsByDate.filter((_, index) => index === 0 || index === labelsByDate.length - 1 || index % Math.max(1, Math.ceil(labelsByDate.length / 5)) === 0);
+				labelPoints.forEach((point) => {
+					const text = document.createElementNS(ns, "text");
+					const x = xForDate(point.date);
+					text.setAttribute("x", x); text.setAttribute("y", H - 7);
+					text.setAttribute("text-anchor", "middle");
+					text.setAttribute("font-size", "11");
+					text.setAttribute("fill", "var(--ink-mute)");
+					text.textContent = point.label;
+					svg.append(text);
+				});
+			} else {
+				const empty = create("div", "empty-state");
+				const strong = create("strong", "", composite ? "No complete mock scores yet" : "No scaled section scores yet");
+				empty.append(strong, document.createTextNode(composite
+					? "Finish all three sections in one mock to see a composite trend."
+					: "Complete a test section with a scaled score to start your trend."));
+				svg.hidden = true;
+				chartWrap.append(empty);
+				empty.id = "trajEmpty";
+			}
+			orderedAttempts().slice(0, 8).forEach((attempt) => {
+				const row = document.createElement("tr");
+				const typeCell = document.createElement("td");
+				typeCell.append(create("span", `tag ${attempt.testType === "mocktest" ? "mock" : "practice"}`, attempt.testType === "mocktest" ? "MOCK" : "PRACTICE"));
+				const attemptCell = create("td", "", `${SECTION_INFO[attempt.sectionKey].label} · ${attempt.setId || "Test"}`);
+				const dateCell = create("td", "", dateLabel(attempt.date));
+				const scoreCell = create("td", "score", attempt.scaledScore > 0 ? attempt.scaledScore : "—");
+				scoreCell.style.textAlign = "right";
+				row.append(typeCell, attemptCell, dateCell, scoreCell);
+				body.append(row);
+			});
+			if (!state.attempts.length) {
+				const row = document.createElement("tr");
+				const cell = create("td", "", "No attempts are saved in your history yet.");
+				cell.colSpan = 4;
+				row.append(cell);
+				body.append(row);
+			}
+		}
+
+		function renderAttemptHistory(filter = state.historyFilter) {
+			state.historyFilter = filter;
+			const grid = $("#moduleGrid");
+			grid.replaceChildren();
+			const attempts = orderedAttempts().filter((item) => filter === "all" || item.testType === filter);
+			if (!attempts.length) {
+				const empty = create("div", "empty-state");
+				empty.style.gridColumn = "1 / -1";
+				empty.append(create("strong", "", "No matching attempts"), document.createTextNode("Completed test results will appear here."));
+				grid.append(empty);
+				return;
+			}
+			attempts.forEach((item) => {
+				const card = create("article", "module-card");
+				const title = create("div", "m-name", SECTION_INFO[item.sectionKey].label);
+				const meta = create("div", "m-meta");
+				meta.append(create("span", "", `${item.testType === "mocktest" ? "Mock" : "Practice"} · ${dateLabel(item.date, { month: "short", day: "numeric", year: "numeric" })}`));
+				meta.append(create("span", "", item.scaledScore > 0 ? `Score ${item.scaledScore}` : "Score unavailable"));
+				const evidence = create("div", "m-meta");
+				evidence.append(create("span", "", `${Math.min(item.rawScore, item.totalQuestions)} of ${item.totalQuestions} correct`));
+				evidence.append(create("span", "", item.setId || ""));
+				card.append(title, meta, evidence);
+				grid.append(card);
+			});
+		}
+
+		function renderAll() {
+			state.attempts = getAttempts();
+			renderHero();
+			renderSectionPerformance();
+			renderActivity();
+			renderTrajectory();
+			renderAttemptHistory();
+		}
+
+		function wireTabGroup(id, callback, key) {
+			const group = document.getElementById(id);
+			if (!group) return;
+			group.addEventListener("click", (event) => {
+				const button = event.target.closest("button");
+				if (!button || !group.contains(button)) return;
+				$$("button", group).forEach((item) => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+				callback(button.dataset[key]);
+			});
+		}
+		const mainTabs = $("#mainTabs");
+		const panels = $$(".tabpanel");
+		mainTabs.addEventListener("click", (event) => {
+			const button = event.target.closest("button[data-panel]");
+			if (!button) return;
+			panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== button.dataset.panel; });
+			$$("button", mainTabs).forEach((tab) => tab.setAttribute("aria-pressed", tab === button ? "true" : "false"));
+			if (button.dataset.panel === "trajectory") renderTrajectory();
+		});
+		wireTabGroup("activityTabs", renderActivity, "range");
+		wireTabGroup("trajRangeTabs", (range) => { state.trajectoryRange = range; renderTrajectory(); }, "range");
+		wireTabGroup("trajViewTabs", (view) => { state.trajectoryView = view; renderTrajectory(); }, "view");
+		wireTabGroup("moduleTabs", renderAttemptHistory, "cat");
+		const back = $(".back-btn");
+		if (back) back.addEventListener("click", () => { window.location.href = "study-plan.html"; });
+		renderAll();
+		if (window.toeflTestHistory && typeof window.toeflTestHistory.subscribe === "function") {
+			window.toeflTestHistory.subscribe(renderAll);
+		}
+	})();
+	</script>
+    <script src="site-footer.js" defer></script>
+</body>
+</html>
+
+
+<!-- 				
+		<section class="progress-banner panel" aria-label="Overall progress">
+			<div class="banner-grid">
+				<div><p class="eyebrow">OVERALL PROGRESS</p><p class="banner-score" id="overallScore">0</p><p class="banner-copy">accumulation score from Mock Test &amp; Practice Test</p><div class="goal-row"><span>GOAL</span><strong id="goalScore">550</strong><span id="pointsToGo">↗ 550 points to go</span></div></div>
+				<div class="banner-stat"><i class="ti ti-sparkles"></i><div><p class="eyebrow">AI PROJECTED</p><strong id="projectedScore">0</strong><small>by exam date, at current pace</small></div></div>
+				<div class="banner-stat"><i class="ti ti-calendar-week"></i><div><p class="eyebrow">TO EXAM DAY</p><strong id="examDays">--</strong></div></div>
+			</div>
+			<div class="progress-track"><span id="overallProgressBar"></span></div><div class="progress-meta"><span id="progressStart">0</span><span id="progressPercent">0% way to go to your goals</span><span id="progressGoal">550</span></div>
+		</section>
+		<section class="standings panel">
+			<p class="panel-title">WHERE YOU STAND</p>
+			<div class="radar-wrap"><div class="radar"><svg viewBox="0 0 190 150" aria-hidden="true"><polygon points="95,12 161,75 95,138 29,75" fill="none" stroke="#d9e3ec"/><polygon points="95,28 144,75 95,122 46,75" fill="none" stroke="#d9e3ec"/><polygon points="95,44 127,75 95,106 63,75" fill="none" stroke="#d9e3ec"/><line x1="95" y1="12" x2="95" y2="138" stroke="#e5ebf1"/><line x1="29" y1="75" x2="161" y2="75" stroke="#e5ebf1"/><polygon points="95,28 144,75 95,122 46,75" fill="none" stroke="#f0a34a" stroke-dasharray="3 3"/><polygon id="currentRadar" points="95,75 95,75 95,75 95,75" fill="#0b83de" fill-opacity=".22" stroke="#0b83de" stroke-width="2"/></svg><span class="radar-label listening">⚠ <strong id="listeningRadar">Listening (0%)</strong></span><span class="radar-label structure">Structure <strong id="structureRadar">(0%)</strong></span><span class="radar-label reading">Reading <strong id="readingRadar">(0%)</strong></span><span class="radar-label writing">Writing <strong id="writingRadar">(0%)</strong></span></div></div>
+			<div class="standings-foot"><div class="legend"><span>Goal</span><span>Current</span></div><p class="standings-note">-18% <span>behind baseline (dashed line), the largest gap in your result test so it's first area need to be improved.</span></p><div class="divider"></div><div class="gaps"><p class="gaps-title">WHERE THOSE POINT WENT</p><div class="gap-tags"><span>Idiomatic Expressions</span><span>Restatement Items</span><span>Pacing</span></div></div></div>
+		</section>
+		<div class="result-grid">
+			<article class="result-card panel"><div class="card-head"><span class="type-pill"><i class="ti ti-file-text"></i>Mock Test</span><span class="dots">‹ · · · ›</span></div><div class="date-box"><span id="mockDate">No completed test</span><strong id="mockName">Mock Test</strong></div><p class="score-label">SCORE</p><p class="score" id="mockScore">--</p><div class="metric-list"><div class="metric"><span class="metric-icon"><img src="../asset/figma/mock-listening.png" alt=""></span><div class="metric-copy"><header>LISTENING COMPREHENSION <span id="mockListening">--</span></header><div class="metric-bar"><span id="mockListeningBar"></span></div></div></div><div class="metric"><span class="metric-icon green"><img src="../asset/figma/mock-structure.png" alt=""></span><div class="metric-copy"><header>STRUCTURE &amp; WRITING <span id="mockStructure">--</span></header><div class="metric-bar green"><span id="mockStructureBar"></span></div></div></div><div class="metric"><span class="metric-icon purple"><img src="../asset/figma/mock-reading.png" alt=""></span><div class="metric-copy"><header>READING COMPREHENSION <span id="mockReading">--</span></header><div class="metric-bar purple"><span id="mockReadingBar"></span></div></div></div></div></article>
+			<article class="result-card panel"><div class="card-head"><span class="type-pill outline"><i class="ti ti-dumbbell"></i>Practice Test</span><span class="dots">‹ · · · ›</span></div><div class="date-box"><span>2 OCT 2026</span><strong>Mock Test-1</strong></div><div class="metric-list"><div class="metric"><span class="metric-icon"><img src="../asset/figma/mock-listening.png" alt=""></span><div class="metric-copy"><header>LISTENING COMPREHENSION <span>49</span></header><div class="metric-bar"><span></span></div></div></div><div class="metric"><span class="metric-icon green"><img src="../asset/figma/mock-structure.png" alt=""></span><div class="metric-copy"><header>STRUCTURE <span>not drilled</span></header><div class="metric-bar green"><span style="width:0"></span></div></div></div><div class="metric"><span class="metric-icon green"><img src="../asset/figma/mock-structure.png" alt=""></span><div class="metric-copy"><header>WRITING <span>not drilled</span></header><div class="metric-bar green"><span style="width:0"></span></div></div></div><div class="metric"><span class="metric-icon purple"><img src="../asset/figma/mock-reading.png" alt=""></span><div class="metric-copy"><header>READING COMPREHENSION <span>42</span></header><div class="metric-bar purple"><span></span></div></div></div></div></article>
+		</div>
+		<section class="recommendations panel"><div class="recommendation-head"><span><i class="ti ti-sparkles"></i> Recommended Study Plan for Today</span><a href="study-plan.html">View full 4-week roadmap ›</a></div><div class="recommendation-list"><div class="recommendation"><span class="metric-icon green"><img src="../asset/figma/mock-structure.png" alt=""></span><div><h3>Subject–verb agreement drills</h3><p>Your Structure score (42) is the widest gap from goal (52) — 24% of missed items were agreement errors.</p></div><button class="start-button" type="button">Start Now</button></div><div class="recommendation"><span class="metric-icon"><img src="../asset/figma/mock-listening.png" alt=""></span><div><h3>Lecture note-taking: signal words</h3><p>Build listening accuracy with a focused 20-minute practice session.</p></div><button class="start-button" type="button">Start Now</button></div><div class="recommendation"><span class="metric-icon purple"><img src="../asset/figma/mock-reading.png" alt=""></span><div><h3>Reading</h3><p>Reading is closest to goal. Light maintenance only, so most of today's time goes to Structure.</p></div><small>49/100</small></div></div></section>
+		<section class="chart-panel panel"><div class="chart-head"><h2 class="chart-title">⌁ Score Trajectory</h2><div class="toggle"><button class="active" type="button">Composite</button><button type="button">By Section</button></div></div><div class="chart"><svg viewBox="0 0 820 150" preserveAspectRatio="none" aria-label="Score trajectory chart"><polyline points="10,134 160,112 310,122 460,92 610,65 805,35" fill="none" stroke="#0ea5e9" stroke-width="2"/></svg></div><div class="history"><div class="history-row"><b>MOCK</b><span>Mock #3 Oct 15</span><strong>517</strong></div><div class="history-row"><b>MOCK</b><span>Mock #2 Oct 8</span><strong>505</strong></div><div class="history-row"><b>PRACTICE</b><span>Practice Oct 4</span><strong>—</strong></div><div class="history-row"><b>PRACTICE</b><span>Practice Oct 3</span><strong>—</strong></div><div class="history-row"><b>PRACTICE</b><span>Practice Oct 2</span><strong>—</strong></div><div class="history-row"><b>MOCK</b><span>Mock #1 Oct 1</span><strong>493</strong></div></div></section>
+		<section class="skills-panel panel"><div class="skills-head"><h2 class="chart-title">Skill Accuracy</h2><small>Practice-based skill accuracy from your latest attempts</small><strong>86%</strong></div><div class="skills-tabs"><button class="active" type="button">Listening</button><button type="button">Structure &amp; Writing</button><button type="button">Reading</button></div><div class="skill-grid"><div class="skill-column"><h3>Module 1: Listening Foundation</h3><div class="skill-item"><header>1.1 Main idea <span>72%</span></header><div class="skill-bar"><span></span></div></div><div class="skill-item"><header>1.2 Detail questions <span>68%</span></header><div class="skill-bar"><span style="width:68%"></span></div></div><div class="skill-item"><header>1.3 Inference <span>54%</span></header><div class="skill-bar"><span style="width:54%"></span></div></div><div class="skill-item"><header>1.4 Speaker purpose <span>61%</span></header><div class="skill-bar"><span style="width:61%"></span></div></div></div><div class="skill-column"><h3>Module 2: Structure Connectors</h3><div class="skill-item"><header>2.1 Agreement <span>48%</span></header><div class="skill-bar"><span style="width:48%"></span></div></div><div class="skill-item"><header>2.2 Word forms <span>63%</span></header><div class="skill-bar"><span style="width:63%"></span></div></div><div class="skill-item"><header>2.3 Connectors <span>57%</span></header><div class="skill-bar"><span style="width:57%"></span></div></div><div class="skill-item"><header>2.4 Parallelism <span>51%</span></header><div class="skill-bar"><span style="width:51%"></span></div></div></div><div class="skill-column"><h3>Module 3: Advanced Comprehension</h3><div class="skill-item"><header>3.1 Vocabulary <span>74%</span></header><div class="skill-bar"><span style="width:74%"></span></div></div><div class="skill-item"><header>3.2 Restatement <span>46%</span></header><div class="skill-bar"><span style="width:46%"></span></div></div><div class="skill-item"><header>3.3 Organization <span>69%</span></header><div class="skill-bar"><span style="width:69%"></span></div></div><div class="skill-item"><header>3.4 Author purpose <span>62%</span></header><div class="skill-bar"><span style="width:62%"></span></div></div></div><div class="skill-column"><h3>Module 4: Mixed Drills</h3><div class="skill-item"><header>4.1 Tone and attitude <span>58%</span></header><div class="skill-bar"><span style="width:58%"></span></div></div><div class="skill-item"><header>4.2 Context clues <span>66%</span></header><div class="skill-bar"><span style="width:66%"></span></div></div><div class="skill-item"><header>4.3 Sentence meaning <span>71%</span></header><div class="skill-bar"><span style="width:71%"></span></div></div></div></div></section>
+		</main>
+		</div>
+		<script src="../study-plan-firestore-sync.js?v=20260508"></script>
+		<script>
+			const RESULT_KEYS = { listening: "toefl_section1_result", structure: "toefl_section2_result", reading: "toefl_section3_result" };
+			const sectionDefaults = { listening: 50, structure: 40, reading: 50 };
+			const progressState = { results: {}, sync: null };
+
+			function readResult(section) {
+				try {
+					const parsed = JSON.parse(localStorage.getItem(RESULT_KEYS[section]) || "null");
+					if (!parsed || typeof parsed !== "object") return null;
+					const total = Number(parsed.totalQuestions) || sectionDefaults[section];
+					const raw = Number(parsed.rawScore) || 0;
+					const scaled = Number(parsed.scaledScore) || Math.round(31 + (raw / Math.max(1, total)) * (section === "reading" ? 36 : 37));
+					return { ...parsed, total, raw, scaled, percent: Math.round((raw / Math.max(1, total)) * 100) };
+				} catch (_) { return null; }
+			}
+
+			function formatResultDate(result) {
+				const value = result && (result.setDate || result.submittedAt);
+				if (!value) return "No completed test";
+				const date = new Date(value);
+				return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+			}
+
+			function setText(id, value) { const node = document.getElementById(id); if (node) node.textContent = String(value); }
+			function setBar(id, value) { const node = document.getElementById(id); if (node) node.style.width = `${Math.max(0, Math.min(100, value))}%`; }
+
+			function renderProgress() {
+				const results = Object.fromEntries(Object.keys(RESULT_KEYS).map((section) => [section, readResult(section)]));
+				progressState.results = results;
+				const available = Object.values(results).filter(Boolean);
+				const overall = available.length ? Math.round(available.reduce((sum, result) => sum + result.scaled, 0) / available.length) : 0;
+				const goal = 550;
+				const percent = Math.round((overall / goal) * 100);
+				const pointsToGo = Math.max(0, goal - overall);
+				setText("overallScore", overall);
+				setText("pointsToGo", `↗ ${pointsToGo} points to go`);
+				setText("progressStart", overall);
+				setText("progressPercent", `${percent}% way to go to your goals`);
+				setBar("overallProgressBar", percent);
+				setText("projectedScore", available.length ? Math.min(goal, overall + Math.round(pointsToGo * .45)) : 0);
+				const examDate = progressState.sync && progressState.sync.plan && (progressState.sync.plan.examDate || progressState.sync.plan.examinationDate);
+				if (examDate) setText("examDays", Math.max(0, Math.ceil((new Date(examDate) - new Date()) / 86400000)));
+				Object.entries(results).forEach(([section, result]) => {
+					const percentValue = result ? result.percent : 0;
+					setText(`${section}Radar`, section === "listening" ? `Listening (${percentValue}%)` : `(${percentValue}%)`);
+				});
+				const listening = results.listening ? results.listening.percent : 0;
+				const structure = results.structure ? results.structure.percent : 0;
+				const reading = results.reading ? results.reading.percent : 0;
+				const writing = results.structure ? results.structure.percent : 0;
+				setText("writingRadar", `Writing (${writing}%)`);
+				const chartCenterX = 95;
+				const chartCenterY = 75;
+				const chartRadiusY = 63;
+				const chartRadiusX = 66;
+				const points = [
+					`${chartCenterX},${chartCenterY - (listening / 100) * chartRadiusY}`,
+					`${chartCenterX + (structure / 100) * chartRadiusX},${chartCenterY}`,
+					`${chartCenterX},${chartCenterY + (writing / 100) * chartRadiusY}`,
+					`${chartCenterX - (reading / 100) * chartRadiusX},${chartCenterY}`
+				];
+				const radar = document.getElementById("currentRadar");
+				if (radar) radar.setAttribute("points", points.join(" "));
+				const latest = available.slice().sort((left, right) => String(right.submittedAt || "").localeCompare(String(left.submittedAt || "")))[0];
+				setText("mockDate", formatResultDate(latest));
+				setText("mockName", latest ? (latest.setId || "Completed test") : "No completed test");
+				setText("mockScore", overall || "--");
+				["listening", "structure", "reading"].forEach((section) => { const value = results[section] ? results[section].scaled : null; setText(`mock${section[0].toUpperCase()}${section.slice(1)}`, value === null ? "--" : value); setBar(`mock${section[0].toUpperCase()}${section.slice(1)}Bar`, value ? Math.round((value / 68) * 100) : 0); });
+			}
+
+			function renderStructureDefaultSkills() {
+				const skillGrid = document.querySelector(".skill-grid");
+				const skillAccuracy = document.querySelector(".skills-head > strong");
+				if (!skillGrid) return;
+				if (skillAccuracy) skillAccuracy.textContent = "0%";
+				const modules = [
+					["Module 1: Sentence Foundation", "blocks", [["user-question", "1.1 Missing Subjects & Verbs"], ["brackets", "1.2 Appositives (Noun Phrase Distractors)"], ["arrows-left-right", "1.3 Present Participles (-ing) vs. Past Participles (-ed)"], ["scale", "Subject-Verb Agreement"], ["alert-triangle", "Tricky Singular Subjects"]]],
+					["Module 2: Clauses & Connectors", "git-branch", [["arrows-join", "2.1 Coordinate Connectors"], ["corner-down-right", "2.2 Adverb Clauses"], ["gift", "2.3 Noun Clauses"], ["tag", "2.4 Adjective/Relative Clauses"], ["minimize", "2.5 Reduced Clauses"]]],
+					["Module 3: Advanced Verb Mechanics", "settings-2", [["users", "3.1 Causative Verbs"], ["arrows-right-left", "3.2 Active vs. Passive Voice"], ["adjustments-horizontal", "3.3 Modals + Base Verbs"], ["arrows-left-right", "3.4 Infinitives vs. Gerunds"], ["history", "3.5 Time Markers & Tenses"]]],
+					["Module 4: Word Order & Inversion", "arrows-up-down", [["flip-vertical", "4.1 Inversion with Negatives"], ["map-pin", "4.2 Inversion with Place Expressions"], ["route", "4.3 Inversion in Conditionals"]]],
+					["Module 5: Parallelism & Comparisons", "columns", [["align-justified", "5.1 Parallel Structure"], ["link", "5.2 Paired Conjunctions"], ["stairs-up", "5.3 Comparatives & Superlatives"], ["alert-triangle", "5.4 Logical Comparisons"]]],
+					["Module 6: Word Forms and Part of Speech", "typography", [["arrows-left-right", "6.1 Adjectives vs. Adverbs"], ["letter-case", "6.2 Noun Endings"], ["copy", "6.3 Singular/Plural Countability"], ["user-check", "6.4 Pronoun Agreement"]]],
+					["Module 7: Tricky Vocabulary and Idioms", "language", [["plug-connected", "7.1 Dependent Prepositions"], ["arrows-left-right", "7.2 Make vs. Do"], ["yin-yang", "7.3 Like, Alike, and Unlike"], ["replace", "7.4 Another, Other, Others"]]]
+				];
+				skillGrid.innerHTML = modules.map(([title, moduleIcon, items]) => `
+					<div class="skill-column"><h3><i class="ti ti-${moduleIcon}"></i>${title}</h3>${items.map(([icon, item]) => `
+						<div class="skill-item"><header><span><i class="ti ti-${icon}"></i>${item}</span><span>75%</span></header><div class="skill-bar"><span style="width: 0"></span></div><small>Not attempted</small></div>
+					`).join("")}</div>
+				`).join("");
+			}
+
+			document.querySelectorAll(".toggle button, .skills-tabs button").forEach((button) => button.addEventListener("click", () => { button.parentElement.querySelectorAll("button").forEach((item) => item.classList.remove("active")); button.classList.add("active"); }));
+			renderStructureDefaultSkills();
+			document.querySelectorAll(".skills-tabs button")[1]?.classList.add("active");
+			document.querySelectorAll(".skills-tabs button")[0]?.classList.remove("active");
+			document.querySelectorAll(".start-button").forEach((button) => button.addEventListener("click", () => { button.textContent = "Opened"; button.disabled = true; }));
+			window.addEventListener("storage", renderProgress);
+			if (typeof StudyPlanFirestoreSync === "function") {
+				progressState.sync = new StudyPlanFirestoreSync({ projectId: "quickcheck-25590" });
+				progressState.sync.subscribe((snapshot) => { progressState.syncSnapshot = snapshot; renderProgress(); });
+				progressState.sync.start();
+			}
+			renderProgress();
+		</script>
+-->

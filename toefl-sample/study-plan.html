@@ -1,0 +1,2811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL ITP Study Plan | IELTS Check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">    <style>
+        :root {
+            --blue-950: #06223d;
+            --blue-900: #0a3560;
+            --blue-800: #0e4d88;
+            --blue-700: #1463ad;
+            --blue-600: #1d72bf;
+            --blue-100: #e8f5ff;
+            --text: #10243a;
+            --muted: #60758d;
+            --card: #ffffff;
+            --surface: #f4f9fe;
+            --stroke: #d7e7f6;
+            --border: rgba(111, 157, 190, .2);
+            --success: #0f9f7f;
+            --shadow: 0 18px 40px rgba(10, 53, 96, 0.1);
+            --page-glow: rgba(127, 195, 145, .27);
+            --listening: #1463ad;
+            --structure: #0891b2;
+            --reading: #4f46e5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 14% -8%, var(--page-glow), transparent 30%),
+                linear-gradient(180deg, #ebf7ee 0%, #f4fbf6 40%, #ffffff 100%);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        .app-shell {
+            min-height: 100vh;
+        }
+
+        .content-wrap {
+            min-width: 0;
+        }
+
+        .subheader {
+            background: linear-gradient(90deg, rgba(10, 53, 96, 0.96), rgba(14, 77, 136, 0.92));
+            color: #f0f6ff;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid rgba(184, 223, 255, 0.2);
+        }
+
+        .subheader strong {
+            font-size: 18px;
+            letter-spacing: 0.02em;
+        }
+
+        .subnav {
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .subnav a {
+            color: #d8eaff;
+            text-decoration: none;
+            padding: 7px 12px;
+            border-radius: 999px;
+            transition: color 0.2s cubic-bezier(.2,0,0,1), background-color 0.2s cubic-bezier(.2,0,0,1), border-color 0.2s cubic-bezier(.2,0,0,1), box-shadow 0.2s cubic-bezier(.2,0,0,1), transform 0.2s cubic-bezier(.2,0,0,1), opacity 0.2s cubic-bezier(.2,0,0,1);
+        }
+
+        .subnav a:hover,
+        .subnav a.active {
+            background: rgba(46, 134, 209, 0.3);
+            color: #ffffff;
+        }
+
+        .shell {
+			width: calc(100% - 96px);
+			margin: 0 48px;
+			padding: 32px 0 48px;
+		}
+
+        .breadcrumb-link {
+            margin: 0; /* CRITICAL: Forces the browser to respect your 8px gap */
+            font-size: 16px;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-weight: 400;
+            color: #64748B;
+            text-decoration: none;
+        }
+
+        .breadcrumb-link:hover {
+            color: #0F172A;
+        }
+
+        .page-head p {
+            margin: 10px 0 0;
+            max-width: 72ch;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .mock-panel {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(215, 231, 246, 0.95);
+            border-radius: 26px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(6px);
+        }
+
+        .nav-arrow {
+            width: 52px;
+            height: 52px;
+            border: 1px solid var(--stroke);
+            border-radius: 18px;
+            background: linear-gradient(180deg, #ffffff, #f2f8ff);
+            color: var(--blue-900);
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 12px 24px rgba(10, 53, 96, 0.08);
+        }
+
+        .month-toggle {
+            border: none;
+            background: transparent;
+            text-align: center;
+            cursor: pointer;
+            color: var(--blue-900);
+            font-family: inherit;
+        }
+
+        .month-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+
+        .month-chevron {
+            font-size: 18px;
+            color: var(--muted);
+            transition: transform 0.2s ease;
+        }
+
+        .month-caption {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .date-strip-wrap {
+            margin-top: 24px;
+            display: grid;
+            gap: 14px;
+            overflow: hidden;
+            max-height: 210px;
+            transition: max-height 0.28s ease;
+        }
+
+        .date-strip {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .date-tile {
+            border: 1px solid transparent;
+            border-radius: 24px;
+            padding: 18px 10px;
+            background: linear-gradient(180deg, #ffffff, #f7fbff);
+            box-shadow: 0 14px 24px rgba(10, 53, 96, 0.08);
+            text-align: center;
+            cursor: pointer;
+            color: var(--text);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+
+        /* ---------- top bar ---------- */
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 8px 0 24px;
+        }
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 4px;
+            border: 0;
+            border-radius: 8px;
+            background: none;
+            color: #536b83;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .back-btn:hover { color: #10243a; }
+        .back-btn:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+            outline: 2px solid #1d72bf;
+            outline-offset: 2px;
+        }
+        .topbar .divider { width: 1px; height: 20px; background: rgba(58, 126, 184, .34); }
+        .identity { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #55b9b1, #367fb9);
+            box-shadow: 0 5px 14px rgba(38, 132, 153, .2);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .identity h1 { margin: 0; color: #10243a; font-size: 26px; font-weight: 700; letter-spacing: -.045em; }
+        .identity .sub { margin-top: 3px; color: #7890a7; font-size: 13px; }
+        .back-btn, .identity h1, .identity .sub { font-family: "Plus Jakarta Sans", sans-serif; }
+        .avatar i { font-size: 20px; }
+
+
+        .date-tile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 28px rgba(10, 53, 96, 0.1);
+        }
+
+        .date-tile.active {
+            color: #ffffff;
+            background: linear-gradient(180deg, #2e86d1, #1463ad);
+            box-shadow: 0 18px 32px rgba(20, 99, 173, 0.24);
+        }
+
+        .weekday {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.78;
+        }
+
+        .date-number {
+            display: block;
+            margin-top: 10px;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .date-task-queue {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .date-task-token {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid #c8d9ec;
+            color: #6a8096;
+            background: #f1f6fb;
+        }
+
+        .date-task-token.done {
+            border-color: transparent;
+            color: #ffffff;
+            background: linear-gradient(135deg, #0fb184, #0f9f7f);
+            box-shadow: 0 6px 12px rgba(15, 159, 127, 0.28);
+        }
+
+        .date-tile.active .date-task-token {
+            border-color: rgba(255, 255, 255, 0.42);
+            background: rgba(255, 255, 255, 0.16);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .date-tile.active .date-task-token.done {
+            border-color: transparent;
+            color: #ffffff;
+            background: linear-gradient(135deg, #20d59f, #0fb184);
+        }
+
+        .card{box-shadow:0 0 0 4px rgba(255,255,255,.68),inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px rgba(10,53,96,.065);}
+        .date-helper {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .mock-panel {
+            /* padding: 26px; */
+        }
+
+        .mock-panel-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: start;
+            margin-bottom: 22px;
+        }
+
+        .mock-title-wrap {
+            display: flex;
+            align-items: start;
+            gap: 14px;
+        }
+
+        .mock-kicker {
+            margin: 2px 0 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--blue-700);
+        }
+
+        .mock-title {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: -0.03em;
+            color: var(--blue-900);
+        }
+
+        .mock-subtitle {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .mock-progress {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #eef7ff, #f7fbff);
+            border: 1px solid var(--stroke);
+            color: var(--blue-900);
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .choose-section-title {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 0px;
+            gap: 8px; /* Creates the exact 8px gap */
+        }
+
+        .choose-section {
+            margin: 0; /* CRITICAL: Forces the browser to respect your 8px gap */
+            font-size: 20px;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .choose-section-description {
+            margin: 0; /* CRITICAL: Forces the browser to respect your 8px gap */
+            font-size: 14px;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-weight: 400;
+            color: #7A8FA6;
+        }
+
+        .section-grid { display: grid; margin-top: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+
+        /* --- Card Base --- */
+        .section-card-v2 {
+            display: flex;
+            flex-direction: column;
+            border-radius: 24px;
+            padding: 32px 24px 24px 24px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* --- Image Container --- */
+        .card-image-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 140px;
+            margin-bottom: 24px;
+        }
+
+        .card-image-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* --- Typography & Stats --- */
+        .card-content-wrap {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            color: #0F172A;
+            letter-spacing: -0.02em;
+        }
+
+        .card-desc {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #64748B;
+            font-weight: 400;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            min-height: 42px; /* Keeps stats aligned if descriptions vary in length */
+        }
+
+        .card-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+            margin-bottom: 24px;
+        }
+
+        .stat-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #64748B;
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+
+        .stat-row i {
+            font-size: 18px;
+        }
+
+        /* --- Buttons --- */
+        .card-actions-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-actions-wrap .btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+            size: 20px;
+        }
+
+        .card-actions-wrap .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: #FFFFFF;
+            color: #64748B;
+        }
+
+        /* ==========================================================================
+        THEMES (Colors from Figma)
+        ========================================================================== */
+        /* 1. Listening (Green) */
+        .theme-listening {
+            background-color: #E0FBF1;
+            border-color: #C3EEDD;
+        }
+
+        .theme-listening .btn-primary {
+            background: linear-gradient(90deg, #D5F6EC 0%, #EDFCF7 100%); /* Matches Figma Linear fill */
+            border: 1px solid #AFE8DA; /* Matches Figma Stroke */
+            color: #00816B; /* Matches Figma green text color */
+        }
+
+        .theme-listening .stat-row i {
+            color: #00816B;
+        }
+
+        .theme-listening .btn-secondary i {
+            color: #64748B;
+        }
+
+        /* 2. Structure (Blue) */
+        .theme-structure { background-color: #E6F3FB; border-color: #D0E8F7; }
+        .theme-structure .btn-primary { background-color: #0369A1; color: white; }
+        .theme-structure .stat-row i { color: #0369A1; }
+        .theme-structure .btn-secondary i { color: #64748B; }
+
+        /* 3. Reading (Purple) */
+        .theme-reading { background-color: #F3EFFC; border-color: #E5DBF9; }
+        .theme-reading .btn-primary { background-color: #6B4CFF; color: white; }
+        .theme-reading .stat-row i { color: #6B4CFF; }
+        .theme-reading .btn-secondary i { color: #64748B; }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-card {
+            border: 1px solid var(--stroke);
+            border-radius: 22px;
+            padding: 18px;
+            background: linear-gradient(180deg, #ffffff, #f8fbff);
+            box-shadow: 0 14px 24px rgba(10, 53, 96, 0.06);
+            display: grid;
+            gap: 14px;
+        }
+
+        .section-head {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .section-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 21px;
+        }
+
+        .section-icon.listening {
+            background: linear-gradient(135deg, #1d72bf, #1463ad);
+        }
+
+        .section-icon.structure {
+            background: linear-gradient(135deg, #0eb4cd, #0891b2);
+        }
+
+        .section-icon.reading {
+            background: linear-gradient(135deg, #6c63ff, #4f46e5);
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-description {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .detail-row {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Styling for the stacked practice buttons */
+        .btn-practice {
+            width: 100%;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 20px; /* Pill shape */
+            color: #ffffff;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-practice:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        /* Listening Part Buttons (Teal) */
+        .btn-part {
+            background-color: #159b8a;
+        }
+
+        /* Beginner Level (Yellow) */
+        .btn-beginner {
+            background-color: #ffd600;
+        }
+
+        /* Intermediate Level (Orange/Gold) */
+        .btn-intermediate {
+            background-color: #fbaf00;
+        }
+
+        /* Advance Level (Red) */
+        .btn-advance {
+            background-color: #da251d;
+        }
+
+        .frame-parent {
+            width: max-content;
+            min-width: 247px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            text-align: center;
+            color: #000;
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+
+        .listening-mock-test-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .listening-mock-test {
+            position: relative;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #000;
+            line-height: 1.2;
+        }
+
+        .frame-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 10px;
+            color: #7a8fa6;
+        }
+
+        .question-part-1-short-conve-parent,
+        .question-part-1-parent,
+        .question-part-2-parent,
+        .question-part-3-parent {
+            display: grid;
+            grid-template-columns: max-content 12px max-content;
+            justify-content: center;
+            align-items: center;
+            column-gap: 8px;
+            width: max-content;
+            text-align: center;
+        }
+
+        .question-part,
+        .question-part2,
+        .question-part4,
+        .question-part5,
+        .question-part6,
+        .question-part7 {
+            position: relative;
+            line-height: 1.35;
+            white-space: nowrap;
+        }
+
+        .question-part,
+        .question-part4,
+        .question-part6 {
+            text-align: right;
+        }
+
+        .question-part2,
+        .question-part5,
+        .question-part7 {
+            text-align: left;
+        }
+
+        .question-part-1-short-conve-parent .question-part,
+        .question-part-1-short-conve-parent .question-part2,
+        .question-part-1-parent .question-part4,
+        .question-part-1-parent .question-part5 {
+            display: block;
+        }
+
+        .reading-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 12px;
+            row-gap: 2px;
+            align-items: center;
+        }
+
+        .reading-left,
+        .reading-right {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            align-items: center;
+        }
+
+        .reading-left .question-part-1-parent,
+        .reading-right .question-part-1-parent {
+            display: grid;
+            grid-template-columns: 118px 12px 124px;
+            justify-content: center;
+            gap: 8px;
+            width: auto;
+        }
+
+        .question-part-separator {
+            display: inline-block;
+            color: #7a8fa6;
+            text-align: center;
+            min-width: 12px;
+        }
+
+        .reading-left .question-part,
+        .reading-right .question-part {
+            min-width: 0;
+        }
+
+        .test-package {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 8px;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            color: #0D9488;
+        }
+
+        .test {
+            width: 16px;
+            height: 16px;
+            font-size: 16px;
+            line-height: 1;
+            display: inline-block;
+            color: #0D9488;
+            stroke-width: 1.5;
+        }
+
+        .minutes {
+            position: relative;
+            font-weight: 500;
+            font-size: 12px;
+            color: #0D9488;
+        }
+
+        .detail-pill {
+            display: none;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .status-badge {
+            padding: 8px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-pending {
+            background: #eef2f7;
+            color: #5c6f83;
+        }
+
+        .status-done {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 10px 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, var(--blue-700), var(--blue-900));
+            color: #ffffff;
+        }
+
+        .btn-toggle {
+            background: #ebf3fb;
+            color: var(--blue-900);
+        }
+
+        .app-shell {
+            min-height: 100dvh;
+            display: block;
+            background: transparent;
+        }
+
+        .app-sidebar {
+            position: sticky;
+            top: 0;
+            height: 100dvh;
+            padding: 24px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #eff7ff;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .sidebar-main,
+        .sidebar-list,
+        .sidebar-utility { display: grid; gap: 8px; }
+
+        .sidebar-main { gap: 24px; }
+        .sidebar-brand-row { display: flex; align-items: center; justify-content: space-between; }
+        .sidebar-brand { display: flex; align-items: center; border: 0; padding: 0; background: transparent; cursor: pointer; }
+        .sidebar-brand img { width: 88px; height: 40px; object-fit: contain; }
+
+        .sidebar-collapse {
+            display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px;
+            color: #59708a; background: transparent; cursor: pointer;
+        }
+
+        .sidebar-search {
+            min-height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+            border: 1px solid #d1dce8; border-radius: 8px; color: #9f9f9f;
+        }
+
+        .sidebar-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; }
+        .sidebar-search input::placeholder { color: #9f9f9f; }
+
+        .sidebar-link {
+            min-height: 40px; padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+            border-radius: 8px; color: #1c1c1c; text-decoration: none; font-size: 14px;
+        }
+
+        .sidebar-link:hover { color: #005faa; background: rgba(255, 255, 255, 0.66); }
+        .sidebar-link.active { color: #005faa; background: #ffffff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+        .sidebar-link svg, .sidebar-link img, .sidebar-search svg, .sidebar-collapse img { width: 20px; height: 20px; flex: 0 0 auto; stroke-width: 1.5; }
+
+        .sidebar-profile {
+            padding-top: 16px; border-top: 1px solid #e6eef7; display: flex; align-items: center; gap: 10px;
+        }
+
+        .sidebar-avatar {
+            width: 40px; height: 40px; border-radius: 50%; flex: 0 0 auto;
+            background: url("../asset/figma/sidebar-avatar.jpeg") center / cover no-repeat;
+        }
+
+        .sidebar-profile p { margin: 0; }
+        .sidebar-profile-name { font-size: 14px; color: #1c1c1c; }
+        .sidebar-profile-plan { margin-top: 2px !important; font-size: 12px; color: #9f9f9f; }
+
+        .app-sidebar { z-index: 10; }
+        .app-shell.sidebar-collapsed { grid-template-columns: 80px minmax(0, 1fr); }
+        .sidebar-expand { display: none; }
+
+        .sidebar-collapsed .app-sidebar { padding: 24px 16px; overflow: visible; }
+        .sidebar-collapsed .sidebar-main { align-items: center; }
+        .sidebar-collapsed .sidebar-brand-row { position: relative; width: 40px; justify-content: center; }
+        .sidebar-collapsed .sidebar-brand img { width: 36px; height: 32px; }
+        .sidebar-collapsed .sidebar-collapse,
+        .sidebar-collapsed .sidebar-search input,
+        .sidebar-collapsed .sidebar-link span,
+        .sidebar-collapsed .sidebar-profile { display: none; }
+        .sidebar-collapsed .sidebar-search,
+        .sidebar-collapsed .sidebar-link { width: 40px; min-height: 40px; height: 40px; padding: 10px; justify-content: center; }
+        .sidebar-collapsed .sidebar-list { width: 100%; justify-items: center; }
+        .sidebar-collapsed .sidebar-expand { display: grid; place-items: center; position: absolute; top: -30px; left: 50%; width: 28px; height: 28px; padding: 4px; border: 0; border-radius: 8px; background: #ffffff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); cursor: pointer; transform: translateX(-50%); opacity: 0; pointer-events: none; }
+        .sidebar-collapsed .sidebar-expand img { width: 20px; height: 20px; }
+        .sidebar-collapsed .sidebar-brand-row:hover .sidebar-expand,
+        .sidebar-collapsed .sidebar-brand-row:focus-within .sidebar-expand { opacity: 1; pointer-events: auto; }
+
+        .sidebar-collapsed [data-tooltip] { position: relative; }
+        .sidebar-collapsed [data-tooltip]::after { content: attr(data-tooltip); position: absolute; left: calc(100% + 14px); top: 50%; z-index: 100; min-width: max-content; height: 40px; padding: 0 18px; display: grid; place-items: center; border-radius: 20px; color: #ffffff; background: #000000; font-family: "Plus Jakarta Sans", sans-serif; font-size: 15px; font-weight: 600; line-height: 1.4; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); opacity: 0; pointer-events: none; transform: translateY(-50%) translateX(-4px); transition: opacity 0.14s ease, transform 0.14s ease; }
+        .sidebar-collapsed [data-tooltip]:hover::after,
+        .sidebar-collapsed [data-tooltip]:focus-visible::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+        .content-wrap { background: transparent; }
+        .subheader { padding: 36px 28px 0; display: block; color: #7a8fa6; background: transparent; border: 0; }
+        .subheader strong { font-size: 15px; font-weight: 600; }
+        .subnav { display: none; }
+        .shell { width: calc(100% - 96px); max-width: none; margin: 0 48px; padding: 32px 0 48px; }
+
+        .page-header-container {
+            display: grid;
+            justify-items: start;
+            gap: 5px;
+            margin: 0 0 12px;
+        }
+        .page-header-container .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 24px;
+            color: #657d9b;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .main-page-title {
+            margin: 0;
+            color: #111a35;
+            font-size: 32px;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-weight: 800;
+            line-height: 1.16;
+            letter-spacing: -.045em;
+        }
+        .page-header-container .breadcrumb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #657d9b;
+            font-size: inherit;
+            line-height: inherit;
+            text-decoration: none;
+        }
+        .page-header-container .breadcrumb-link i {
+            display: grid;
+            width: 28px;
+            height: 28px;
+            place-items: center;
+            border-radius: 50%;
+            color: #54749d;
+            background: #eaf3fc;
+        }
+        .page-header-container .breadcrumb-link:hover { color: #1463ad; }
+        .page-header-container .breadcrumb-separator { color: #7186a2; }
+        .page-header-container .breadcrumb-current { color: #526d92; }
+        .page-date-badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 22px;
+            padding: 2px 14px;
+            border-radius: 999px;
+            color: #58769e;
+            background: #e3effb;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-transform: uppercase;
+            letter-spacing: .015em;
+        }
+
+        .schedule-toolbar { grid-template-columns: 40px auto 40px; justify-content: start; gap: 8px; }
+        .nav-arrow { width: 40px; height: 40px; border: 1px solid #d7e7f6; border-radius: 8px; font-size: 22px; box-shadow: none; }
+        .month-toggle { text-align: left; padding: 0 6px; }
+        .month-label { font-size: 18px; }
+        .month-caption { display: none; }
+        .date-strip-wrap { display: none; }
+
+        .mock-panel {
+            width: 100%; min-height: 734px; margin: 0 auto; padding: 0px 0 48px;
+            border: 0; border-radius: 8px; box-shadow: none; background: transparent; backdrop-filter: none;
+        }
+        .mock-panel-head { display: block; margin: 0; }
+        .mock-title-wrap { display: block; }
+        .mock-icon, .mock-title, .mock-subtitle { display: none; }
+        .mock-kicker { margin: 0 0 12px; color: #7a8fa6; font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.05em; }
+        .mock-progress { display: none; }
+
+        .simulation-banner {
+            position: relative;
+            margin-bottom: 20px; /* Fixed: "margin-bellow" is not a valid CSS property */
+            overflow: hidden;
+            width: 100%;
+            box-sizing: border-box;
+            margin-right: auto;
+            margin-left: auto;
+            min-height: 360px; /* Note: 360px is quite tall. If the banner looks too stretched, try 180px or 200px */
+            border-radius: 22px;
+            background: radial-gradient(circle at 68% 48%, rgba(194,225,255,.75), transparent 28%), linear-gradient(135deg, #f1f8ff, #e8f3ff 52%, #edf7ff);
+            padding: 16px 32px 16px 32px;
+            display: grid;
+            grid-template-columns: minmax(340px, 1.08fr) minmax(420px, 1fr) 180px;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 12px 28px rgba(40,91,150,.12); /* Fixed: Added the missing semicolon */
+        }
+
+        .simulation-eyebrow { margin: 0 0 16px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; font-style: italic; font-weight: 500; }
+        .simulation-title { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+        .simulation-meta { margin: 16px 0 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 12px; font-weight: 500; }
+        .simulation-start{border:0;min-height:52px;padding:0 24px;border-radius:17px;color:#fff;background:linear-gradient(100deg,#0878e8,#118fe7);font-size:16px;font-weight:750;display:inline-flex;align-items:center;gap:16px;cursor:pointer;box-shadow:0 9px 20px rgba(8,120,232,.22);transition:.18s}
+        .simulation-start:hover{transform:translateY(-2px)}
+        .simulation-start:focus-visible{outline:3px solid #80bfff;outline-offset:3px}
+        
+        .hero-art{
+            min-height:290px;
+            display:flex;
+            align-items:center;
+            justify-content:center
+        }
+
+        .hero-art img{
+            display:block;
+            width:min(100%,600px);
+            height:auto;
+            object-fit:contain;
+            filter:drop-shadow(0 18px 24px rgba(41,91,146,.1))
+        }
+
+        .hero-left,
+        .hero-art,
+        .hero-progress{
+            position:relative;
+            z-index:1
+        }
+
+        .hero-left h1{
+            margin:0;
+            max-width:520px;
+            line-height:1.05;
+            letter-spacing:-1.8px;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 36px;
+            font-weight:700;
+        }
+        
+        .hero-left p{
+            margin:16px 0 20px;
+            max-width:520px;
+            color:var(--muted);
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size:16px;
+            font-weight:400;
+            line-height:1.48
+        }
+
+        .hero-note{
+            margin-top:10px!important;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size:12px!important;
+            line-height:1.35!important;
+            color:#7A8FA6
+        }
+        .hero-progress{
+            justify-self:end;
+            width:180px;
+            min-height:220px;
+            padding:20px 18px;
+            border-radius:18px;
+            background:rgba(255,255,255,.94);
+            border:1px solid rgba(186,215,243,.8);
+            box-shadow:0 9px 22px rgba(38,90,145,.1);
+            text-align:center
+        }
+        
+        .hero-progress{
+            position:relative;
+            z-index:1
+        }
+
+        .hero-progress h2{
+            font-size:15px;
+            margin:0 0 15px
+        }
+
+        .ring{
+            width:108px;
+            height:108px;
+            margin:0 auto 13px;
+            border-radius:50%;
+            display:grid;
+            place-items:center;
+            background:conic-gradient(#e7eef7 0 0%,#e7eef7 100%);
+            position:relative
+        }
+
+        .ring:before{
+            content:"";
+            position:absolute;
+            inset:10px;
+            border-radius:50%;
+            background:#fff
+        }
+        .ring span{
+            position:relative;
+            font-size:20px;
+            font-weight:800
+        }
+        .progress-meta{
+            font-size:12px;
+            font-weight:700
+        }
+
+        .progress-line{
+            height:4px;
+            border-radius:99px;
+            background:#e5edf6;
+            margin-top:14px
+        }
+
+        .trial-message {
+            margin: 18px 0 0; padding: 14px 16px; display: none; border: 1px solid #d7e7f6; border-radius: 8px;
+            color: #50667b; background: #f7fbff; font-size: 13px; line-height: 1.5;
+        }
+
+        .trial-message.visible { display: block; }
+        .trial-message.visible:not(.locked) { display: none; }
+
+        .section-card {
+            min-height: 170px;
+            height: 170px;
+            padding: 30px 20px;
+            border: 1px solid #005faa;
+            border-radius: 15px;
+            box-shadow: none;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 70px;
+        }
+        .section-icon {
+            position: relative;
+            display: grid;
+            width: 71px;
+            height: 71px;
+            place-items: center;
+            border-radius: 50%;
+        }
+        .section-icon::before { content: ""; position: absolute; inset: 0; border: 4px solid #e0f2fe; border-radius: inherit; }
+        .section-icon.has-progress::before { border: 0; background: conic-gradient(#00aaff calc(var(--progress) * 1%), #e0f2fe 0); }
+        .section-icon::after { content: ""; position: absolute; inset: 4px; border-radius: inherit; background: #f4f7fb; }
+        .section-icon > img { position: relative; z-index: 1; width: 35px !important; height: 35px !important; object-fit: contain; }
+        .section-status-node { position: absolute; z-index: 2; top: 10.4px; right: 10.4px; display: grid; width: 15px; height: 15px; place-items: center; border-radius: 50%; background: #ffffff; transform: translate(50%, -50%); }
+        .section-status-node img { width: 15px; height: 15px; object-fit: contain; }
+        .section-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 18px; font-weight: 600; color: #000000; white-space: nowrap; }
+        .detail-row {
+            width: 304px;
+            min-height: 300px;
+            display: block;
+            flex: 0 0 247px;
+            margin: 0;
+        }
+        .detail-pill { display: block; padding: 0; background: transparent; color: #7a8fa6; font-family: "Plus Jakarta Sans", sans-serif; font-size: 18px; font-weight: 400; line-height: 1.35; }
+        .card-footer {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-left: 0;
+            flex: 0 0 172px;
+            width: 172px;
+        }
+        .status-badge { display: none; }
+        .card-actions { display: flex; width: 120px; flex-direction: column; gap: 8px; align-items: center; }
+        .btn {
+            border: none;
+            border-radius: 20px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 14px;
+            font-style: italic;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .btn-open {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 120px;
+            min-width: 0;
+            max-width: 100%;
+            height: 48px;
+            background: linear-gradient(90deg, #005faa, #0d9488);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            font-style: normal;
+            padding: 0 18px;
+        }
+        .btn-open i {
+            font-size: 20px;
+            stroke-width: 1.5;
+        }
+        .btn-toggle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 55px;
+            height: 50px;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #7a8fa6;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            font-size: 8px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1;
+            text-align: center;
+            padding: 6px 4px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .btn-toggle i {
+            font-size: 20px;
+            stroke-width: 1.5;
+        }
+        .btn-toggle span {
+            display: block;
+            width: 100%;
+            line-height: 1.1;
+            text-align: center;
+        }
+        .btn:disabled { cursor: not-allowed; opacity: 0.56; }
+        .trial-locked .section-card { opacity: 0.78; }
+
+        .modal{
+            position:fixed;
+            inset:0;background:#082e2b99;
+            backdrop-filter:blur(6px);
+            z-index:100;
+            display:none;
+            align-items:center;
+            justify-content:center;
+            padding:20px
+        }
+        .modal.open{display:flex}
+        .modal-box{
+            background:#fff;
+            border-radius:20px;
+            max-width:720px;
+            width:100%;
+            padding:32px 36px;
+            box-shadow:0 25px 70px #001f1c55
+        }
+        .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+        .close{display:grid;place-items:center;border:0;background:transparent;width:34px;height:34px;border-radius:50%;color:#101820;cursor:pointer}
+        .close:hover{background:#f1f6fa}
+        .practice-title-wrap{display:flex;align-items:center;gap:18px}
+        .practice-subject-icon{display:grid;place-items:center;width:92px;height:72px;overflow:hidden}
+        .practice-subject-icon img{max-width:100%;max-height:100%;object-fit:contain}
+        .modal-eyebrow{margin-bottom:4px;color:#405368;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+        .modal-title{margin:0;color:#101820;font-size:20px;font-weight:750}
+        .modal-subtitle{margin:5px 0 0;color:#7890a8;font-size:13px}
+        .modal-section-label{margin:0 0 9px;color:#405368;font-size:12px;font-weight:800;text-transform:uppercase}
+        
+        .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+        .mode{border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;background:#fff}
+        .mode:hover,.mode.selected{border-color:var(--teal);box-shadow:0 0 0 3px #0aa89922}
+        .mode strong{display:block;margin-bottom:5px}
+        
+        .primary{border:0;background:var(--teal);color:#fff;border-radius:12px;padding:11px 17px;font-weight:700}
+        .secondary{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 17px}
+        .toast{position:fixed;right:20px;bottom:20px;background:#153b49;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);display:none;z-index:120}
+        .toast.show{display:block}
+
+        .mode-stack{display:grid;gap:11px;margin-bottom:24px}
+        .mode-card{
+            position:relative;
+            width:100%;
+            display:grid;
+            grid-template-columns:52px 1fr 24px;
+            gap:13px;align-items:center;
+            text-align:left;
+            min-height:104px;
+            padding:15px 18px 15px 20px;
+            border:1px solid #d3e0ed;
+            background:#fff;
+            border-radius:20px;
+            cursor:pointer;
+            font-family:inherit;
+            transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease,transform .18s ease;box-sizing:border-box}
+        .mode-card:hover{
+            border-color:#91cfc7;
+            box-shadow:0 5px 18px #0a6f6318
+        }
+        .mode-card.selected{
+            border-color:#08b72a;
+            background:#f0fff1;
+            box-shadow:0 0 0 1px #08b72a
+        }
+        .mode-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+        .mode-icon.instant{background:#d3fbd7;color:#08b72a}
+        .mode-icon.full{background:#dcecff;color:#008ce0}
+        .mode-icon svg{width:22px;height:22px;stroke-width:2}
+        .mode-content{min-width:0}
+        .mode-title-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+        .mode-content strong{font-size:18px;color:#101820}
+        .mode-content ul{margin:5px 0 0;padding-left:18px;color:#4c5d70;font-size:13px;line-height:1.4}
+        .mode-content li+li{margin-top:2px}
+        .mode-badge{display:none;font-size:8px;font-weight:800;padding:4px 6px;border-radius:7px;white-space:nowrap}
+        .mode-badge.recommended{background:#d9f5e7;color:#078468}
+        .mode-badge.simulation{background:#e7efff;color:#356ac4}
+        .radio{width:20px;height:20px;border:2px solid #cbd9df;border-radius:50%;display:grid;place-items:center;color:#08b72a;font-size:18px;box-sizing:border-box}
+        .radio.checked{border-color:transparent}
+        .timer-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-top:18px}
+        .timer-btn{grid-column:span 1;min-height:40px;border:1px solid #0878d1;border-radius:15px;background:#fff;color:#7890a8;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background-color .16s ease,color .16s ease,transform .16s ease}
+        .timer-btn:nth-child(1),.timer-btn:nth-child(2),.timer-btn:nth-child(3){grid-column:span 2}
+        .timer-btn:nth-child(4),.timer-btn:nth-child(5){grid-column:span 3;background:#d7f2ff}
+        .timer-btn.active{background:#0b9edb;color:#fff}
+        .timer-btn:nth-child(4).active,.timer-btn:nth-child(5).active{background:#0b9edb;color:#fff}
+        .timer-btn:hover{transform:translateY(-1px)}
+        .timer-btn:focus-visible,.mode-card:focus-visible,.modal-close:focus-visible{outline:3px solid #138bd1;outline-offset:2px}
+        .custom-time-panel{display:grid;grid-template-columns:24px minmax(0,1fr) 56px;align-items:center;gap:16px;margin-top:20px;color:#007dc5}
+        .custom-time-panel[hidden]{display:none}
+        .custom-time-panel svg{width:21px;height:21px;stroke-width:2}
+        .custom-time-slider{width:100%;height:5px;margin:0;appearance:none;border-radius:999px;background:linear-gradient(to right,#13a9e5 0%,#13a9e5 var(--range-progress),#d6e0ed var(--range-progress),#d6e0ed 100%);cursor:pointer}
+        .custom-time-slider::-webkit-slider-thumb{width:12px;height:12px;appearance:none;border:1px solid #008fe0;border-radius:50%;background:#fff}
+        .custom-time-slider::-moz-range-thumb{width:12px;height:12px;border:1px solid #008fe0;border-radius:50%;background:#fff}
+        .custom-time-slider:focus-visible{outline:3px solid #138bd1;outline-offset:5px}
+        .custom-time-value{color:#405368;font-size:13px;font-weight:750;text-align:right;white-space:nowrap}
+        .custom-time-panel.revealing{animation:customTimeReveal .2s cubic-bezier(.2,0,0,1) both}
+        @keyframes customTimeReveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+        .modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+        .modal-footer .secondary,.modal-footer .primary{height:42px;padding:0 18px;border-radius:999px;cursor:pointer;font-family:inherit}
+        .modal-footer{flex-wrap:wrap}
+        .modal-error{flex-basis:100%;margin:0;color:#b42318;font-size:13px}
+        .modal-start:disabled{opacity:.65;cursor:wait}
+        .modal-start{min-width:120px;background:linear-gradient(100deg,#0878e8,#0a9d91)}
+        .modal-start span{margin-left:8px}
+        .practice-modal::-webkit-scrollbar{width:6px}
+        .practice-modal::-webkit-scrollbar-thumb{background:#d6e2e6;border-radius:6px}
+        @media (max-width:600px){
+            .modal{padding:12px}
+            .modal-box{max-height:calc(100dvh - 24px);overflow-y:auto;padding:24px 20px;border-radius:18px}
+            .practice-title-wrap{gap:10px}
+            .practice-subject-icon{width:68px;height:60px}
+            .mode-card{grid-template-columns:40px minmax(0,1fr) 20px;gap:10px;padding:13px;min-height:96px}
+            .mode-content strong{font-size:16px}
+            .mode-content ul{font-size:12px}
+            .timer-grid{gap:8px}
+            .timer-btn{font-size:12px}
+            .custom-time-panel{grid-template-columns:22px minmax(0,1fr) 50px;gap:10px}
+        }
+        @media (prefers-reduced-motion:reduce){.mode-card,.timer-btn,.recommendation-start,.practice-option{transition:none}.custom-time-panel.revealing{animation:none}}
+
+        .mock-panel.practice-day .simulation-banner { display: none; }
+        .simulation-start[hidden] { display: none; }
+        .mock-panel.practice-day .practice-recommendations { display: block; }
+        .practice-recommendations { display: none; margin: 0 0 24px; padding: 16px 24px 16px 24px; border: 1px solid #c8e4ff; border-radius: 20px; background: linear-gradient(145deg, #f1f8ff, #eaf5ff 68%, #f2fbff); }
+        .recommendation-head { display: flex; align-items: center; gap: 10px; color: #5595e7; font-size: 14px; font-weight: 800; text-transform: uppercase; }
+        .recommendation-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #50a8f8, #7458dc); }
+        .recommendation-mark svg { width: 18px; height: 18px; }
+        .recommendation-personalized { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 7px 10px; border-radius: 999px; color: #0878c9; background: #e2f2ff; font-size: 9px; font-weight: 700; white-space: nowrap; }
+        .recommendation-personalized[hidden] { display: none; }
+        .recommendation-personalized svg { width: 13px; height: 13px; }
+        .recommendation-copy { margin: 8px 0 14px; color: #536b83; font-size: 13px; line-height: 1.5; }
+        .recommendation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: center; }
+        .recommendation-card { position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; min-width: 0; min-height: 240px; padding: 16px; border: 1px solid #cfe4f7; border-radius: 16px; background: #eef7ff; }
+        .recommendation-card > * { position: relative; z-index: 1; }
+        .recommendation-card:not(:last-child)::after { content: "›"; position: absolute; z-index: 2; top: 50%; right: -26px; display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; color: #3479df; background: #fff; font-size: 18px; line-height: 1; transform: translateY(-50%); pointer-events: none; }
+        .recommendation-card.theme-listening { background: linear-gradient(145deg,#effcf8,#e6f8f2); }
+        .recommendation-card.theme-structure { background: linear-gradient(145deg,#f1f8ff,#e9f5ff); }
+        .recommendation-card.theme-reading { background: linear-gradient(145deg,#f6f2ff,#f0ebff); }
+        .recommendation-priority { display: inline-flex; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #0969ad; color: #fff; font-size: 10px; font-weight: 800; }
+        .recommendation-card.theme-listening .recommendation-priority { background: #0aa58f; }
+        .recommendation-section { display: block; margin-top: 12px; color: #536b83; font-size: 12px; font-weight: 700; }
+        .recommendation-card h3 { margin: 3px 0 6px; color: #182544; font-size: 17px; line-height: 1.35; }
+        .recommendation-level { display: inline-flex; align-self: flex-start; margin: 0 0 6px; padding: 3px 9px; border-radius: 999px; color: #735500; background: #fff1bb; font-size: 11px; font-weight: 800; }
+        .recommendation-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; color: #536b83; font-size: 11px; font-weight: 700; }
+        .recommendation-stats .accuracy i { margin-right: 4px; color: #38978b; font-size: 13px; }
+        .recommendation-stats .weakness-high { color: #bd4a4a; }
+        .recommendation-stats .weakness-medium { color: #c38726; }
+        .recommendation-stats .weakness-low { color: #4e9a70; }
+        .recommendation-why { min-height: 0; margin: 0 0 10px; color: #536b83; font-size: 12px; line-height: 1.5; }
+        .recommendation-start { width: 100%; min-height: 38px; margin-top: auto; border: 0; border-radius: 999px; background: #0969ad; color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform .2s ease,filter .2s ease,box-shadow .2s ease; }
+        .recommendation-card.theme-listening .recommendation-start { background: #438d79; }
+        .recommendation-card.theme-structure .recommendation-start { background: #4074ce; }
+        .recommendation-card.theme-reading .recommendation-start { background: #604ab6; }
+        .recommendation-start:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .recommendation-start:active,.practice-option:active { transform: scale(.98); }
+        .recommendation-start:focus-visible { outline: 3px solid #138bd1; outline-offset: 2px; }
+        .recommendation-empty { grid-column: 1 / -1; margin: 0; padding: 18px; border: 1px dashed #bed8eb; border-radius: 14px; color: #526a80; background: #f7fbff; font-size: 12px; line-height: 1.5; }
+        .section-grid.mock-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .section-grid.practice-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .section-grid .section-card-v2 { width: 100%; min-width: 0; min-height: 264px; padding: 16px; position: relative; isolation: isolate; overflow: hidden; }
+        .section-grid .card-image-wrap { position: relative; z-index: 1; height: 76px; justify-content: flex-start; margin-bottom: 10px; padding-left: 3px; }
+        .section-grid .card-image-wrap img { max-width: 104px; max-height: 72px; }
+        .section-grid .card-content-wrap { gap: 8px; }
+        .section-grid .card-title { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -.025em; }
+        .section-grid .card-desc { min-height: 0; font-size: 13px; line-height: 1.5; color: #536b83; }
+        .section-grid .section-card-v2 > *:not(.section-card-waves) { position: relative; z-index: 1; }
+        .section-grid .section-card-waves { position: absolute; z-index: 0; inset: 0 0 auto; height: 128px; overflow: hidden; pointer-events: none; }
+        .section-grid .section-card-waves svg { display: block; width: 100%; height: 100%; }
+        .section-grid .section-card-v2.theme-listening { --wave-one-start: #bdefe2; --wave-one-end: #a4e9d8; --wave-two-start: #dcf7ee; --wave-two-end: #a4e9d8; border-color: #b5e8db; background: #eff9f5; }
+        .section-grid .section-card-v2.theme-structure { --wave-one-start: #bfe5ff; --wave-one-end: #a9ddfa; --wave-two-start: #ddf0ff; --wave-two-end: #a9ddfa; border-color: #c1dff5; background: #eff7ff; }
+        .section-grid .section-card-v2.theme-reading { --wave-one-start: #e2d6ff; --wave-one-end: #d9cbfc; --wave-two-start: #eee7ff; --wave-two-end: #d9cbfc; border-color: #ddd1fa; background: #f7f2ff; }
+        .choose-section-title { gap: 5px; }
+        .choose-section { display: flex; align-items: center; gap: 11px; color: #10243a; font-size: 20px; font-weight: 800; letter-spacing: -.035em; }
+        .choose-section-text { position: relative; }
+        .choose-section-text::after { position: absolute; right: 0; bottom: -6px; left: 0; height: 3px; background: #6e9df7; content: ""; }
+        .choose-section-mark { width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 50%; color: #1463ad; background: #e4f2ff; }
+        .choose-section-mark svg { width: 18px; height: 18px; stroke-width: 1.8; }
+        .practice-option { display: flex; align-items: center; justify-content: space-between; gap: 7px; transition: transform .2s ease,filter .2s ease,box-shadow .2s ease,outline-color .2s ease; }
+        .practice-option .priority-star { width: 14px; height: 14px; flex: 0 0 14px; stroke-width: 2.2; }
+        .practice-option.is-highest-priority { outline: 2px solid #5597ff; outline-offset: 1px; box-shadow: 0 0 0 3px rgba(255,255,255,.8); }
+        .practice-option.part.is-highest-priority { color: #318a76; background: #effcf7; }
+        .practice-option.part.is-highest-priority .priority-star { color: #6656d9; }
+        .practice-option.beginner.is-highest-priority { outline-color: #876d00; }
+        .practice-option.intermediate.is-highest-priority { outline-color: #996800; }
+        .practice-option.advanced.is-highest-priority { outline-color: #b5163e; }
+        .practice-options { display: grid; gap: 5px; margin-top: 4px; }
+        .practice-option { min-height: 24px; width: 100%; border: 1px solid transparent; border-radius: 999px; padding: 3px 10px; color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .practice-option:disabled { opacity: .45; cursor: not-allowed; }
+        .practice-option:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .practice-option:focus-visible { outline: 3px solid #1267a5; outline-offset: 2px; }
+        .practice-option.part { border-color: #c2e9dd; background: #e7f7f1; color: #408f7c; }
+        .section-card-v2.theme-listening .practice-option.part {
+            border-color: #afe8da;
+            background: linear-gradient(90deg, #d5f6ec 0%, #edfcf7 100%);
+            color: #00816b;
+        }
+        .practice-option.beginner { background: linear-gradient(100deg, #f8df63, #f4d653); color: #fff; }
+        .practice-option.intermediate { background: linear-gradient(100deg, #f4b65f, #efa949); color: #fff; }
+        .practice-option.advanced { background: linear-gradient(100deg, #dc4d70, #d83e65); color: #fff; }
+        .card,
+        .mock-panel .recommendation-card,
+        .mock-panel .section-grid .section-card-v2,
+        .mock-panel .section-grid .section-card {
+            width: 100%;
+            border-color: var(--border);
+            border-radius: 22px;
+            box-shadow: 0 0 0 4px rgba(255,255,255,.64), inset 0 1px 0 rgba(255,255,255,.88), 0 18px 42px rgba(40,103,130,.075);
+        }
+        .mock-panel .recommendation-card.is-priority-one.theme-listening { border: 2px solid #0aa58f; }
+        .mock-panel .recommendation-card.is-priority-one.theme-structure { border: 2px solid #4074ce; }
+        .mock-panel .recommendation-card.is-priority-one.theme-reading { border: 2px solid #604ab6; }
+        .mock-panel .section-grid .card-title { font-size: 20px; line-height: 1.3; letter-spacing: -.025em; }
+        .mock-panel .section-grid .card-desc { min-height: 0; color: #536b83; font-size: 13px; line-height: 1.5; }
+        @media (max-width: 1100px) {
+            .section-grid.practice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        }
+        @media (max-width: 860px) {
+            .section-grid.mock-grid,
+            .section-grid.practice-grid { grid-template-columns: 1fr; }
+            .recommendation-grid { grid-template-columns: 1fr; gap: 12px; }
+            .recommendation-card:not(:last-child)::after { display: none; }
+        }
+
+        @media (max-width: 900px) {
+            .app-shell { grid-template-columns: 1fr; }
+            .app-shell.sidebar-collapsed { grid-template-columns: 1fr; }
+            .app-sidebar { position: static; height: auto; border-radius: 0; }
+            .sidebar-collapsed .app-sidebar { padding: 24px 16px 16px; }
+            .sidebar-collapsed .sidebar-main { align-items: stretch; }
+            .sidebar-collapsed .sidebar-brand-row { width: auto; justify-content: space-between; }
+            .sidebar-collapsed .sidebar-brand img { width: 88px; height: 40px; }
+            .sidebar-collapsed .sidebar-collapse { display: grid; }
+            .sidebar-collapsed .sidebar-search { width: auto; justify-content: flex-start; }
+            .sidebar-collapsed .sidebar-search input,
+            .sidebar-collapsed .sidebar-link span { display: inline; }
+            .sidebar-collapsed .sidebar-link { width: auto; justify-content: center; }
+            .sidebar-collapsed .sidebar-expand { display: none; }
+            .sidebar-profile, .sidebar-utility { display: none; }
+            .sidebar-main { gap: 14px; }
+            .sidebar-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .sidebar-link { justify-content: center; }
+        }
+
+        @media (max-width: 1100px) {
+            .section-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .date-strip {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
+            .toefl-hero{
+                grid-template-columns:1fr 1fr
+            }
+
+            .hero-progress{
+                display:none
+            }
+        }
+
+        @media (max-width: 860px) {
+            .shell { width: auto; margin: 0; padding: 20px 16px 56px; }
+            .simulation-banner { width: 100%; margin-right: 0; margin-left: 0; align-items: flex-start; flex-direction: column; }
+            .section-grid { grid-template-columns: 3fr; }
+            .section-card:nth-child(3) { grid-column: auto; width: 100%; }
+
+            .schedule-toolbar,
+            .mock-panel-head {
+                grid-template-columns: 1fr;
+                display: grid;
+            }
+
+            .toefl-hero{
+                grid-template-columns:1fr;
+                padding:24px 20px;
+                border-radius:18px
+            }
+            .mock-progress {
+                justify-self: start;
+            }
+
+            .hero-art{
+                min-height:210px;
+                order:2
+            }
+            
+            .hero-copy{order:1}
+            .hero-art img{max-height:250px}
+
+            .date-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .topbar { gap: 7px; padding-bottom: 16px; }
+            .topbar .divider { display: none; }
+            .avatar { width: 36px; height: 36px; }
+            .identity { gap: 8px; }
+            .identity h1 { font-size: 17px; letter-spacing: -.045em; white-space: nowrap; }
+            .identity .sub { font-size: 12px; }
+        }
+
+        @media (max-width: 560px) {
+            .subheader { padding: 18px 16px 0; }
+            .sidebar-list { display: flex; overflow-x: auto; }
+            .sidebar-link { flex: 0 0 auto; }
+            .subheader {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            .month-label {
+                font-size: 24px;
+            }
+
+            .mock-title {
+                font-size: 22px;
+            }
+            .page-header-container { gap: 4px; margin-bottom: 10px; }
+            .page-header-container .breadcrumb { gap: 8px; min-height: 22px; font-size: 12px; }
+            .page-header-container .breadcrumb-link { gap: 7px; }
+            .page-header-container .breadcrumb-link i { width: 24px; height: 24px; }
+            .main-page-title { font-size: 27px; letter-spacing: -.04em; }
+            .page-date-badge { min-height: 21px; padding: 2px 11px; font-size: 10px; }
+
+            .card-footer {
+                flex-direction: column;
+                align-items: start;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="toefl-navigation.css?v=20260918b">
+    <script src="qc-preferences.js?v=20261106-transitions"></script>
+    <link rel="stylesheet" href="site-navbar.css?v=20261107-responsive">
+    <link rel="stylesheet" href="toefl-base.css?v=20261107-responsive">
+</head>
+<body>
+    <script src="site-navbar.js?v=20261107-cart"></script>
+    <div class="app-shell" id="studyAppShell">
+            <main class="shell">
+                <div class="content-wrap">
+                    
+                    <div class="topbar">
+                        <button class="back-btn" aria-label="Back"><i class="ti ti-chevron-left" aria-hidden="true"></i>Back</button>
+                        <div class="divider"></div>
+                        <div class="identity">
+                        <div class="avatar"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+                        <div>
+                            <h1 id="studyTodayLabel"></h1>
+                            <div class="sub" id="studyTodayType"></div>
+                        </div>
+                        </div>
+                    </div>
+                
+                    <section class="mock-panel" aria-labelledby="mockTitle">
+                        <section class="simulation-banner" aria-labelledby="simulationTitle">
+                            <div class="hero-left">
+                                <h1 id="simulationTitle">Complete TOEFL ITP<br>In Full Mode</h1>
+                                <p>to experience the real test scenario</p>
+
+                                <button class="simulation-start" id="fullTestButton" type="button" onclick="startMockTest()">
+                                    <span>START NOW</span>
+                                    <span class="arrow"><i data-lucide="move-right"></i></span>
+                                </button>
+
+                                <p class="hero-note">Complete all three sections<br>(Listening, Structure & Writing, Reading)<br> in a single mock test.</p>
+                            </div>
+
+                            <div class="hero-art"><img src="../asset/figma/card-toeflitp.png" alt="TOEFL ITP card"></div>
+
+                            <aside class="hero-progress" aria-label="Your progress">
+                                <h2>Your Progress</h2>
+                                    <div class="ring">
+                                        <span>0%</span>
+                                    </div>
+                                    <div class="progress-meta">0 / 3 Sections</div>
+                                    <div class="progress-line"></div>
+                            </aside>
+                        </section>
+
+                        <div class="trial-message" id="trialMessage" aria-live="polite"></div>
+                        <section class="practice-recommendations" id="practiceRecommendations" aria-labelledby="recommendationTitle">
+                            <div class="recommendation-head">
+                                <span class="recommendation-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+                                <span id="recommendationTitle">AI Recommendation</span>
+                                <span class="recommendation-personalized" id="recommendationPersonalized" hidden><i data-lucide="sparkles"></i> Personalized for you</span>
+                            </div>
+                            <p class="recommendation-copy" id="recommendationCopy"></p>
+                            <div class="recommendation-grid" id="recommendationGrid"></div>
+                        </section>
+
+                        <div class="choose-section-title" style="margin-bottom: 24px;">
+                            <h2 class="choose-section" id="chooseSection"><span class="choose-section-mark" aria-hidden="true"><i data-lucide="layers-2"></i></span><span class="choose-section-text">Choose Your Section</span></h2>
+                            <p class="choose-section-description" id="chooseSectionDescription">Practice each section individually or take the full test at once.</p>
+                        </div>
+
+                        <div class="section-grid" id="sectionGrid"></div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Practice Configuration Modal -->
+    <div class="modal" id="practiceModal" role="dialog" aria-modal="true">
+        <div class="modal-box" id="modalBoxContent">
+            <!-- Dynamically populated via JS -->
+        </div>
+    </div>
+
+    <script src="toefl-storage-sync.js?v=20261021a"></script>
+    <script src="../study-plan-firestore-sync.js?v=20260508"></script>
+    <script src="vendor/lucide/lucide.min.js"></script>
+    <script src="toefl-practice-recommendations.js?v=20261024a"></script>
+    <script src="toefl-developer-auth.js?v=20260918b"></script>
+    <script>
+        lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+            const STORAGE_KEY = "toefl_schedule_v3";
+            const TOEFL_SETS_V2_KEY = "toefl_developer_sets_v2";
+            const TOEFL_MOCK_SETS_V2_KEY = "toefl_developer_mocktest_sets_v2";
+            const TOEFL_PRACTICE_SETS_V2_KEY = "toefl_developer_practicetest_sets_v2";
+            const STUDY_PLAN_PROJECT_ID = "quickcheck-25590";
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            const weekdayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+            const difficultyCycle = ["Beginner", "Intermediate", "Advanced"];
+            
+            const questionBlueprint = {
+                listening: { icon: "../asset/figma/mock-listening.png", title: "Listening Mock Test", practiceTitle: "Listening Practice", subtitle: "Choose a listening part", time: "35 minutes", difficultyBase: 0, minutes: 35, questions: 50, colorClass: "#CCFFF4", file: "section 1.html" },
+                structure: { icon: "../asset/figma/mock-structure.png", title: "Structure & Writing Mock Test", practiceTitle: "Structure Practice", subtitle: "Choose a difficulty level", time: "25 minutes", difficultyBase: 1, minutes: 25, questions: 40, colorClass: "#E2F6FF", file: "section 2.html" },
+                writing: { icon: "../asset/figma/mock-structure.png", title: "Writing Expression Mock Test", practiceTitle: "Writing Expression Practice", subtitle: "Choose a difficulty level", time: "25 minutes", difficultyBase: 1, minutes: 25, questions: 40, colorClass: "#E2F6FF", file: "section 2.html" },
+                reading: { icon: "../asset/figma/mock-reading.png", title: "Reading Mock Test", practiceTitle: "Reading Practice", subtitle: "Choose a difficulty level", time: "55 minutes", difficultyBase: 2, minutes: 55, questions: 50, colorClass: "#F4F0FF", file: "section 3.html" }
+            };
+
+            function getDynamicTestType(selectedDate) {
+                return ((selectedDate.getDate() - 1) % 4 === 0) ? "mocktest" : "practicetest";
+            }
+
+            function getPracticePackageOverrideForDate(dateValue, packages) {
+                return (packages || []).find((item) => String(item?.scheduledDate || "").slice(0, 10) === dateValue) || null;
+            }
+
+            function selectPracticePackageForDate(dateValue, packages, records, consumedPackageNumbers) {
+                const override = getPracticePackageOverrideForDate(dateValue, packages);
+                if (override) return override;
+
+                const consumed = new Set((consumedPackageNumbers || []).map(Number));
+                const packageMap = new Map();
+                const packagesWithSets = new Set();
+                (packages || []).forEach((item) => {
+                    const number = Number(item?.packageNumber);
+                    if (Number.isInteger(number) && number > 0) packageMap.set(number, item);
+                });
+                (records || []).forEach((item) => {
+                    if (getSetTestType(item) !== "practicetest") return;
+                    const number = Number(item?.packageNumber);
+                    if (Number.isInteger(number) && number > 0) {
+                        packagesWithSets.add(number);
+                        if (!packageMap.has(number)) packageMap.set(number, { packageNumber: number, setCount: 1 });
+                    }
+                });
+
+                const availablePackages = [...packageMap.values()]
+                    .filter((item) => packagesWithSets.has(Number(item.packageNumber))
+                        || Number(item.setCount || Object.keys(item.sets || {}).length) > 0)
+                    .sort((left, right) => Number(left.packageNumber) - Number(right.packageNumber));
+                return availablePackages.find((item) => !consumed.has(Number(item.packageNumber)))
+                    || availablePackages[0]
+                    || null;
+            }
+
+            function getScheduledTestType(dateValue) {
+                if (requestedRecommendation) return "practicetest";
+                if (getPracticePackageOverrideForDate(dateValue, cachedPracticePackages)) return "practicetest";
+                const scheduledRecords = getRecordsSource().filter((item) => String(item?.setDate || "").trim().slice(0, 10) === dateValue);
+                if (scheduledRecords.some((item) => getSetTestType(item) === "practicetest")) return "practicetest";
+                if (scheduledRecords.some((item) => getSetTestType(item) === "mocktest")) return "mocktest";
+                return getDynamicTestType(new Date(`${dateValue}T00:00:00`));
+            }
+
+            let activeModalState = {
+                sectionId: null,
+                selectedMode: 'instant', // 'instant' or 'full'
+                timerMinutes: 20,
+                customTimerMinutes: 20,
+                isCustomTimer: false,
+                practiceOption: {},
+                practicePackageNumber: 0
+            };
+
+            const params = new URLSearchParams(window.location.search);
+            const dateParam = String(params.get("date") || "").trim();
+            const requestedSectionParam = String(params.get("recommendSection") || "").toLowerCase();
+            const requestedRecommendation = ["listening", "structure", "reading"].includes(requestedSectionParam)
+                ? {
+                    sectionId: requestedSectionParam,
+                    focus: ["parta", "partb", "partc"].includes(String(params.get("recommendFocus") || "").toLowerCase())
+                        ? String(params.get("recommendFocus")).toLowerCase()
+                        : "",
+                    difficulty: ["beginner", "intermediate", "advanced"].includes(String(params.get("recommendDifficulty") || "").toLowerCase())
+                        ? String(params.get("recommendDifficulty")).toLowerCase()
+                        : "",
+                    label: String(params.get("recommendLabel") || "").slice(0, 100)
+                }
+                : null;
+            const yearParam = params.get("year");
+            const monthParam = params.get("month");
+            const dayParam = params.get("day");
+            const parsedDateMatch = dateParam.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+            let selectedDate = new Date();
+            if (parsedDateMatch) {
+                selectedDate = new Date(Number(parsedDateMatch[1]), Number(parsedDateMatch[2]) - 1, Number(parsedDateMatch[3]));
+            } else if (yearParam !== null || monthParam !== null || dayParam !== null) {
+                const y = Number(yearParam) || 2026;
+                const m = monthParam !== null ? Number(monthParam) : 0;
+                const d = Number(dayParam) || 1;
+                selectedDate = new Date(y, m, d);
+            }
+
+            const cloudSync = typeof StudyPlanFirestoreSync === "function"
+                ? new StudyPlanFirestoreSync({ projectId: STUDY_PLAN_PROJECT_ID })
+                : null;
+            let cloudDailyTasks = {};
+            let monthStoreCache = {};
+            let cachedSetRecords = [];
+            let cachedPracticePackages = [];
+            let consumedPracticePackages = new Set();
+            let practicePackageProgressApi = null;
+            let practicePackageContextReady = false;
+            let practicePackageContextError = null;
+            let currentPracticePackage = null;
+
+            const practicePackageContextPromise = (async () => {
+                try {
+                    const progressApi = await import("./js/practice-package-progress.js");
+                    const [packages, consumed] = await Promise.all([
+                        window.toeflStorage?.getPracticePackages?.() || Promise.resolve([]),
+                        progressApi.getConsumedPracticePackages()
+                    ]);
+                    cachedPracticePackages = Array.isArray(packages) ? packages : [];
+                    consumedPracticePackages = new Set(consumed);
+                    practicePackageProgressApi = progressApi;
+                } catch (error) {
+                    practicePackageContextError = error;
+                    console.error("[StudyPlan] Could not load practice package progress:", error);
+                } finally {
+                    practicePackageContextReady = true;
+                }
+            })();
+
+            function getTrialLifecycle(day, isMockTest) {
+                if (isMockTest) {
+                    return {
+                        locked: false,
+                        eyebrow: "FULL-LENGTH SIMULATION",
+                        title: "Complete Mock Test",
+                        button: "Start Full Test →",
+                        message: "Complete all three sections in one sitting to measure your current TOEFL level."
+                    };
+                }
+                return {
+                    locked: false,
+                    eyebrow: `AI TARGETED PRACTICE · DAY ${day}`,
+                    title: "Continue Your TOEFL Practice",
+                    button: "Start Practice →",
+                    message: "Practice individual sections and use your recommendations to focus on areas that need more work."
+                };
+            }
+
+            function formatDateKey(date) {
+                return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+            }
+
+            function escapeHtml(value) {
+                return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[character]));
+            }
+
+            function getPracticeRecommendations() {
+                if (!window.toeflPracticeRecommendations) {
+                    console.error("[Study Plan] Practice recommendations are unavailable.");
+                    return [];
+                }
+                return window.toeflPracticeRecommendations.getRecommendations();
+            }
+
+            function getLocalSetRecords() {
+                const parseMap = (keyName) => {
+                    try {
+                        return JSON.parse(localStorage.getItem(keyName) || "{}") || {};
+                    } catch {
+                        return {};
+                    }
+                };
+
+                const legacy = parseMap(TOEFL_SETS_V2_KEY);
+                const mock = parseMap(TOEFL_MOCK_SETS_V2_KEY);
+                const practice = parseMap(TOEFL_PRACTICE_SETS_V2_KEY);
+
+                const toRows = (source, fallbackType = "") => Object.entries(source || {})
+                    .filter(([key]) => key !== "_updatedAt")
+                    .map(([setId, value]) => {
+                        const resolvedId = value?.setId || setId;
+                        const inferredType = String(value?.testType || "").toLowerCase()
+                            || (String(resolvedId || "").startsWith("practicetest_") ? "practicetest" : String(resolvedId || "").startsWith("mocktest_") ? "mocktest" : fallbackType || "mocktest");
+                        return { ...value, setId: resolvedId, testType: inferredType };
+                    })
+                    .filter(isStudyPlanSetRecord);
+
+                const merged = [...toRows(legacy), ...toRows(mock, "mocktest"), ...toRows(practice, "practicetest")];
+                const byId = {};
+                merged.forEach((item) => {
+                    if (!item?.setId) return;
+                    byId[item.setId] = item;
+                });
+                return Object.values(byId).filter(isStudyPlanSetRecord);
+            }
+
+            async function refreshSetRecordCache() {
+                try {
+                    if (window.toeflStorage && typeof toeflStorage.getSetRecordsByTestType === "function") {
+                        const [mockRecords, practiceRecords] = await Promise.all([
+                            toeflStorage.getSetRecordsByTestType("mocktest").catch(() => []),
+                            toeflStorage.getSetRecordsByTestType("practicetest").catch(() => [])
+                        ]);
+                        const merged = [
+                            ...(Array.isArray(mockRecords) ? mockRecords.map((item) => ({ ...item, testType: "mocktest" })) : []),
+                            ...(Array.isArray(practiceRecords) ? practiceRecords.map((item) => ({ ...item, testType: "practicetest" })) : [])
+                        ];
+                        const byId = {};
+                        merged.forEach((item) => {
+                            if (!item?.setId) return;
+                            byId[item.setId] = item;
+                        });
+                        cachedSetRecords = Object.values(byId).filter(isStudyPlanSetRecord);
+                        return;
+                    }
+
+                    if (window.toeflStorage && typeof toeflStorage.getSetRecords === "function") {
+                        const records = await toeflStorage.getSetRecords();
+                        cachedSetRecords = (records || []).filter(isStudyPlanSetRecord);
+                        return;
+                    }
+                } catch (error) {
+                    console.warn("[Schedule] Set cache refresh failed, using local records:", error);
+                }
+                cachedSetRecords = getLocalSetRecords();
+            }
+
+            function getRecordsSource() {
+                return Array.isArray(cachedSetRecords) && cachedSetRecords.length > 0
+                    ? cachedSetRecords
+                    : getLocalSetRecords();
+            }
+
+            function getAvailableSetsByDate(dateValue, expectedType = getScheduledTestType(dateValue)) {
+                const parts = dateValue.split("-");
+                const altDateValue = parts.length === 3 ? `${parts[0]}-${parseInt(parts[1], 10)}-${parseInt(parts[2], 10)}` : dateValue;
+
+                const records = getRecordsSource()
+                    .filter((item) => {
+                        if (!item || !item.module) return false;
+                        const itemDate = String(item.setDate || "").trim();
+                        return (itemDate === dateValue || itemDate === altDateValue)
+                            && getSetTestType(item) === expectedType;
+                    });
+
+                const byModule = {};
+                records.forEach((item) => {
+                    const prev = byModule[item.module];
+                    if (!prev) {
+                        byModule[item.module] = item;
+                        return;
+                    }
+                    const prevTime = new Date(prev.updatedAt || 0).getTime();
+                    const nextTime = new Date(item.updatedAt || 0).getTime();
+                    if (nextTime >= prevTime) {
+                        byModule[item.module] = item;
+                    }
+                });
+                return byModule;
+            }
+
+            function normalizePracticeFocus(value) {
+                const focus = String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+                const aliases = { part1: "parta", part2: "partb", part3: "partc" };
+                return aliases[focus] || focus;
+            }
+
+            function getAvailablePracticeSet(dateValue, moduleId, option = {}, packageNumber = 0) {
+                const focus = normalizePracticeFocus(option.focus);
+                const difficulty = String(option.difficulty || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+                return getRecordsSource()
+                    .filter((item) => item && item.module === moduleId)
+                    .filter((item) => getSetTestType(item) === "practicetest")
+                    .filter((item) => packageNumber
+                        ? Number(item.packageNumber) === Number(packageNumber)
+                        : String(item.setDate || "").trim().slice(0, 10) === dateValue)
+                    .filter((item) => {
+                        const savedFocus = normalizePracticeFocus(item.focus);
+                        return !focus || !savedFocus || savedFocus === focus;
+                    })
+                    .filter((item) => {
+                        const savedDifficulty = String(item.difficulty || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+                        return !difficulty || !savedDifficulty || savedDifficulty === difficulty;
+                    })
+                    .sort((left, right) => new Date(right.updatedAt || 0).getTime() - new Date(left.updatedAt || 0).getTime())[0] || null;
+            }
+
+            function getSetTestType(record) {
+                const explicitType = String(record?.testType || "").toLowerCase();
+                if (explicitType === "mocktest" || explicitType === "practicetest") {
+                    return explicitType;
+                }
+
+                const setId = String(record?.setId || "").toLowerCase();
+                if (setId.startsWith("practicetest_")) return "practicetest";
+                if (setId.startsWith("mocktest_")) return "mocktest";
+                return "mocktest";
+            }
+
+            function isStudyPlanSetRecord(record) {
+                return Boolean(record && record.module
+                    && (record.setDate || getSetTestType(record) === "practicetest"));
+            }
+
+            function createDefaultDayData(day) {
+                return {
+                    mockTitle: `Mock Test Package ${String(day).padStart(2, "0")}`,
+                    focus: day % 3 === 0 ? "accuracy under timed conditions" : day % 3 === 1 ? "steady foundation building" : "mixed TOEFL stamina practice",
+                    sections: {
+                        listening: { completed: false },
+                        structure: { completed: false },
+                        writing: { completed: false },
+                        reading: { completed: false }
+                    }
+                };
+            }
+
+            function normalizeDayData(raw, dayNumber) {
+                const defaultValue = createDefaultDayData(dayNumber);
+                const sections = raw && raw.sections ? raw.sections : {};
+                return {
+                    ...defaultValue,
+                    ...(raw || {}),
+                    sections: {
+                        listening: { completed: Boolean(sections.listening && sections.listening.completed) },
+                        structure: { completed: Boolean(sections.structure && sections.structure.completed) },
+                        writing: { completed: Boolean(sections.writing && sections.writing.completed) },
+                        reading: { completed: Boolean(sections.reading && sections.reading.completed) }
+                    }
+                };
+            }
+
+            function getLegacyMonthStore(year, month) {
+                const key = `${STORAGE_KEY}_${year}_${month}`;
+                const existing = localStorage.getItem(key);
+                if (existing) {
+                    return JSON.parse(existing);
+                }
+
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const monthStore = {};
+                for (let day = 1; day <= daysInMonth; day++) {
+                    monthStore[day] = createDefaultDayData(day);
+                }
+                localStorage.setItem(key, JSON.stringify(monthStore));
+                return monthStore;
+            }
+
+            function dateKeyForDay(year, month, day) {
+                return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+            }
+
+            function getMonthStore(year, month) {
+                const cacheKey = `${year}-${month}`;
+                if (monthStoreCache[cacheKey]) return monthStoreCache[cacheKey];
+
+                const baseStore = getLegacyMonthStore(year, month);
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const mergedStore = {};
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateKey = dateKeyForDay(year, month, day);
+                    const cloudValue = cloudDailyTasks[dateKey];
+                    mergedStore[day] = normalizeDayData(cloudValue || baseStore[day], day);
+                }
+                monthStoreCache[cacheKey] = mergedStore;
+                return mergedStore;
+            }
+
+            function saveMonthStore(year, month, value) {
+                const key = `${STORAGE_KEY}_${year}_${month}`;
+                localStorage.setItem(key, JSON.stringify(value));
+                monthStoreCache[`${year}-${month}`] = value;
+                const activeDay = selectedDate.getFullYear() === year && selectedDate.getMonth() === month
+                    ? selectedDate.getDate()
+                    : null;
+                if (!activeDay || !value[activeDay] || !cloudSync) return;
+                const dateStr = dateKeyForDay(year, month, activeDay);
+                cloudSync.saveDay(dateStr, normalizeDayData(value[activeDay], activeDay));
+                cloudSync.savePlan({
+                    lastViewedMonth: `${year}-${String(month + 1).padStart(2, "0")}`,
+                    lastViewedDate: dateStr
+                });
+            }
+
+            function getSectionState(dayData, sectionId, dayNumber) {
+                const base = questionBlueprint[sectionId] || { difficultyBase: 0, file: "section 1.html" };
+                const difficulty = difficultyCycle[(dayNumber + base.difficultyBase) % difficultyCycle.length];
+                return {
+                    ...base,
+                    difficulty,
+                    completed: Boolean(dayData.sections?.[sectionId]?.completed)
+                };
+            }
+
+            async function confirmStartTest() {
+                const sectionId = activeModalState.sectionId;
+                const lookupKey = sectionId === "writing" ? "structure" : sectionId;
+                const fileMap = { listening: "section 1.html", structure: "section 2.html", reading: "section 3.html" };
+                const file = fileMap[lookupKey] || "section 1.html";
+
+                const setDate = formatDateKey(selectedDate);
+                const testType = getScheduledTestType(setDate);
+                const targetRecord = testType === "practicetest"
+                    ? getAvailablePracticeSet(setDate, lookupKey, activeModalState.practiceOption, activeModalState.practicePackageNumber)
+                    : getAvailableSetsByDate(setDate, testType)?.[lookupKey] || null;
+                const setId = String(targetRecord?.setId || "");
+                const startButton = document.querySelector("#modalBoxContent .modal-start");
+                const launchError = document.querySelector("#modalBoxContent .modal-error");
+
+                if (testType === "practicetest") {
+                    if (!activeModalState.practicePackageNumber || !targetRecord) {
+                        if (launchError) {
+                            launchError.textContent = "There is no saved test for this option in the assigned package.";
+                            launchError.hidden = false;
+                        }
+                        return;
+                    }
+                    if (!practicePackageProgressApi) {
+                        if (launchError) {
+                            launchError.textContent = "Package progress is unavailable. Reload the page and try again.";
+                            launchError.hidden = false;
+                        }
+                        return;
+                    }
+                    if (startButton) startButton.disabled = true;
+                    try {
+                        await practicePackageProgressApi.markPracticePackageUsed(activeModalState.practicePackageNumber);
+                        consumedPracticePackages.add(activeModalState.practicePackageNumber);
+                    } catch (error) {
+                        console.error("[StudyPlan] Could not save practice package progress:", error);
+                        if (launchError) {
+                            launchError.textContent = "We could not save your package progress. Check your connection and try again.";
+                            launchError.hidden = false;
+                        }
+                        if (startButton) startButton.disabled = false;
+                        return;
+                    }
+                }
+                
+                const timerValue = activeModalState.timerMinutes || '20';
+                const runMode = activeModalState.selectedMode === 'full' ? 'full' : 'instant';
+
+                const params = new URLSearchParams({ 
+                    setDate: formatDateKey(selectedDate),
+                    mode: runMode,
+                    runMode: runMode,                                // Read by section 1.html; `mode` is also used for the dev editor.
+                    time: timerValue,                                // Passes selected minutes or 'unlimited'
+                    timer: timerValue,                               // Alias passed for backward compatibility
+                    section: sectionId                               // Passes active module section
+                });
+
+                if (setId) params.set("setId", setId);
+                if (testType) params.set("testType", testType);
+                if (testType === "practicetest" && activeModalState.practicePackageNumber) {
+                    params.set("package", String(activeModalState.practicePackageNumber));
+                }
+                if (targetRecord?.focus) params.set("focus", String(targetRecord.focus));
+                if (activeModalState.practiceOption.focus) params.set("focus", activeModalState.practiceOption.focus);
+                if (activeModalState.practiceOption.difficulty) params.set("difficulty", activeModalState.practiceOption.difficulty);
+
+                window.location.href = `${file}?${params.toString()}`;
+            }
+
+            function renderRecommendations() {
+                const recommendationCopy = document.getElementById("recommendationCopy");
+                const recommendationGrid = document.getElementById("recommendationGrid");
+                const personalizedBadge = document.getElementById("recommendationPersonalized");
+                if (!recommendationCopy || !recommendationGrid) return [];
+
+                const recommendations = getPracticeRecommendations();
+                if (personalizedBadge) personalizedBadge.hidden = recommendations.length === 0;
+                recommendationCopy.textContent = recommendations.length
+                    ? "Based on your saved test results, these are the areas to practice next."
+                    : "Complete a mock test to get recommendations based on your results.";
+
+                if (!recommendations.length) {
+                    recommendationGrid.innerHTML = '<p class="recommendation-empty">Your personalized recommendations will appear here after you complete a mock test.</p>';
+                    return [];
+                }
+
+                recommendationGrid.innerHTML = recommendations.map((recommendation, index) => {
+                    const level = recommendation.accuracy < 50 ? "Beginner" : recommendation.accuracy < 75 ? "Intermediate" : "Advanced";
+                    const weaknessLevel = recommendation.accuracy < 50 ? "High" : recommendation.accuracy < 75 ? "Medium" : "Low";
+                    const theme = recommendation.sectionId === "listening" ? "theme-listening" : recommendation.sectionId === "reading" ? "theme-reading" : "theme-structure";
+                    return `
+                        <article class="recommendation-card ${theme}${index === 0 ? " is-priority-one" : ""}">
+                            <span class="recommendation-priority">Priority ${index + 1}</span>
+                            <span class="recommendation-section">${escapeHtml(recommendation.sectionName)}</span>
+                            <h3>${escapeHtml(recommendation.focus)}</h3>
+                            <p class="recommendation-level">${level}</p>
+                            <div class="recommendation-stats">
+                                <span class="accuracy"><i class="ti ti-chart-dots" aria-hidden="true"></i>${recommendation.accuracy}% Accuracy</span>
+                                <span class="weakness-${weaknessLevel.toLowerCase()}">${weaknessLevel} Weakness</span>
+                            </div>
+                            <p class="recommendation-why">This area had your lowest accuracy in the saved results.</p>
+                            <button class="recommendation-start" type="button" data-recommend-section="${recommendation.sectionId}" data-recommend-focus="${escapeHtml(recommendation.practiceFocus)}" data-recommend-label="${escapeHtml(recommendation.focus)}">Start Practice <span aria-hidden="true">→</span></button>
+                        </article>
+                    `;
+                }).join("");
+
+                recommendationGrid.querySelectorAll("[data-recommend-section]").forEach((button) => {
+                    button.addEventListener("click", () => {
+                        openPracticeModal(button.dataset.recommendSection, {
+                            focus: button.dataset.recommendFocus || "",
+                            label: button.dataset.recommendLabel || ""
+                        });
+                    });
+                });
+                if (typeof lucide !== "undefined") lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+                return recommendations;
+            }
+
+            function getHighestPriorityOption(recommendation) {
+                if (!recommendation) return null;
+                const target = {
+                    sectionId: recommendation.sectionId,
+                    focus: recommendation.practiceFocus || "",
+                    difficulty: ""
+                };
+                if (target.sectionId === "structure" && target.focus === "partb") {
+                    target.sectionId = "writing";
+                }
+                if (target.sectionId === "reading") {
+                    target.difficulty = recommendation.accuracy < 50
+                        ? "beginner"
+                        : recommendation.accuracy < 75 ? "intermediate" : "advanced";
+                }
+                return target;
+            }
+
+            function renderMockPanel() {
+                const year = selectedDate.getFullYear();
+                const month = selectedDate.getMonth();
+                const day = selectedDate.getDate();
+                const setDate = formatDateKey(selectedDate);
+                const store = getMonthStore(year, month);
+                const dayData = store[day] || createDefaultDayData(day);
+                const sectionGrid = document.getElementById("sectionGrid");
+                const testType = getScheduledTestType(setDate);
+                const isMockTest = testType !== "practicetest";
+                const todayLabelEl = document.getElementById("studyTodayLabel");
+                const todayTypeEl = document.getElementById("studyTodayType");
+                if (todayLabelEl) {
+                    todayLabelEl.textContent = new Intl.DateTimeFormat("en-US", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric"
+                    }).format(selectedDate);
+                }
+                if (todayTypeEl) {
+                    todayTypeEl.textContent = `You have a ${isMockTest ? "mock test" : "practice test"} scheduled.`;
+                }
+                if (!isMockTest && !practicePackageContextReady) {
+                    currentPracticePackage = null;
+                    if (sectionGrid) sectionGrid.innerHTML = '<p class="recommendation-empty">Loading your practice package...</p>';
+                    return;
+                }
+                const practicePackage = isMockTest ? null : selectPracticePackageForDate(
+                    setDate,
+                    cachedPracticePackages,
+                    getRecordsSource(),
+                    [...consumedPracticePackages]
+                );
+                currentPracticePackage = practicePackage;
+                const availableByModule = getAvailableSetsByDate(setDate, testType);
+
+                const targetSectionIds = isMockTest 
+                    ? ["listening", "structure", "reading"] 
+                    : ["listening", "structure", "writing", "reading"];
+
+                const completedCount = targetSectionIds.filter((sectionId) => Boolean(dayData.sections?.[sectionId]?.completed)).length;
+                const lifecycle = getTrialLifecycle(day, isMockTest);
+                const mockPanel = document.querySelector(".mock-panel");
+                const fullTestButton = document.getElementById("fullTestButton");
+                const trialMessage = document.getElementById("trialMessage");
+                const chooseSectionDescription = document.getElementById("chooseSectionDescription");
+
+                if (mockPanel) mockPanel.classList.toggle("practice-day", !isMockTest);
+                if (fullTestButton) fullTestButton.hidden = !isMockTest;
+                if (chooseSectionDescription) {
+                    chooseSectionDescription.textContent = isMockTest
+                        ? "Complete each section individually or start the full mock test."
+                        : "Practice a section on its own, then choose a level or skill to work on.";
+                }
+
+                const formattedDate = `${day} ${monthNames[month]} ${year}`;
+
+                const breadcrumbEl = document.getElementById("breadcrumbDate");
+                const pageTitleEl = document.getElementById("pageTitleDate");
+                const dateBadgeEl = document.getElementById("pageDateBadge");
+                
+                if (breadcrumbEl) breadcrumbEl.textContent = formattedDate;
+                if (pageTitleEl) pageTitleEl.textContent = formattedDate;
+                if (dateBadgeEl) {
+                    dateBadgeEl.textContent = `${weekdayNames[selectedDate.getDay()]}, ${formattedDate}`.toUpperCase();
+                }
+
+                const mockKickerEl = document.getElementById("mockKicker");
+                if (mockKickerEl) {
+                    const dateLabel = `${weekdayNames[selectedDate.getDay()]} ${day} ${monthNames[month]}`;
+                    mockKickerEl.textContent = isMockTest
+                        ? dateLabel
+                        : `${dateLabel} - ${practicePackage ? `Package ${practicePackage.packageNumber}` : "No package available"}`;
+                }
+
+                const mockTitleEl = document.getElementById("mockTitle");
+                if (mockTitleEl) {
+                    mockTitleEl.textContent = isMockTest
+                        ? dayData.mockTitle
+                        : practicePackage ? `Practice Package ${practicePackage.packageNumber}` : "No Untested Package Available";
+                }
+
+                const mockSubtitleEl = document.getElementById("mockSubtitle");
+                if (mockSubtitleEl) {
+                    mockSubtitleEl.textContent = isMockTest
+                        ? `Daily TOEFL practice for ${dayData.focus}.`
+                        : practicePackage
+                            ? `Practice package ${practicePackage.packageNumber} is assigned for this date. It advances after you start any test in the package.`
+                            : practicePackageContextError
+                                ? "Practice package progress could not be loaded. Reload the page to try again."
+                                : "You have started every available practice package. Check back when a new package is added.";
+                }
+
+                const mockProgressEl = document.getElementById("mockProgress");
+                if (mockProgressEl) {
+                    mockProgressEl.textContent = `${completedCount} of ${targetSectionIds.length} Tests Complete`;
+                }
+
+                const mockNotesEl = document.getElementById("mockNotes");
+                if (mockNotesEl) {
+                    mockNotesEl.textContent = completedCount === targetSectionIds.length ? "All available tests for this day are completed." : "";
+                }
+
+                const simTitleEl = document.getElementById("simulationTitle");
+                if (simTitleEl) simTitleEl.textContent = lifecycle.title;
+
+                if (fullTestButton) {
+                    fullTestButton.textContent = lifecycle.button;
+                    fullTestButton.disabled = lifecycle.locked;
+                }
+
+                if (trialMessage) {
+                    trialMessage.textContent = !isMockTest && practicePackageContextError
+                        ? "Your practice package could not be loaded. Check your connection and reload this page."
+                        : !isMockTest && !practicePackage
+                            ? "There are no untested practice packages available right now."
+                            : lifecycle.message;
+                    trialMessage.className = `trial-message visible${lifecycle.locked || (!isMockTest && (!practicePackage || practicePackageContextError)) ? " locked" : ""}`;
+                }
+
+                if (!sectionGrid) return;
+                sectionGrid.innerHTML = "";
+                sectionGrid.classList.toggle("trial-locked", lifecycle.locked);
+                sectionGrid.classList.toggle("mock-grid", isMockTest);
+                sectionGrid.classList.toggle("practice-grid", !isMockTest);
+                const recommendations = renderRecommendations();
+                const highestPriorityOption = isMockTest ? null : getHighestPriorityOption(recommendations[0]);
+
+                targetSectionIds.forEach((sectionId) => {
+                    const contentMap = {
+                        "listening": {
+                            title: "Listening",
+                            description: "Test your ability to understand spoken English in various contexts",
+                            questions: "50 Questions",
+                            time: "35 minutes",
+                            themeClass: "theme-listening",
+                            image: "../asset/figma/mock-listening.png",
+                            btnClass: "btn-primary"
+                        },
+                        "structure": {
+                            title: isMockTest ? "Structure & Writing" : "Structure",
+                            description: "Check your knowledge of grammar, structure and written expression.",
+                            questions: "40 Questions",
+                            time: "25 minutes",
+                            themeClass: "theme-structure",
+                            image: "../asset/figma/mock-structure.png",
+                            btnClass: "btn-primary"
+                        },
+                        "writing": {
+                            title: "Writing Expression",
+                            description: "Check your knowledge of grammar, structure and written expression.",
+                            questions: "40 Questions",
+                            time: "25 minutes",
+                            themeClass: "theme-structure",
+                            image: "../asset/figma/mock-structure.png",
+                            btnClass: "btn-primary"
+                        },
+                        "reading": {
+                            title: "Reading", 
+                            description: "Improve your reading comprehension skills with academic topics",
+                            questions: "50 Questions",
+                            time: "55 minutes",
+                            themeClass: "theme-reading",
+                            image: "../asset/figma/mock-reading.png",
+                            btnClass: "btn-primary"
+                        }
+                    };
+
+                    const data = contentMap[sectionId];
+                    if (!data) return;
+
+                    const isCompleted = Boolean(dayData.sections?.[sectionId]?.completed);
+                    const card = document.createElement("article");
+                    card.className = `section-card-v2 ${data.themeClass || ""}`;
+                    const practiceOptions = {
+                        listening: [
+                            { label: "Part 1: Short Conversation", focus: "parta", style: "part" },
+                            { label: "Part 2: Long Conversation", focus: "partb", style: "part" },
+                            { label: "Part 3: Short Talks", focus: "partc", style: "part" }
+                        ],
+                        structure: [
+                            { label: "Beginner", focus: "parta", difficulty: "beginner", style: "beginner" },
+                            { label: "Intermediate", focus: "parta", difficulty: "intermediate", style: "intermediate" },
+                            { label: "Advanced", focus: "parta", difficulty: "advanced", style: "advanced" }
+                        ],
+                        writing: [
+                            { label: "Beginner", focus: "partb", difficulty: "beginner", style: "beginner" },
+                            { label: "Intermediate", focus: "partb", difficulty: "intermediate", style: "intermediate" },
+                            { label: "Advanced", focus: "partb", difficulty: "advanced", style: "advanced" }
+                        ],
+                        reading: [
+                            { label: "Beginner", difficulty: "beginner", style: "beginner" },
+                            { label: "Intermediate", difficulty: "intermediate", style: "intermediate" }
+                        ]
+                    }[sectionId] || [];
+                    const practiceOptionsMarkup = practiceOptions.map((option) => {
+                        const lookupKey = sectionId === "writing" ? "structure" : sectionId;
+                        const matchingSet = practicePackage && getAvailablePracticeSet(setDate, lookupKey, option, practicePackage.packageNumber);
+                        const optionUnavailable = !matchingSet || Boolean(practicePackageContextError);
+                        const isHighestPriority = !optionUnavailable
+                            && highestPriorityOption?.sectionId === sectionId
+                            && (highestPriorityOption.focus
+                                ? highestPriorityOption.focus === option.focus
+                                : highestPriorityOption.difficulty === option.difficulty);
+                        const unavailableTitle = practicePackageContextError
+                            ? "Package progress could not be loaded"
+                            : "This option is not saved in the assigned package";
+                        return `
+                            <button class="practice-option ${option.style}${isHighestPriority ? " is-highest-priority" : ""}" type="button" data-open-section="${sectionId}" data-practice-label="${option.label}" ${option.focus ? `data-practice-focus="${option.focus}"` : ""} ${option.difficulty ? `data-practice-difficulty="${option.difficulty}"` : ""} ${practicePackage ? `data-practice-package="${practicePackage.packageNumber}"` : ""} ${optionUnavailable ? "disabled" : ""} ${optionUnavailable ? `title="${unavailableTitle}"` : ""} ${isHighestPriority ? `aria-label="${escapeHtml(option.label)}, highest priority based on your saved results"` : ""}>
+                                ${option.label}
+                                ${isHighestPriority ? '<i class="priority-star" data-lucide="star" aria-hidden="true"></i>' : ""}
+                                <span aria-hidden="true">→</span>
+                            </button>
+                        `;
+                    }).join("");
+                    const actionsMarkup = isMockTest
+                        ? `
+                            <div class="card-actions-wrap">
+                                <button class="btn ${data.btnClass}" type="button" data-open-section="${sectionId}" ${lifecycle.locked ? "disabled" : ""}>
+                                    <span>${lifecycle.locked ? "Locked" : "Start Test"}</span>
+                                    <i class="ti ti-arrow-right"></i>
+                                </button>
+                                <button class="btn btn-secondary" type="button" data-answer-section="${sectionId}">
+                                    <i class="ti ${isCompleted ? 'ti-check' : 'ti-circle-key'}"></i>
+                                    <span>${isCompleted ? 'Completed' : 'Answer Key'}</span>
+                                </button>
+                            </div>
+                        `
+                        : `
+                            <div class="practice-options">
+                                ${practiceOptionsMarkup}
+                            </div>
+                        `;
+                    const waveMarkup = `
+                        <div class="section-card-waves" aria-hidden="true">
+                            <svg viewBox="0 0 360 128" preserveAspectRatio="none" focusable="false">
+                                <defs>
+                                    <linearGradient id="${sectionId}-wave-one" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" style="stop-color: var(--wave-one-start)"></stop>
+                                        <stop offset="100%" style="stop-color: var(--wave-one-end)"></stop>
+                                    </linearGradient>
+                                    <linearGradient id="${sectionId}-wave-two" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" style="stop-color: var(--wave-two-start)"></stop>
+                                        <stop offset="100%" style="stop-color: var(--wave-two-end)"></stop>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0 0H360V54C330 60 304 36 272 36C225 36 201 68 154 68C104 68 72 42 27 48C16 50 8 53 0 56Z" fill="url(#${sectionId}-wave-one)" opacity=".65"></path>
+                                <path d="M0 0H360V76C320 68 298 53 264 58C218 63 197 84 149 85C91 86 53 65 0 78Z" fill="url(#${sectionId}-wave-two)" opacity=".5"></path>
+                            </svg>
+                        </div>
+                    `;
+
+                    card.innerHTML = `
+                        ${waveMarkup}
+                        <div class="card-image-wrap">
+                            <img src="${data.image}" alt="${data.title}">
+                        </div>
+                        <div class="card-content-wrap">
+                            <h3 class="card-title">${data.title}</h3>
+                            <p class="card-desc">${data.description}</p>
+                            ${isMockTest ? `<div class="card-stats">
+                                <div class="stat-row">
+                                    <i class="ti ti-file-text"></i>
+                                    <span>${data.questions}</span>
+                                </div>
+                                <div class="stat-row">
+                                    <i class="ti ti-clock"></i>
+                                    <span>${data.time}</span>
+                                </div>
+                            </div>` : ""}
+                        </div>
+                        ${actionsMarkup}
+                    `;
+
+                    sectionGrid.appendChild(card);
+
+                    card.querySelectorAll("[data-answer-section]").forEach((button) => {
+                        button.addEventListener("click", () => {
+                            const sectionId = button.getAttribute("data-answer-section");
+                            const lookupKey = sectionId === "writing" ? "structure" : sectionId;
+                            const fileMap = {
+                                listening: "section 1-answered.html",
+                                structure: "section 2-answered.html",
+                                reading: "section 3-answered.html"
+                            };
+                            const file = fileMap[lookupKey];
+                            if (!file) return;
+
+                            const targetRecord = availableByModule?.[lookupKey] || null;
+                            const params = new URLSearchParams({ setDate, testType });
+                            const setId = String(targetRecord?.setId || "");
+                            if (setId) params.set("setId", setId);
+                            params.set("answerKey", "true");
+                            window.location.href = `${file}?${params.toString()}`;
+                        });
+                    });
+
+                    card.querySelectorAll("[data-open-section]").forEach((button) => {
+                        button.addEventListener("click", () => {
+                            if (lifecycle.locked) return;
+                            const secId = button.getAttribute("data-open-section");
+
+                            if (isMockTest) {
+                                // Day 1 Mock test direct launcher
+                                const lookupKey = secId === "writing" ? "structure" : secId;
+                                const fileMap = { listening: "section 1.html", structure: "section 2.html", reading: "section 3.html" };
+                                const file = fileMap[lookupKey] || "section 1.html";
+                                const targetRecord = availableByModule?.[lookupKey] || null;
+                                const setId = String(targetRecord?.setId || "");
+                                const params = new URLSearchParams({ setDate });
+                                if (setId) params.set("setId", setId);
+                                if (testType) params.set("testType", testType);
+                                window.location.href = `${file}?${params.toString()}`;
+                            } else {
+                                openPracticeModal(secId, {
+                                    focus: button.dataset.practiceFocus || "",
+                                    difficulty: button.dataset.practiceDifficulty || "",
+                                    label: button.dataset.practiceLabel || "",
+                                    packageNumber: Number(button.dataset.practicePackage || practicePackage?.packageNumber || 0)
+                                });
+                            }
+                        });
+                    });
+                    if (typeof lucide !== "undefined") lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+
+                    if (fullTestButton) {
+                        fullTestButton.onclick = () => {
+                            if (lifecycle.locked) return;
+                            
+                            const targetRecord = availableByModule?.["listening"] || null;
+                            const setId = String(targetRecord?.setId || "");
+                            
+                            // Add fullTest: "true" here:
+                            const params = new URLSearchParams({ setDate, fullTest: "true" });
+                            
+                            if (setId) params.set("setId", setId);
+                            if (testType) params.set("testType", testType);
+                            
+                            window.location.href = `section 1.html?${params.toString()}`;
+                        };
+                    }
+                }); // Closes targetSectionIds.forEach
+            } // Closes renderMockPanel()
+
+            const practiceConfig = {
+                sections: ["listening", "structure", "writing", "reading"],
+                
+                listening: {
+                    parts: [
+                    { id: "part-a", title: "Part A: Short Conversation", questions: 15 },
+                    { 
+                        id: "part-b", 
+                        title: "Part B: Long Conversation", 
+                        sections: [
+                        { title: "Talk A", questions: 4 },
+                        { title: "Talk B", questions: 4 }
+                        ]
+                    },
+                    { id: "part-c", title: "Part C: Short Talks", questions: 8 }
+                    ]
+                },
+                
+                structure: {
+                    levels: [
+                    { level: "beginner", questions: 20, selectable: true },
+                    { level: "advance", questions: 20, selectable: true }
+                    ]
+                },
+                
+                writing: {
+                    levels: [
+                    { level: "beginner", questions: 20, selectable: true },
+                    { level: "advance", questions: 20, selectable: true }
+                    ]
+                },
+                
+                reading: {
+                    levels: [
+                    { level: "beginner", passages: 1, questions: 10 },
+                    { level: "intermediate", passages: 1, questions: 10 }
+                    ]
+                }
+                };
+
+            function openPracticeModal(sectionId, practiceOption = {}) {
+                activeModalState.sectionId = sectionId;
+                activeModalState.selectedMode = "instant";
+                activeModalState.timerMinutes = 20;
+                activeModalState.customTimerMinutes = 20;
+                activeModalState.isCustomTimer = false;
+                activeModalState.practiceOption = practiceOption;
+                activeModalState.practicePackageNumber = Number(practiceOption.packageNumber || currentPracticePackage?.packageNumber || 0);
+                renderModalContent();
+                
+                const modal = document.getElementById('practiceModal');
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+            }
+
+            function openRequestedRecommendationPractice() {
+                if (!requestedRecommendation || requestedPracticeOpened) return;
+                requestedPracticeOpened = true;
+                openPracticeModal(requestedRecommendation.sectionId, {
+                    focus: requestedRecommendation.focus,
+                    difficulty: requestedRecommendation.difficulty,
+                    label: requestedRecommendation.label,
+                    packageNumber: Number(currentPracticePackage?.packageNumber || 0)
+                });
+            }
+
+            function closePracticeModal() {
+                const modal = document.getElementById('practiceModal');
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+        
+            function renderModalContent() {
+                const meta = questionBlueprint[activeModalState.sectionId] || questionBlueprint.listening;
+                const modalBox = document.getElementById('modalBoxContent');
+                const sel = activeModalState.selectedMode;
+                const selectedPracticeDetail = activeModalState.practiceOption.label
+                    || (activeModalState.practiceOption.difficulty
+                        ? `${activeModalState.practiceOption.difficulty[0].toUpperCase()}${activeModalState.practiceOption.difficulty.slice(1)} level`
+                        : "");
+                const selectedDateLabel = selectedDate.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+                const selectedPackageLabel = activeModalState.practicePackageNumber
+                    ? `Package ${activeModalState.practicePackageNumber}`
+                    : "";
+                const customTimePercent = ((activeModalState.customTimerMinutes - 5) / 55) * 100;
+
+                modalBox.innerHTML = `
+                    <div class="modal-head">
+                        <div class="practice-title-wrap">
+                            <div class="practice-subject-icon"><img src="${meta.icon}" alt=""></div>
+                            <div>
+                                <h2 class="modal-title" id="practice-title">${meta.practiceTitle || meta.title}</h2>
+                                <p class="modal-subtitle">${meta.questions} Questions · ${selectedDateLabel}${selectedPackageLabel ? ` · ${selectedPackageLabel}` : ""}${selectedPracticeDetail ? ` · ${escapeHtml(selectedPracticeDetail)}` : ""}</p>
+                            </div>
+                        </div>
+                        <button class="close modal-close" type="button" aria-label="Close" onclick="closePracticeModal()"><i data-lucide="x"></i></button>
+                    </div>
+
+                    <p class="modal-section-label">Practice Mode</p>
+                    
+                    <div class="mode-stack">
+                        <button type="button" class="mode-card ${sel === 'instant' ? 'selected' : ''}" data-practice-mode="instant" aria-pressed="${sel === 'instant'}">
+                            <span class="mode-icon instant"><i data-lucide="zap"></i></span>
+                            <div class="mode-content">
+                                <div class="mode-title-row"><strong>Instant Feedback</strong></div>
+                                <ul>
+                                    <li>See the answer and explanation after each question</li>
+                                    <li>Ideal for learning</li>
+                                </ul>
+                            </div>
+                            <span class="radio">${sel === 'instant' ? '<i data-lucide="circle-check"></i>' : ''}</span>
+                        </button>
+
+                        <button type="button" class="mode-card ${sel === 'full' ? 'selected' : ''}" data-practice-mode="full" aria-pressed="${sel === 'full'}">
+                            <span class="mode-icon full"><i data-lucide="clipboard-check"></i></span>
+                            <div class="mode-content">
+                                <div class="mode-title-row"><strong>Full Test Mode</strong></div>
+                                <ul>
+                                    <li>Answer all ${meta.questions} questions before scoring</li>
+                                    <li>See your score and explanations after you submit</li>
+                                    <li>Best for real test conditions</li>
+                                </ul>
+                            </div>
+                            <span class="radio">${sel === 'full' ? '<i data-lucide="circle-check"></i>' : ''}</span>
+                        </button>
+                    </div>
+
+                    <p class="modal-section-label">Choose Time Limit</p>
+
+                    <div class="timer-grid">
+                        <button type="button" class="timer-btn ${activeModalState.timerMinutes === 15 && !activeModalState.isCustomTimer ? 'active' : ''}" data-timer-minutes="15" aria-pressed="${activeModalState.timerMinutes === 15 && !activeModalState.isCustomTimer}">15 min</button>
+                        <button type="button" class="timer-btn ${activeModalState.timerMinutes === 20 && !activeModalState.isCustomTimer ? 'active' : ''}" data-timer-minutes="20" aria-pressed="${activeModalState.timerMinutes === 20 && !activeModalState.isCustomTimer}">20 min</button>
+                        <button type="button" class="timer-btn ${activeModalState.timerMinutes === 25 && !activeModalState.isCustomTimer ? 'active' : ''}" data-timer-minutes="25" aria-pressed="${activeModalState.timerMinutes === 25 && !activeModalState.isCustomTimer}">25 min</button>
+                        <button type="button" class="timer-btn ${activeModalState.isCustomTimer ? 'active' : ''}" data-timer-custom aria-pressed="${activeModalState.isCustomTimer}">Custom</button>
+                        <button type="button" class="timer-btn ${activeModalState.timerMinutes === 'unlimited' ? 'active' : ''}" data-timer-unlimited aria-pressed="${activeModalState.timerMinutes === 'unlimited'}">Unlimited</button>
+                    </div>
+
+                    <div class="custom-time-panel ${activeModalState.isCustomTimer ? 'revealing' : ''}" ${activeModalState.isCustomTimer ? '' : 'hidden'}>
+                        <i data-lucide="clock" aria-hidden="true"></i>
+                        <input class="custom-time-slider" id="customTimeSlider" type="range" min="5" max="60" step="1" value="${activeModalState.customTimerMinutes}" aria-label="Custom time limit" aria-valuetext="${activeModalState.customTimerMinutes} minutes" style="--range-progress:${customTimePercent}%">
+                        <output class="custom-time-value" id="customTimeValue" for="customTimeSlider">${activeModalState.customTimerMinutes} min</output>
+                    </div>
+
+                    <div class="modal-footer">
+                        <p class="modal-error" role="alert" hidden></p>
+                        <button type="button" class="primary modal-start" onclick="confirmStartTest()">Start Test <i data-lucide="arrow-right"></i></button>
+                    </div>
+                `;
+
+                if (typeof lucide !== "undefined") lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
+
+                modalBox.querySelectorAll("[data-practice-mode]").forEach((button) => {
+                    button.addEventListener("click", () => {
+                        activeModalState.selectedMode = button.dataset.practiceMode;
+                        renderModalContent();
+                    });
+                });
+
+                modalBox.querySelectorAll("[data-timer-minutes]").forEach((button) => {
+                    button.addEventListener("click", () => {
+                        activeModalState.timerMinutes = Number(button.dataset.timerMinutes);
+                        activeModalState.isCustomTimer = false;
+                        renderModalContent();
+                    });
+                });
+
+                modalBox.querySelector("[data-timer-custom]").addEventListener("click", () => {
+                    activeModalState.isCustomTimer = true;
+                    activeModalState.timerMinutes = activeModalState.customTimerMinutes;
+                    renderModalContent();
+                    modalBox.querySelector("#customTimeSlider")?.focus();
+                });
+
+                modalBox.querySelector("[data-timer-unlimited]").addEventListener("click", () => {
+                    activeModalState.timerMinutes = "unlimited";
+                    activeModalState.isCustomTimer = false;
+                    renderModalContent();
+                });
+
+                const customTimeSlider = modalBox.querySelector("#customTimeSlider");
+                if (customTimeSlider) {
+                    customTimeSlider.addEventListener("input", () => {
+                        const minutes = Number(customTimeSlider.value);
+                        activeModalState.customTimerMinutes = minutes;
+                        activeModalState.timerMinutes = minutes;
+                        customTimeSlider.setAttribute("aria-valuetext", `${minutes} minutes`);
+                        customTimeSlider.style.setProperty("--range-progress", `${((minutes - 5) / 55) * 100}%`);
+                        modalBox.querySelector("#customTimeValue").textContent = `${minutes} min`;
+                    });
+                }
+            }
+
+        
+
+
+                
+                if (cloudSync) {
+                    cloudSync.subscribe((snapshot) => {
+                        cloudDailyTasks = snapshot.dailyTasks || {};
+                        monthStoreCache = {};
+                        renderMockPanel();
+                    });
+                    cloudSync.start();
+                }
+
+                let requestedPracticeOpened = false;
+                Promise.all([refreshSetRecordCache(), practicePackageContextPromise]).finally(() => {
+                    renderMockPanel();
+                    openRequestedRecommendationPractice();
+            });
+                window.addEventListener("pageshow", (event) => {
+                    if (!event.persisted || !practicePackageProgressApi) return;
+                    practicePackageProgressApi.getConsumedPracticePackages()
+                        .then((consumed) => {
+                            consumedPracticePackages = new Set(consumed);
+                            practicePackageContextError = null;
+                        })
+                        .catch((error) => {
+                            practicePackageContextError = error;
+                            console.error("[StudyPlan] Could not refresh practice package progress:", error);
+                        })
+                        .finally(renderMockPanel);
+                });
+    </script>
+    <script src="site-footer.js" defer></script>
+</body>

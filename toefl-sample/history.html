@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Test History | TOEFL ITP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="toefl-navigation.css?v=20260918b">
+    <script src="qc-preferences.js?v=20261106-transitions"></script>
+    <link rel="stylesheet" href="site-navbar.css?v=20261107-responsive">
+    <link rel="stylesheet" href="toefl-base.css?v=20261107-responsive">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #152437;
+            --muted: #7a8fa6;
+            --navy: #08265f;
+            --blue: #005faa;
+            --teal: #0d9488;
+            --line: #d1dce8;
+            --surface: #f4f7fb;
+            --white: #ffffff;
+            --page-glow: rgba(127, 195, 145, .27);
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; min-width: 320px; min-height: 100vh; color: var(--ink); background:radial-gradient(circle at 14% -8%,var(--page-glow),transparent 30%),linear-gradient(180deg,#ebf7ee 0%,#f4fbf6 40%,#ffffff 100%); font-family: "Plus Jakarta Sans", sans-serif; }
+        button, input, select { font: inherit; }
+        button, a, select { -webkit-tap-highlight-color: transparent; }
+        .app-shell { min-height: calc(100vh - 64px); }
+        .brand-area { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 16px 22px;           /* Match Figma padding (top/bottom: 16px, left/right: 15px) */
+            gap: 12px;                    /* Match Figma spacing between logo and toggle button */
+            border-right: 1px solid var(--line); 
+            box-sizing: border-box;       /* Include padding within width/height dimensions */
+        }
+
+        .brand { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px;                     /* Spacing between the icon and the text image */
+            color: var(--teal); 
+            text-decoration: none; 
+            font-size: 15px; 
+            font-weight: 800; 
+            white-space: nowrap; 
+        }
+
+        .brand img:nth-child(1) {
+            width: 36px;                  /* Calendar check icon size */
+            height: 36px;
+            object-fit: contain;
+        }
+
+        .brand img:nth-child(2) {
+            height: 28px;                 /* "QUICK CHECK" text graphic height */
+            width: auto;                  /* Keeps text graphic from distorting */
+            object-fit: contain;
+        }
+        .collapse-button, .icon-button { display: inline-grid; align-items: center; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #475569; cursor: pointer; }
+        .collapse-button:hover, .icon-button:hover { background: #f1f5f9; }
+        .topbar-main { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 0; padding: 0 24px; }
+        .nav-calendar-icon { width: 13.3px; height: 15px; flex: 0 0 auto; stroke-width: 1.5; }
+        .nav-calendar-day { font: 700 6px "Space Grotesk", sans-serif; }
+        .top-links, .top-actions { display: flex; align-items: center; gap: 10px; }
+        .top-link { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 1px solid transparent; border-radius: 22px; color: #0e7067; text-decoration: none; font-size: 12px; font-weight: 600; white-space: nowrap; }
+        .top-link.is-current { border-color: #e3edf0; background: #fff; box-shadow: 0 1px 4px rgba(14,112,103,.1); }
+        .upgrade-link { display: inline-flex; align-items: center; min-height: 34px; padding: 0 15px; border-radius: 20px; color: #fff; background: var(--teal); text-decoration: none; font-size: 12px; font-weight: 600; }
+        .top-avatar { width: 32px; height: 32px; border: 2px solid #e7eef4; border-radius: 50%; object-fit: cover; }
+        .hero-art { position: absolute; top: 50%; right: 0; width: 100%; max-width: 158px; height: auto; object-fit: contain; transform: translateY(-50%); }
+        .sidebar { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; justify-content: space-between; min-height: calc(100vh - 70px); padding: 18px 12px 20px; background: var(--white); border-right: 1px solid var(--line); }
+        .side-groups { display: grid; align-content: start; gap: 22px; }
+        .side-group { display: grid; gap: 5px; }
+        .side-heading { margin: 0 8px 3px; color: #475569; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+        .side-link { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 10px; border-radius: 8px; color: #1c1c1c; text-decoration: none; font-size: 12px; }
+        .side-link i { display: inline-grid; place-items: center; width: 18px; color: #344b62; font-size: 16px; }
+        .side-link:hover, .side-link.is-active { color: var(--blue); background: #f0f7fd; }
+        .side-link.is-active { font-weight: 600; }
+        .side-profile { display: flex; align-items: center; gap: 10px; padding: 15px 7px 0; border-top: 1px solid #e6eef7; }
+        .side-profile img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+        .side-profile strong, .side-profile small { display: block; }
+        .side-profile strong { font-size: 12px; font-weight: 600; }
+        .side-profile small { margin-top: 3px; color: #8495a7; font-size: 10px; }
+        .history-main { grid-column: 2; grid-row: 2; 
+			width: calc(100% - 96px);
+			margin: 0 48px;
+			padding: 32px 0 48px;
+		}
+        .history-content { width: min(1120px, 100%); margin: 0 auto; }
+        h1 { margin: 0; color: var(--navy); font-size: 34px; line-height: 1.15; font-weight: 800; }
+        /* ---------- top bar ---------- */
+        .topbar { position: relative; display: flex; align-items: center; gap: 16px; padding: 8px 0 49px; width: 100%; }
+        .topbar-content { display: flex; align-items: center; gap: 16px; width: 100%; min-width: 0; padding-right: 178px; }
+        .back-btn {
+            display: flex; align-items: center; gap: 6px; padding: 6px 4px;
+            border: 0; border-radius: 8px; background: none; color: #4b5468;
+            font-size: 14px; font-weight: 600; cursor: pointer;
+        }
+        .back-btn:hover { color: #141b2e; transform: translateX(-2px); }
+        .back-btn:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+            outline: 2px solid var(--blue); outline-offset: 2px;
+        }
+        .topbar .divider { width: 1px; height: 20px; flex: 0 0 1px; background: #c9d0de; }
+        .identity { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+        .avatar {
+            display: flex; align-items: center; justify-content: center; flex: 0 0 40px;
+            width: 40px; height: 40px; border-radius: 14px;
+            background: linear-gradient(145deg, #55b9b1, #367fb9);
+            box-shadow: 0 5px 14px rgba(38, 132, 153, .2); color: #fff; font-size: 18px;
+        }
+        .identity h1 { margin: 0; color: #182544; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.045em; }
+        .identity .sub { margin-top: 3px; color: #8a93a6; font-size: 13px; line-height: 1.4; }
+        .history-panel { padding: 24px; border-radius: 12px; background: var(--white); }
+        .history-sync-status { margin: -8px 0 18px; color: #52677d; font-size: 12px; }
+        .history-sync-status[data-state="synced"] { color: #0f766e; }
+        .history-sync-status[data-state="error"] { color: #b42318; }
+        .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+        .tabs { display: flex; align-self: stretch; gap: 4px; border-bottom: 1px solid var(--line); }
+        .tab { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; }
+        .tab[aria-selected="true"] { border-bottom-color: var(--blue); color: var(--blue); }
+        .tab-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 6px; background: #e0f2fe; color: var(--blue); font-size: 11px; }
+        .filters { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-width: 0; }
+        .filter-wrap { position: relative; display: flex; align-items: center; }
+        .filter-icon { position: absolute; left: 12px; display: inline-flex; align-items: center; color: #8194a9; pointer-events: none; }
+        .filter-icon svg { width: 18px; height: 18px; }
+        .filter-select, .search-input { min-height: 38px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #70859b; font-size: 12px; }
+        .filter-select { min-width: 126px; padding: 0 28px 0 36px; }
+        .search-wrap { position: relative; display: flex; align-items: center; width: min(205px, 25vw); }
+        .search-input { width: 100%; padding: 0 12px 0 36px; outline: none; }
+        .search-input::placeholder { color: #a0b0c0; }
+        .search-input:focus, .filter-select:focus { border-color: #73b7df; outline: 3px solid rgba(14,165,233,.12); }
+        .attempt-list { display: grid; gap: 14px; }
+        .attempt-card { display: grid; grid-template-columns: 122px minmax(0, 1fr) 150px 104px; align-items: center; gap: 20px; min-height: 132px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+        .attempt-card.is-latest { background: #e0f2fe; }
+        .attempt-art { width: 122px; height: 100px; object-fit: contain; }
+        .attempt-copy { min-width: 0; }
+        .attempt-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 13px; }
+        .attempt-title { margin: 0; color: #101820; font: 700 19px/1.2 "Outfit", sans-serif; }
+        .status-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 9px; border-radius: 20px; background: #ccfbf1; color: var(--teal); font-size: 11px; font-weight: 700; }
+        .status-pill i { font-size: 14px; }
+        .attempt-subtitle { margin: 0 0 12px; color: #71869b; font-size: 12px; line-height: 1.45; }
+        .attempt-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; color: #8296aa; font-size: 11px; }
+        .attempt-meta span { display: inline-flex; align-items: center; gap: 6px; }
+        .meta-divider { width: 1px; height: 14px; margin: 0 8px; background: #b8c8d7; }
+        .score-box { display: grid; align-content: center; gap: 7px; min-height: 68px; padding: 10px 12px; border: 1px solid #dce6f0; border-radius: 9px; background: #fff; }
+        .is-latest .score-box { border-color: transparent; background: var(--navy); color: #fff; }
+        .score-label { color: inherit; font-size: 10px; font-weight: 600; }
+        .score-number { color: #475569; font: 600 23px/1 "Outfit", sans-serif; white-space: nowrap; }
+        .is-latest .score-number { color: #fff; }
+        .score-number small { margin-left: 5px; font-size: 13px; font-weight: 500; }
+        .attempt-actions { display: grid; gap: 8px; }
+        .attempt-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 9px; border: 1px solid #dce6f0; border-radius: 18px; background: #fff; color: #6c8298; text-decoration: none; font-size: 10px; font-weight: 500; white-space: nowrap; }
+        .attempt-action:hover { border-color: #91bad3; color: var(--blue); }
+        .attempt-action:disabled { opacity: .6; cursor: not-allowed; }
+        .attempt-action i { font-size: 14px; }
+        .empty-state { display: grid; justify-items: center; gap: 10px; padding: 54px 18px; border: 1px dashed #cad8e5; border-radius: 10px; color: #71869b; text-align: center; }
+        .empty-state i { color: #7aa9c8; font-size: 28px; }
+        .empty-state h2 { margin: 0; color: #233b53; font: 600 17px "Outfit", sans-serif; }
+        .empty-state p { max-width: 380px; margin: 0; font-size: 12px; line-height: 1.5; }
+        .pagination { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 38px; margin-top: 18px; }
+        .page-button { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 7px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: #71869b; font-size: 11px; cursor: pointer; }
+        .page-button[aria-current="page"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+        .page-button:disabled { opacity: .45; cursor: default; }
+        .pagination-note { margin: 0 0 0 9px; color: #8296aa; font-size: 11px; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+        @media (max-width: 1180px) {
+            .toolbar { align-items: flex-start; flex-direction: column; }
+            .filters { width: 100%; justify-content: flex-start; }
+            .search-wrap { width: min(280px, 40vw); }
+        }
+        @media (max-width: 900px) {
+            .app-shell { grid-template-columns: 72px minmax(0, 1fr); }
+            .brand-area { justify-content: center; padding: 0; }
+            .brand span, .collapse-button, .side-heading, .side-link span, .side-profile > div { display: none; }
+            .sidebar { align-items: center; padding: 16px 10px; }
+            .side-groups { width: 100%; gap: 18px; }
+            .side-group { justify-items: center; }
+            .side-link { justify-content: center; width: 42px; padding: 0; }
+            .side-link i { font-size: 18px; }
+            .side-profile { justify-content: center; width: 100%; padding-right: 0; padding-left: 0; }
+            .side-profile img { width: 34px; height: 34px; }
+            .topbar-main { padding: 0 14px; }
+            .history-main { padding: 20px 16px 56px; }
+            .attempt-card { grid-template-columns: 88px minmax(0, 1fr) 126px; gap: 14px; padding: 14px; }
+            .attempt-art { width: 88px; height: 82px; }
+            .attempt-actions { grid-column: 2 / -1; grid-row: 2; display: flex; justify-content: flex-end; }
+        }
+        @media (max-width: 640px) {
+            .app-shell { grid-template-columns: 1fr; grid-template-rows: 58px auto minmax(0,1fr); }
+            .brand-area { display: none; }
+            .topbar-main { padding: 0 12px; }
+            .top-links { min-width: 0; gap: 2px; }
+            .top-link { min-height: 34px; padding: 0 8px; font-size: 10px; }
+            .top-actions { gap: 3px; }
+            .upgrade-link { display: none; }
+            .sidebar { grid-column: 1; grid-row: 2; min-height: 0; padding: 6px 8px; border-right: 0; border-bottom: 1px solid var(--line); }
+            .side-groups { display: flex; justify-content: space-around; gap: 4px; }
+            .side-group { display: flex; }
+            .side-link { width: 42px; height: 36px; }
+            .side-profile { display: none; }
+            .history-main { grid-column: 1; grid-row: 3; padding: 20px 16px 56px; }
+            h1 { font-size: 27px; }
+            .topbar { flex-wrap: wrap; gap: 7px; padding-bottom: 16px; }
+            .topbar-content { flex: 1 1 100%; flex-wrap: wrap; gap: 7px; padding-right: 0; }
+            .topbar .divider { display: none; }
+            .avatar { flex-basis: 36px; width: 36px; height: 36px; }
+            .identity { gap: 8px; }
+            .identity h1 { font-size: 17px; letter-spacing: -.035em; white-space: nowrap; }
+            .identity .sub { font-size: 12px; }
+            .hero-art { position: static; display: block; flex: 0 1 158px; margin: 12px auto 0; transform: none; }
+            .history-panel { padding: 14px 10px; }
+            .toolbar { gap: 12px; margin-bottom: 16px; }
+            .tabs { width: 100%; }
+            .tab { flex: 1; justify-content: center; gap: 6px; padding: 0 4px; font-size: 11px; }
+            .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+            .filter-wrap, .filter-select, .search-wrap { width: 100%; min-width: 0; }
+            .search-wrap { grid-column: 1 / -1; }
+            .attempt-card { grid-template-columns: 58px minmax(0,1fr); gap: 8px 12px; min-height: 0; padding: 12px; }
+            .attempt-art { grid-column: 1; grid-row: 1; width: 58px; height: 58px; }
+            .attempt-copy { grid-column: 2; grid-row: 1; }
+            .attempt-title-line { gap: 6px; margin-bottom: 7px; }
+            .attempt-title { font-size: 16px; }
+            .status-pill { min-height: 22px; padding: 0 7px; font-size: 9px; }
+            .attempt-subtitle { margin-bottom: 7px; font-size: 11px; }
+            .attempt-meta { gap: 4px; font-size: 10px; }
+            .meta-divider { margin: 0 3px; }
+            .score-box { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; justify-content: space-between; min-height: 42px; padding: 7px 10px; }
+            .score-number { font-size: 19px; }
+            .score-label { font-size: 9px; }
+            .attempt-actions { grid-column: 1 / -1; grid-row: 3; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+            .attempt-action { min-height: 32px; font-size: 9px; }
+            .empty-state { padding: 38px 14px; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .attempt-card { animation: enter .28s ease both; }
+            @keyframes enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        }
+    </style>
+</head>
+<body>
+    <script src="site-navbar.js?v=20261107-cart"></script>
+    <div class="app-shell">
+        <main class="history-main">
+            <div class="history-content">
+
+                <div class="topbar">
+                    <div class="topbar-content">
+                        <button class="back-btn" aria-label="Back" onclick="location.href='../index.html'"><i class="ti ti-chevron-left" aria-hidden="true"></i>Back</button>
+                        <div class="divider"></div>
+                        <div class="identity">
+                            <div class="avatar"><i class="ti ti-history" aria-hidden="true"></i></div>
+                            <div>
+                                <h1>Your Test History</h1>
+                                <div class="sub">Review completed mock and practice tests, track your scores, and revisit your recent work</div>
+                            </div>
+                        </div>
+                    </div>
+                    <img class="hero-art" src="../asset/figma/test-history-hero.png" alt="Target illustration">
+                </div>
+
+                <section class="history-panel" aria-label="Test attempts">
+                    <div class="toolbar">
+                        <div class="tabs" role="tablist" aria-label="Test type">
+                            <button class="tab" type="button" role="tab" id="mockTab" aria-selected="true" data-test-type="mocktest"><i data-lucide="file-text"></i><span>Mock Test</span><span class="tab-count" id="mockCount">0</span></button>
+                            <button class="tab" type="button" role="tab" id="practiceTab" aria-selected="false" data-test-type="practicetest"><i data-lucide="target"></i><span>Practice Test</span><span class="tab-count" id="practiceCount">0</span></button>
+                        </div>
+                        <div class="filters">
+                            <label class="filter-wrap"><span class="visually-hidden">Filter by date</span><span class="filter-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><select class="filter-select" id="dateFilter"><option value="all">All Time</option><option value="30">Last 30 Days</option><option value="90">Last 3 Months</option><option value="365">Last Year</option></select></label>
+                            <label class="filter-wrap"><span class="visually-hidden">Filter by status</span><span class="filter-icon" aria-hidden="true"><i data-lucide="arrow-down-up"></i></span><select class="filter-select" id="statusFilter"><option value="all">All Statuses</option><option value="completed">Completed</option></select></label>
+                            <label class="search-wrap"><span class="visually-hidden">Search test history</span><span class="filter-icon" aria-hidden="true"><i data-lucide="search"></i></span><input class="search-input" id="historySearch" type="search" placeholder="Search test history..."></label>
+                        </div>
+                    </div>
+                    <p class="history-sync-status" id="historySyncStatus" role="status" aria-live="polite"></p>
+                    <div class="attempt-list" id="attemptList" aria-live="polite"></div>
+                    <nav class="pagination" id="pagination" aria-label="History pages"></nav>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="toefl-test-history.js?v=20261028a"></script>
+    <script src="vendor/lucide/lucide.min.js"></script>
+    <script>
+        (() => {
+            const pageSize = 5;
+            const state = { type: "mocktest", page: 1, attempts: [] };
+            const list = document.getElementById("attemptList");
+            const pagination = document.getElementById("pagination");
+            const dateFilter = document.getElementById("dateFilter");
+            const statusFilter = document.getElementById("statusFilter");
+            const search = document.getElementById("historySearch");
+            const sectionPaths = {
+                listening: { review: "section 1-answered.html", test: "section 1.html", icon: "mock-listening.png" },
+                structure: { review: "section 2-answered.html", test: "section 2.html", icon: "mock-structure.png" },
+                reading: { review: "section 3-answered.html", test: "section 3.html", icon: "mock-reading.png" }
+            };
+
+            function escapeHtml(value) {
+                return String(value == null ? "" : value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[character]));
+            }
+
+            function getDate(attempt) {
+                const value = attempt.recordedAt || attempt.submittedAt || attempt.setDate;
+                const date = new Date(value);
+                return Number.isNaN(date.getTime()) ? null : date;
+            }
+
+            function formatDate(attempt) {
+                const date = getDate(attempt);
+                if (!date) return "Date unavailable";
+                return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(date);
+            }
+
+            function getFilteredAttempts() {
+                const query = search.value.trim().toLowerCase();
+                const days = Number(dateFilter.value) || 0;
+                const afterDate = days ? Date.now() - days * 86400000 : 0;
+                return state.attempts
+                    .filter((attempt) => attempt.testType === state.type)
+                    .filter((attempt) => statusFilter.value !== "completed" || attempt.status !== "in-progress")
+                    .filter((attempt) => !days || (getDate(attempt) && getDate(attempt).getTime() >= afterDate))
+                    .filter((attempt) => !query || `${attempt.sectionTitle} ${attempt.setId} ${attempt.testType} ${attempt.setDate}`.toLowerCase().includes(query))
+                    .sort((left, right) => (getDate(right)?.getTime() || 0) - (getDate(left)?.getTime() || 0));
+            }
+
+            function makeLink(attempt, target) {
+                const paths = sectionPaths[attempt.sectionKey] || sectionPaths.listening;
+                const params = new URLSearchParams();
+                if (attempt.setId) params.set("setId", attempt.setId);
+                if (attempt.setDate) params.set("setDate", attempt.setDate);
+                params.set("testType", attempt.testType || "mocktest");
+                if (attempt.runMode) params.set("runMode", attempt.runMode);
+                if (target === "review") {
+                    if (attempt.entryKind === "full-mock") {
+                        params.set("fullTest", "true");
+                        params.set("mockSessionId", attempt.mockSessionId);
+                    } else {
+                        params.set("section", attempt.sectionKey || "structure");
+                    }
+                    return `full-test-summary.html?${params.toString()}`;
+                }
+                if (attempt.entryKind === "full-mock") {
+                    params.set("fullTest", "true");
+                    const listening = attempt.sectionAttempts.find((item) => item.sectionKey === "listening");
+                    if (listening?.setId) params.set("setId", listening.setId);
+                }
+                return `${paths[target]}?${params.toString()}`;
+            }
+
+            function renderAttempt(attempt, index, isLatest) {
+                const rawScore = Math.max(0, Number(attempt.rawScore) || 0);
+                const totalQuestions = Math.max(0, Number(attempt.totalQuestions) || 0);
+                const fullMock = attempt.entryKind === "full-mock";
+                const completed = attempt.status !== "in-progress";
+                const testName = attempt.testType === "practicetest" ? "Practice Test"
+                    : fullMock ? "Mock Test" : attempt.schemaVersion === 2 ? "Mock Section" : "Earlier Section Result";
+                const title = `${testName} - ${String(index).padStart(2, "0")}`;
+                const sectionTitle = escapeHtml(attempt.sectionTitle || "TOEFL ITP");
+                const detailsAvailable = (attempt.sectionAttempts || [attempt])
+                    .every((item) => item.result && Array.isArray(item.result.questions));
+                const showTotalScore = fullMock && completed;
+                const score = showTotalScore ? attempt.scaledScore : rawScore;
+                const scoreMaximum = showTotalScore ? 677 : totalQuestions || "--";
+                return `<article class="attempt-card${isLatest ? " is-latest" : ""}">
+                    <img class="attempt-art" src="../asset/figma/test-history-card.png" alt="">
+                    <div class="attempt-copy">
+                        <div class="attempt-title-line"><h2 class="attempt-title">${title}</h2><span class="status-pill"><i data-lucide="${completed ? "circle-check" : "clock"}"></i>${completed ? "Completed" : "In progress"}</span></div>
+                        <p class="attempt-subtitle">${sectionTitle}${totalQuestions ? ` · ${totalQuestions} ${totalQuestions === 1 ? "question" : "questions"}` : ""}</p>
+                        <div class="attempt-meta"><span><i data-lucide="calendar-days"></i>${escapeHtml(formatDate(attempt))}</span><span class="meta-divider" aria-hidden="true"></span><span><i data-lucide="circle-check"></i>${rawScore} correct</span></div>
+                    </div>
+                    <div class="score-box"><span class="score-label">${showTotalScore ? "TOEFL Score" : "Raw Score"}</span><strong class="score-number">${score}<small>/ ${scoreMaximum}</small></strong></div>
+                    <div class="attempt-actions">${detailsAvailable
+                        ? `<a class="attempt-action" data-result-id="${escapeHtml(attempt.id)}" href="${escapeHtml(makeLink(attempt, "review"))}"><i data-lucide="file-chart-column"></i>View Result</a>`
+                        : '<button class="attempt-action" type="button" disabled title="Answer details were not saved with this older section result.">Details unavailable</button>'
+                    }<a class="attempt-action" href="${escapeHtml(makeLink(attempt, "test"))}"><i data-lucide="rotate-ccw"></i>Try Again</a></div>
+                </article>`;
+            }
+
+            function historyCount(attempts) {
+                if (state.type === "practicetest") return `${attempts.length} ${attempts.length === 1 ? "attempt" : "attempts"}`;
+                const tests = attempts.filter((attempt) => attempt.entryKind === "full-mock").length;
+                const sections = attempts.length - tests;
+                return [
+                    tests ? `${tests} mock ${tests === 1 ? "test" : "tests"}` : "",
+                    sections ? `${sections} section ${sections === 1 ? "result" : "results"}` : ""
+                ].filter(Boolean).join(", ");
+            }
+
+            function renderPagination(totalPages, totalItems) {
+                const count = escapeHtml(historyCount(getFilteredAttempts()));
+                if (totalPages <= 1) {
+                    pagination.innerHTML = totalItems ? `<span class="pagination-note">${count}</span>` : "";
+                    return;
+                }
+                let html = `<button class="page-button" type="button" data-page="${state.page - 1}" aria-label="Previous page" ${state.page === 1 ? "disabled" : ""}><i data-lucide="chevron-left"></i></button>`;
+                for (let page = 1; page <= totalPages; page += 1) {
+                    html += `<button class="page-button" type="button" data-page="${page}" ${page === state.page ? 'aria-current="page"' : ""}>${page}</button>`;
+                }
+                html += `<button class="page-button" type="button" data-page="${state.page + 1}" aria-label="Next page" ${state.page === totalPages ? "disabled" : ""}><i data-lucide="chevron-right"></i></button><span class="pagination-note">${count}</span>`;
+                pagination.innerHTML = html;
+            }
+
+            function render() {
+                state.attempts = window.toeflTestHistory ? window.toeflTestHistory.readHistoryEntries() : [];
+                const mockAttempts = state.attempts.filter((attempt) => attempt.testType === "mocktest");
+                const mockCount = mockAttempts.filter((attempt) => attempt.entryKind === "full-mock").length;
+                const mockSections = mockAttempts.length - mockCount;
+                const practiceCount = state.attempts.filter((attempt) => attempt.testType === "practicetest").length;
+                document.getElementById("mockCount").textContent = mockSections
+                    ? `${mockCount} ${mockCount === 1 ? "test" : "tests"}, ${mockSections} ${mockSections === 1 ? "section" : "sections"}` : String(mockCount);
+                document.getElementById("practiceCount").textContent = String(practiceCount);
+                const filtered = getFilteredAttempts();
+                const totalPages = Math.ceil(filtered.length / pageSize);
+                state.page = Math.max(1, Math.min(state.page, totalPages || 1));
+                const firstIndex = (state.page - 1) * pageSize;
+                const visible = filtered.slice(firstIndex, firstIndex + pageSize);
+                if (!visible.length) {
+                    list.innerHTML = `<div class="empty-state"><i data-lucide="clipboard-list"></i><h2>No ${state.type === "practicetest" ? "practice" : "mock"} test attempts yet</h2><p>Completed tests will appear here automatically with their score and completion time.</p></div>`;
+                } else {
+                    list.innerHTML = visible.map((attempt, index) => {
+                        const related = state.attempts.filter((item) =>
+                            item.testType === state.type && item.entryKind === attempt.entryKind);
+                        const number = related.length - related.findIndex((item) => item.id === attempt.id);
+                        return renderAttempt(attempt, number, firstIndex + index === 0);
+                    }).join("");
+                }
+                renderPagination(totalPages, filtered.length);
+                if (window.lucide) window.lucide.createIcons({ attrs: { "stroke-width": 1.7 } });
+            }
+
+            document.querySelectorAll("[data-test-type]").forEach((tab) => tab.addEventListener("click", () => {
+                state.type = tab.dataset.testType;
+                state.page = 1;
+                document.querySelectorAll("[data-test-type]").forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+                render();
+            }));
+            [dateFilter, statusFilter].forEach((control) => control.addEventListener("change", () => { state.page = 1; render(); }));
+            search.addEventListener("input", () => { state.page = 1; render(); });
+            pagination.addEventListener("click", (event) => {
+                const button = event.target.closest("[data-page]");
+                if (!button || button.disabled) return;
+                state.page = Number(button.dataset.page) || 1;
+                render();
+            });
+            list.addEventListener("click", (event) => {
+                const link = event.target.closest("[data-result-id]");
+                if (!link) return;
+                try {
+                    window.toeflTestHistory.restoreResults(link.dataset.resultId);
+                } catch (error) {
+                    event.preventDefault();
+                    console.error("[TestHistory] Could not open saved result:", error);
+                    const statusElement = document.getElementById("historySyncStatus");
+                    statusElement.textContent = "Could not load this result's saved answers. Please reconnect and try again.";
+                    statusElement.dataset.state = "error";
+                }
+            });
+            document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+            if (window.toeflTestHistory) {
+                window.toeflTestHistory.subscribe(render);
+                window.toeflTestHistory.subscribeSync((status) => {
+                    const statusElement = document.getElementById("historySyncStatus");
+                    if (!statusElement) return;
+                    statusElement.textContent = status.message || "";
+                    statusElement.dataset.state = status.state || "local";
+                });
+            }
+            render();
+        })();
+    </script>
+    <script src="site-footer.js" defer></script>
+</body>
+</html>

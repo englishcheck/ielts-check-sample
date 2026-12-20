@@ -1,0 +1,2 @@
+google-genai>=2.10.0,<3.0.0
+-r apps/api-gateway/requirements.txt
