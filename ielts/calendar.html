@@ -94,8 +94,6 @@
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
     (async function () {
-      await IELTS.ready();
-      document.querySelectorAll("[data-developer-only]").forEach((el) => { el.hidden = !IELTS.isDeveloper(); });
       var DOW = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
       var ICON = { listening: "🎧", reading: "📖", writing: "📝", speaking: "💬" };
       var CARDS = {
@@ -236,7 +234,12 @@
       document.getElementById("listBtn").onclick = function () { mode = "list"; render(); };
       document.getElementById("ePrev").onclick = function () { document.getElementById("prevBtn").click(); };
       document.getElementById("eNext").onclick = function () { document.getElementById("nextBtn").click(); };
+      // Draw the calendar at once (it uses the built-in sets); redraw when the saved bank and results arrive.
       render();
+      IELTS.ready().then(function () {
+        document.querySelectorAll("[data-developer-only]").forEach(function (el) { el.hidden = !IELTS.isDeveloper(); });
+        render();
+      });
     })();
   </script>
 </body>
