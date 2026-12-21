@@ -70,6 +70,21 @@
     <section id="tab-editor" class="card hidden">
       <h2 id="editorTitle">Create question set</h2>
       <p class="help" style="margin-bottom:1rem;">Fill in the set, then add one item per line. Each line is one question.</p>
+      <div class="card" style="margin-bottom:1rem; padding:.8rem 1rem;">
+        <strong>Import a February set</strong>
+        <p class="help" style="margin:.3rem 0 .6rem;">Choose a Paket and a section, then press Import. The form fills in every field, including passages or sections, questions and audio. Check it, then press Save set.</p>
+        <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
+          <select id="impPaket" aria-label="Paket">
+            <option value="1">Paket 1</option><option value="2">Paket 2</option><option value="3">Paket 3</option>
+            <option value="4">Paket 4</option><option value="5">Paket 5</option><option value="6">Paket 6</option>
+          </select>
+          <select id="impSection" aria-label="Section">
+            <option value="reading">Reading</option><option value="listening">Listening</option>
+          </select>
+          <button class="btn btn-secondary" type="button" id="importFebBtn">Import</button>
+          <span class="help" id="impMsg"></span>
+        </div>
+      </div>
       <form id="setForm" class="grid grid-2" style="gap:0 1.2rem;">
         <div class="field">
           <label for="fSkill">Section</label>
@@ -141,6 +156,7 @@
     import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
     import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { FEBRUARY } from "./js/ielts-february.js";
 
     (async function () {
       "use strict";
@@ -366,6 +382,30 @@
         if (!editingId) $("fMinutes").value = IELTS.SKILL_MINUTES[skill];
       }
       $("fSkill").addEventListener("change", applySkillFields);
+
+      // Fills the form from the February data, so an admin does not type the fields.
+      // Only Reading and Listening are imported; practice is left blank to avoid moving another set's tag.
+      function importFebruary() {
+        const paket = Number($("impPaket").value);
+        const skill = $("impSection").value;
+        const set = (FEBRUARY[skill] || []).find((s) => s.practice === paket);
+        if (!set) { $("impMsg").textContent = "No " + skill + " set for Paket " + paket + "."; return; }
+        resetForm(skill);
+        $("fMinutes").value = set.minutes;
+        $("fTitle").value = "February Paket " + paket + " · " + (skill === "reading" ? "Reading" : "Listening");
+        $("fInstructions").value = set.instructions || "";
+        if (skill === "reading") {
+          $("fPassage").value = serializeReadingPassages(set);
+          $("fItems").value = serializeReadingItems(set, "Passage");
+        } else {
+          $("fPassage").value = serializeSectionList(set, "Section");
+          $("fItems").value = serializeReadingItems(set, "Section");
+        }
+        $("fTranscript").value = "";
+        refreshTargets();
+        $("impMsg").textContent = "Imported Paket " + paket + " " + skill + ". Check it, then press Save set.";
+      }
+      $("importFebBtn").addEventListener("click", importFebruary);
 
       function resetForm(skill) {
         editingId = null;
