@@ -129,3 +129,6 @@
 .hub-page.hub-collapsed .hub-sidebar .qcnav-item { justify-content: center; gap: 0; padding: 12px 5px; }
 .hub-page.hub-collapsed .hub-brand { width: 76px; }
 .hub-page.hub-collapsed .hub-brand img { display: none; }
+
+/* Show the hub at 80% of its full size, matching the reference at normal 100% browser zoom. */
+body.hub-page { zoom: 0.8; }
