@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ielts.css">
+  <link rel="stylesheet" href="css/calendar-plan.css">
 </head>
-<body>
+<body class="plan-page">
   <header class="topbar">
     <a class="brand" href="index.html">Quick Check <span>IELTS</span></a>
     <div id="modeSwitch"></div>
@@ -22,25 +23,62 @@
   </header>
 
   <main class="wrap">
-    <section class="card" style="margin-bottom:1rem;">
-      <div class="cal-head">
+    <section class="plan-shell" id="planShell">
+      <div class="plan-top">
         <div>
-          <div class="eyebrow">Study Calendar</div>
-          <h1 id="monthTitle">Month</h1>
-          <p id="monthSummary" style="margin:0;"></p>
+          <div class="plan-kicker">Monthly study plan</div>
+          <div class="plan-month" id="monthTitle">Month</div>
+          <p class="plan-sub">Every 5-day cycle opens with a mock test on day 1, then four practice days.</p>
+          <div class="plan-legend">
+            <span><i class="plan-dot mock"></i>Mock Test</span>
+            <span><i class="plan-dot practice"></i>Practice Test</span>
+          </div>
         </div>
-        <div style="display:flex; gap:.5rem; align-items:center;">
-          <button class="btn btn-secondary" id="prevBtn" type="button" aria-label="Previous month">‹</button>
-          <button class="btn btn-secondary" id="nextBtn" type="button" aria-label="Next month">›</button>
-          <a class="btn btn-primary" href="test.html?skill=listening&flow=mock">Start Mock Test</a>
+        <div class="plan-right">
+          <div class="plan-controls">
+            <button class="plan-btn" id="prevBtn" type="button" aria-label="Previous month">
+              <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="plan-btn thismonth" id="thisBtn" type="button">This month</button>
+            <button class="plan-btn" id="nextBtn" type="button" aria-label="Next month">
+              <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <div class="plan-seg" role="group" aria-label="View">
+              <button type="button" id="gridBtn" class="is-on" aria-label="Grid view" title="Grid view">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </button>
+              <button type="button" id="listBtn" aria-label="List view" title="List view">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              </button>
+            </div>
+          </div>
+          <a class="plan-ielts-cta" href="index.html">
+            <span><strong>WHAT'S IELTS?</strong><small>Learn more about the IELTS test format and sections.</small></span>
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
         </div>
       </div>
-      <div class="cal-grid" id="calDow"></div>
-      <div class="cal-grid" id="calGrid" style="margin-top:6px;"></div>
-      <div class="legend">
-        <span>Practice task</span>
-        <span class="lg-done">Completed</span>
-        <span class="lg-mock">Mock test</span>
+
+      <div class="plan-body">
+        <aside class="plan-side">
+          <div class="plan-side-head">
+            <div class="plan-side-title">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="6" rx="1"/><path d="M12 7h9"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M12 17h9"/></svg>
+              <div>
+                <div class="plan-kicker-sm">Recommended plan</div>
+                <div class="plan-side-count" id="planCount">0 of 4 completed</div>
+              </div>
+            </div>
+            <div class="plan-ring" id="planPct">0%</div>
+          </div>
+          <div id="skillCards"></div>
+        </aside>
+
+        <section class="plan-main">
+          <div class="plan-dow" id="calDow"></div>
+          <div class="plan-grid" id="calGrid"></div>
+          <div class="plan-list" id="calList"></div>
+        </section>
       </div>
     </section>
   </main>
@@ -50,63 +88,128 @@
     (async function () {
       await IELTS.ready();
       var DOW = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+      var ICON = { listening: "🎧", reading: "📖", writing: "📝", speaking: "💬" };
+      var CARDS = {
+        listening: { name: "Listening Practice", meta: "Part 1 • Part 2 • Part 3<br>40 Questions • 30 min" },
+        reading: { name: "Reading Practice", meta: "Passage • 40 Questions<br>60 min" },
+        writing: { name: "Writing Practice", meta: "Task 1 &amp; Task 2<br>60 min" },
+        speaking: { name: "Speaking Practice", meta: "Part 1 • Part 2 • Part 3<br>15 min" }
+      };
+      var PENCIL = '<svg class="plan-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+      var ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
       var today = new Date();
       var view = new Date(today.getFullYear(), today.getMonth(), 1);
+      var mode = "grid";
 
       document.getElementById("modeSwitch").innerHTML = IELTS.modeSwitchHTML("ielts");
-      document.getElementById("calDow").innerHTML = DOW.map(function (d) {
-        return '<div class="cal-dow">' + d + "</div>";
-      }).join("");
+      document.getElementById("calDow").innerHTML = DOW.map(function (d) { return "<div>" + d + "</div>"; }).join("");
 
-      // Fixed weekly rhythm: Sunday is the mock test, other days rotate through the four skills.
+      // Management rule: every 5-day cycle starts on day 1 with a mock test (days 1, 6, 11, ...),
+      // followed by four practice days (2-5). Practice skills rotate Listening, Reading, Writing, Speaking.
       function taskFor(date) {
-        if (date.getDay() === 0) return { type: "mock", skill: "listening" };
-        var skills = IELTS.SKILLS;
-        var index = (date.getDate() - 1) % skills.length;
-        return { type: "practice", skill: skills[index] };
+        var d = date.getDate();
+        var pos = (d - 1) % 5;
+        if (pos === 0) return { type: "mock", skill: "listening" };
+        var cycle = Math.floor((d - 1) / 5);
+        var skill = IELTS.SKILLS[(cycle * 4 + (pos - 1)) % IELTS.SKILLS.length];
+        return { type: "practice", skill: skill };
       }
 
-      function completedOn(key, task) {
-        return IELTS.results().some(function (r) {
-          return IELTS.dayKey(r.date) === key && (task.type === "mock" || r.skill === task.skill);
+      function resultsOn(key) {
+        return IELTS.results().filter(function (r) { return IELTS.dayKey(r.date) === key; });
+      }
+      function isDone(key, task) {
+        var rs = resultsOn(key);
+        return task.type === "mock" ? rs.length > 0 : rs.some(function (r) { return r.skill === task.skill; });
+      }
+      function hrefFor(task) {
+        return task.type === "mock" ? "test.html?skill=listening&flow=mock" : "test.html?skill=" + task.skill;
+      }
+
+      function monthDays() {
+        var year = view.getFullYear(), month = view.getMonth();
+        var out = [];
+        for (var d = 1; d <= new Date(year, month + 1, 0).getDate(); d++) out.push(new Date(year, month, d));
+        return out;
+      }
+
+      function renderSide(days) {
+        var first = {}, done = {};
+        days.forEach(function (date) {
+          var task = taskFor(date);
+          if (task.type !== "practice") return;
+          if (!first[task.skill]) first[task.skill] = date;
+          if (isDone(IELTS.dayKey(date), task)) done[task.skill] = true;
         });
+        var completed = Object.keys(done).length;
+        document.getElementById("planCount").textContent = completed + " of 4 completed";
+        document.getElementById("planPct").textContent = Math.round((completed / 4) * 100) + "%";
+
+        // The next skill still to do gets the highlighted card and its Start Test button.
+        var next = IELTS.SKILLS.find(function (s) { return !done[s]; });
+        document.getElementById("skillCards").innerHTML = IELTS.SKILLS.map(function (skill) {
+          var date = first[skill];
+          var isNext = skill === next;
+          var dateHTML = date
+            ? "<b>" + date.getDate() + "</b><span>" + date.toLocaleString("en-US", { month: "short" }) + "</span>"
+            : "<b>—</b>";
+          return '<article class="plan-card' + (isNext ? " is-next" : "") + '">' +
+            '<div class="plan-row-top"><div class="plan-date">' + dateHTML + "</div>" +
+            '<div class="plan-body-card"><div class="plan-icon">' + ICON[skill] + "</div>" +
+            "<div><h3>" + CARDS[skill].name + '</h3><p class="plan-meta">' + CARDS[skill].meta + "</p></div></div></div>" +
+            (isNext && date ? '<a class="plan-start" href="test.html?skill=' + skill + '">Start Test ' + ARROW + "</a>" : "") +
+            "</article>";
+        }).join("");
+      }
+
+      function cellHTML(date, other) {
+        var key = IELTS.dayKey(date);
+        var todayKey = IELTS.dayKey(today);
+        var past = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        var cls = "plan-cell" + (other ? " is-other" : "") + (past && !other ? " is-past" : "") + (key === todayKey ? " is-today" : "");
+        if (other) return '<div class="' + cls + '"><span class="plan-num">' + date.getDate() + "</span>" + PENCIL + "</div>";
+        var task = taskFor(date);
+        var done = isDone(key, task);
+        var label = task.type === "mock" ? "Mock Test" : "Practice";
+        var tile = '<a class="plan-tile ' + task.type + (done ? " is-done" : "") + '" href="' + hrefFor(task) +
+          '" title="' + label + (task.type === "practice" ? " · " + IELTS.SKILL_LABEL[task.skill] : "") + '">' +
+          (task.type === "mock" ? "Mock Test" : "Practice") + "</a>";
+        return '<div class="' + cls + '"><span class="plan-num plan-tile-num">' + date.getDate() + "</span>" + tile + "</div>";
+      }
+
+      function renderGrid(days) {
+        var year = view.getFullYear(), month = view.getMonth();
+        var cells = [];
+        var lead = new Date(year, month, 1).getDay();
+        for (var i = lead; i > 0; i--) cells.push(cellHTML(new Date(year, month, 1 - i), true));
+        days.forEach(function (date) { cells.push(cellHTML(date, false)); });
+        var tail = (7 - (cells.length % 7)) % 7;
+        for (var j = 1; j <= tail; j++) cells.push(cellHTML(new Date(year, month + 1, j), true));
+        document.getElementById("calGrid").innerHTML = cells.join("");
+      }
+
+      function renderList(days) {
+        document.getElementById("calList").innerHTML = days.map(function (date) {
+          var key = IELTS.dayKey(date);
+          var task = taskFor(date);
+          var label = task.type === "mock" ? "Mock Test" : "Practice · " + IELTS.SKILL_LABEL[task.skill];
+          return '<div class="plan-row"><b>' + date.toLocaleString("en-US", { day: "numeric", month: "short" }) +
+            "</b><span>" + label + "</span>" +
+            (isDone(key, task) ? '<span class="plan-meta">✓ Done</span>' :
+              '<a class="plan-btn" href="' + hrefFor(task) + '">Open</a>') + "</div>";
+        }).join("");
       }
 
       function render() {
-        var year = view.getFullYear();
-        var month = view.getMonth();
-        var first = new Date(year, month, 1);
-        var daysInMonth = new Date(year, month + 1, 0).getDate();
+        var days = monthDays();
         document.getElementById("monthTitle").textContent =
           view.toLocaleString("en-US", { month: "long", year: "numeric" });
-
-        var cells = [];
-        for (var i = 0; i < first.getDay(); i++) cells.push('<div class="cal-cell is-empty"></div>');
-
-        var total = 0, done = 0;
-        for (var d = 1; d <= daysInMonth; d++) {
-          var date = new Date(year, month, d);
-          var key = IELTS.dayKey(date);
-          var task = taskFor(date);
-          var isDone = completedOn(key, task);
-          total++;
-          if (isDone) done++;
-          var isToday = IELTS.dayKey(today) === key;
-          var label = task.type === "mock" ? "Mock Test" : IELTS.SKILL_LABEL[task.skill];
-          var href = task.type === "mock"
-            ? "test.html?skill=listening&flow=mock"
-            : "test.html?skill=" + task.skill;
-          var cls = "cal-task" + (task.type === "mock" ? " is-mock" : "") + (isDone ? " is-done" : "");
-          cells.push(
-            '<div class="cal-cell' + (isToday ? " is-today" : "") + '">' +
-            '<div class="cal-day">' + d + "</div>" +
-            '<a class="' + cls + '" href="' + href + '">' + (isDone ? "✓ " : "") + label + "</a>" +
-            "</div>"
-          );
-        }
-        document.getElementById("calGrid").innerHTML = cells.join("");
-        document.getElementById("monthSummary").textContent =
-          done + " of " + total + " tasks completed this month";
+        renderSide(days);
+        renderGrid(days);
+        renderList(days);
+        document.getElementById("planShell").classList.toggle("is-list", mode === "list");
+        document.getElementById("gridBtn").classList.toggle("is-on", mode === "grid");
+        document.getElementById("listBtn").classList.toggle("is-on", mode === "list");
       }
 
       document.getElementById("prevBtn").onclick = function () {
@@ -115,6 +218,11 @@
       document.getElementById("nextBtn").onclick = function () {
         view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render();
       };
+      document.getElementById("thisBtn").onclick = function () {
+        view = new Date(today.getFullYear(), today.getMonth(), 1); render();
+      };
+      document.getElementById("gridBtn").onclick = function () { mode = "grid"; render(); };
+      document.getElementById("listBtn").onclick = function () { mode = "list"; render(); };
       render();
     })();
   </script>

@@ -1,0 +1,194 @@
+/* IELTS study calendar, rebuilt to match the "Monthly Study Plan" reference screenshot.
+   All rules are scoped under .plan-* so the other IELTS pages are not affected. */
+
+.plan-page {
+  background: #fdf0f3;
+  min-height: 100vh;
+}
+.plan-page .wrap { padding-top: 1.6rem; }
+
+.plan-shell {
+  background: #fdf0f3;
+  border: 14px solid #a31a2d;
+  border-radius: 30px;
+  box-shadow: 0 18px 40px rgba(122, 18, 41, 0.18);
+  overflow: hidden;
+}
+
+/* ---------- Header ---------- */
+.plan-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 1rem 2rem;
+  padding: clamp(1.1rem, 2.2vw, 1.8rem) clamp(1.2rem, 2.6vw, 2.4rem) clamp(.9rem, 1.6vw, 1.3rem);
+}
+.plan-kicker {
+  font-family: "Sora", "Poppins", sans-serif;
+  font-size: clamp(.8rem, 1.1vw, 1rem);
+  letter-spacing: .02em;
+  color: #b07a86;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.plan-month {
+  font-family: "Sora", "Poppins", sans-serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 700;
+  color: #a31a2d;
+  line-height: 1.1;
+  margin: .2rem 0 .35rem;
+}
+.plan-sub {
+  font-size: clamp(.82rem, 1.05vw, .98rem);
+  color: #8e7b81;
+  margin: 0 0 .55rem;
+}
+.plan-legend { display: flex; gap: 1.1rem; font-size: clamp(.8rem, 1vw, .92rem); color: #4b3a3f; }
+.plan-legend span { display: inline-flex; align-items: center; gap: .45rem; }
+.plan-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.plan-dot.mock { background: #a31a2d; }
+.plan-dot.practice { background: #f6c9d1; }
+
+.plan-right { display: flex; flex-direction: column; align-items: flex-end; gap: .9rem; }
+.plan-controls { display: flex; align-items: center; gap: .6rem; }
+.plan-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 42px; min-width: 42px; padding: 0 .9rem;
+  border: 1px solid #efc3cc; background: #fff; color: #a31a2d;
+  border-radius: 12px; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+}
+.plan-btn svg { width: 16px; height: 16px; stroke: #a31a2d; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.plan-btn:hover { background: #fdf1f3; }
+.plan-btn.thismonth { min-width: 118px; }
+.plan-seg { display: inline-flex; border: 1px solid #efc3cc; border-radius: 12px; overflow: hidden; margin-left: .3rem; }
+.plan-seg button {
+  width: 46px; height: 42px; border: 0; background: #fff; cursor: pointer; display: grid; place-items: center;
+}
+.plan-seg button svg { width: 18px; height: 18px; stroke: #a31a2d; fill: none; stroke-width: 2; stroke-linecap: round; }
+.plan-seg button.is-on { background: #a31a2d; }
+.plan-seg button.is-on svg { stroke: #fff; }
+
+.plan-ielts-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  width: clamp(220px, 19vw, 262px);
+  background: linear-gradient(135deg, #bf1f3a 0%, #9a1027 100%);
+  color: #fff; border-radius: 14px; padding: .8rem 1rem; text-decoration: none;
+  box-shadow: 0 10px 22px rgba(154, 16, 39, 0.28);
+}
+.plan-ielts-cta strong { display: block; font-size: clamp(.8rem, 1vw, .92rem); letter-spacing: .03em; }
+.plan-ielts-cta small { display: block; font-size: clamp(.62rem, .75vw, .7rem); opacity: .88; line-height: 1.35; margin-top: .15rem; }
+.plan-ielts-cta svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2.2; flex: none; }
+
+/* ---------- Body ---------- */
+.plan-body {
+  display: grid;
+  grid-template-columns: minmax(300px, 34%) 1fr;
+  border-top: 1px solid #f6e3e7;
+}
+@media (max-width: 900px) { .plan-body { grid-template-columns: 1fr; } }
+
+/* Sidebar */
+.plan-side {
+  background: #fcf3f5;
+  padding: clamp(1rem, 1.8vw, 1.5rem);
+  border-right: 1px solid #f3dce1;
+}
+.plan-side-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+.plan-side-title { display: flex; align-items: center; gap: .7rem; }
+.plan-side-title svg { width: 22px; height: 22px; stroke: #c4879a; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.plan-kicker-sm { font-size: clamp(.62rem, .8vw, .72rem); letter-spacing: .04em; font-weight: 700; color: #a31a2d; text-transform: uppercase; }
+.plan-side-count { font-family: "Sora", sans-serif; font-weight: 600; color: #7d1024; font-size: clamp(.95rem, 1.3vw, 1.1rem); margin-top: .1rem; }
+.plan-ring {
+  width: 46px; height: 46px; border-radius: 50%; background: #fbe7ec;
+  display: grid; place-items: center; font-size: .82rem; font-weight: 600; color: #b8586c;
+}
+
+.plan-card {
+  background: #fff; border: 1px solid #f1d6dc; border-radius: 20px;
+  padding: clamp(.8rem, 1.2vw, 1rem); margin-bottom: .85rem;
+  display: grid; grid-template-columns: 1fr; row-gap: .7rem; align-items: center;
+}
+.plan-card.is-next { border: 2px solid #a31a2d; }
+.plan-date {
+  background: #fdf0f3; border-radius: 14px; text-align: center; padding: .45rem .2rem;
+  align-self: center;
+}
+.plan-date b { display: block; font-family: "Sora", sans-serif; font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: #1f1b1d; line-height: 1.1; font-weight: 700; }
+.plan-date span { display: block; font-size: clamp(.66rem, .85vw, .76rem); color: #7e6b71; }
+.plan-body-card { display: grid; grid-template-columns: 52px 1fr; gap: .7rem; align-items: center; }
+.plan-row-top { display: grid; grid-template-columns: 58px 1fr; gap: .7rem; align-items: center; }
+.plan-icon {
+  width: 56px; height: 56px; border-radius: 16px; background: #fdeef1;
+  display: grid; place-items: center; font-size: 1.6rem;
+}
+.plan-card h3 { font-size: clamp(.9rem, 1.2vw, 1.05rem); color: #1f1b1d; margin: 0 0 .15rem; font-weight: 600; }
+.plan-meta { font-size: clamp(.7rem, .9vw, .8rem); color: #8e7b81; margin: 0; line-height: 1.5; }
+.plan-start {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  background: #a31a2d; color: #fff; border-radius: 999px;
+  height: 40px; font-size: clamp(.78rem, 1vw, .88rem); font-weight: 600; text-decoration: none;
+}
+.plan-start:hover { background: #8a1426; }
+.plan-start svg { width: 15px; height: 15px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Calendar */
+.plan-main { padding: clamp(.9rem, 1.6vw, 1.4rem) clamp(.9rem, 1.6vw, 1.4rem) clamp(1rem, 1.6vw, 1.4rem); background: #fdf0f3; }
+.plan-dow {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
+}
+.plan-dow div {
+  background: #a31a2d; color: #fff; text-align: center;
+  font-family: "Sora", "Poppins", sans-serif; font-weight: 600;
+  font-size: clamp(.8rem, 1.5vw, 1.2rem); letter-spacing: .02em;
+  padding: clamp(.75rem, 1.6vw, 1.15rem) 0; border-radius: 12px 12px 0 0;
+}
+.plan-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.plan-cell {
+  position: relative; aspect-ratio: 10 / 9; border: 1px solid #f7e4e9; border-radius: 16px; background: #fff7f9;
+  padding: .3rem .4rem; display: flex; flex-direction: column; justify-content: flex-end;
+}
+.plan-cell.is-other { background: #fcf5f6; }
+.plan-cell.is-past { background: #fdf6f7; }
+.plan-cell.is-today { outline: 2px solid #a31a2d; outline-offset: -2px; }
+.plan-num {
+  position: absolute; top: .45rem; right: .6rem; z-index: 2;
+  font-size: clamp(.62rem, 1.05vw, .9rem); font-weight: 600; color: #1f1b1d;
+}
+.plan-cell .plan-tile-num { color: #fff; opacity: .95; }
+.plan-cell.is-other .plan-num, .plan-cell.is-past .plan-num { color: #a9969c; }
+.plan-edit {
+  position: absolute; top: .45rem; left: .5rem; width: 14px; height: 14px; stroke: #e38aa0; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.plan-tile {
+  position: absolute; inset: 6px; border-radius: 14px; color: #fff; text-decoration: none;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: .45rem .4rem;
+  font-family: "Poppins", sans-serif; font-weight: 600; font-size: clamp(.5rem, .7vw, .7rem); letter-spacing: .01em;
+  text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: clip;
+}
+.plan-tile.mock {
+  background: linear-gradient(170deg, #c9243f 0%, #8f1027 60%, #7a0c22 100%);
+  box-shadow: 0 8px 18px rgba(122, 12, 34, 0.35);
+}
+.plan-tile.practice {
+  background: linear-gradient(170deg, #e0364f 0%, #ea6a82 55%, #f08a9d 100%);
+  box-shadow: 0 8px 18px rgba(224, 72, 106, 0.25);
+}
+.plan-tile.is-done::after { content: "✓"; position: absolute; left: .6rem; top: .35rem; font-size: .9rem; color: #fff; }
+.plan-tile:hover { filter: brightness(1.04); }
+
+/* List view */
+.plan-list { display: none; }
+.plan-shell.is-list .plan-grid, .plan-shell.is-list .plan-dow { display: none; }
+.plan-shell.is-list .plan-list { display: block; }
+.plan-row {
+  display: grid; grid-template-columns: 90px 1fr auto; gap: .8rem; align-items: center;
+  padding: .8rem 1rem; border: 1px solid #f1d6dc; border-radius: 16px; margin-bottom: .6rem; background: #fff;
+}
+.plan-row b { font-family: "Sora", sans-serif; color: #a31a2d; }
+.plan-row .plan-btn { height: 36px; min-width: 0; }
+
+/* Tile numbers stay white, even on past days. */
+.plan-cell .plan-num.plan-tile-num { color: #fff; }
