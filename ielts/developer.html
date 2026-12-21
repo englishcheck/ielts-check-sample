@@ -29,16 +29,6 @@
         <p>Create and organise IELTS question sets for Listening, Reading, Writing and Speaking. Sets saved here appear in the mock test and practice interfaces straight away.</p>
         <div class="toolbar" style="margin:.8rem 0 0;">
           <button class="btn btn-primary" type="button" id="newBtn">+ Create New Question Set</button>
-          <button class="btn btn-secondary" type="button" data-new-skill="listening">Listening</button>
-          <button class="btn btn-secondary" type="button" data-new-skill="reading">Reading</button>
-          <button class="btn btn-secondary" type="button" data-new-skill="writing">Writing</button>
-          <button class="btn btn-secondary" type="button" data-new-skill="speaking">Speaking</button>
-        </div>
-        <div class="toolbar" style="margin:.4rem 0 0;">
-          <button class="btn btn-secondary" type="button" id="exportBtn">Export Data</button>
-          <button class="btn btn-secondary" type="button" id="importBtn">Import Data</button>
-          <input type="file" id="importFile" accept="application/json" class="hidden">
-          <button class="btn btn-ghost" type="button" id="resetBtn">Reset to sample</button>
         </div>
         <p class="help" id="cloudNote"></p>
       </div>
@@ -72,12 +62,14 @@
       <p class="help" style="margin-bottom:1rem;">Fill in the set, then add one item per line. Each line is one question.</p>
       <div class="card" style="margin-bottom:1rem; padding:.8rem 1rem;">
         <strong>Import a set from a file</strong>
-        <p class="help" style="margin:.3rem 0 .6rem;">Choose Listening or Reading, then choose a file in the same format as February Paket 1. The form fills in every field. Check it, then press Save set.</p>
+        <p class="help" style="margin:.3rem 0 .6rem;">Listening: choose a .txt file in the February Paket 1 format. Reading: choose the Paket folder, which holds the .docx file and the .jfif diagram. The form fills in every field. Check it, then press Save set.</p>
         <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
           <select id="impSection" aria-label="Section">
             <option value="listening">Listening</option><option value="reading">Reading</option>
           </select>
           <input type="file" id="impFile" accept=".txt,text/plain">
+          <input type="file" id="impFolder" webkitdirectory directory multiple class="hidden">
+          <button class="btn btn-secondary" type="button" id="chooseFolderBtn">Choose folder</button>
           <button class="btn btn-secondary" type="button" id="importFileBtn">Import</button>
           <span class="help" id="impMsg"></span>
         </div>
@@ -153,6 +145,7 @@
     import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
     import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { readingFromDocx } from "./js/docx-reading.js";
     
     (async function () {
       "use strict";
@@ -379,9 +372,77 @@
       }
       $("fSkill").addEventListener("change", applySkillFields);
 
+      // Reading: a Paket folder holding the .docx (text and answer key) and the .jfif (diagram picture).
+      // Listening: a .txt file in the February Paket 1 format.
+      function syncImportInputs() {
+        const reading = $("impSection").value === "reading";
+        $("impFile").classList.toggle("hidden", reading);
+        $("chooseFolderBtn").classList.toggle("hidden", !reading);
+        $("impMsg").textContent = "";
+      }
+      $("impSection").addEventListener("change", syncImportInputs);
+      $("chooseFolderBtn").addEventListener("click", function () { $("impFolder").click(); });
+      $("impFolder").addEventListener("change", function () {
+        const first = $("impFolder").files[0];
+        $("impMsg").textContent = first ? "Folder: " + first.webkitRelativePath.split("/")[0] + ". Press Import." : "";
+      });
+      syncImportInputs();
+
+      async function importReadingFolder() {
+        const files = [...$("impFolder").files];
+        const docx = files.find((f) => /\.docx$/i.test(f.name) && !f.name.startsWith("~$"));
+        const picture = files.find((f) => /\.(jfif|jpe?g|png)$/i.test(f.name));
+        if (!docx) { $("impMsg").textContent = "Choose the Paket folder. It must contain the .docx file."; return; }
+        const folder = docx.webkitRelativePath.split("/")[0] || "";
+        let result;
+        try {
+          result = await readingFromDocx(new Uint8Array(await docx.arrayBuffer()));
+        } catch (err) {
+          $("impMsg").textContent = "Import stopped: " + err.message;
+          return;
+        }
+        if (result.errors.length) {
+          $("impMsg").textContent = "Import stopped (" + result.errors.length + " problem" + (result.errors.length > 1 ? "s" : "") + "): " + result.errors.slice(0, 3).join(" ");
+          return;
+        }
+        if (result.questions !== 40) {
+          $("impMsg").textContent = "Import stopped: found " + result.questions + " questions. A Reading set needs 40.";
+          return;
+        }
+        const num = (folder.match(/P(\d+)/i) || [])[1];
+        const month = (folder.trim().split(/\s+/).pop() || "");
+        const monthName = /FEBRUARI/i.test(month) ? "February" : month.charAt(0).toUpperCase() + month.slice(1).toLowerCase();
+        resetForm("reading");
+        $("fTitle").value = num ? (monthName ? monthName + " " : "") + "Paket " + num + " · Reading" : folder;
+        $("fMinutes").value = 60;
+        $("fInstructions").value = "Read each passage and answer the questions. You have 60 minutes for all 40 questions.";
+        $("fPassage").value = result.passagesText;
+        $("fItems").value = result.itemsText;
+        $("fTranscript").value = "";
+        refreshTargets();
+        let note = "Imported " + docx.name + " (40 questions).";
+        if (picture && result.diagramPassage) {
+          if (!IELTS.isDeveloper()) {
+            note += " The picture " + picture.name + " was not added: sign in with the developer account.";
+          } else {
+            try {
+              $("impMsg").textContent = "Uploading " + picture.name + "…";
+              const url = await uploadFile("problemAssets", picture);
+              $("assetTarget").value = String(result.diagramPassage);
+              attachLine("@image | " + url + " | " + picture.name, false);
+              note += " Picture added to Passage " + result.diagramPassage + ".";
+            } catch (err) {
+              note += " The picture was not uploaded: " + err.message;
+            }
+          }
+        }
+        $("impMsg").textContent = note + " Check it, then press Save set.";
+      }
+
       // Fills the form from a chosen import file. Validation runs first, so errors are shown before anything changes.
       async function importFile() {
         const skill = $("impSection").value;
+        if (skill === "reading") return importReadingFolder();
         const file = $("impFile").files[0];
         if (!file) { $("impMsg").textContent = "Choose a file first."; return; }
         let data;
@@ -442,9 +503,6 @@
       }
 
       $("newBtn").addEventListener("click", function () { resetForm("listening"); showTab("editor"); });
-      document.querySelectorAll("[data-new-skill]").forEach((b) => {
-        b.addEventListener("click", function () { resetForm(b.dataset.newSkill); showTab("editor"); });
-      });
       $("cancelBtn").addEventListener("click", function () { resetForm(); showTab("library"); });
 
       $("setForm").addEventListener("submit", async function (e) {
@@ -530,53 +588,6 @@
         }
       });
 
-      // ---------- Export / import / reset ----------
-      $("exportBtn").addEventListener("click", function () {
-        const blob = new Blob([JSON.stringify(IELTS.bank(), null, 2)], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "ielts-question-bank.json";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      });
-
-      $("importBtn").addEventListener("click", function () { $("importFile").click(); });
-      $("importFile").addEventListener("change", function (e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = async function () {
-          try {
-            const data = JSON.parse(reader.result);
-            const valid = IELTS.SKILLS.every((s) => !data[s] || Array.isArray(data[s]));
-            if (!valid) throw new Error("Expected arrays under listening, reading, writing and speaking.");
-            IELTS.SKILLS.forEach((s) => { data[s] = data[s] || []; });
-            if (await persistBank(data)) $("formMsg").textContent = "Imported.";
-          } catch (err) {
-            $("formMsg").textContent = "Import failed: " + err.message;
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = "";
-      });
-
-      let resetArmed = false;
-      $("resetBtn").addEventListener("click", async function () {
-        if (!resetArmed) {
-          resetArmed = true;
-          $("resetBtn").textContent = "Click again to reset";
-          return;
-        }
-        resetArmed = false;
-        $("resetBtn").textContent = "Reset to sample";
-        try {
-          await IELTS.resetBankToSample();
-          refresh();
-        } catch (err) {
-          $("formMsg").textContent = "Reset failed: " + err.message;
-        }
-      });
 
       function refresh() {
         renderStats();
