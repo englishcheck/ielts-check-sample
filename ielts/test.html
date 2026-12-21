@@ -8,13 +8,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ielts.css">
+  <link rel="stylesheet" href="css/reading-player.css">
 </head>
 <body>
   <header class="test-bar">
-    <a class="brand" href="index.html">Quick Check <span style="color:#ffd2d9">IELTS</span></a>
-    <span id="sectionTitle" style="font-weight:700;"></span>
-    <div style="display:flex; gap:.7rem; align-items:center;">
-      <span class="timer" id="timer">--:--</span>
+    <a class="brand std-only" href="index.html">Quick Check <span style="color:#ffd2d9">IELTS</span></a>
+    <span class="rd-only rd-candidate">Candidate: <b id="rdCandidate">Guest</b></span>
+    <span class="rd-only rd-test">Test: <span id="rdTestName"></span></span>
+    <span id="sectionTitle" class="std-only" style="font-weight:700;"></span>
+    <div class="test-actions">
+      <span class="rd-clock"><span class="timer" id="timer">--:--</span><span class="rd-only rd-label">minutes left</span><button class="rd-only rd-chip" id="rdHide" type="button">Hide</button></span>
+      <button class="rd-only rd-chip" type="button" tabindex="-1">Settings</button>
+      <button class="rd-only rd-chip" type="button" tabindex="-1">Help</button>
+      <button class="rd-only rd-chip" type="button" tabindex="-1">Test Information</button>
       <button class="btn btn-secondary" id="submitBtn" type="button">Submit section</button>
     </div>
   </header>
@@ -188,37 +194,163 @@
           qnavHTML() + "</section></div>";
       }
 
-      function renderReading() {
-        const parts = set.parts || [];
-        const passageHTML = function (p) {
-          const paras = String(p.passage || "").split(/\n\n+/).map(function (t) {
-            return "<p>" + esc(t) + "</p>";
+      // ---------- Reading (layout per the Reading reference screenshot and "Guide tampilan frontend mock test") ----------
+      const flags = {};
+
+      // TRUE/FALSE/NOT GIVEN and YES/NO/NOT GIVEN keys, shown above each group of that type.
+      const KEYS = {
+        tfng: [["TRUE", "if the statement agrees with the information"], ["FALSE", "if the statement contradicts the information"], ["NOT GIVEN", "if there is no information on this"]],
+        ynng: [["YES", "if the statement agrees with the views of the writer"], ["NO", "if the statement contradicts the views of the writer"], ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]]
+      };
+
+      function readingQ(it) {
+        const t = typeOf(module, it.type);
+        const family = t ? t.family : "text";
+        const value = state.answers[it.id];
+        const name = "q-" + esc(it.id);
+        const radio = (val, text) => '<label class="rd-opt"><input type="radio" name="' + name + '" data-id="' + esc(it.id) +
+          '" value="' + esc(val) + '"' + (value === val ? " checked" : "") + "><span>" + esc(text) + "</span></label>";
+        const check = (val, text) => '<label class="rd-opt"><input type="checkbox" data-id="' + esc(it.id) + '" value="' + esc(val) + '"' +
+          (Array.isArray(value) && value.indexOf(val) >= 0 ? " checked" : "") + "><span>" + esc(text) + "</span></label>";
+        let body;
+        if (family === "tfng" || family === "ynng") {
+          const opts = family === "tfng" ? ["TRUE", "FALSE", "NOT GIVEN"] : ["YES", "NO", "NOT GIVEN"];
+          body = '<div class="rd-opts">' + opts.map((o) => radio(o, o)).join("") + "</div>";
+        } else if (it.type === "mcq") {
+          body = '<div class="rd-opts rd-stack">' + (it.options || []).map((o, i) => {
+            const label = (it.labels && it.labels[i]) || LETTERS[i];
+            return radio(label, label + "   " + o);
+          }).join("") + "</div>";
+        } else if (family === "multi") {
+          body = '<div class="rd-opts rd-stack">' + (it.options || []).map((o, i) => check(LETTERS[i], LETTERS[i] + "   " + o)).join("") + "</div>";
+        } else if (family === "choice") {
+          const opts = (it.options || []).map((o, i) => {
+            const label = (it.labels && it.labels[i]) || LETTERS[i];
+            return '<option value="' + esc(label) + '"' + (value === label ? " selected" : "") + ">" + esc(label + ". " + o) + "</option>";
           }).join("");
-          return '<div class="eyebrow">Passage ' + p.part + "</div><h2>" + esc(p.title) + "</h2>" + paras + imagesHTML(p.images);
-        };
-        const tabs = parts.map(function (p, i) {
-          return '<button type="button" class="btn ' + (i === 0 ? "btn-primary" : "btn-secondary") + '" data-passage="' + i + '">Passage ' + p.part + "</button>";
-        }).join(" ");
-        const questions = parts.map(function (p) {
-          const own = items.filter(function (it) { return partOf(it) === p.part; });
-          return '<div class="part-block"><div class="eyebrow">Passage ' + p.part + "</div>" + itemsWithGroups(own) + "</div>";
-        }).join("");
-        root.innerHTML =
-          '<div class="notice" style="margin:0 0 1rem;">' + esc(set.instructions) + "</div>" +
-          '<div class="test-layout"><section class="pane passage">' +
-          '<div style="display:flex;gap:.4rem;margin-bottom:.8rem;">' + tabs + "</div>" +
-          '<div id="passageBody">' + (parts[0] ? passageHTML(parts[0]) : "") + "</div></section>" +
-          '<section class="pane"><div class="eyebrow">Questions</div><div id="items">' + questions +
-          "</div>" + qnavHTML() + "</section></div>";
-        document.querySelectorAll("[data-passage]").forEach(function (btn) {
-          btn.onclick = function () {
-            const p = parts[Number(btn.dataset.passage)];
-            document.getElementById("passageBody").innerHTML = passageHTML(p);
-            document.querySelectorAll("[data-passage]").forEach(function (b) {
-              b.className = "btn " + (b === btn ? "btn-primary" : "btn-secondary");
-            });
-          };
+          body = '<select class="rd-select" data-id="' + esc(it.id) + '" aria-label="Answer ' + it.num + '"><option value="">Select…</option>' + opts + "</select>";
+        } else {
+          body = '<input class="rd-input" type="text" data-id="' + esc(it.id) + '" aria-label="Answer ' + it.num + '" value="' +
+            esc(value || "") + '" autocomplete="off">';
+        }
+        return '<div class="rd-q" id="q-' + esc(it.id) + '"><div class="rd-qtext"><span class="rd-num">' + it.num + "</span><span>" +
+          esc(it.prompt) + "</span></div>" + body + "</div>";
+      }
+
+      function groupsHTML(list) {
+        const runs = [];
+        let last = null;
+        list.forEach(function (it) {
+          const key = it.instr || "";
+          if (!runs.length || key !== last) { runs.push({ instr: it.instr || "", items: [] }); last = key; }
+          runs[runs.length - 1].items.push(it);
         });
+        return runs.map(function (r) {
+          const a = r.items[0].num, b = r.items[r.items.length - 1].num;
+          const fam = (typeOf(module, r.items[0].type) || {}).family;
+          const key = KEYS[fam] ? '<div class="rd-key">' + KEYS[fam].map((k) =>
+            '<div><b>' + k[0] + "</b><span>" + esc(k[1]) + "</span></div>").join("") + "</div>" : "";
+          return '<div class="rd-group"><div class="rd-range">Questions ' + a + (b !== a ? " – " + b : "") + "</div>" +
+            (r.instr ? '<p class="rd-instr">' + esc(r.instr) + "</p>" : "") + key +
+            r.items.map(readingQ).join("") + "</div>";
+        }).join("");
+      }
+
+      function renderReading() {
+        document.body.classList.add("reading-mode");
+        document.getElementById("sectionTitle").textContent = "";
+        document.getElementById("rdTestName").textContent = "IELTS Academic Reading";
+        const u = IELTS.user && IELTS.user();
+        document.getElementById("rdCandidate").textContent = (u && u.displayName) || "Guest";
+        document.getElementById("rdHide").onclick = function () {
+          const t = document.getElementById("timer");
+          t.classList.toggle("is-hidden");
+          this.textContent = t.classList.contains("is-hidden") ? "Show" : "Hide";
+        };
+        document.getElementById("submitBtn").classList.add("rd-submit");
+
+        const parts = set.parts || [];
+        const ordered = items.slice().sort(function (a, b) { return a.num - b.num; });
+        const total = ordered.length;
+        const inPart = function (p) { return ordered.filter(function (it) { return partOf(it) === p; }); };
+        const passageHTML = function (p) {
+          const paras = String(p.passage || "").split(/\n\n+/).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+          return '<div class="rd-eyebrow">READING PASSAGE ' + p.part + '</div><h2 class="rd-ptitle">' + esc(p.title) + "</h2>" + paras + imagesHTML(p.images);
+        };
+        const navHTML = parts.map(function (p) {
+          return '<div class="rd-navpart"><span class="rd-navlabel">Part ' + p.part + "</span>" +
+            '<div class="rd-numbers">' + inPart(p.part).map(function (it) {
+              return '<button type="button" data-jump="' + esc(it.id) + '" class="' + (isAnswered(it.id) ? "is-answered" : "") + (flags[it.id] ? " is-flagged" : "") + '">' + it.num + "</button>";
+            }).join("") + "</div></div>";
+        }).join("");
+        const questionsHTML = parts.map(function (p) {
+          return '<section class="rd-part" data-part="' + p.part + '">' + groupsHTML(inPart(p.part)) + "</section>";
+        }).join("");
+
+        root.innerHTML =
+          '<div class="rd-shell">' +
+            '<div class="rd-subhead"><div><div class="rd-subtitle" id="rdPartLabel"></div><div class="rd-subsub" id="rdPartSub"></div></div>' +
+            '<div class="rd-range-top" id="rdCount"></div></div>' +
+            '<div class="rd-panels">' +
+              '<section class="rd-passage" id="rdPassage"></section>' +
+              '<section class="rd-questions" id="rdQuestions">' + questionsHTML + "</section>" +
+            "</div>" +
+            '<nav class="rd-bottom" aria-label="Question navigation">' +
+              '<button type="button" class="rd-review" id="rdReview"><span class="rd-box"></span>Review <span class="rd-flag">⚑</span></button>' +
+              '<div class="rd-nav">' + navHTML + "</div>" +
+              '<div class="rd-prevnext"><button type="button" class="rd-btn" id="rdPrev">‹ Previous</button>' +
+              '<button type="button" class="rd-btn" id="rdNext">Next ›</button></div>' +
+            "</nav></div>";
+
+        let curPart = null;
+        function setPart(p) {
+          if (p === curPart) return;
+          curPart = p;
+          const part = parts.find(function (x) { return x.part === p; });
+          if (part) document.getElementById("rdPassage").innerHTML = passageHTML(part);
+          const own = inPart(p);
+          document.getElementById("rdPartLabel").textContent = "Part " + p;
+          document.getElementById("rdPartSub").textContent = own.length ? "Read the text below and answer questions " + own[0].num + " – " + own[own.length - 1].num : "";
+          document.getElementById("rdCount").textContent = "Questions " + (own.length ? own[0].num + " – " + own[own.length - 1].num : "") + " of " + total;
+        }
+        function visiblePart() {
+          const panel = document.getElementById("rdQuestions");
+          let found = parts[0] ? parts[0].part : 1;
+          panel.querySelectorAll(".rd-part").forEach(function (sec) {
+            if (sec.offsetTop - panel.scrollTop <= 80) found = Number(sec.dataset.part);
+          });
+          return found;
+        }
+        function markCurrent(id) {
+          document.querySelectorAll(".rd-nav [data-jump]").forEach(function (b) {
+            b.classList.toggle("is-current", b.dataset.jump === id);
+          });
+        }
+        function goTo(id) {
+          const it = ordered.find(function (x) { return x.id === id; });
+          if (!it) return;
+          const target = document.getElementById("q-" + id);
+          if (target) target.scrollIntoView({ block: "start" });
+          setPart(partOf(it));
+          markCurrent(id);
+        }
+        function step(delta) {
+          const cur = document.querySelector(".rd-nav [data-jump].is-current");
+          const idx = cur ? ordered.findIndex(function (x) { return x.id === cur.dataset.jump; }) : -1;
+          goTo(ordered[Math.min(ordered.length - 1, Math.max(0, idx + delta))].id);
+        }
+
+        setPart(parts[0] ? parts[0].part : 1);
+        document.getElementById("rdQuestions").addEventListener("scroll", function () { setPart(visiblePart()); });
+        document.getElementById("rdPrev").onclick = function () { step(-1); };
+        document.getElementById("rdNext").onclick = function () { step(1); };
+        document.getElementById("rdReview").onclick = function () {
+          const cur = document.querySelector(".rd-nav [data-jump].is-current");
+          if (!cur) return;
+          flags[cur.dataset.jump] = !flags[cur.dataset.jump];
+          cur.classList.toggle("is-flagged", !!flags[cur.dataset.jump]);
+          this.classList.toggle("is-on", !!flags[cur.dataset.jump]);
+        };
       }
 
       // ---------- Writing ----------
@@ -514,7 +646,9 @@
         const el = e.target;
         const id = el.dataset && el.dataset.id;
         if (!id) return;
-        if (el.type === "radio") {
+        if (el.tagName === "SELECT") {
+          state.answers[id] = el.value;
+        } else if (el.type === "radio") {
           state.answers[id] = el.value;
         } else if (el.type === "checkbox") {
           state.answers[id] = Array.from(root.querySelectorAll('input[type="checkbox"][data-id="' + id + '"]:checked')).map((i) => i.value);
