@@ -192,3 +192,13 @@
 
 /* Tile numbers stay white, even on past days. */
 .plan-cell .plan-num.plan-tile-num { color: #fff; }
+
+/* Practice dates use the pale pink block style from the reference. */
+.plan-tile.practice {
+  background: #ffffff;
+  border: 0;
+  box-shadow: none;
+}
+.plan-cell .plan-edit { z-index: 2; }
+.plan-cell .plan-tile-num { color: #1f1b1d; }
+.plan-cell.is-past .plan-tile-num { color: #a9969c; }

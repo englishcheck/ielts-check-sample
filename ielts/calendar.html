@@ -173,8 +173,9 @@
         var label = task.type === "mock" ? "Mock Test" : "Practice";
         var tile = '<a class="plan-tile ' + task.type + (done ? " is-done" : "") + '" href="' + hrefFor(task) +
           '" title="' + label + (task.type === "practice" ? " · " + IELTS.SKILL_LABEL[task.skill] : "") + '">' +
-          (task.type === "mock" ? "Mock Test" : "Practice") + "</a>";
-        return '<div class="' + cls + '"><span class="plan-num plan-tile-num">' + date.getDate() + "</span>" + tile + "</div>";
+          (task.type === "mock" ? "Mock Test" : "") + "</a>";
+        var pencil = task.type === "practice" ? PENCIL : "";
+        return '<div class="' + cls + '">' + pencil + '<span class="plan-num plan-tile-num">' + date.getDate() + "</span>" + tile + "</div>";
       }
 
       function renderGrid(days) {
