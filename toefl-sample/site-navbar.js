@@ -84,6 +84,7 @@
        <div class="qcnav-divider"></div>
        <div class="qcnav-label" data-developer-only hidden data-i18n>Admin</div>
        <a class="qcnav-item" href="developer.html" data-developer-only hidden><span class="qcnav-ico"><i data-lucide="book-open"></i></span><span class="qcnav-text">Developer</span></a>
+       <a class="qcnav-item" href="../ielts/calendar.html"><span class="qcnav-ico"><i data-lucide="clipboard-check"></i></span><span class="qcnav-text">IELTS Mock Test</span></a>
        <a class="qcnav-item" href="../index.html"><span class="qcnav-ico"><i data-lucide="undo-2"></i></span><span class="qcnav-text" data-i18n>Back to IELTS</span></a>`;
   const marketplaceSidebar = marketplacePage
     ? `<nav id="qcnavMarketplaceStudentSidebar" aria-label="Student navigation">
@@ -103,7 +104,8 @@
          <a class="qcnav-item" href="message.html"><span class="qcnav-ico"><i data-lucide="message-circle"></i></span><span class="qcnav-text" data-i18n>Messages</span></a>
          <a class="qcnav-item" href="profile.html"><span class="qcnav-ico"><i data-lucide="user-round"></i></span><span class="qcnav-text" data-i18n>Profile</span></a>
          <div class="qcnav-divider"></div>
-         <a class="qcnav-item" href="../index.html"><span class="qcnav-ico"><i data-lucide="undo-2"></i></span><span class="qcnav-text" data-i18n>Back to IELTS</span></a>
+         <a class="qcnav-item" href="../ielts/calendar.html"><span class="qcnav-ico"><i data-lucide="clipboard-check"></i></span><span class="qcnav-text">IELTS Mock Test</span></a>
+       <a class="qcnav-item" href="../index.html"><span class="qcnav-ico"><i data-lucide="undo-2"></i></span><span class="qcnav-text" data-i18n>Back to IELTS</span></a>
        </nav>
        ${teacherSidebar("qcnavMarketplaceTeacherSidebar", true)}`
     : "";

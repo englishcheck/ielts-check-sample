@@ -4,7 +4,7 @@ import shutil
 from pathlib import Path
 
 
-PUBLIC_DIRECTORIES = {"asset", "asst", "toefl-sample"}
+PUBLIC_DIRECTORIES = {"asset", "asst", "toefl-sample", "ielts"}
 PUBLIC_EXTENSIONS = {
     ".html", ".js", ".css", ".png", ".jpg", ".jpeg", ".svg", ".webp",
     ".gif", ".ico", ".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac",

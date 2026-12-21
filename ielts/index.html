@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Mock Test | Quick Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ielts.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Quick Check <span>IELTS</span></a>
+    <div id="modeSwitch"></div>
+    <nav class="nav">
+      <a class="active" href="index.html">Mock Test</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="result.html">Result</a>
+      <a href="developer.html">Developer</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div style="max-width: 620px;">
+        <div class="eyebrow">IELTS Mock Test</div>
+        <h1>Complete Mock Test</h1>
+        <p>Experience the real test scenario: four sections, one session. Work through Listening, Reading, Writing and Speaking in order, or pick a single section to practise.</p>
+        <div style="display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem;">
+          <a class="btn btn-primary" id="startFull" href="test.html?skill=listening&flow=mock">Start Full Test →</a>
+          <a class="btn btn-secondary" href="result.html">View Last Result</a>
+        </div>
+      </div>
+      <div class="card" style="min-width: 220px; text-align:center;">
+        <div class="stat-label">Your progress</div>
+        <div class="score-small" id="progressPct">0%</div>
+        <div class="progress"><span id="progressBar" style="width:0%"></span></div>
+        <div class="stat-label" style="margin-top:.5rem;" id="progressText">0 of 4 sections completed</div>
+      </div>
+    </section>
+
+    <h2 style="margin: 1.5rem 0 .25rem;">Choose Your Section</h2>
+    <p>Complete each section individually or start the full test. Every section follows the IELTS format.</p>
+
+    <section class="grid grid-4" id="skillGrid"></section>
+
+    <div class="notice" style="margin-top:1.25rem;">
+      Writing and Speaking are scored by AI review after you submit. Listening and Reading are scored instantly.
+    </div>
+  </main>
+
+  <script type="module">
+    import { IELTS } from "./js/ielts-store.js";
+    (async function () {
+      await IELTS.ready();
+      var ICONS = { listening: "🎧", reading: "📖", writing: "✍️", speaking: "💬" };
+      var DESC = {
+        listening: "Listen to recordings and answer questions. 30 minutes.",
+        reading: "Three passages with 40 questions. 60 minutes.",
+        writing: "Two tasks: a report and an essay. 60 minutes.",
+        speaking: "Three parts with a live examiner style prompt. 15 minutes."
+      };
+
+      document.getElementById("modeSwitch").innerHTML = IELTS.modeSwitchHTML("ielts");
+
+      if (!IELTS.user()) {
+        var banner = document.createElement("div");
+        banner.className = "notice";
+        banner.style.marginBottom = "1rem";
+        banner.innerHTML = 'Sign in to start a test and save your results. <a href="../toefl-sample/signup.html">Sign in</a>';
+        document.querySelector(".wrap").prepend(banner);
+      }
+      if (IELTS.loadError()) console.warn(IELTS.loadError());
+
+      var latest = IELTS.latestResultBySkill();
+      var done = 0;
+      var grid = document.getElementById("skillGrid");
+      IELTS.SKILLS.forEach(function (skill) {
+        var isDone = !!latest[skill];
+        if (isDone) done++;
+        var card = document.createElement("article");
+        card.className = "card skill-card";
+        card.innerHTML =
+          '<div class="skill-icon">' + ICONS[skill] + "</div>" +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+          "<h3>" + IELTS.SKILL_LABEL[skill] + "</h3>" +
+          (isDone ? '<span class="pill ok">Completed</span>' : '<span class="pill">Not started</span>') +
+          "</div>" +
+          "<p>" + DESC[skill] + "</p>" +
+          '<a class="btn btn-primary" href="test.html?skill=' + skill + '">Start Test</a>';
+        grid.appendChild(card);
+      });
+
+      var pct = Math.round((done / IELTS.SKILLS.length) * 100);
+      document.getElementById("progressPct").textContent = pct + "%";
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressText").textContent = done + " of 4 sections completed";
+    })();
+  </script>
+</body>
+</html>

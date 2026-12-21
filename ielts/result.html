@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Test Results | Quick Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ielts.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Quick Check <span>IELTS</span></a>
+    <div id="modeSwitch"></div>
+    <nav class="nav">
+      <a href="index.html">Mock Test</a>
+      <a href="calendar.html">Calendar</a>
+      <a class="active" href="result.html">Result</a>
+      <a href="developer.html">Developer</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div id="empty" class="card hidden">
+      <h2>No results yet</h2>
+      <p>Finish a section or the full mock test to see your IELTS result here.</p>
+      <a class="btn btn-primary" href="index.html">Start a Mock Test</a>
+    </div>
+
+    <div id="content" class="hidden">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Test Results</div>
+          <h1>IELTS Mock Test Result</h1>
+          <p id="meta" style="margin:0;"></p>
+        </div>
+        <div class="card" style="min-width:230px; text-align:center;">
+          <div class="stat-label">Overall Score</div>
+          <div class="score-big" id="overall">—</div>
+          <div class="stat-label" id="overallNote">/ 9.0</div>
+        </div>
+      </section>
+
+      <section class="grid grid-4" id="skillCards" style="margin-bottom:1.25rem;"></section>
+
+      <section class="card" style="margin-bottom:1.25rem;" id="analysisCard">
+        <div class="eyebrow">Question Type Analysis</div>
+        <p class="help" style="margin-bottom:.6rem;">Accuracy per question type, from your latest Listening and Reading tests. Types with no questions in the test show “Not tested”.</p>
+        <div style="overflow-x:auto;"><table>
+          <thead><tr><th>Section</th><th>Question type</th><th>Correct</th><th>Accuracy</th><th>Status</th></tr></thead>
+          <tbody id="typeRows"></tbody>
+        </table></div>
+      </section>
+
+      <section class="card" style="margin-bottom:1.25rem;" id="skillCard">
+        <div class="eyebrow">Skills Analysis</div>
+        <p class="help" style="margin-bottom:.6rem;">Quick Check’s internal skill groups. They are not official IELTS sub-scores.</p>
+        <div class="grid grid-2" id="skillBars"></div>
+      </section>
+
+      <section class="grid grid-2" style="margin-bottom:1.25rem;">
+        <div class="card">
+          <div class="eyebrow">Strengths</div>
+          <ul id="strengths" style="margin:0; padding-left:1.1rem; color:var(--muted);"></ul>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Weaknesses</div>
+          <ul id="weaknesses" style="margin:0; padding-left:1.1rem; color:var(--muted);"></ul>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:1.25rem;">
+        <div class="eyebrow">Practice Recommendation</div>
+        <h2 id="recTitle">Your next step</h2>
+        <p id="recBody" style="margin-bottom:.8rem;"></p>
+        <div id="recActions" style="display:flex; gap:.5rem; flex-wrap:wrap;"></div>
+        <p class="help" style="margin-top:.8rem;">Explanations are built from your scores using Quick Check’s rules. The numbers themselves are never changed.</p>
+      </section>
+
+      <section class="card" style="margin-bottom:1.25rem;">
+        <div class="eyebrow">Writing and Speaking</div>
+        <p id="pendingNote" class="help" style="margin:0;"></p>
+      </section>
+
+      <section class="card">
+        <div class="eyebrow">Detailed Result</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Section</th><th>Question set</th><th>Date</th><th>Score</th><th>Band</th><th>Status</th><th>Time</th></tr>
+            </thead>
+            <tbody id="detailRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { IELTS } from "./js/ielts-store.js";
+    import { SKILLS, typeStats, skillStats, recommend, explain } from "./js/ielts-catalog.js";
+
+    (async function () {
+      "use strict";
+      await IELTS.ready();
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (text) => String(text == null ? "" : text)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      $("modeSwitch").innerHTML = IELTS.modeSwitchHTML("ielts");
+
+      const all = IELTS.results();
+      if (!all.length) {
+        $("empty").classList.remove("hidden");
+        return;
+      }
+      $("content").classList.remove("hidden");
+
+      const latest = IELTS.latestResultBySkill();
+      const bands = [];
+      const pending = [];
+      IELTS.SKILLS.forEach((s) => {
+        if (latest[s] && latest[s].band != null) bands.push(latest[s].band);
+        if (latest[s] && latest[s].status === "pending_ai") pending.push(s);
+      });
+      const complete = IELTS.SKILLS.every((s) => latest[s]);
+
+      // Overall band: mean of scored sections, rounded to the nearest 0.5.
+      let overall = "—";
+      if (bands.length) {
+        const mean = bands.reduce((a, b) => a + b, 0) / bands.length;
+        overall = (Math.round(mean * 2) / 2).toFixed(1);
+      }
+      $("overall").textContent = overall;
+      $("overallNote").textContent = complete && !pending.length ? "/ 9.0" : "Partial · " + bands.length + " of 4 scored";
+      $("meta").textContent = "Last completed " + new Date(all[0].date).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) +
+        " · Test type: IELTS Academic";
+
+      // Skill cards
+      const cards = $("skillCards");
+      IELTS.SKILLS.forEach((s) => {
+        const r = latest[s];
+        let inner;
+        if (!r) {
+          inner = '<span class="pill">Not taken</span><p style="margin-top:.5rem;">Start this section to see your score.</p>';
+        } else if (r.status === "scored") {
+          const pct = r.total ? Math.round((r.correct / r.total) * 100) : 0;
+          inner = '<div class="stat-label">Band score</div><div class="score-small">' + r.band.toFixed(1) + " / 9.0</div>" +
+            '<div class="stat-label">' + r.correct + " of " + r.total + " correct</div>" +
+            '<div class="progress"><span style="width:' + pct + '%"></span></div>';
+        } else if (s === "writing") {
+          inner = '<span class="pill warn">Pending AI review</span><div class="stat-label" style="margin-top:.5rem;">Words per task: ' +
+            Object.values(r.wordCounts || {}).join(", ") + "</div>";
+        } else {
+          inner = '<span class="pill warn">Pending AI review</span><div class="stat-label" style="margin-top:.5rem;">Answers recorded: ' +
+            (r.recorded || 0) + " of " + (r.total || 0) + "</div>";
+        }
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = "<h3>" + IELTS.SKILL_LABEL[s] + "</h3>" + inner;
+        cards.appendChild(card);
+      });
+      $("pendingNote").textContent = pending.length
+        ? IELTS.SKILL_LABEL[pending[0]] + (pending.length > 1 ? " and " + IELTS.SKILL_LABEL[pending[1]] : "") +
+          " are waiting for AI review. Their scores are not included in the overall band until the review is complete."
+        : "Writing and Speaking are fully reviewed.";
+
+      // ---------- Question type and skill analysis (Listening and Reading) ----------
+      const moduleRows = (m) => (latest[m] && latest[m].itemResults) || [];
+      const listening = moduleRows("listening");
+      const reading = moduleRows("reading");
+      const analysed = [
+        { module: "listening", rows: listening },
+        { module: "reading", rows: reading }
+      ].filter((x) => x.rows.length);
+
+      const typeRowsHTML = [];
+      analysed.forEach((x) => {
+        typeStats(x.rows).forEach((t) => {
+          const status = t.pct == null ? "Not tested" : t.pct >= 80 ? "Strength" : t.pct >= 50 ? "Developing" : "Weakness";
+          typeRowsHTML.push("<tr><td>" + esc(IELTS.SKILL_LABEL[x.module]) + "</td><td>" + esc(t.label) + "</td><td>" +
+            t.correct + " / " + t.total + "</td><td>" + t.pct + "%</td><td>" + status + "</td></tr>");
+        });
+      });
+      $("typeRows").innerHTML = typeRowsHTML.join("") || '<tr><td colspan="5" class="help">Take a Listening or Reading test to see question-type analysis.</td></tr>';
+
+      // Skill bars: use the module that has data (Listening first, then Reading).
+      const primary = analysed[0];
+      let skillsForRec = null;
+      let recMarkup = "";
+      if (primary) {
+        skillsForRec = skillStats(primary.module, primary.rows);
+        const skillBars = Object.values(skillsForRec).map((s) => {
+          const label = s.pct == null ? "Not tested" : s.category === "high_priority" ? "High priority weakness"
+            : s.category === "weakness" ? "Weakness" : s.category === "developing" ? "Developing" : "Strength";
+          const width = s.pct == null ? 0 : s.pct;
+          return '<div class="card"><div style="display:flex;justify-content:space-between;gap:.5rem;"><strong>' + esc(s.label) +
+            '</strong><span class="pill ' + (s.category === "strength" ? "ok" : s.category === "not_tested" ? "" : "warn") + '">' + esc(label) + "</span></div>" +
+            '<div class="progress"><span style="width:' + width + '%"></span></div>' +
+            '<div class="stat-label" style="margin-top:.4rem;">' + (s.pct == null ? "Belum diuji" : s.pct + "% · " + s.correct + " of " + s.total + " correct") +
+            " · Evidence: " + esc(s.evidence.replace("_", " ").toLowerCase()) + "</div></div>";
+        }).join("");
+        $("skillBars").innerHTML = skillBars;
+
+        const rec = recommend(primary.module, skillsForRec);
+        const strengths = Object.values(skillsForRec).filter((s) => s.category === "strength").map((s) => s.label);
+        const weak = Object.values(skillsForRec).filter((s) => s.pct != null && s.category !== "strength" && s.category !== "developing")
+          .sort((a, b) => a.pct - b.pct).map((s) => s.label + " (" + s.pct + "%)");
+        $("strengths").innerHTML = strengths.map((x) => "<li>" + esc(x) + "</li>").join("") || "<li>No strong skill yet.</li>";
+        $("weaknesses").innerHTML = weak.map((x) => "<li>" + esc(x) + "</li>").join("") || "<li>No priority weakness detected.</li>";
+
+        $("recTitle").textContent = rec.status === "none" ? "No analysis yet"
+          : rec.status === "maintain" ? "Keep it up" : "Focus on " + rec.skill.label;
+        $("recBody").textContent = explain(primary.module, rec);
+
+        const actions = [];
+        const link = (p, primaryBtn) => {
+          const published = !!IELTS.findPractice(p.module, p.n);
+          const cls = primaryBtn ? "btn btn-primary" : "btn btn-secondary";
+          const label = (primaryBtn ? "Start " : "Alternative: ") + p.title;
+          return published
+            ? '<a class="' + cls + '" href="test.html?skill=' + p.module + "&practice=" + p.n + '">' + esc(label) + "</a>"
+            : '<span class="pill warn">' + esc(label) + " · belum tersedia</span>";
+        };
+        if (rec.primary) actions.push(link(rec.primary, true));
+        (rec.alternatives || []).forEach((p) => actions.push(link(p, false)));
+        if (rec.status === "none" || rec.status === "maintain") {
+          actions.push('<a class="btn btn-secondary" href="index.html">Take a mock test</a>');
+        }
+        $("recActions").innerHTML = actions.join("");
+      } else {
+        $("skillBars").innerHTML = '<p class="help">Skills analysis appears after a Listening or Reading test.</p>';
+        $("recTitle").textContent = "Take a Listening or Reading test";
+        $("recBody").textContent = "Scores for Writing and Speaking need AI review, so the skill analysis uses Listening and Reading only.";
+        $("strengths").innerHTML = "<li>—</li>";
+        $("weaknesses").innerHTML = "<li>—</li>";
+        $("recActions").innerHTML = '<a class="btn btn-primary" href="index.html">Start a Mock Test</a>';
+      }
+
+      // ---------- Detailed rows ----------
+      $("detailRows").innerHTML = all.slice(0, 20).map((r) => {
+        const score = r.status === "scored" ? r.correct + " / " + r.total
+          : r.skill === "writing" ? Object.values(r.wordCounts || {}).join(" + ") + " words" : (r.recorded || 0) + " recorded";
+        const band = r.band != null ? r.band.toFixed(1) : "—";
+        const status = r.status === "scored" ? '<span class="pill ok">Scored</span>' : '<span class="pill warn">AI review</span>';
+        const mins = Math.floor((r.durationSec || 0) / 60) + "m " + ((r.durationSec || 0) % 60) + "s";
+        return "<tr><td>" + esc(IELTS.SKILL_LABEL[r.skill]) + "</td><td>" + esc(r.setTitle) + "</td><td>" +
+          esc(new Date(r.date).toLocaleDateString("en-US", { dateStyle: "medium" })) + "</td><td>" + esc(score) +
+          "</td><td>" + band + "</td><td>" + status + "</td><td>" + mins + "</td></tr>";
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

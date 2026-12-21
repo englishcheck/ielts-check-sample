@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Test | Quick Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ielts.css">
+</head>
+<body>
+  <header class="test-bar">
+    <a class="brand" href="index.html">Quick Check <span style="color:#ffd2d9">IELTS</span></a>
+    <span id="sectionTitle" style="font-weight:700;"></span>
+    <div style="display:flex; gap:.7rem; align-items:center;">
+      <span class="timer" id="timer">--:--</span>
+      <button class="btn btn-secondary" id="submitBtn" type="button">Submit section</button>
+    </div>
+  </header>
+  <p id="saveMsg" class="notice hidden" style="margin:1rem 1.5rem 0;"></p>
+  <main class="wrap" id="root">
+    <p>Loading…</p>
+  </main>
+
+  <script type="module">
+    import { IELTS } from "./js/ielts-store.js";
+    import { typeOf, skillOf, scoreItem } from "./js/ielts-catalog.js";
+
+    (async function () {
+      "use strict";
+      await IELTS.ready();
+
+      const params = new URLSearchParams(window.location.search);
+      let skill = params.get("skill") || "listening";
+      if (IELTS.SKILLS.indexOf(skill) < 0) skill = "listening";
+      const flow = params.get("flow") === "mock" ? "mock" : "single";
+      const practiceN = params.get("practice");
+      const root = document.getElementById("root");
+      const timerEl = document.getElementById("timer");
+      const saveMsg = document.getElementById("saveMsg");
+      const LETTERS = "ABCDEFGHIJ";
+
+      document.getElementById("sectionTitle").textContent =
+        "IELTS " + IELTS.SKILL_LABEL[skill] + (flow === "mock" ? " · Mock Test" : (practiceN ? " · Practice " + practiceN : ""));
+
+      let set = null;
+      if (params.get("set")) set = IELTS.findSet(params.get("set"));
+      else if (practiceN) set = IELTS.findPractice(skill, practiceN);
+      else set = IELTS.setsFor(skill)[0] || null;
+
+      if (!set) {
+        root.innerHTML =
+          '<div class="card"><h2>' + (practiceN ? "Practice " + practiceN + " is not published yet" : "No " + IELTS.SKILL_LABEL[skill] + " set yet") + "</h2>" +
+          "<p>" + (practiceN
+            ? "The developer team has not tagged a question set for this practice package yet."
+            : "Ask the developer to add a question set for this section in the Developer dashboard.") + "</p>" +
+          '<a class="btn btn-primary" href="index.html">Back to IELTS Mock Test</a></div>';
+        timerEl.textContent = "--:--";
+        document.getElementById("submitBtn").disabled = true;
+        return;
+      }
+
+      const module = skill;
+      const items = set.items || [];
+      const state = {
+        answers: {},
+        blobs: {},
+        recordings: {},
+        task: 0,
+        speak: { index: 0, phase: "idle", recorder: null, chunks: [], timers: [] },
+        remaining: 0,
+        timerId: null,
+        submitted: false,
+        startedAt: Date.now()
+      };
+
+      if (!IELTS.user()) {
+        saveMsg.textContent = "You are not signed in, so this result cannot be saved. Sign in first to keep your results.";
+        saveMsg.classList.remove("hidden");
+      }
+
+      function esc(text) {
+        return String(text == null ? "" : text)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function fmt(sec) {
+        const m = Math.floor(sec / 60), s = sec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function partOf(it) {
+        return it.part || set.part || 1;
+      }
+
+      function countWord(n) {
+        return ({ 2: "TWO", 3: "THREE", 4: "FOUR" })[n] || String(n);
+      }
+
+      function isAnswered(id) {
+        const v = state.answers[id];
+        return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+      }
+
+      // ---------- Objective questions (Listening and Reading) ----------
+      function itemHTML(it) {
+        const t = typeOf(module, it.type);
+        const family = t ? t.family : "text";
+        const value = state.answers[it.id];
+        const name = "q-" + esc(it.id);
+        const radio = (val, text) => '<label><input type="radio" name="' + name + '" data-id="' + esc(it.id) +
+          '" value="' + esc(val) + '"' + (value === val ? " checked" : "") + "> " + esc(text) + "</label>";
+        const check = (val, text) => '<label><input type="checkbox" data-id="' + esc(it.id) + '" value="' + esc(val) + '"' +
+          (Array.isArray(value) && value.indexOf(val) >= 0 ? " checked" : "") + "> " + esc(text) + "</label>";
+
+        let body = "";
+        if (family === "tfng" || family === "ynng") {
+          const opts = family === "tfng" ? ["TRUE", "FALSE", "NOT GIVEN"] : ["YES", "NO", "NOT GIVEN"];
+          body = '<div class="q-choices">' + opts.map((o) => radio(o, o)).join("") + "</div>";
+        } else if (family === "choice") {
+          body = '<div class="q-choices">' + (it.options || []).map((o, i) => {
+            const label = (it.labels && it.labels[i]) || LETTERS[i];
+            return radio(label, label + ". " + o);
+          }).join("") + "</div>";
+        } else if (family === "multi") {
+          body = '<div class="q-choices">' + (it.options || []).map((o, i) =>
+            check(LETTERS[i], LETTERS[i] + ". " + o)).join("") + "</div>" +
+            '<div class="help">Choose ' + countWord((it.answers || []).length) + " letters.</div>";
+        } else {
+          body = '<input type="text" data-id="' + esc(it.id) + '" aria-label="Answer ' + it.num + '" value="' +
+            esc(value || "") + '" autocomplete="off">';
+        }
+        return '<div class="q" id="q-' + esc(it.id) + '"><span class="q-num">' + it.num + ".</span>" + esc(it.prompt) + body + "</div>";
+      }
+
+      function qnavHTML() {
+        // Question numbers grouped by Part, as in the Listening and Reading references.
+        const groups = {};
+        items.forEach((it) => { (groups[partOf(it)] = groups[partOf(it)] || []).push(it); });
+        return Object.keys(groups).map((p) =>
+          '<div style="margin-top:.8rem;"><span class="stat-label">Part ' + p + "</span>" +
+          '<div class="qnav">' + groups[p].map((it) =>
+            '<button type="button" data-jump="' + esc(it.id) + '" class="' + (isAnswered(it.id) ? "is-answered" : "") + '">' + it.num + "</button>"
+          ).join("") + "</div></div>").join("");
+      }
+
+      function updateQnav() {
+        document.querySelectorAll("[data-jump]").forEach((btn) => {
+          btn.classList.toggle("is-answered", isAnswered(btn.dataset.jump));
+        });
+      }
+
+      // Group instructions are shown once above each run of questions that share them.
+      function itemsWithGroups(list) {
+        let last = null;
+        return list.map(function (it) {
+          const head = (it.instr && it.instr !== last)
+            ? '<div class="notice" style="margin:1rem 0 .6rem;">' + esc(it.instr) + "</div>" : "";
+          last = it.instr || null;
+          return head + itemHTML(it);
+        }).join("");
+      }
+
+      function imagesHTML(list) {
+        return (list || []).map(function (im) {
+          return '<figure style="margin:1rem 0;"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || "") +
+            '" style="max-width:100%;border:1px solid var(--line);border-radius:8px;"></figure>';
+        }).join("");
+      }
+
+      function renderListening() {
+        const parts = set.parts || [];
+        const blocks = parts.map(function (p) {
+          const own = items.filter(function (it) { return partOf(it) === p.part; });
+          return '<div class="part-block">' +
+            '<div class="eyebrow">Section ' + p.part + "</div><h3>" + esc(p.title) + "</h3>" +
+            '<audio controls preload="none" src="' + esc(p.audio) + '" style="width:100%;margin:.5rem 0 1rem;"></audio>' +
+            imagesHTML(p.images) +
+            itemsWithGroups(own) + "</div>";
+        }).join("");
+        root.innerHTML =
+          '<div class="test-layout single"><section class="pane">' +
+          "<h2>" + esc(set.title) + "</h2>" +
+          '<div class="notice" style="margin-top:0;">' + esc(set.instructions) + "</div>" +
+          '<div id="items">' + blocks + "</div>" +
+          qnavHTML() + "</section></div>";
+      }
+
+      function renderReading() {
+        const parts = set.parts || [];
+        const passageHTML = function (p) {
+          const paras = String(p.passage || "").split(/\n\n+/).map(function (t) {
+            return "<p>" + esc(t) + "</p>";
+          }).join("");
+          return '<div class="eyebrow">Passage ' + p.part + "</div><h2>" + esc(p.title) + "</h2>" + paras + imagesHTML(p.images);
+        };
+        const tabs = parts.map(function (p, i) {
+          return '<button type="button" class="btn ' + (i === 0 ? "btn-primary" : "btn-secondary") + '" data-passage="' + i + '">Passage ' + p.part + "</button>";
+        }).join(" ");
+        const questions = parts.map(function (p) {
+          const own = items.filter(function (it) { return partOf(it) === p.part; });
+          return '<div class="part-block"><div class="eyebrow">Passage ' + p.part + "</div>" + itemsWithGroups(own) + "</div>";
+        }).join("");
+        root.innerHTML =
+          '<div class="notice" style="margin:0 0 1rem;">' + esc(set.instructions) + "</div>" +
+          '<div class="test-layout"><section class="pane passage">' +
+          '<div style="display:flex;gap:.4rem;margin-bottom:.8rem;">' + tabs + "</div>" +
+          '<div id="passageBody">' + (parts[0] ? passageHTML(parts[0]) : "") + "</div></section>" +
+          '<section class="pane"><div class="eyebrow">Questions</div><div id="items">' + questions +
+          "</div>" + qnavHTML() + "</section></div>";
+        document.querySelectorAll("[data-passage]").forEach(function (btn) {
+          btn.onclick = function () {
+            const p = parts[Number(btn.dataset.passage)];
+            document.getElementById("passageBody").innerHTML = passageHTML(p);
+            document.querySelectorAll("[data-passage]").forEach(function (b) {
+              b.className = "btn " + (b === btn ? "btn-primary" : "btn-secondary");
+            });
+          };
+        });
+      }
+
+      // ---------- Writing ----------
+      function renderWriting() {
+        const it = items[state.task];
+        const minWords = it.words || 150;
+        const tabs = items.map((x, i) =>
+          '<button type="button" class="btn ' + (i === state.task ? "btn-primary" : "btn-secondary") + '" data-task="' + i + '">Task ' + (i + 1) +
+          " · " + (x.minutes || 20) + " min</button>").join(" ");
+        root.innerHTML =
+          '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;">' + tabs + "</div>" +
+          '<div class="test-layout"><section class="pane passage"><div class="eyebrow">Writing Task ' + (state.task + 1) + " of " + items.length + "</div>" +
+          "<h2>" + esc(set.title) + "</h2><p>" + esc(set.instructions) + "</p><p><strong>" + esc(it.prompt) + "</strong></p>" +
+          (it.image ? imagesHTML([{ src: it.image, alt: "Task visual" }]) : "") +
+          '<p class="help">Minimum ' + minWords + " words. You should spend about " + (it.minutes || 20) + " minutes on this task.</p></section>" +
+          '<section class="pane"><label for="essay">Write your answer in the space below.</label>' +
+          '<textarea id="essay" data-id="' + esc(it.id) + '" style="min-height:360px;">' + esc(state.answers[it.id] || "") + "</textarea>" +
+          '<div class="counter" id="wc"></div></section></div>';
+
+        const area = document.getElementById("essay");
+        const count = function () {
+          const words = (area.value.trim().match(/\S+/g) || []).length;
+          document.getElementById("wc").textContent = "Word count: " + words + (words < minWords ? " (minimum " + minWords + ")" : " ✓");
+        };
+        area.addEventListener("input", function () {
+          state.answers[it.id] = area.value; // each task keeps its own answer
+          count();
+        });
+        count();
+        root.querySelectorAll("[data-task]").forEach((b) => {
+          b.addEventListener("click", function () { state.task = Number(b.dataset.task); renderWriting(); });
+        });
+      }
+
+      // ---------- Speaking ----------
+      const PHASE_LABEL = {
+        idle: "Ready",
+        examiner: "Playing examiner audio",
+        prep: "Preparation time",
+        recording: "Recording answer",
+        done: "Answer completed"
+      };
+
+      function partStatus() {
+        const parts = {};
+        items.forEach((it, i) => {
+          const p = partOf(it);
+          parts[p] = parts[p] || { done: 0, total: 0, current: false };
+          parts[p].total++;
+          if (state.speak.index > i || (state.speak.index === i && state.speak.phase === "done")) parts[p].done++;
+          if (i === state.speak.index) parts[p].current = true;
+        });
+        return Object.keys(parts).map((p) => {
+          const s = parts[p];
+          const label = s.done === s.total ? "Completed" : (s.current ? "In Progress" : "Upcoming");
+          return '<span class="pill ' + (label === "Completed" ? "ok" : label === "In Progress" ? "" : "warn") + '">Part ' + p + ": " + label + "</span>";
+        }).join(" ");
+      }
+
+      function clearTimers() {
+        state.speak.timers.forEach(clearInterval);
+        state.speak.timers = [];
+      }
+
+      function renderSpeaking() {
+        const it = items[state.speak.index];
+        const phase = state.speak.phase;
+        const isLast = state.speak.index >= items.length - 1;
+        const answered = phase === "done";
+        root.innerHTML =
+          '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;">' + partStatus() + "</div>" +
+          '<div class="test-layout single"><section class="pane">' +
+          '<div class="eyebrow">Part ' + partOf(it) + " · Question " + (state.speak.index + 1) + " of " + items.length + "</div>" +
+          "<h2>" + esc(set.title) + "</h2>" +
+          '<div class="notice" style="margin-top:0;">' + esc(set.instructions) + "</div>" +
+          '<div class="card" style="margin:1rem 0;">' +
+          (it.type === "cue"
+            ? '<div class="stat-label">Cue card</div><p style="font-weight:600;color:var(--text);">' + esc(it.prompt) + "</p><ul>" +
+              it.bullets.map((b) => "<li>" + esc(b) + "</li>").join("") + "</ul>" +
+              '<p class="help">You have 1 minute to prepare, then speak for 1 to 2 minutes.</p>'
+            : '<div class="stat-label">Examiner question</div><p style="font-size:1.1rem;color:var(--text);font-weight:600;">' + esc(it.prompt) + "</p>") +
+          '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;">' +
+          '<span class="' + (phase === "recording" ? "rec-state" : "pill" + (answered ? " ok" : "")) + '">' +
+          (phase === "recording" ? '<span class="rec-live"></span>' : "") + (PHASE_LABEL[phase] || "Ready") + "</span>" +
+          '<span class="stat-label" id="speakTime"></span></div></div>' +
+          '<div style="display:flex;gap:.6rem;flex-wrap:wrap;">' +
+          (phase === "idle" ? '<button class="btn btn-primary" type="button" id="beginBtn">Begin speaking test</button>' : "") +
+          (phase === "recording" ? '<button class="btn btn-secondary" type="button" id="stopRecBtn">■ Finish answering</button>' : "") +
+          (answered && !isLast ? '<button class="btn btn-primary" type="button" id="nextQBtn">Next question →</button>' : "") +
+          (answered && isLast ? '<button class="btn btn-primary" type="button" id="finishBtn">Finish section</button>' : "") +
+          "</div>" +
+          (state.recordings[it.id] ? '<div style="margin-top:1rem;"><audio controls src="' + state.recordings[it.id] + '"></audio></div>' : "") +
+          '<p class="help" id="micNote" style="margin-top:.8rem;"></p></section></div>';
+
+        const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+        bind("beginBtn", startItem);
+        bind("stopRecBtn", stopRecording);
+        bind("nextQBtn", function () {
+          state.speak.index++;
+          state.speak.phase = "idle";
+          startItem();
+        });
+        bind("finishBtn", function () { submit(false); });
+      }
+
+      // Examiner audio ends → recording starts automatically (no Record button per question).
+      function startItem() {
+        const it = items[state.speak.index];
+        clearTimers();
+        if (it.type === "cue") {
+          state.speak.phase = "prep";
+          renderSpeaking();
+          countdown(60, function () { startRecording(it); });
+        } else {
+          state.speak.phase = "examiner";
+          renderSpeaking();
+          playExaminer(it.prompt, function () { startRecording(it); });
+        }
+      }
+
+      function playExaminer(text, done) {
+        if (!("speechSynthesis" in window)) { setTimeout(done, 1500); return; }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.onend = done;
+        u.onerror = done;
+        window.speechSynthesis.speak(u);
+      }
+
+      function countdown(seconds, done) {
+        let left = seconds;
+        const show = function () {
+          const el = document.getElementById("speakTime");
+          if (el) el.textContent = "Preparation: " + fmt(Math.max(left, 0));
+        };
+        show();
+        const id = setInterval(function () {
+          left--;
+          show();
+          if (left <= 0) { clearInterval(id); done(); }
+        }, 1000);
+        state.speak.timers.push(id);
+      }
+
+      function startRecording(it) {
+        const note = function (msg) {
+          const el = document.getElementById("micNote");
+          if (el) el.textContent = msg;
+        };
+        if (!navigator.mediaDevices || !window.MediaRecorder) {
+          note("This browser cannot record audio. The answer is marked as not recorded.");
+          state.speak.phase = "done";
+          renderSpeaking();
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          const rec = new MediaRecorder(stream);
+          state.speak.recorder = rec;
+          state.speak.chunks = [];
+          rec.ondataavailable = function (e) { if (e.data.size) state.speak.chunks.push(e.data); };
+          rec.onstop = function () {
+            const blob = new Blob(state.speak.chunks, { type: rec.mimeType || "audio/webm" });
+            state.blobs[it.id] = blob;
+            state.recordings[it.id] = URL.createObjectURL(blob);
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            state.speak.recorder = null;
+            clearTimers();
+            state.speak.phase = "done";
+            if (!state.submitted) renderSpeaking();
+          };
+          rec.start();
+          state.speak.phase = "recording";
+          renderSpeaking();
+          let elapsed = 0;
+          const limit = it.seconds || 120;
+          const id = setInterval(function () {
+            elapsed++;
+            const el = document.getElementById("speakTime");
+            if (el) el.textContent = fmt(elapsed) + " / " + fmt(limit);
+            if (elapsed >= limit) stopRecording();
+          }, 1000);
+          state.speak.timers.push(id);
+        }).catch(function () {
+          state.speak.phase = "done";
+          renderSpeaking();
+          note("Microphone access was blocked. Allow the microphone, then answer again or continue without recording.");
+        });
+      }
+
+      function stopRecording() {
+        const rec = state.speak.recorder;
+        if (rec && rec.state !== "inactive") rec.stop();
+      }
+
+      // ---------- Scoring and submit ----------
+      function buildResult(auto) {
+        const base = {
+          module: skill,
+          skill,
+          setId: set.id,
+          setTitle: set.title,
+          practice: set.practice != null ? Number(set.practice) : (practiceN ? Number(practiceN) : null),
+          flow,
+          autoSubmitted: !!auto,
+          durationSec: Math.round((Date.now() - state.startedAt) / 1000)
+        };
+        if (skill === "listening" || skill === "reading") {
+          const itemResults = items.map(function (it) {
+            return {
+              id: it.id,
+              setId: set.id,
+              type: it.type,
+              skill: skillOf(module, it),
+              correct: scoreItem(module, it, state.answers[it.id])
+            };
+          });
+          const correct = itemResults.filter((r) => r.correct).length;
+          return Object.assign(base, {
+            status: "scored",
+            correct,
+            total: items.length,
+            band: IELTS.bandFromRaw(correct, items.length),
+            itemResults
+          });
+        }
+        if (skill === "writing") {
+          const wordCounts = {};
+          items.forEach((it) => { wordCounts[it.id] = (String(state.answers[it.id] || "").trim().match(/\S+/g) || []).length; });
+          return Object.assign(base, { status: "pending_ai", wordCounts, band: null });
+        }
+        return Object.assign(base, {
+          status: "pending_ai",
+          recorded: Object.keys(state.blobs).length,
+          total: items.length,
+          band: null
+        });
+      }
+
+      async function submit(auto) {
+        if (state.submitted) return;
+        state.submitted = true;
+        clearInterval(state.timerId);
+        clearTimers();
+        stopRecording();
+
+        const resultId = IELTS.newId("res");
+        const result = buildResult(auto);
+        result.id = resultId;
+        result.answers = state.answers;
+
+        const next = IELTS.SKILLS[IELTS.SKILLS.indexOf(skill) + 1];
+        try {
+          if (!IELTS.user()) throw new Error("Sign in to save your result.");
+          if (skill === "speaking") {
+            const paths = {};
+            const ids = Object.keys(state.blobs);
+            for (let i = 0; i < ids.length; i++) {
+              paths[ids[i]] = await IELTS.uploadRecording(
+                state.blobs[ids[i]],
+                "speakingUploads/" + IELTS.user().uid + "/ielts/" + resultId + "/" + ids[i] + ".webm"
+              );
+            }
+            result.recordings = paths;
+          }
+          await IELTS.addResult(result);
+        } catch (err) {
+          state.submitted = false;
+          saveMsg.textContent = "Not saved: " + err.message;
+          saveMsg.classList.remove("hidden");
+          return;
+        }
+        if (flow === "mock" && next) {
+          window.location.href = "test.html?skill=" + next + "&flow=mock";
+        } else {
+          window.location.href = "result.html";
+        }
+      }
+
+      // ---------- Boot ----------
+      if (skill === "listening") renderListening();
+      else if (skill === "reading") renderReading();
+      else if (skill === "writing") renderWriting();
+      else renderSpeaking();
+
+      root.addEventListener("input", function (e) {
+        const el = e.target;
+        if (el.tagName === "INPUT" && el.type === "text" && el.dataset.id) {
+          state.answers[el.dataset.id] = el.value;
+          updateQnav();
+        }
+      });
+      root.addEventListener("change", function (e) {
+        const el = e.target;
+        const id = el.dataset && el.dataset.id;
+        if (!id) return;
+        if (el.type === "radio") {
+          state.answers[id] = el.value;
+        } else if (el.type === "checkbox") {
+          state.answers[id] = Array.from(root.querySelectorAll('input[type="checkbox"][data-id="' + id + '"]:checked')).map((i) => i.value);
+        }
+        updateQnav();
+      });
+      root.addEventListener("click", function (e) {
+        const jump = e.target.closest && e.target.closest("[data-jump]");
+        if (jump) {
+          const target = document.getElementById("q-" + jump.dataset.jump);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      document.getElementById("submitBtn").addEventListener("click", function () { submit(false); });
+      state.remaining = (set.minutes || IELTS.SKILL_MINUTES[skill]) * 60;
+      timerEl.textContent = fmt(state.remaining);
+      state.timerId = setInterval(function () {
+        state.remaining--;
+        timerEl.textContent = fmt(Math.max(state.remaining, 0));
+        timerEl.classList.toggle("is-low", state.remaining <= 120);
+        if (state.remaining <= 0) { clearInterval(state.timerId); submit(true); }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

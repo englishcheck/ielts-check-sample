@@ -499,6 +499,21 @@
       }
     },
 
+    "ielts": {
+      "question_bank": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.role === 'developer' && auth.token.email === 'quickcheck.edu@gmail.com' && auth.token.email_verified === true)"
+      },
+      "results": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          "$resultId": {
+            ".validate": "newData.hasChildren(['skill', 'status', 'date']) && newData.child('date').isString()"
+          }
+        }
+      }
+    },
     "toefl_itp": {
       "cloudflare_audio_folders": {
         ".read": "auth != null",

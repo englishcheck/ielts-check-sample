@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Study Calendar | Quick Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ielts.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Quick Check <span>IELTS</span></a>
+    <div id="modeSwitch"></div>
+    <nav class="nav">
+      <a href="index.html">Mock Test</a>
+      <a class="active" href="calendar.html">Calendar</a>
+      <a href="result.html">Result</a>
+      <a href="developer.html">Developer</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="card" style="margin-bottom:1rem;">
+      <div class="cal-head">
+        <div>
+          <div class="eyebrow">Study Calendar</div>
+          <h1 id="monthTitle">Month</h1>
+          <p id="monthSummary" style="margin:0;"></p>
+        </div>
+        <div style="display:flex; gap:.5rem; align-items:center;">
+          <button class="btn btn-secondary" id="prevBtn" type="button" aria-label="Previous month">‹</button>
+          <button class="btn btn-secondary" id="nextBtn" type="button" aria-label="Next month">›</button>
+          <a class="btn btn-primary" href="test.html?skill=listening&flow=mock">Start Mock Test</a>
+        </div>
+      </div>
+      <div class="cal-grid" id="calDow"></div>
+      <div class="cal-grid" id="calGrid" style="margin-top:6px;"></div>
+      <div class="legend">
+        <span>Practice task</span>
+        <span class="lg-done">Completed</span>
+        <span class="lg-mock">Mock test</span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { IELTS } from "./js/ielts-store.js";
+    (async function () {
+      await IELTS.ready();
+      var DOW = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+      var today = new Date();
+      var view = new Date(today.getFullYear(), today.getMonth(), 1);
+
+      document.getElementById("modeSwitch").innerHTML = IELTS.modeSwitchHTML("ielts");
+      document.getElementById("calDow").innerHTML = DOW.map(function (d) {
+        return '<div class="cal-dow">' + d + "</div>";
+      }).join("");
+
+      // Fixed weekly rhythm: Sunday is the mock test, other days rotate through the four skills.
+      function taskFor(date) {
+        if (date.getDay() === 0) return { type: "mock", skill: "listening" };
+        var skills = IELTS.SKILLS;
+        var index = (date.getDate() - 1) % skills.length;
+        return { type: "practice", skill: skills[index] };
+      }
+
+      function completedOn(key, task) {
+        return IELTS.results().some(function (r) {
+          return IELTS.dayKey(r.date) === key && (task.type === "mock" || r.skill === task.skill);
+        });
+      }
+
+      function render() {
+        var year = view.getFullYear();
+        var month = view.getMonth();
+        var first = new Date(year, month, 1);
+        var daysInMonth = new Date(year, month + 1, 0).getDate();
+        document.getElementById("monthTitle").textContent =
+          view.toLocaleString("en-US", { month: "long", year: "numeric" });
+
+        var cells = [];
+        for (var i = 0; i < first.getDay(); i++) cells.push('<div class="cal-cell is-empty"></div>');
+
+        var total = 0, done = 0;
+        for (var d = 1; d <= daysInMonth; d++) {
+          var date = new Date(year, month, d);
+          var key = IELTS.dayKey(date);
+          var task = taskFor(date);
+          var isDone = completedOn(key, task);
+          total++;
+          if (isDone) done++;
+          var isToday = IELTS.dayKey(today) === key;
+          var label = task.type === "mock" ? "Mock Test" : IELTS.SKILL_LABEL[task.skill];
+          var href = task.type === "mock"
+            ? "test.html?skill=listening&flow=mock"
+            : "test.html?skill=" + task.skill;
+          var cls = "cal-task" + (task.type === "mock" ? " is-mock" : "") + (isDone ? " is-done" : "");
+          cells.push(
+            '<div class="cal-cell' + (isToday ? " is-today" : "") + '">' +
+            '<div class="cal-day">' + d + "</div>" +
+            '<a class="' + cls + '" href="' + href + '">' + (isDone ? "✓ " : "") + label + "</a>" +
+            "</div>"
+          );
+        }
+        document.getElementById("calGrid").innerHTML = cells.join("");
+        document.getElementById("monthSummary").textContent =
+          done + " of " + total + " tasks completed this month";
+      }
+
+      document.getElementById("prevBtn").onclick = function () {
+        view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render();
+      };
+      document.getElementById("nextBtn").onclick = function () {
+        view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render();
+      };
+      render();
+    })();
+  </script>
+</body>
+</html>

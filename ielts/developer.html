@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Developer Dashboard | Quick Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ielts.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Quick Check <span>IELTS</span></a>
+    <div id="modeSwitch"></div>
+    <nav class="nav">
+      <a href="index.html">Mock Test</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="result.html">Result</a>
+      <a class="active" href="developer.html">Developer</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div style="max-width:640px;">
+        <div class="eyebrow">Developer Console</div>
+        <h1>IELTS Developer Dashboard</h1>
+        <p>Create and organise IELTS question sets for Listening, Reading, Writing and Speaking. Sets saved here appear in the mock test and practice interfaces straight away.</p>
+        <div class="toolbar" style="margin:.8rem 0 0;">
+          <button class="btn btn-primary" type="button" id="newBtn">+ Create New Question Set</button>
+          <button class="btn btn-secondary" type="button" data-new-skill="listening">Listening</button>
+          <button class="btn btn-secondary" type="button" data-new-skill="reading">Reading</button>
+          <button class="btn btn-secondary" type="button" data-new-skill="writing">Writing</button>
+          <button class="btn btn-secondary" type="button" data-new-skill="speaking">Speaking</button>
+        </div>
+        <div class="toolbar" style="margin:.4rem 0 0;">
+          <button class="btn btn-secondary" type="button" id="exportBtn">Export Data</button>
+          <button class="btn btn-secondary" type="button" id="importBtn">Import Data</button>
+          <input type="file" id="importFile" accept="application/json" class="hidden">
+          <button class="btn btn-ghost" type="button" id="resetBtn">Reset to sample</button>
+        </div>
+        <p class="help" id="cloudNote"></p>
+      </div>
+    </section>
+
+    <section class="grid grid-4" id="stats" style="margin-bottom:1.25rem;"></section>
+
+    <div class="dev-tabs" role="tablist">
+      <button type="button" class="is-active" data-tab="mock">Mock Test</button>
+      <button type="button" data-tab="practice">Practice Test</button>
+      <button type="button" data-tab="library">Problem Set Library</button>
+      <button type="button" data-tab="editor">Create / Edit Set</button>
+    </div>
+
+    <section id="tab-list" class="card">
+      <div class="toolbar">
+        <label for="filterSkill" style="margin:0;">Section</label>
+        <select id="filterSkill"></select>
+        <span class="help" id="libCount"></span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Section</th><th>Title</th><th>Part</th><th>Practice</th><th>Items</th><th>Minutes</th><th>Actions</th></tr></thead>
+          <tbody id="libRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-editor" class="card hidden">
+      <h2 id="editorTitle">Create question set</h2>
+      <p class="help" style="margin-bottom:1rem;">Fill in the set, then add one item per line. Each line is one question.</p>
+      <form id="setForm" class="grid grid-2" style="gap:0 1.2rem;">
+        <div class="field">
+          <label for="fSkill">Section</label>
+          <select id="fSkill">
+            <option value="listening">Listening</option>
+            <option value="reading">Reading</option>
+            <option value="writing">Writing</option>
+            <option value="speaking">Speaking</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fPart">Part</label>
+          <input type="number" id="fPart" min="1" max="4" value="1">
+        </div>
+        <div class="field">
+          <label for="fPractice">Practice package (optional)</label>
+          <select id="fPractice"></select>
+          <div class="help">Tag a set as Practice 1–6 to show it in the Practice Test list and in recommendations.</div>
+        </div>
+        <div class="field">
+          <label for="fMinutes">Time limit (minutes)</label>
+          <input type="number" id="fMinutes" min="1" max="180" value="30" required>
+        </div>
+        <div class="field" style="grid-column:1 / -1;">
+          <label for="fTitle">Title</label>
+          <input type="text" id="fTitle" required placeholder="e.g. Listening Test 4 — Part 1">
+        </div>
+        <div class="field" style="grid-column:1 / -1;">
+          <label for="fInstructions">Instructions shown to the candidate</label>
+          <textarea id="fInstructions" rows="2" required></textarea>
+        </div>
+        <div class="field" id="fieldPassage" style="grid-column:1 / -1;">
+          <label for="fPassage">Reading passage</label>
+          <textarea id="fPassage" rows="6"></textarea>
+        </div>
+        <div class="field" id="fieldTranscript" style="grid-column:1 / -1;">
+          <label for="fTranscript">Listening transcript (read aloud in the test)</label>
+          <textarea id="fTranscript" rows="3"></textarea>
+        </div>
+        <div class="field" style="grid-column:1 / -1;">
+          <label for="fItems">Items (one per line)</label>
+          <textarea id="fItems" rows="10" required style="font-family:ui-monospace,Menlo,monospace; font-size:.85rem;"></textarea>
+          <div class="help" id="formatHelp"></div>
+        </div>
+        <div style="grid-column:1 / -1; display:flex; gap:.6rem; flex-wrap:wrap;">
+          <button class="btn btn-primary" type="submit">Save set</button>
+          <button class="btn btn-secondary" type="button" id="cancelBtn">Cancel</button>
+          <span class="help" id="formMsg" style="align-self:center;"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module">
+    import { IELTS } from "./js/ielts-store.js";
+    import { TYPES, parseItemLine, serializeItem } from "./js/ielts-catalog.js";
+
+    (async function () {
+      "use strict";
+      await IELTS.ready();
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (text) => String(text == null ? "" : text)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      $("modeSwitch").innerHTML = IELTS.modeSwitchHTML("ielts");
+      $("cloudNote").textContent = IELTS.user()
+        ? "Saved to the shared IELTS question bank in Firebase."
+        : "Not signed in: you can view the sample bank, but saving needs the developer account.";
+
+      let editingId = null;
+      let tab = "mock";
+      let pendingDelete = null;
+
+      const SAMPLE_FORMATS = {
+        listening: "Question lines: <code class=\"fmt\">code | prompt | answer</code> for text types, <code class=\"fmt\">code | prompt | Option A; Option B | B</code> for choice types, <code class=\"fmt\">mcma | prompt | options | A,C</code> for multiple answers.",
+        reading: "Question lines: <code class=\"fmt\">tfng | statement | TRUE</code> or <code class=\"fmt\">ynng | statement | NO</code>, <code class=\"fmt\">text-type | prompt | answer/alternative</code>, <code class=\"fmt\">choice | prompt | options | B</code>.",
+        writing: "Task line: <code class=\"fmt\">essay | task prompt | minimum words | minutes</code>",
+        speaking: "Lines: <code class=\"fmt\">speak | question | seconds | part</code> or <code class=\"fmt\">cue | topic | bullet one; bullet two | seconds | 2</code>"
+      };
+
+      function typeReference(skill) {
+        if (!TYPES[skill]) return "";
+        return "<details style=\"margin-top:.5rem;\"><summary>Question type codes</summary><ul style=\"margin:.4rem 0 0; padding-left:1.1rem;\">" +
+          Object.keys(TYPES[skill]).map((code) => "<li><code class=\"fmt\">" + code + "</code> " + esc(TYPES[skill][code].label) + "</li>").join("") +
+          "</ul></details>";
+      }
+
+      // ---------- Stats and library ----------
+      function allSets() {
+        const out = [];
+        IELTS.SKILLS.forEach((s) => IELTS.setsFor(s).forEach((set) => out.push(set)));
+        return out;
+      }
+
+      function renderStats() {
+        $("stats").innerHTML = IELTS.SKILLS.map((s) => {
+          const sets = IELTS.setsFor(s);
+          const items = sets.reduce((n, set) => n + (set.items || []).length, 0);
+          return '<div class="card"><div class="stat-label">' + IELTS.SKILL_LABEL[s] + " sets</div>" +
+            '<div class="stat-value">' + sets.length + "</div>" +
+            '<div class="stat-label">' + items + " items</div></div>";
+        }).join("");
+      }
+
+      function listForTab() {
+        const filter = $("filterSkill").value;
+        let sets = filter === "all" ? allSets() : IELTS.setsFor(filter);
+        // The mock test can run any package, so this tab lists every set.
+        if (tab === "practice") sets = sets.filter((s) => !!s.practice);
+        return sets;
+      }
+
+      function renderLibrary() {
+        const sets = listForTab();
+        $("libRows").innerHTML = sets.map((set) => {
+          const pending = pendingDelete === set.id;
+          return "<tr><td>" + esc(IELTS.SKILL_LABEL[set.skill]) + "</td><td>" + esc(set.title) + "</td><td>" + esc(set.part || 1) +
+            "</td><td>" + (set.practice ? "Practice " + esc(set.practice) : "—") + "</td><td>" + (set.items || []).length +
+            "</td><td>" + esc(set.minutes) + "</td><td>" +
+            '<button class="btn btn-secondary" type="button" data-edit="' + esc(set.id) + '">Edit</button> ' +
+            '<button class="btn btn-ghost" type="button" data-delete="' + esc(set.id) + '">' + (pending ? "Confirm delete" : "Delete") + "</button></td></tr>";
+        }).join("") || '<tr><td colspan="7" class="help">No sets here yet.</td></tr>';
+        $("libCount").textContent = sets.length + " set(s)";
+      }
+
+      function fillFilter() {
+        const current = $("filterSkill").value || "all";
+        $("filterSkill").innerHTML = '<option value="all">All sections</option>' +
+          IELTS.SKILLS.map((s) => '<option value="' + s + '">' + IELTS.SKILL_LABEL[s] + "</option>").join("");
+        $("filterSkill").value = current;
+        const practices = ['<option value="">None (mock test)</option>'].concat([1, 2, 3, 4, 5, 6].map((n) => '<option value="' + n + '">Practice ' + n + "</option>"));
+        $("fPractice").innerHTML = practices.join("");
+      }
+
+      $("filterSkill").addEventListener("change", renderLibrary);
+
+      // Tabs
+      document.querySelectorAll(".dev-tabs button").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".dev-tabs button").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          tab = btn.dataset.tab;
+          $("tab-list").classList.toggle("hidden", tab === "editor");
+          $("tab-editor").classList.toggle("hidden", tab !== "editor");
+          if (tab !== "editor") renderLibrary();
+        });
+      });
+
+      function showTab(name) {
+        document.querySelector('[data-tab="' + name + '"]').click();
+      }
+
+      // ---------- Persist ----------
+      function persistBank(bank) {
+        return IELTS.saveBank(bank).then(function () {
+          refresh();
+          return true;
+        }).catch(function (err) {
+          $("formMsg").textContent = "Save failed: " + err.message;
+          return false;
+        });
+      }
+
+      $("libRows").addEventListener("click", function (e) {
+        const edit = e.target.closest("[data-edit]");
+        const del = e.target.closest("[data-delete]");
+        if (edit) openEditor(edit.dataset.edit);
+        if (del) {
+          const id = del.dataset.delete;
+          if (pendingDelete !== id) { pendingDelete = id; renderLibrary(); return; }
+          const bank = JSON.parse(JSON.stringify(IELTS.bank()));
+          IELTS.SKILLS.forEach((s) => { bank[s] = (bank[s] || []).filter((set) => set.id !== id); });
+          pendingDelete = null;
+          persistBank(bank);
+        }
+      });
+
+      // ---------- Editor ----------
+      function applySkillFields() {
+        const skill = $("fSkill").value;
+        $("fieldPassage").classList.toggle("hidden", skill !== "reading");
+        $("fieldTranscript").classList.toggle("hidden", skill !== "listening");
+        $("fPractice").closest(".field").classList.toggle("hidden", skill === "writing" || skill === "speaking");
+        $("formatHelp").innerHTML = SAMPLE_FORMATS[skill] + typeReference(skill);
+        if (!editingId) $("fMinutes").value = IELTS.SKILL_MINUTES[skill];
+      }
+      $("fSkill").addEventListener("change", applySkillFields);
+
+      function resetForm(skill) {
+        editingId = null;
+        $("setForm").reset();
+        $("editorTitle").textContent = "Create question set";
+        $("fSkill").value = skill || "listening";
+        $("fPart").value = 1;
+        $("fPractice").value = "";
+        $("formMsg").textContent = "";
+        applySkillFields();
+      }
+
+      function openEditor(id) {
+        const set = IELTS.findSet(id);
+        if (!set) return;
+        editingId = id;
+        $("editorTitle").textContent = "Edit question set";
+        $("fSkill").value = set.skill;
+        $("fPart").value = set.part || 1;
+        $("fPractice").value = set.practice ? String(set.practice) : "";
+        $("fMinutes").value = set.minutes;
+        $("fTitle").value = set.title;
+        $("fInstructions").value = set.instructions || "";
+        $("fPassage").value = set.passage || "";
+        $("fTranscript").value = set.transcript || "";
+        $("fItems").value = (set.items || []).map(serializeItem).join("\n");
+        applySkillFields();
+        showTab("editor");
+      }
+
+      $("newBtn").addEventListener("click", function () { resetForm("listening"); showTab("editor"); });
+      document.querySelectorAll("[data-new-skill]").forEach((b) => {
+        b.addEventListener("click", function () { resetForm(b.dataset.newSkill); showTab("editor"); });
+      });
+      $("cancelBtn").addEventListener("click", function () { resetForm(); showTab("library"); });
+
+      $("setForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const skill = $("fSkill").value;
+        const setId = editingId || IELTS.newId(skill.slice(0, 3));
+        const lines = $("fItems").value.split("\n").map((l) => l.trim()).filter(Boolean);
+        const errors = [];
+        const items = [];
+        lines.forEach((line, idx) => {
+          try {
+            items.push(parseItemLine(skill, line, setId, items.length + 1));
+          } catch (err) {
+            errors.push("Line " + (idx + 1) + ": " + err.message);
+          }
+        });
+        if (!items.length && !errors.length) errors.push("Add at least one item.");
+        if (errors.length) {
+          $("formMsg").textContent = errors.slice(0, 3).join(" ");
+          return;
+        }
+        const practice = $("fPractice").value ? Number($("fPractice").value) : null;
+        const set = {
+          id: setId,
+          skill,
+          part: parseInt($("fPart").value, 10) || 1,
+          practice,
+          title: $("fTitle").value.trim(),
+          minutes: parseInt($("fMinutes").value, 10) || IELTS.SKILL_MINUTES[skill],
+          instructions: $("fInstructions").value.trim(),
+          items
+        };
+        if (skill === "reading") set.passage = $("fPassage").value.trim();
+        if (skill === "listening") set.transcript = $("fTranscript").value.trim();
+
+        const bank = JSON.parse(JSON.stringify(IELTS.bank()));
+        // A practice number can belong to one set only: move it from any older set.
+        if (practice) {
+          IELTS.SKILLS.forEach((s) => (bank[s] || []).forEach((x) => { if (Number(x.practice) === practice) x.practice = null; }));
+        }
+        IELTS.SKILLS.forEach((s) => { bank[s] = (bank[s] || []).filter((x) => x.id !== setId); });
+        bank[skill] = bank[skill] || [];
+        bank[skill].unshift(set);
+
+        const ok = await persistBank(bank);
+        if (ok) {
+          $("formMsg").textContent = "Saved.";
+          resetForm();
+          showTab("library");
+        }
+      });
+
+      // ---------- Export / import / reset ----------
+      $("exportBtn").addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify(IELTS.bank(), null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "ielts-question-bank.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      $("importBtn").addEventListener("click", function () { $("importFile").click(); });
+      $("importFile").addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function () {
+          try {
+            const data = JSON.parse(reader.result);
+            const valid = IELTS.SKILLS.every((s) => !data[s] || Array.isArray(data[s]));
+            if (!valid) throw new Error("Expected arrays under listening, reading, writing and speaking.");
+            IELTS.SKILLS.forEach((s) => { data[s] = data[s] || []; });
+            if (await persistBank(data)) $("formMsg").textContent = "Imported.";
+          } catch (err) {
+            $("formMsg").textContent = "Import failed: " + err.message;
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      let resetArmed = false;
+      $("resetBtn").addEventListener("click", async function () {
+        if (!resetArmed) {
+          resetArmed = true;
+          $("resetBtn").textContent = "Click again to reset";
+          return;
+        }
+        resetArmed = false;
+        $("resetBtn").textContent = "Reset to sample";
+        try {
+          await IELTS.resetBankToSample();
+          refresh();
+        } catch (err) {
+          $("formMsg").textContent = "Reset failed: " + err.message;
+        }
+      });
+
+      function refresh() {
+        renderStats();
+        fillFilter();
+        renderLibrary();
+      }
+
+      refresh();
+      applySkillFields();
+    })();
+  </script>
+</body>
+</html>
