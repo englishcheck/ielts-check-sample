@@ -102,9 +102,21 @@
           <textarea id="fInstructions" rows="2" required></textarea>
         </div>
         <div class="field" id="fieldPassage" style="grid-column:1 / -1;">
-          <label for="fPassage">Reading passages</label>
+          <label for="fPassage" id="passageLabel">Reading passages</label>
           <textarea id="fPassage" rows="10" style="font-family:ui-monospace,Menlo,monospace; font-size:.85rem;"></textarea>
-          <div class="help">Start each passage with <code class="fmt">## Passage 1 | Title</code>, then its paragraphs (separate paragraphs with a blank line). Add a picture for a Diagram Label question with <code class="fmt">@image | media/file.jpg | alt text</code> under its passage. The image file goes in the ielts folder. A set can hold up to three passages.</div>
+          <div class="help" id="passageHelp"></div>
+        </div>
+        <div class="field" id="fieldAssets" style="grid-column:1 / -1;">
+          <label>Upload audio or image</label>
+          <div class="help">Files are stored in Firebase Storage. Choose the section or passage, pick a file, and its link is added to the box above. A second audio for the same section replaces the first.</div>
+          <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.4rem;">
+            <select id="assetTarget" aria-label="Section or passage"></select>
+            <input type="file" id="assetAudio" accept="audio/*" class="hidden">
+            <button class="btn btn-secondary" type="button" id="uploadAudioBtn">Upload audio</button>
+            <input type="file" id="assetImage" accept="image/*" class="hidden">
+            <button class="btn btn-secondary" type="button" id="uploadImageBtn">Upload image</button>
+            <span class="help" id="assetMsg"></span>
+          </div>
         </div>
         <div class="field" id="fieldTranscript" style="grid-column:1 / -1;">
           <label for="fTranscript">Listening transcript (read aloud in the test)</label>
@@ -126,7 +138,9 @@
 
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
-    import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
+    import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
+    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+    import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 
     (async function () {
       "use strict";
@@ -149,6 +163,7 @@
         : "Not signed in: you can view the sample bank, but saving needs the developer account.";
 
       let editingId = null;
+      let uploadSetId = null; // storage folder for a set being created, so its uploads keep one id
       let tab = "mock";
       let pendingDelete = null;
 
@@ -257,11 +272,95 @@
       });
 
       // ---------- Editor ----------
+      // ---------- Sections, passages and uploads ----------
+      function sectionHeadingRe(num) {
+        return new RegExp("^##\\s*(?:Passage|Section)\\s+" + num + "(?:\\s*\\||\\s*$)", "i");
+      }
+
+      // Lists the sections or passages in the box, so an upload can be attached to one of them.
+      function refreshTargets() {
+        const sel = $("assetTarget");
+        const kept = sel.value;
+        const heads = $("fPassage").value.split("\n").map(function (l) {
+          return l.trim().match(/^##\s*(?:Passage|Section)\s+(\d+)\s*(?:\|\s*(.*))?$/i);
+        }).filter(Boolean);
+        sel.innerHTML = heads.length
+          ? heads.map(function (h) {
+            const label = ($("fSkill").value === "listening" ? "Section " : "Passage ") + h[1] + (h[2] ? " — " + h[2].trim() : "");
+            return '<option value="' + h[1] + '">' + esc(label) + "</option>";
+          }).join("")
+          : '<option value="">Add a section or passage heading first</option>';
+        if (kept && heads.some(function (h) { return h[1] === kept; })) sel.value = kept;
+      }
+      $("fPassage").addEventListener("input", refreshTargets);
+
+      // Adds a line under the chosen section or passage. A new @audio replaces the old one in that section.
+      function attachLine(line, isAudio) {
+        const num = $("assetTarget").value;
+        if (!num) throw new Error("Add a section or passage heading first.");
+        const lines = $("fPassage").value.split("\n");
+        const start = lines.findIndex(function (l) { return sectionHeadingRe(num).test(l.trim()); });
+        if (start < 0) throw new Error("That heading is no longer in the box.");
+        let end = lines.length;
+        for (let i = start + 1; i < lines.length; i++) {
+          if (/^##\s/.test(lines[i].trim())) { end = i; break; }
+        }
+        if (isAudio) {
+          const old = lines.findIndex(function (l, i) { return i > start && i < end && /^@audio\s*\|/i.test(l.trim()); });
+          if (old >= 0) { lines[old] = line; $("fPassage").value = lines.join("\n"); return; }
+        }
+        let at = end;
+        while (at > start + 1 && lines[at - 1].trim() === "") at--;
+        lines.splice(at, 0, line);
+        $("fPassage").value = lines.join("\n");
+      }
+
+      // Uploads go to the audio or problemAssets folder; the rules allow only the developer account to write there.
+      async function uploadFile(folder, file) {
+        const storage = getStorage(getApp());
+        const name = file.name.replace(/[^A-Za-z0-9._-]+/g, "_");
+        const path = folder + "/" + (uploadSetId || "unsaved") + "/" + Date.now() + "-" + name;
+        const snap = await uploadBytes(storageRef(storage, path), file, { contentType: file.type || "application/octet-stream" });
+        return getDownloadURL(snap.ref);
+      }
+
+      async function handleUpload(kind, file) {
+        if (!file) return;
+        const limit = kind === "audio" ? 60 : 10;
+        if (file.size > limit * 1024 * 1024) {
+          $("assetMsg").textContent = "That file is larger than " + limit + " MB.";
+          return;
+        }
+        if (!IELTS.isDeveloper()) {
+          $("assetMsg").textContent = "Sign in with the developer account to upload.";
+          return;
+        }
+        $("assetMsg").textContent = "Uploading " + file.name + "…";
+        try {
+          const url = await uploadFile(kind === "audio" ? "audio" : "problemAssets", file);
+          attachLine(kind === "audio" ? "@audio | " + url : "@image | " + url + " | " + file.name, kind === "audio");
+          $("assetMsg").textContent = "Added. Save the set to keep it.";
+        } catch (err) {
+          $("assetMsg").textContent = "Upload failed: " + err.message;
+        }
+      }
+      $("uploadAudioBtn").addEventListener("click", function () { $("assetAudio").click(); });
+      $("uploadImageBtn").addEventListener("click", function () { $("assetImage").click(); });
+      $("assetAudio").addEventListener("change", function (e) { handleUpload("audio", e.target.files[0]); e.target.value = ""; });
+      $("assetImage").addEventListener("change", function (e) { handleUpload("image", e.target.files[0]); e.target.value = ""; });
+
       function applySkillFields() {
         const skill = $("fSkill").value;
-        $("fieldPassage").classList.toggle("hidden", skill !== "reading");
-        $("fPart").closest(".field").classList.toggle("hidden", skill === "reading");
-        $("fieldTranscript").classList.toggle("hidden", skill !== "listening");
+        const isReading = skill === "reading", isListening = skill === "listening";
+        $("fieldPassage").classList.toggle("hidden", !isReading && !isListening);
+        $("fieldAssets").classList.toggle("hidden", !isReading && !isListening);
+        $("passageLabel").textContent = isListening ? "Listening sections" : "Reading passages";
+        $("passageHelp").innerHTML = isListening
+          ? 'Start each section with <code class="fmt">## Section 1 | Title</code>. Its audio goes on a line <code class="fmt">@audio | link</code> under the heading (the upload row below adds it). Pictures use <code class="fmt">@image | link | alt text</code>.'
+          : 'Start each passage with <code class="fmt">## Passage 1 | Title</code>, then its paragraphs (separate paragraphs with a blank line). A picture for a Diagram Label question goes on a line <code class="fmt">@image | link | alt text</code> under its passage. The upload row below adds it.';
+        refreshTargets();
+        $("fPart").closest(".field").classList.toggle("hidden", isReading || isListening);
+        $("fieldTranscript").classList.toggle("hidden", !isListening);
         $("fPractice").closest(".field").classList.toggle("hidden", skill === "writing" || skill === "speaking");
         $("formatHelp").innerHTML = SAMPLE_FORMATS[skill] + typeReference(skill);
         if (!editingId) $("fMinutes").value = IELTS.SKILL_MINUTES[skill];
@@ -273,6 +372,7 @@
         $("setForm").reset();
         $("editorTitle").textContent = "Create question set";
         $("fSkill").value = skill || "listening";
+        uploadSetId = IELTS.newId((skill || "listening").slice(0, 3));
         $("fPart").value = 1;
         $("fPractice").value = "";
         $("formMsg").textContent = "";
@@ -290,9 +390,16 @@
         $("fMinutes").value = set.minutes;
         $("fTitle").value = set.title;
         $("fInstructions").value = set.instructions || "";
-        $("fPassage").value = set.parts && set.parts.length ? serializeReadingPassages(set) : (set.passage ? "## Passage 1 | \n\n" + set.passage : "");
+        uploadSetId = id;
+        if (set.parts && set.parts.length) {
+          $("fPassage").value = set.skill === "listening" ? serializeSectionList(set, "Section") : serializeReadingPassages(set);
+        } else {
+          $("fPassage").value = set.passage ? "## Passage 1 | \n\n" + set.passage : "";
+        }
         $("fTranscript").value = set.transcript || "";
-        $("fItems").value = set.skill === "reading" && set.parts && set.parts.length ? serializeReadingItems(set) : (set.items || []).map(serializeItem).join("\n");
+        $("fItems").value = set.parts && set.parts.length && (set.skill === "reading" || set.skill === "listening")
+          ? serializeReadingItems(set, set.skill === "listening" ? "Section" : "Passage")
+          : (set.items || []).map(serializeItem).join("\n");
         applySkillFields();
         showTab("editor");
       }
@@ -306,11 +413,24 @@
       $("setForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         const skill = $("fSkill").value;
-        const setId = editingId || IELTS.newId(skill.slice(0, 3));
+        const setId = editingId || uploadSetId || IELTS.newId(skill.slice(0, 3));
         const errors = [];
         let items = [];
         let parts = [];
-        if (skill === "reading") {
+        if (skill === "listening") {
+          try {
+            parts = parseSectionList($("fPassage").value, "Section");
+          } catch (err) {
+            errors.push(err.message);
+          }
+          if (!parts.length && !errors.length) errors.push("Add at least one section (## Section 1 | Title).");
+          if (!errors.length) {
+            const parsed = parseReadingItems($("fItems").value, setId, parts.map((p) => p.part), "listening");
+            items = parsed.items;
+            errors.push(...parsed.errors);
+          }
+          if (!items.length && !errors.length) errors.push("Add at least one question.");
+        } else if (skill === "reading") {
           try {
             parts = parseReadingPassages($("fPassage").value);
           } catch (err) {
@@ -342,7 +462,7 @@
         const set = {
           id: setId,
           skill,
-          part: skill === "reading" ? parts[0].part : (parseInt($("fPart").value, 10) || 1),
+          part: skill === "reading" || skill === "listening" ? parts[0].part : (parseInt($("fPart").value, 10) || 1),
           practice,
           title: $("fTitle").value.trim(),
           minutes: parseInt($("fMinutes").value, 10) || IELTS.SKILL_MINUTES[skill],
@@ -353,6 +473,7 @@
           set.parts = parts;
           set.passage = parts[0].passage;
         }
+        if (skill === "listening") set.parts = parts;
         if (skill === "listening") set.transcript = $("fTranscript").value.trim();
 
         const bank = JSON.parse(JSON.stringify(IELTS.bank()));

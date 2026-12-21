@@ -177,7 +177,9 @@
       }
 
       function renderListening() {
-        const parts = set.parts || [];
+        // Sets saved without sections (older developer sets) show all questions in one section.
+        const parts = set.parts && set.parts.length ? set.parts
+          : [{ part: set.part || 1, title: set.title, audio: set.audio || "", images: [] }];
         const blocks = parts.map(function (p) {
           const own = items.filter(function (it) { return partOf(it) === p.part; });
           return '<div class="part-block">' +

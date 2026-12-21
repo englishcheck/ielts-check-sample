@@ -327,21 +327,23 @@ export function serializeItem(item) {
 // and each later question in the same paragraph is marked "(n)" with its number.
 const SHARED_TYPES = ["note", "summary", "summarybox"];
 
-export function parseReadingPassages(text) {
+// kind: "Passage" (Reading: needs text) or "Section" (Listening: needs audio or no text).
+export function parseSectionList(text, kind) {
   const parts = [];
   let cur = null;
+  const heading = new RegExp("^##\\s*(?:Passage|Section)\\s+(\\d+)\\s*(?:\\|\\s*(.*))?$", "i");
   String(text || "").split("\n").forEach(function (raw) {
     const line = raw.trim();
-    const head = line.match(/^##\s*Passage\s+(\d+)\s*(?:\|\s*(.*))?$/i);
+    const head = line.match(heading);
     if (head) {
       const n = parseInt(head[1], 10);
-      if (parts.some((p) => p.part === n)) throw new Error("Passage " + n + " is listed twice.");
-      cur = { part: n, title: (head[2] || "").trim(), passage: "", images: [] };
+      if (parts.some((p) => p.part === n)) throw new Error(kind + " " + n + " is listed twice.");
+      cur = { part: n, title: (head[2] || "").trim(), passage: "", images: [], audio: "" };
       parts.push(cur);
       return;
     }
     if (!cur) {
-      if (line) throw new Error('Start the passage text with "## Passage 1 | Title".');
+      if (line) throw new Error('Start the text with "## ' + kind + ' 1 | Title".');
       return;
     }
     const img = line.match(/^@image\s*\|\s*([^|]+?)\s*(?:\|\s*(.*))?$/i);
@@ -349,13 +351,22 @@ export function parseReadingPassages(text) {
       cur.images.push({ src: img[1].trim(), alt: (img[2] || "").trim() });
       return;
     }
+    const aud = line.match(/^@audio\s*\|\s*(.+)$/i);
+    if (aud) {
+      cur.audio = aud[1].trim();
+      return;
+    }
     cur.passage += raw + "\n";
   });
   parts.forEach((p) => {
     p.passage = p.passage.trim();
-    if (!p.passage) throw new Error("Passage " + p.part + " needs text.");
+    if (kind === "Passage" && !p.passage) throw new Error("Passage " + p.part + " needs text.");
   });
   return parts;
+}
+
+export function parseReadingPassages(text) {
+  return parseSectionList(text, "Passage");
 }
 
 function sharedParagraphErrors(items) {
@@ -380,7 +391,7 @@ function sharedParagraphErrors(items) {
   return errors;
 }
 
-export function parseReadingItems(text, idPrefix, partNumbers) {
+export function parseReadingItems(text, idPrefix, partNumbers, skill = "reading") {
   const items = [];
   const errors = [];
   let part = partNumbers[0] || 1;
@@ -390,11 +401,11 @@ export function parseReadingItems(text, idPrefix, partNumbers) {
     const line = raw.trim();
     if (!line) return;
     const lineNo = idx + 1;
-    let m = line.match(/^##\s*Passage\s+(\d+)$/i);
+    let m = line.match(/^##\s*(?:Passage|Section)\s+(\d+)$/i);
     if (m) {
       const n = parseInt(m[1], 10);
       if (partNumbers.includes(n)) part = n;
-      else errors.push("Line " + lineNo + ": there is no Passage " + n + " in the passage text.");
+      else errors.push("Line " + lineNo + ": there is no Passage or Section " + n + " in the text above.");
       return;
     }
     m = line.match(/^##\s*Instruction\s*\|\s*(.*)$/i);
@@ -405,7 +416,7 @@ export function parseReadingItems(text, idPrefix, partNumbers) {
       return;
     }
     try {
-      const item = parseItemLine("reading", line, idPrefix, items.length + 1);
+      const item = parseItemLine(skill, line, idPrefix, items.length + 1);
       item.part = part;
       item.instr = instr;
       if (item.type === "table" && headers) item.headers = headers;
@@ -417,9 +428,10 @@ export function parseReadingItems(text, idPrefix, partNumbers) {
   return { items, errors: errors.concat(sharedParagraphErrors(items)) };
 }
 
-export function serializeReadingPassages(set) {
+export function serializeSectionList(set, kind) {
   return (set.parts || []).map(function (p) {
-    let s = "## Passage " + p.part + (p.title ? " | " + p.title : "") + "\n\n" + (p.passage || "") + "\n";
+    let s = "## " + kind + " " + p.part + (p.title ? " | " + p.title : "") + "\n\n" + (p.passage || "") + "\n";
+    if (p.audio) s += "@audio | " + p.audio + "\n";
     (p.images || []).forEach(function (im) {
       s += "@image | " + im.src + (im.alt ? " | " + im.alt : "") + "\n";
     });
@@ -427,14 +439,18 @@ export function serializeReadingPassages(set) {
   }).join("\n");
 }
 
-export function serializeReadingItems(set) {
+export function serializeReadingPassages(set) {
+  return serializeSectionList(set, "Passage");
+}
+
+export function serializeReadingItems(set, kind = "Passage") {
   const lines = [];
   let part = null;
   let instr = null;
   let heads = "";
   (set.items || []).forEach(function (it) {
     const p = it.part || set.part || 1;
-    if (p !== part) { lines.push("## Passage " + p); part = p; }
+    if (p !== part) { lines.push("## " + kind + " " + p); part = p; }
     const ins = it.instr || "";
     if (ins !== instr) { lines.push("## Instruction | " + ins); instr = ins; }
     if (it.type === "table") {
