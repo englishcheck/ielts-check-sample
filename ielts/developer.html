@@ -71,17 +71,14 @@
       <h2 id="editorTitle">Create question set</h2>
       <p class="help" style="margin-bottom:1rem;">Fill in the set, then add one item per line. Each line is one question.</p>
       <div class="card" style="margin-bottom:1rem; padding:.8rem 1rem;">
-        <strong>Import a February set</strong>
-        <p class="help" style="margin:.3rem 0 .6rem;">Choose a Paket and a section, then press Import. The form fills in every field, including passages or sections, questions and audio. Check it, then press Save set.</p>
+        <strong>Import a set from a file</strong>
+        <p class="help" style="margin:.3rem 0 .6rem;">Choose Listening or Reading, then choose a file in the same format as February Paket 1. The form fills in every field. Check it, then press Save set.</p>
         <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
-          <select id="impPaket" aria-label="Paket">
-            <option value="1">Paket 1</option><option value="2">Paket 2</option><option value="3">Paket 3</option>
-            <option value="4">Paket 4</option><option value="5">Paket 5</option><option value="6">Paket 6</option>
-          </select>
           <select id="impSection" aria-label="Section">
-            <option value="reading">Reading</option><option value="listening">Listening</option>
+            <option value="listening">Listening</option><option value="reading">Reading</option>
           </select>
-          <button class="btn btn-secondary" type="button" id="importFebBtn">Import</button>
+          <input type="file" id="impFile" accept=".txt,text/plain">
+          <button class="btn btn-secondary" type="button" id="importFileBtn">Import</button>
           <span class="help" id="impMsg"></span>
         </div>
       </div>
@@ -153,11 +150,10 @@
 
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
-    import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
+    import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
     import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { FEBRUARY } from "./js/ielts-february.js";
-
+    
     (async function () {
       "use strict";
       await IELTS.ready();
@@ -383,29 +379,30 @@
       }
       $("fSkill").addEventListener("change", applySkillFields);
 
-      // Fills the form from the February data, so an admin does not type the fields.
-      // Only Reading and Listening are imported; practice is left blank to avoid moving another set's tag.
-      function importFebruary() {
-        const paket = Number($("impPaket").value);
+      // Fills the form from a chosen import file. Validation runs first, so errors are shown before anything changes.
+      async function importFile() {
         const skill = $("impSection").value;
-        const set = (FEBRUARY[skill] || []).find((s) => s.practice === paket);
-        if (!set) { $("impMsg").textContent = "No " + skill + " set for Paket " + paket + "."; return; }
-        resetForm(skill);
-        $("fMinutes").value = set.minutes;
-        $("fTitle").value = "February Paket " + paket + " · " + (skill === "reading" ? "Reading" : "Listening");
-        $("fInstructions").value = set.instructions || "";
-        if (skill === "reading") {
-          $("fPassage").value = serializeReadingPassages(set);
-          $("fItems").value = serializeReadingItems(set, "Passage");
-        } else {
-          $("fPassage").value = serializeSectionList(set, "Section");
-          $("fItems").value = serializeReadingItems(set, "Section");
+        const file = $("impFile").files[0];
+        if (!file) { $("impMsg").textContent = "Choose a file first."; return; }
+        let data;
+        try {
+          data = parseImportFile(await file.text(), skill);
+        } catch (err) {
+          $("impMsg").textContent = "Import stopped: " + err.message;
+          return;
         }
+        resetForm(skill);
+        $("fTitle").value = data.title;
+        if (data.minutes) $("fMinutes").value = data.minutes;
+        $("fInstructions").value = data.instructions;
+        if (data.practice) $("fPractice").value = String(data.practice);
+        $("fPassage").value = data.boxText;
+        $("fItems").value = data.itemsText;
         $("fTranscript").value = "";
         refreshTargets();
-        $("impMsg").textContent = "Imported Paket " + paket + " " + skill + ". Check it, then press Save set.";
+        $("impMsg").textContent = "Imported " + file.name + ". Check it, then press Save set.";
       }
-      $("importFebBtn").addEventListener("click", importFebruary);
+      $("importFileBtn").addEventListener("click", importFile);
 
       function resetForm(skill) {
         editingId = null;

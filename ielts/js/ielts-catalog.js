@@ -461,3 +461,43 @@ export function serializeReadingItems(set, kind = "Passage") {
   });
   return lines.join("\n");
 }
+
+// Reads an import file in the format of February Paket 1:
+//   TITLE: ...            (required)
+//   TIME: 60              (optional, minutes)
+//   INSTRUCTIONS: ...     (optional, shown to the candidate)
+//   PRACTICE: 1           (optional)
+//   PASSAGES BOX / SECTIONS BOX, then the passage or section text
+//   ITEMS BOX, then one question per line
+// Throws an Error with a readable message when the file is not valid.
+export function parseImportFile(text, section) {
+  const lines = String(text || "").replace(/\r/g, "").split("\n");
+  const marker = section === "listening" ? "SECTIONS BOX" : "PASSAGES BOX";
+  const head = {};
+  let bodyStart = -1;
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i].trim();
+    if (l === marker) { bodyStart = i + 1; break; }
+    const m = l.match(/^(TITLE|TIME|PRACTICE|INSTRUCTIONS):\s*(.*)$/i);
+    if (m) head[m[1].toUpperCase()] = m[2].trim();
+  }
+  if (bodyStart < 0) throw new Error('This file needs a "' + marker + '" line. Choose the right section.');
+  const itemsAt = lines.findIndex((l, j) => j >= bodyStart && l.trim() === "ITEMS BOX");
+  if (itemsAt < 0) throw new Error('This file needs an "ITEMS BOX" line before the questions.');
+  if (!head.TITLE) throw new Error('This file needs a "TITLE:" line at the top.');
+  const boxText = lines.slice(bodyStart, itemsAt).join("\n").trim();
+  const itemsText = lines.slice(itemsAt + 1).join("\n").trim();
+  const parts = parseSectionList(boxText, section === "listening" ? "Section" : "Passage");
+  const parsed = parseReadingItems(itemsText, "check", parts.map((p) => p.part), section === "listening" ? "listening" : "reading");
+  if (parsed.errors.length) throw new Error(parsed.errors.slice(0, 3).join(" "));
+  const minutes = parseInt(head.TIME, 10);
+  const practice = parseInt(head.PRACTICE, 10);
+  return {
+    title: head.TITLE,
+    minutes: minutes > 0 ? minutes : null,
+    instructions: head.INSTRUCTIONS || "",
+    practice: practice > 0 ? practice : null,
+    boxText,
+    itemsText,
+  };
+}
