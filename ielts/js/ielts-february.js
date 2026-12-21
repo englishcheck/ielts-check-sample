@@ -4100,13 +4100,13 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "The New Zealand system of family group conferences was influenced by",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G"
+      "reinforce existing imbalances of power between the participants.",
+      "both the victim and the offender agree to take part.",
+      "a weaker desire for revenge than victims whose cases went to court.",
+      "Maori traditions in which wrongdoing is regarded as affecting the whole community.",
+      "tends to push offenders towards groups that reject the law.",
+      "a decline in public support for imprisonment.",
+      "the court decides that the offence is too minor for a prison sentence."
      ],
      "labels": [
       "A",
@@ -4127,13 +4127,13 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "Braithwaite argued that stigmatising shame",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G"
+      "reinforce existing imbalances of power between the participants.",
+      "both the victim and the offender agree to take part.",
+      "a weaker desire for revenge than victims whose cases went to court.",
+      "Maori traditions in which wrongdoing is regarded as affecting the whole community.",
+      "tends to push offenders towards groups that reject the law.",
+      "a decline in public support for imprisonment.",
+      "the court decides that the offence is too minor for a prison sentence."
      ],
      "labels": [
       "A",
@@ -4154,13 +4154,13 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "According to the 2007 review, victims who attended conferences reported",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G"
+      "reinforce existing imbalances of power between the participants.",
+      "both the victim and the offender agree to take part.",
+      "a weaker desire for revenge than victims whose cases went to court.",
+      "Maori traditions in which wrongdoing is regarded as affecting the whole community.",
+      "tends to push offenders towards groups that reject the law.",
+      "a decline in public support for imprisonment.",
+      "the court decides that the offence is too minor for a prison sentence."
      ],
      "labels": [
       "A",
@@ -4181,13 +4181,13 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "Some critics fear that, in cases of domestic violence, a face-to-face meeting could",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G"
+      "reinforce existing imbalances of power between the participants.",
+      "both the victim and the offender agree to take part.",
+      "a weaker desire for revenge than victims whose cases went to court.",
+      "Maori traditions in which wrongdoing is regarded as affecting the whole community.",
+      "tends to push offenders towards groups that reject the law.",
+      "a decline in public support for imprisonment.",
+      "the court decides that the offence is too minor for a prison sentence."
      ],
      "labels": [
       "A",
@@ -5583,14 +5583,14 @@ export const FEBRUARY = {
      "type": "summarybox",
      "prompt": "Conditions for effective support / Research into support schemes suggests that they work best when payments are reduced ___ according to a published timetable, rather than being changed without warning. Sudden withdrawals (37) the confidence of investors, damage domestic manufacturers and leave skills and equipment (38). A further difficulty is that wind and solar power can make conventional stations, which are still required as backup, less profitable. The costs of backup, storage and transmission networks are seldom included in the (39) used to justify subsidies, so supporters of renewable energy may (40) its economic benefits.",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G",
-      "H"
+      "abruptly",
+      "exaggerate",
+      "expensive",
+      "figures",
+      "restore",
+      "steadily",
+      "unused",
+      "weaken"
      ],
      "labels": [
       "A",
@@ -5612,14 +5612,14 @@ export const FEBRUARY = {
      "type": "summarybox",
      "prompt": "Conditions for effective support / Research into support schemes suggests that they work best when payments are reduced (36) according to a published timetable, rather than being changed without warning. Sudden withdrawals ___ the confidence of investors, damage domestic manufacturers and leave skills and equipment (38). A further difficulty is that wind and solar power can make conventional stations, which are still required as backup, less profitable. The costs of backup, storage and transmission networks are seldom included in the (39) used to justify subsidies, so supporters of renewable energy may (40) its economic benefits.",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G",
-      "H"
+      "abruptly",
+      "exaggerate",
+      "expensive",
+      "figures",
+      "restore",
+      "steadily",
+      "unused",
+      "weaken"
      ],
      "labels": [
       "A",
@@ -5641,14 +5641,14 @@ export const FEBRUARY = {
      "type": "summarybox",
      "prompt": "Conditions for effective support / Research into support schemes suggests that they work best when payments are reduced (36) according to a published timetable, rather than being changed without warning. Sudden withdrawals (37) the confidence of investors, damage domestic manufacturers and leave skills and equipment ___. A further difficulty is that wind and solar power can make conventional stations, which are still required as backup, less profitable. The costs of backup, storage and transmission networks are seldom included in the (39) used to justify subsidies, so supporters of renewable energy may (40) its economic benefits.",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G",
-      "H"
+      "abruptly",
+      "exaggerate",
+      "expensive",
+      "figures",
+      "restore",
+      "steadily",
+      "unused",
+      "weaken"
      ],
      "labels": [
       "A",
@@ -5670,14 +5670,14 @@ export const FEBRUARY = {
      "type": "summarybox",
      "prompt": "Conditions for effective support / Research into support schemes suggests that they work best when payments are reduced (36) according to a published timetable, rather than being changed without warning. Sudden withdrawals (37) the confidence of investors, damage domestic manufacturers and leave skills and equipment (38). A further difficulty is that wind and solar power can make conventional stations, which are still required as backup, less profitable. The costs of backup, storage and transmission networks are seldom included in the ___ used to justify subsidies, so supporters of renewable energy may (40) its economic benefits.",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G",
-      "H"
+      "abruptly",
+      "exaggerate",
+      "expensive",
+      "figures",
+      "restore",
+      "steadily",
+      "unused",
+      "weaken"
      ],
      "labels": [
       "A",
@@ -5699,14 +5699,14 @@ export const FEBRUARY = {
      "type": "summarybox",
      "prompt": "Conditions for effective support / Research into support schemes suggests that they work best when payments are reduced (36) according to a published timetable, rather than being changed without warning. Sudden withdrawals (37) the confidence of investors, damage domestic manufacturers and leave skills and equipment (38). A further difficulty is that wind and solar power can make conventional stations, which are still required as backup, less profitable. The costs of backup, storage and transmission networks are seldom included in the (39) used to justify subsidies, so supporters of renewable energy may ___ its economic benefits.",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G",
-      "H"
+      "abruptly",
+      "exaggerate",
+      "expensive",
+      "figures",
+      "restore",
+      "steadily",
+      "unused",
+      "weaken"
      ],
      "labels": [
       "A",
@@ -6235,13 +6235,13 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "Food losses in low-income countries occur mainly",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G"
+      "a sign that the provider has done well.",
+      "soon after harvest, before crops can reach markets.",
+      "losing customers to its competitors.",
+      "people waste food because they are careless or poorly informed.",
+      "a sign that shopping and cooking have been badly planned.",
+      "being required by law to donate surplus stock to charities.",
+      "late in the supply chain, chiefly in shops and households."
      ],
      "labels": [
       "A",
@@ -6262,13 +6262,13 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "Public information campaigns are based on the assumption that",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G"
+      "a sign that the provider has done well.",
+      "soon after harvest, before crops can reach markets.",
+      "losing customers to its competitors.",
+      "people waste food because they are careless or poorly informed.",
+      "a sign that shopping and cooking have been badly planned.",
+      "being required by law to donate surplus stock to charities.",
+      "late in the supply chain, chiefly in shops and households."
      ],
      "labels": [
       "A",
@@ -6289,13 +6289,13 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "In many cultures, leftovers are regarded as",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G"
+      "a sign that the provider has done well.",
+      "soon after harvest, before crops can reach markets.",
+      "losing customers to its competitors.",
+      "people waste food because they are careless or poorly informed.",
+      "a sign that shopping and cooking have been badly planned.",
+      "being required by law to donate surplus stock to charities.",
+      "late in the supply chain, chiefly in shops and households."
      ],
      "labels": [
       "A",
@@ -7578,14 +7578,14 @@ export const FEBRUARY = {
      "type": "summarybox",
      "prompt": "In 1970, two ecologists proposed an explanation for the remarkable ___ of tree species in tropical forests. They suggested that organisms which harm a particular species gather around adult trees of that species, so seeds that land beneath the parent are very likely to (24). Seeds carried to greater distances have a better chance of surviving, and this stops any one species from (25) the forest. However, when large animals disappear, trees with big seeds are particularly (26), because smaller animals are unable to transport their seeds.",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G",
-      "H"
+      "scarcity",
+      "perish",
+      "protecting",
+      "diversity",
+      "controlling",
+      "flourish",
+      "threatened",
+      "shielded"
      ],
      "labels": [
       "A",
@@ -7607,14 +7607,14 @@ export const FEBRUARY = {
      "type": "summarybox",
      "prompt": "In 1970, two ecologists proposed an explanation for the remarkable (23) of tree species in tropical forests. They suggested that organisms which harm a particular species gather around adult trees of that species, so seeds that land beneath the parent are very likely to ___. Seeds carried to greater distances have a better chance of surviving, and this stops any one species from (25) the forest. However, when large animals disappear, trees with big seeds are particularly (26), because smaller animals are unable to transport their seeds.",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G",
-      "H"
+      "scarcity",
+      "perish",
+      "protecting",
+      "diversity",
+      "controlling",
+      "flourish",
+      "threatened",
+      "shielded"
      ],
      "labels": [
       "A",
@@ -7636,14 +7636,14 @@ export const FEBRUARY = {
      "type": "summarybox",
      "prompt": "In 1970, two ecologists proposed an explanation for the remarkable (23) of tree species in tropical forests. They suggested that organisms which harm a particular species gather around adult trees of that species, so seeds that land beneath the parent are very likely to (24). Seeds carried to greater distances have a better chance of surviving, and this stops any one species from ___ the forest. However, when large animals disappear, trees with big seeds are particularly (26), because smaller animals are unable to transport their seeds.",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G",
-      "H"
+      "scarcity",
+      "perish",
+      "protecting",
+      "diversity",
+      "controlling",
+      "flourish",
+      "threatened",
+      "shielded"
      ],
      "labels": [
       "A",
@@ -7665,14 +7665,14 @@ export const FEBRUARY = {
      "type": "summarybox",
      "prompt": "In 1970, two ecologists proposed an explanation for the remarkable (23) of tree species in tropical forests. They suggested that organisms which harm a particular species gather around adult trees of that species, so seeds that land beneath the parent are very likely to (24). Seeds carried to greater distances have a better chance of surviving, and this stops any one species from (25) the forest. However, when large animals disappear, trees with big seeds are particularly ___, because smaller animals are unable to transport their seeds.",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F",
-      "G",
-      "H"
+      "scarcity",
+      "perish",
+      "protecting",
+      "diversity",
+      "controlling",
+      "flourish",
+      "threatened",
+      "shielded"
      ],
      "labels": [
       "A",
@@ -7854,12 +7854,12 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "Close-knit groups under stress may make poor decisions because",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F"
+      "they did not understand the purpose of the instruction.",
+      "the crew had been taught to obey orders without question.",
+      "members are reluctant to risk disagreement with the majority view.",
+      "its benefits gradually fade if it is not repeated.",
+      "senior staff refused to accept responsibility for errors.",
+      "staff felt able to discuss mistakes without fear of blame."
      ],
      "labels": [
       "A",
@@ -7879,12 +7879,12 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "Most of the firefighters caught in the 1949 blaze failed to follow their leader's order because",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F"
+      "they did not understand the purpose of the instruction.",
+      "the crew had been taught to obey orders without question.",
+      "members are reluctant to risk disagreement with the majority view.",
+      "its benefits gradually fade if it is not repeated.",
+      "senior staff refused to accept responsibility for errors.",
+      "staff felt able to discuss mistakes without fear of blame."
      ],
      "labels": [
       "A",
@@ -7904,12 +7904,12 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "The hospital units with the strongest working relationships reported more errors because",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F"
+      "they did not understand the purpose of the instruction.",
+      "the crew had been taught to obey orders without question.",
+      "members are reluctant to risk disagreement with the majority view.",
+      "its benefits gradually fade if it is not repeated.",
+      "senior staff refused to accept responsibility for errors.",
+      "staff felt able to discuss mistakes without fear of blame."
      ],
      "labels": [
       "A",
@@ -7929,12 +7929,12 @@ export const FEBRUARY = {
      "type": "matchend",
      "prompt": "The long-term effect of teamwork training may be limited because List of Endings",
      "options": [
-      "A",
-      "B",
-      "C",
-      "D",
-      "E",
-      "F"
+      "they did not understand the purpose of the instruction.",
+      "the crew had been taught to obey orders without question.",
+      "members are reluctant to risk disagreement with the majority view.",
+      "its benefits gradually fade if it is not repeated.",
+      "senior staff refused to accept responsibility for errors.",
+      "staff felt able to discuss mistakes without fear of blame."
      ],
      "labels": [
       "A",

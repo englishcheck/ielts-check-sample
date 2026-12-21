@@ -226,7 +226,7 @@
         } else if (family === "choice") {
           const opts = (it.options || []).map((o, i) => {
             const label = (it.labels && it.labels[i]) || LETTERS[i];
-            return '<option value="' + esc(label) + '"' + (value === label ? " selected" : "") + ">" + esc(label + ". " + o) + "</option>";
+            return '<option value="' + esc(label) + '"' + (value === label ? " selected" : "") + ">" + esc(o === label ? label : label + ". " + o) + "</option>";
           }).join("");
           body = '<select class="rd-select" data-id="' + esc(it.id) + '" aria-label="Answer ' + it.num + '"><option value="">Select…</option>' + opts + "</select>";
         } else {
@@ -237,7 +237,179 @@
           esc(it.prompt) + "</span></div>" + body + "</div>";
       }
 
-      function groupsHTML(list) {
+      // Splits an instruction into its text and the word list or title that follows it.
+      function splitInstr(instr) {
+        const str = String(instr || "");
+        const i = str.search(/List of /);
+        if (i > 0) return { text: str.slice(0, i).trim(), title: str.slice(i).trim() };
+        const m = str.match(/^([\s\S]*(?:answer\.|below\.))\s+([A-Z][^.]*)$/);
+        if (m) return { text: m[1].trim(), title: m[2].trim() };
+        return { text: str.trim(), title: "" };
+      }
+
+      function numTag(it) { return '<span class="rd-numtag">' + it.num + "</span>"; }
+      function textInput(it) {
+        return '<input class="rd-input rd-inline" type="text" data-id="' + esc(it.id) + '" aria-label="Answer ' + it.num +
+          '" value="' + esc(state.answers[it.id] || "") + '" autocomplete="off">';
+      }
+      function selectInput(it) {
+        const cur = state.answers[it.id];
+        const opts = (it.options || []).map(function (o, i) {
+          const label = (it.labels && it.labels[i]) || LETTERS[i];
+          return '<option value="' + esc(label) + '"' + (cur === label ? " selected" : "") + ">" + esc(label) + "</option>";
+        }).join("");
+        return '<select class="rd-select rd-inline" data-id="' + esc(it.id) + '" aria-label="Answer ' + it.num + '"><option value="">Select…</option>' + opts + "</select>";
+      }
+
+      // Letters or roman numerals, with their texts, shown as the list the question refers to.
+      function wordListHTML(list, title) {
+        const first = list[0];
+        if (!first.options || !first.options.length) return "";
+        const entries = first.options.map(function (o, i) {
+          return { l: (first.labels && first.labels[i]) || LETTERS[i], t: o };
+        });
+        return '<div class="rd-wordlist"><div class="rd-wltitle">' + esc(title || "List of options") + "</div>" +
+          entries.map(function (e) {
+            return '<div class="rd-wl"><b>' + esc(e.l) + "</b>" + (e.t !== e.l ? "<span>" + esc(e.t) + "</span>" : "") + "</div>";
+          }).join("") + "</div>";
+      }
+
+      // Each item's blank inside a shared paragraph: the first item's own blank is "___",
+      // every other item's blank is written as "(n)".
+      function blankMarks(text, list) {
+        const marks = [];
+        list.forEach(function (it, k) {
+          if (k === 0) {
+            const m = /_{2,}/.exec(text);
+            if (m) marks.push({ at: m.index, len: m[0].length, it: it });
+          } else {
+            const tok = "(" + it.num + ")";
+            const at = text.indexOf(tok);
+            if (at >= 0) marks.push({ at: at, len: tok.length, it: it });
+          }
+        });
+        return marks.sort(function (p, q) { return p.at - q.at; });
+      }
+
+      function paragraphHTML(text, marks, makeInput) {
+        let out = "", pos = 0;
+        marks.forEach(function (m) {
+          out += esc(text.slice(pos, m.at)) + makeInput(m.it);
+          pos = m.at + m.len;
+        });
+        return out + esc(text.slice(pos));
+      }
+
+      // " / " separates headings from bullet points in notes and summaries.
+      function segmentedHTML(text, marks, makeInput, asList) {
+        const bounds = [];
+        let s0 = 0, idx;
+        while ((idx = text.indexOf(" / ", s0)) >= 0) { bounds.push([s0, idx]); s0 = idx + 3; }
+        bounds.push([s0, text.length]);
+        let out = "", open = false;
+        const close = function () { if (open) { out += "</ul>"; open = false; } };
+        bounds.forEach(function (bd) {
+          const a = bd[0], b = bd[1];
+          const sub = text.slice(a, b);
+          const local = marks.filter(function (m) { return m.at >= a && m.at + m.len <= b; })
+            .map(function (m) { return { at: m.at - a, len: m.len, it: m.it }; });
+          const html = paragraphHTML(sub, local, makeInput);
+          if (!local.length && sub.trim().length <= 60 && bounds.length > 1) {
+            close();
+            out += '<div class="rd-nhead">' + html + "</div>";
+          } else if (asList) {
+            if (!open) { out += '<ul class="rd-notes">'; open = true; }
+            out += "<li>" + html + "</li>";
+          } else {
+            close();
+            out += '<p class="rd-summary">' + html + "</p>";
+          }
+        });
+        close();
+        return out;
+      }
+
+      function mergedHTML(list, mode) {
+        const text = list[0].prompt;
+        const marks = blankMarks(text, list);
+        const makeInput = mode === "box" ? function (it) { return numTag(it) + selectInput(it); } : function (it) { return numTag(it) + textInput(it); };
+        const html = segmentedHTML(text, marks, makeInput, mode === "list");
+        const missing = list.filter(function (it) { return !marks.some(function (m) { return m.it === it; }); });
+        return html + missing.map(function (it) {
+          return '<div class="rd-q"><div class="rd-qtext"><span class="rd-num">' + it.num + "</span><span>" + makeInput(it) + "</span></div></div>";
+        }).join("");
+      }
+
+      function sentenceRow(it) {
+        const m = /_{2,}/.exec(it.prompt);
+        const body = m ? esc(it.prompt.slice(0, m.index)) + textInput(it) + esc(it.prompt.slice(m.index + m[0].length))
+          : esc(it.prompt) + " " + textInput(it);
+        return '<div class="rd-q"><div class="rd-qtext"><span class="rd-num">' + it.num + "</span><span>" + body + "</span></div></div>";
+      }
+
+      function tableHTML(list) {
+        const rows = list.map(function (it) {
+          let placed = false;
+          const cells = String(it.prompt).split(" — ").map(function (c) {
+            const m = /_{2,}/.exec(c);
+            if (m) { placed = true; return "<td>" + esc(c.slice(0, m.index)) + textInput(it) + esc(c.slice(m.index + m[0].length)) + "</td>"; }
+            return "<td>" + esc(c) + "</td>";
+          });
+          if (!placed) cells.push("<td>" + textInput(it) + "</td>");
+          return '<tr><td class="rd-tnum">' + it.num + "</td>" + cells.join("") + "</tr>";
+        }).join("");
+        return '<table class="rd-table"><tbody>' + rows + "</tbody></table>";
+      }
+
+      function flowHTML(list) {
+        return '<div class="rd-flow">' + list.map(function (it, i) {
+          const m = /_{2,}/.exec(it.prompt);
+          const body = m ? esc(it.prompt.slice(0, m.index)) + numTag(it) + textInput(it) + esc(it.prompt.slice(m.index + m[0].length))
+            : esc(it.prompt) + " " + numTag(it) + textInput(it);
+          return (i ? '<div class="rd-arrow" aria-hidden="true">↓</div>' : "") + '<div class="rd-step">' + body + "</div>";
+        }).join("") + "</div>";
+      }
+
+      function diagramHTML(list, part) {
+        return imagesHTML((part && part.images) || []) + '<div class="rd-labels">' + list.map(function (it) {
+          return '<div class="rd-label-row">' + numTag(it) + textInput(it) + "<span>" + esc(it.prompt) + "</span></div>";
+        }).join("") + "</div>";
+      }
+
+      // Matching Features: statements down the side, one radio column per person or category.
+      function gridHTML(list) {
+        const first = list[0];
+        const labels = first.options.map(function (o, i) { return (first.labels && first.labels[i]) || LETTERS[i]; });
+        const head = "<tr><th></th>" + labels.map(function (l) { return "<th>" + esc(l) + "</th>"; }).join("") + "</tr>";
+        const rows = list.map(function (it) {
+          const cur = state.answers[it.id];
+          return '<tr><td class="rd-stmt"><span class="rd-num">' + it.num + "</span>" + esc(it.prompt) + "</td>" +
+            labels.map(function (l) {
+              return '<td><input type="radio" name="q-' + esc(it.id) + '" data-id="' + esc(it.id) + '" value="' + esc(l) +
+                '"' + (cur === l ? " checked" : "") + ' aria-label="' + esc(l) + " for " + it.num + '"></td>';
+            }).join("") + "</tr>";
+        }).join("");
+        return '<table class="rd-grid"><thead>' + head + "</thead><tbody>" + rows + "</tbody></table>";
+      }
+
+      function typeBody(list, part, sp) {
+        switch (list[0].type) {
+          case "matchfeat": return wordListHTML(list, sp.title) + gridHTML(list);
+          case "headings":
+          case "matchend": return wordListHTML(list, sp.title) + list.map(readingQ).join("");
+          case "summary": return mergedHTML(list, "para");
+          case "summarybox": return wordListHTML(list, sp.title) + mergedHTML(list, "box");
+          case "note": return mergedHTML(list, "list");
+          case "sentence": return list.map(sentenceRow).join("");
+          case "table": return tableHTML(list);
+          case "flow": return flowHTML(list);
+          case "diagram": return diagramHTML(list, part);
+          default: return list.map(readingQ).join("");
+        }
+      }
+
+      // Items that share an instruction form one group, shown under a "Questions X – Y" heading.
+      function groupsHTML(list, part) {
         const runs = [];
         let last = null;
         list.forEach(function (it) {
@@ -248,11 +420,13 @@
         return runs.map(function (r) {
           const a = r.items[0].num, b = r.items[r.items.length - 1].num;
           const fam = (typeOf(module, r.items[0].type) || {}).family;
-          const key = KEYS[fam] ? '<div class="rd-key">' + KEYS[fam].map((k) =>
-            '<div><b>' + k[0] + "</b><span>" + esc(k[1]) + "</span></div>").join("") + "</div>" : "";
+          const sp = splitInstr(r.instr);
+          const key = KEYS[fam] ? '<div class="rd-key">' + KEYS[fam].map(function (k) {
+            return "<div><b>" + k[0] + "</b><span>" + esc(k[1]) + "</span></div>";
+          }).join("") + "</div>" : "";
+          const doc = sp.title && !/^List of/.test(sp.title) ? '<div class="rd-doctitle">' + esc(sp.title) + "</div>" : "";
           return '<div class="rd-group"><div class="rd-range">Questions ' + a + (b !== a ? " – " + b : "") + "</div>" +
-            (r.instr ? '<p class="rd-instr">' + esc(r.instr) + "</p>" : "") + key +
-            r.items.map(readingQ).join("") + "</div>";
+            (sp.text ? '<p class="rd-instr">' + esc(sp.text) + "</p>" : "") + doc + key + typeBody(r.items, part, sp) + "</div>";
         }).join("");
       }
 
@@ -284,7 +458,7 @@
             }).join("") + "</div></div>";
         }).join("");
         const questionsHTML = parts.map(function (p) {
-          return '<section class="rd-part" data-part="' + p.part + '">' + groupsHTML(inPart(p.part)) + "</section>";
+          return '<section class="rd-part" data-part="' + p.part + '">' + groupsHTML(inPart(p.part), p) + "</section>";
         }).join("");
 
         root.innerHTML =
@@ -329,8 +503,8 @@
         function goTo(id) {
           const it = ordered.find(function (x) { return x.id === id; });
           if (!it) return;
-          const target = document.getElementById("q-" + id);
-          if (target) target.scrollIntoView({ block: "start" });
+          const target = document.getElementById("q-" + id) || document.querySelector('[data-id="' + id + '"]');
+          if (target) target.scrollIntoView({ block: "center" });
           setPart(partOf(it));
           markCurrent(id);
         }
@@ -342,6 +516,10 @@
 
         setPart(parts[0] ? parts[0].part : 1);
         document.getElementById("rdQuestions").addEventListener("scroll", function () { setPart(visiblePart()); });
+        root.querySelector(".rd-bottom").addEventListener("click", function (e) {
+          const b = e.target.closest && e.target.closest("[data-jump]");
+          if (b) goTo(b.dataset.jump);
+        });
         document.getElementById("rdPrev").onclick = function () { step(-1); };
         document.getElementById("rdNext").onclick = function () { step(1); };
         document.getElementById("rdReview").onclick = function () {
