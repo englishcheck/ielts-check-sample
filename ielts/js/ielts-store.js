@@ -21,6 +21,9 @@ const SKILLS = ["listening", "reading", "writing", "speaking"];
 const SKILL_LABEL = { listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking" };
 const SKILL_MINUTES = { listening: 30, reading: 60, writing: 60, speaking: 15 };
 
+// The developer account (also the only account allowed to write the question bank in database.rules.json).
+const DEVELOPER_EMAIL = "quickcheck.edu@gmail.com";
+
 // The February packages (Paket 1-6) are the seed until the developer saves a bank.
 const SEED = FEBRUARY;
 
@@ -200,6 +203,8 @@ export const IELTS = {
   SKILL_MINUTES,
   ready,
   user: () => currentUser,
+  // Only the verified developer account may manage question sets.
+  isDeveloper: () => !!currentUser && String(currentUser.email || "").toLowerCase() === DEVELOPER_EMAIL && currentUser.emailVerified === true,
   loadError: () => loadError,
   bankFromCloud: () => bankFromCloud,
   bank,

@@ -287,6 +287,13 @@ export function parseItemLine(skill, line, idPrefix, num) {
   }
   const options = (parts[2] || "").split(";").map((o) => o.trim()).filter(Boolean);
   if (options.length < 2) throw new Error("Choice questions need at least two options separated by ;");
+  // Matching Headings uses roman numerals (i, ii, iii …) as its answer labels.
+  if (code === "headings") {
+    const romans = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"].slice(0, options.length);
+    const answer = (parts[3] || "").trim().toLowerCase();
+    if (!romans.includes(answer)) throw new Error("Answer must be one heading number (" + romans[0] + "–" + romans[romans.length - 1] + ").");
+    return { ...base, prompt: parts[1], options, labels: romans, answer };
+  }
   const letters = options.map((_, i) => String.fromCharCode(65 + i));
   if (t.family === "multi") {
     const answers = (parts[3] || "").split(",").map((a) => a.trim().toUpperCase()).filter(Boolean);
@@ -306,4 +313,135 @@ export function serializeItem(item) {
   if (item.answers) return [t, item.prompt, item.options.join("; "), item.answers.join(",")].join(" | ");
   if (item.options) return [t, item.prompt, item.options.join("; "), item.answer].join(" | ");
   return [t, item.prompt, item.answer].join(" | ");
+}
+
+// ---------- Reading sets: passages, directives and shared paragraphs ----------
+// Passage text:
+//   "## Passage N | Title" starts a passage; paragraphs are separated by blank lines;
+//   "@image | path | alt" adds a picture to the passage (path is relative to the ielts folder).
+// Items (one per line), with directives that apply to the lines after them:
+//   "## Passage N"                 the following questions belong to Passage N
+//   "## Instruction | text"        the instruction shown above the following questions
+//   "## table-head | Col 1; Col 2" column headings for the following table rows (empty = none)
+// Shared paragraphs (note, summary, summary with box): the first question's blank is "___"
+// and each later question in the same paragraph is marked "(n)" with its number.
+const SHARED_TYPES = ["note", "summary", "summarybox"];
+
+export function parseReadingPassages(text) {
+  const parts = [];
+  let cur = null;
+  String(text || "").split("\n").forEach(function (raw) {
+    const line = raw.trim();
+    const head = line.match(/^##\s*Passage\s+(\d+)\s*(?:\|\s*(.*))?$/i);
+    if (head) {
+      const n = parseInt(head[1], 10);
+      if (parts.some((p) => p.part === n)) throw new Error("Passage " + n + " is listed twice.");
+      cur = { part: n, title: (head[2] || "").trim(), passage: "", images: [] };
+      parts.push(cur);
+      return;
+    }
+    if (!cur) {
+      if (line) throw new Error('Start the passage text with "## Passage 1 | Title".');
+      return;
+    }
+    const img = line.match(/^@image\s*\|\s*([^|]+?)\s*(?:\|\s*(.*))?$/i);
+    if (img) {
+      cur.images.push({ src: img[1].trim(), alt: (img[2] || "").trim() });
+      return;
+    }
+    cur.passage += raw + "\n";
+  });
+  parts.forEach((p) => {
+    p.passage = p.passage.trim();
+    if (!p.passage) throw new Error("Passage " + p.part + " needs text.");
+  });
+  return parts;
+}
+
+function sharedParagraphErrors(items) {
+  const errors = [];
+  let i = 0;
+  while (i < items.length) {
+    const first = items[i];
+    let j = i;
+    while (SHARED_TYPES.includes(first.type) && j + 1 < items.length && items[j + 1].type === first.type && items[j + 1].instr === first.instr) j++;
+    const group = items.slice(i, j + 1);
+    const isShared = group.length > 1 && first.prompt.indexOf("(" + group[1].num + ")") >= 0;
+    if (isShared) {
+      if (first.prompt.search(/_{2,}/) < 0) errors.push("Question " + first.num + ": the shared paragraph needs ___ for its own blank.");
+      group.slice(1).forEach((it) => {
+        if (first.prompt.indexOf("(" + it.num + ")") < 0) {
+          errors.push('Question ' + it.num + ': add "(' + it.num + ')" in the shared paragraph of question ' + first.num + " where its blank goes.");
+        }
+      });
+    }
+    i = j + 1;
+  }
+  return errors;
+}
+
+export function parseReadingItems(text, idPrefix, partNumbers) {
+  const items = [];
+  const errors = [];
+  let part = partNumbers[0] || 1;
+  let instr = "";
+  let headers = null;
+  String(text || "").split("\n").forEach(function (raw, idx) {
+    const line = raw.trim();
+    if (!line) return;
+    const lineNo = idx + 1;
+    let m = line.match(/^##\s*Passage\s+(\d+)$/i);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (partNumbers.includes(n)) part = n;
+      else errors.push("Line " + lineNo + ": there is no Passage " + n + " in the passage text.");
+      return;
+    }
+    m = line.match(/^##\s*Instruction\s*\|\s*(.*)$/i);
+    if (m) { instr = m[1].trim(); return; }
+    m = line.match(/^##\s*table-head\s*(?:\|\s*(.*))?$/i);
+    if (m) {
+      headers = m[1] ? m[1].split(";").map((s) => s.trim()).filter(Boolean) : null;
+      return;
+    }
+    try {
+      const item = parseItemLine("reading", line, idPrefix, items.length + 1);
+      item.part = part;
+      item.instr = instr;
+      if (item.type === "table" && headers) item.headers = headers;
+      items.push(item);
+    } catch (err) {
+      errors.push("Line " + lineNo + ": " + err.message);
+    }
+  });
+  return { items, errors: errors.concat(sharedParagraphErrors(items)) };
+}
+
+export function serializeReadingPassages(set) {
+  return (set.parts || []).map(function (p) {
+    let s = "## Passage " + p.part + (p.title ? " | " + p.title : "") + "\n\n" + (p.passage || "") + "\n";
+    (p.images || []).forEach(function (im) {
+      s += "@image | " + im.src + (im.alt ? " | " + im.alt : "") + "\n";
+    });
+    return s;
+  }).join("\n");
+}
+
+export function serializeReadingItems(set) {
+  const lines = [];
+  let part = null;
+  let instr = null;
+  let heads = "";
+  (set.items || []).forEach(function (it) {
+    const p = it.part || set.part || 1;
+    if (p !== part) { lines.push("## Passage " + p); part = p; }
+    const ins = it.instr || "";
+    if (ins !== instr) { lines.push("## Instruction | " + ins); instr = ins; }
+    if (it.type === "table") {
+      const h = it.headers && it.headers.length ? it.headers.join("; ") : "";
+      if (h !== heads) { lines.push("## table-head" + (h ? " | " + h : "")); heads = h; }
+    }
+    lines.push(serializeItem(it));
+  });
+  return lines.join("\n");
 }

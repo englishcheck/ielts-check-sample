@@ -17,7 +17,7 @@
       <a href="index.html">Mock Test</a>
       <a href="calendar.html">Calendar</a>
       <a class="active" href="result.html">Result</a>
-      <a href="developer.html">Developer</a>
+      <a href="developer.html" data-developer-only hidden>Developer</a>
     </nav>
   </header>
 
@@ -104,6 +104,7 @@
     (async function () {
       "use strict";
       await IELTS.ready();
+      document.querySelectorAll("[data-developer-only]").forEach((el) => { el.hidden = !IELTS.isDeveloper(); });
 
       const $ = (id) => document.getElementById(id);
       const esc = (text) => String(text == null ? "" : text)

@@ -21,7 +21,7 @@
       <a href="index.html">Mock Test</a>
       <a class="active" href="calendar.html">Calendar</a>
       <a href="result.html">Result</a>
-      <a href="developer.html">Developer</a>
+      <a href="developer.html" data-developer-only hidden>Developer</a>
     </nav>
   </header>
 
@@ -95,6 +95,7 @@
     import { IELTS } from "./js/ielts-store.js";
     (async function () {
       await IELTS.ready();
+      document.querySelectorAll("[data-developer-only]").forEach((el) => { el.hidden = !IELTS.isDeveloper(); });
       var DOW = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
       var ICON = { listening: "🎧", reading: "📖", writing: "📝", speaking: "💬" };
       var CARDS = {

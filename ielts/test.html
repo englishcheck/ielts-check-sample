@@ -358,7 +358,8 @@
           if (!placed) cells.push("<td>" + textInput(it) + "</td>");
           return '<tr><td class="rd-tnum">' + it.num + "</td>" + cells.join("") + "</tr>";
         }).join("");
-        return '<table class="rd-table"><tbody>' + rows + "</tbody></table>";
+        const heads = list[0].headers && list[0].headers.length ? '<thead><tr><th></th>' + list[0].headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead>" : "";
+        return '<table class="rd-table">' + heads + "<tbody>" + rows + "</tbody></table>";
       }
 
       function flowHTML(list) {

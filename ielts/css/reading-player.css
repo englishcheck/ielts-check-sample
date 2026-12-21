@@ -118,3 +118,4 @@ body.reading-mode #saveMsg { position: fixed; left: 50%; transform: translateX(-
 .rd-arrow { font-size: 16px; line-height: 20px; color: var(--rd-sub); }
 .rd-labels { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 14px; }
 .rd-label-row { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--rd-ink); }
+.rd-table thead th { padding: 6px 10px; border: 1px solid var(--rd-box); background: #f9fafb; text-align: left; font-weight: 700; font-size: 13px; }

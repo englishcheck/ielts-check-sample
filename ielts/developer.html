@@ -102,8 +102,9 @@
           <textarea id="fInstructions" rows="2" required></textarea>
         </div>
         <div class="field" id="fieldPassage" style="grid-column:1 / -1;">
-          <label for="fPassage">Reading passage</label>
-          <textarea id="fPassage" rows="6"></textarea>
+          <label for="fPassage">Reading passages</label>
+          <textarea id="fPassage" rows="10" style="font-family:ui-monospace,Menlo,monospace; font-size:.85rem;"></textarea>
+          <div class="help">Start each passage with <code class="fmt">## Passage 1 | Title</code>, then its paragraphs (separate paragraphs with a blank line). Add a picture for a Diagram Label question with <code class="fmt">@image | media/file.jpg | alt text</code> under its passage. The image file goes in the ielts folder. A set can hold up to three passages.</div>
         </div>
         <div class="field" id="fieldTranscript" style="grid-column:1 / -1;">
           <label for="fTranscript">Listening transcript (read aloud in the test)</label>
@@ -125,11 +126,18 @@
 
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
-    import { TYPES, parseItemLine, serializeItem } from "./js/ielts-catalog.js";
+    import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
 
     (async function () {
       "use strict";
       await IELTS.ready();
+      if (!IELTS.isDeveloper()) {
+        document.querySelector("main").innerHTML =
+          '<section class="card"><h2>Developer access only</h2>' +
+          '<p class="help">This page is for the developer account. Sign in with that account to manage question sets.</p>' +
+          '<p><a class="btn btn-secondary" href="index.html">Back to the IELTS mock test</a></p></section>';
+        return;
+      }
 
       const $ = (id) => document.getElementById(id);
       const esc = (text) => String(text == null ? "" : text)
@@ -146,7 +154,7 @@
 
       const SAMPLE_FORMATS = {
         listening: "Question lines: <code class=\"fmt\">code | prompt | answer</code> for text types, <code class=\"fmt\">code | prompt | Option A; Option B | B</code> for choice types, <code class=\"fmt\">mcma | prompt | options | A,C</code> for multiple answers.",
-        reading: "Question lines: <code class=\"fmt\">tfng | statement | TRUE</code> or <code class=\"fmt\">ynng | statement | NO</code>, <code class=\"fmt\">text-type | prompt | answer/alternative</code>, <code class=\"fmt\">choice | prompt | options | B</code>.",
+        reading: "Directives, one per line: <code class=\"fmt\">## Passage 2</code> (questions after it belong to Passage 2), <code class=\"fmt\">## Instruction | Write NO MORE THAN TWO WORDS for each answer.</code> (shown above the questions after it), <code class=\"fmt\">## table-head | Column 1; Column 2</code> (headings for the table rows after it). Shared paragraphs (note, summary, summary with box): write <code class=\"fmt\">___</code> for the first question\'s blank and <code class=\"fmt\">(n)</code> for each later question n in the same paragraph. Table rows split on <code class=\"fmt\"> — </code>. Note and summary headings split on <code class=\"fmt\"> / </code>. Question lines: <code class=\"fmt\">tfng | statement | TRUE</code> or <code class=\"fmt\">ynng | statement | NO</code>, <code class=\"fmt\">text-type | prompt | answer/alternative</code>, <code class=\"fmt\">choice | prompt | options | B</code>.",
         writing: "Task line: <code class=\"fmt\">essay | task prompt | minimum words | minutes</code>",
         speaking: "Lines: <code class=\"fmt\">speak | question | seconds | part</code> or <code class=\"fmt\">cue | topic | bullet one; bullet two | seconds | 2</code>"
       };
@@ -252,6 +260,7 @@
       function applySkillFields() {
         const skill = $("fSkill").value;
         $("fieldPassage").classList.toggle("hidden", skill !== "reading");
+        $("fPart").closest(".field").classList.toggle("hidden", skill === "reading");
         $("fieldTranscript").classList.toggle("hidden", skill !== "listening");
         $("fPractice").closest(".field").classList.toggle("hidden", skill === "writing" || skill === "speaking");
         $("formatHelp").innerHTML = SAMPLE_FORMATS[skill] + typeReference(skill);
@@ -281,9 +290,9 @@
         $("fMinutes").value = set.minutes;
         $("fTitle").value = set.title;
         $("fInstructions").value = set.instructions || "";
-        $("fPassage").value = set.passage || "";
+        $("fPassage").value = set.parts && set.parts.length ? serializeReadingPassages(set) : (set.passage ? "## Passage 1 | \n\n" + set.passage : "");
         $("fTranscript").value = set.transcript || "";
-        $("fItems").value = (set.items || []).map(serializeItem).join("\n");
+        $("fItems").value = set.skill === "reading" && set.parts && set.parts.length ? serializeReadingItems(set) : (set.items || []).map(serializeItem).join("\n");
         applySkillFields();
         showTab("editor");
       }
@@ -298,17 +307,33 @@
         e.preventDefault();
         const skill = $("fSkill").value;
         const setId = editingId || IELTS.newId(skill.slice(0, 3));
-        const lines = $("fItems").value.split("\n").map((l) => l.trim()).filter(Boolean);
         const errors = [];
-        const items = [];
-        lines.forEach((line, idx) => {
+        let items = [];
+        let parts = [];
+        if (skill === "reading") {
           try {
-            items.push(parseItemLine(skill, line, setId, items.length + 1));
+            parts = parseReadingPassages($("fPassage").value);
           } catch (err) {
-            errors.push("Line " + (idx + 1) + ": " + err.message);
+            errors.push(err.message);
           }
-        });
-        if (!items.length && !errors.length) errors.push("Add at least one item.");
+          if (!parts.length && !errors.length) errors.push("Add at least one passage (## Passage 1 | Title).");
+          if (!errors.length) {
+            const parsed = parseReadingItems($("fItems").value, setId, parts.map((p) => p.part));
+            items = parsed.items;
+            errors.push(...parsed.errors);
+          }
+          if (!items.length && !errors.length) errors.push("Add at least one question.");
+        } else {
+          const lines = $("fItems").value.split("\n").map((l) => l.trim()).filter(Boolean);
+          lines.forEach((line, idx) => {
+            try {
+              items.push(parseItemLine(skill, line, setId, items.length + 1));
+            } catch (err) {
+              errors.push("Line " + (idx + 1) + ": " + err.message);
+            }
+          });
+          if (!items.length && !errors.length) errors.push("Add at least one item.");
+        }
         if (errors.length) {
           $("formMsg").textContent = errors.slice(0, 3).join(" ");
           return;
@@ -317,14 +342,17 @@
         const set = {
           id: setId,
           skill,
-          part: parseInt($("fPart").value, 10) || 1,
+          part: skill === "reading" ? parts[0].part : (parseInt($("fPart").value, 10) || 1),
           practice,
           title: $("fTitle").value.trim(),
           minutes: parseInt($("fMinutes").value, 10) || IELTS.SKILL_MINUTES[skill],
           instructions: $("fInstructions").value.trim(),
           items
         };
-        if (skill === "reading") set.passage = $("fPassage").value.trim();
+        if (skill === "reading") {
+          set.parts = parts;
+          set.passage = parts[0].passage;
+        }
         if (skill === "listening") set.transcript = $("fTranscript").value.trim();
 
         const bank = JSON.parse(JSON.stringify(IELTS.bank()));
