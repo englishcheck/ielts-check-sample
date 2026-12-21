@@ -7,10 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ielts.css">
   <link rel="stylesheet" href="css/calendar-plan.css">
+  <style>.is-embedded .topbar, .is-embedded #modeSwitch { display: none !important; } .is-embedded .plan-page, .is-embedded body, .is-embedded .plan-shell, .is-embedded .plan-main, .is-embedded .plan-side { background: #fff !important; } .is-embedded .wrap { padding-top: 0; } .is-embedded .plan-shell { border: 0; border-radius: 16px; box-shadow: none; }</style>
 </head>
 <body class="plan-page">
+  <script>if (window.top !== window.self) document.documentElement.classList.add("is-embedded");</script>
   <header class="topbar">
     <a class="brand" href="index.html">Quick Check <span>IELTS</span></a>
     <div id="modeSwitch"></div>
@@ -75,6 +78,11 @@
         </aside>
 
         <section class="plan-main">
+          <div class="plan-embed-nav" aria-label="Month navigation">
+            <button class="plan-embed-btn" id="ePrev" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div class="plan-embed-month"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span id="eMonth">Month</span></div>
+            <button class="plan-embed-btn" id="eNext" type="button" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
           <div class="plan-dow" id="calDow"></div>
           <div class="plan-grid" id="calGrid"></div>
           <div class="plan-list" id="calList"></div>
@@ -123,7 +131,7 @@
         return task.type === "mock" ? rs.length > 0 : rs.some(function (r) { return r.skill === task.skill; });
       }
       function hrefFor(task) {
-        return task.type === "mock" ? "test.html?skill=listening&flow=mock" : "test.html?skill=" + task.skill;
+        return task.type === "mock" ? "index.html" : "test.html?skill=" + task.skill;
       }
 
       function monthDays() {
@@ -172,7 +180,7 @@
         var done = isDone(key, task);
         var label = task.type === "mock" ? "Mock Test" : "Practice";
         var tile = '<a class="plan-tile ' + task.type + (done ? " is-done" : "") + '" href="' + hrefFor(task) +
-          '" title="' + label + (task.type === "practice" ? " · " + IELTS.SKILL_LABEL[task.skill] : "") + '">' +
+          '"' + (task.type === "mock" ? ' target="_top"' : '') + ' title="' + label + (task.type === "practice" ? " · " + IELTS.SKILL_LABEL[task.skill] : "") + '">' +
           (task.type === "mock" ? "Mock Test" : "") + "</a>";
         var pencil = task.type === "practice" ? PENCIL : "";
         return '<div class="' + cls + '">' + pencil + '<span class="plan-num plan-tile-num">' + date.getDate() + "</span>" + tile + "</div>";
@@ -197,7 +205,7 @@
           return '<div class="plan-row"><b>' + date.toLocaleString("en-US", { day: "numeric", month: "short" }) +
             "</b><span>" + label + "</span>" +
             (isDone(key, task) ? '<span class="plan-meta">✓ Done</span>' :
-              '<a class="plan-btn" href="' + hrefFor(task) + '">Open</a>') + "</div>";
+              '<a class="plan-btn" href="' + hrefFor(task) + '"' + (task.type === "mock" ? ' target="_top"' : '') + '>Open</a>') + "</div>";
         }).join("");
       }
 
@@ -205,6 +213,7 @@
         var days = monthDays();
         document.getElementById("monthTitle").textContent =
           view.toLocaleString("en-US", { month: "long", year: "numeric" });
+        document.getElementById("eMonth").textContent = view.toLocaleString("en-US", { month: "long", year: "numeric" });
         renderSide(days);
         renderGrid(days);
         renderList(days);
@@ -224,6 +233,8 @@
       };
       document.getElementById("gridBtn").onclick = function () { mode = "grid"; render(); };
       document.getElementById("listBtn").onclick = function () { mode = "list"; render(); };
+      document.getElementById("ePrev").onclick = function () { document.getElementById("prevBtn").click(); };
+      document.getElementById("eNext").onclick = function () { document.getElementById("nextBtn").click(); };
       render();
     })();
   </script>

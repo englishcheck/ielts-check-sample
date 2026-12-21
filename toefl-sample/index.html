@@ -4511,6 +4511,12 @@ body {
                     <div class="calendar-head" aria-label="Calendar navigation" data-i18n-attr="aria-label">
                         <div>
                             <div class="calendar-head-title">
+                            <nav class="exam-switch" aria-label="Switch exam" style="display:flex;flex:0 0 100%;width:100%;box-sizing:border-box;margin:0 0 12px;">
+                                <span style="display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #cfe3de;border-radius:999px;background:#f4faf8;">
+                                <a id="examToefl" href="index.html" aria-current="page" style="padding:6px 14px;border-radius:999px;background:#3f8f84;color:#fff;font-size:13px;font-weight:600;text-decoration:none;">TOEFL ITP</a>
+                                <a id="examIelts" href="../ielts/calendar.html" style="padding:6px 14px;border-radius:999px;color:#3f6f68;font-size:13px;font-weight:600;text-decoration:none;">IELTS</a>
+                                </span>
+                            </nav>
                                 <div class="calendar-heading-label">
                                     <div class="eyebrow" data-i18n>MONTHLY STUDY PLAN</div>
                                     <button class="calendar-guide-trigger" id="calendarGuideTrigger" type="button" popovertarget="calendarGuide" aria-label="Open calendar guide" aria-haspopup="dialog" aria-controls="calendarGuide" aria-expanded="false" data-i18n-attr="aria-label"><i data-lucide="info" aria-hidden="true"></i></button>
@@ -4527,6 +4533,38 @@ body {
                             </div>
                         </div>
                     </div>
+                    <iframe id="ieltsCalFrame" title="IELTS study calendar" src="../ielts/calendar.html" style="display:none;width:100%;height:1180px;border:0;border-radius:16px;background:#fdf0f3;"></iframe>
+                    <script>
+                    (function () {
+                        var shell = document.querySelector('.calendar-layout-shell');
+                        var frame = document.getElementById('ieltsCalFrame');
+                        var toeflLink = document.getElementById('examToefl');
+                        var ieltsLink = document.getElementById('examIelts');
+                        if (!shell || !frame || !toeflLink || !ieltsLink) return;
+                        function showExam(exam) {
+                            var ielts = exam === 'ielts';
+                            shell.querySelectorAll('.calendar-main-layout, .calendar-head-title > :not(.exam-switch), .calendar-legend, .planner-toefl-action').forEach(function (el) {
+                                el.style.display = ielts ? 'none' : '';
+                            });
+                            frame.style.display = ielts ? 'block' : 'none';
+                            var head = shell.querySelector('.calendar-head');
+                            if (head) {
+                                head.style.minHeight = ielts ? '0' : '';
+                                head.style.paddingBottom = ielts ? '0' : '';
+                                head.style.borderBottom = ielts ? '0' : '';
+                            }
+                            toeflLink.style.background = ielts ? 'transparent' : '#3f8f84';
+                            toeflLink.style.color = ielts ? '#3f6f68' : '#fff';
+                            ieltsLink.style.background = ielts ? '#b1203f' : 'transparent';
+                            ieltsLink.style.color = ielts ? '#fff' : '#3f6f68';
+                            var pill = toeflLink.parentElement;
+                            pill.style.borderColor = ielts ? '#f0c4cd' : '#cfe3de';
+                            pill.style.background = ielts ? '#fdf2f4' : '#f4faf8';
+                        }
+                        ieltsLink.addEventListener('click', function (e) { e.preventDefault(); showExam('ielts'); });
+                        toeflLink.addEventListener('click', function (e) { e.preventDefault(); showExam('toefl'); });
+                    })();
+                    </script>
                     <div class="calendar-main-layout">
                         <aside class="agenda-panel is-zero-state" id="agendaPanel" aria-label="Recommended plan" data-i18n-attr="aria-label">
                             <header class="agenda-zero-header">

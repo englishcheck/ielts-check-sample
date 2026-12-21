@@ -6,12 +6,14 @@
   <title>IELTS Mock Test | Quick Check</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ielts.css">
+  <link rel="stylesheet" href="../toefl-sample/site-navbar.css">
+  <link rel="stylesheet" href="css/mock-hub.css">
 </head>
-<body>
+<body class="hub-page">
   <header class="topbar">
-    <a class="brand" href="index.html">Quick Check <span>IELTS</span></a>
+    <a class="brand hub-brand" href="index.html" aria-label="Quick Check"><img src="../asset/icon/logo.png" alt="Quick Check"></a>
     <div id="modeSwitch"></div>
     <nav class="nav">
       <a class="active" href="index.html">Mock Test</a>
@@ -21,45 +23,152 @@
     </nav>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div style="max-width: 620px;">
-        <div class="eyebrow">IELTS Mock Test</div>
+  <aside class="qcnav-sidebar hub-sidebar" id="hubSidebar" aria-label="TOEFL navigation">
+    <div class="qcnav-sidebar-top">
+      <span class="qcnav-label">TOEFL ITP</span>
+      <button class="qcnav-collapse" id="hubCollapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><i data-lucide="panel-left-close"></i></button>
+    </div>
+    <nav aria-label="Student navigation">
+      <a class="qcnav-item" href="../toefl-sample/index.html"><span class="qcnav-ico"><i data-lucide="house"></i></span><span class="qcnav-text">Home</span></a>
+      <a class="qcnav-item" href="../toefl-sample/tutor-check.html"><span class="qcnav-ico"><i data-lucide="shopping-bag"></i></span><span class="qcnav-text">Marketplace</span></a>
+      <div class="qcnav-divider"></div>
+      <a class="qcnav-item" href="../toefl-sample/study-plan.html"><span class="qcnav-ico"><i data-lucide="calendar"></i></span><span class="qcnav-text" id="sideToday"></span></a>
+      <div class="qcnav-divider"></div>
+      <div class="qcnav-label">Study Progress</div>
+      <a class="qcnav-item" href="../toefl-sample/MyProgress.html"><span class="qcnav-ico"><i data-lucide="chart-line"></i></span><span class="qcnav-text">My Progress</span></a>
+      <a class="qcnav-item" href="../toefl-sample/history.html"><span class="qcnav-ico"><i data-lucide="history"></i></span><span class="qcnav-text">Test History</span></a>
+      <div class="qcnav-divider"></div>
+      <div class="qcnav-label">Social</div>
+      <a class="qcnav-item" href="../toefl-sample/profile.html"><span class="qcnav-ico"><i data-lucide="user-round"></i></span><span class="qcnav-text">Profile</span></a>
+      <a class="qcnav-item" href="../toefl-sample/message.html"><span class="qcnav-ico"><i data-lucide="message-circle"></i></span><span class="qcnav-text">Message</span></a>
+      <a class="qcnav-item" href="../toefl-sample/social.html#community"><span class="qcnav-ico"><i data-lucide="globe"></i></span><span class="qcnav-text">Explore</span></a>
+      <div class="qcnav-divider"></div>
+      <a class="qcnav-item active" href="index.html" aria-current="page"><span class="qcnav-ico"><i data-lucide="clipboard-check"></i></span><span class="qcnav-text">IELTS Mock Test</span></a>
+      <a class="qcnav-item" href="../index.html"><span class="qcnav-ico"><i data-lucide="undo-2"></i></span><span class="qcnav-text">Back to IELTS</span></a>
+    </nav>
+  </aside>
+
+  <main class="hub-wrap">
+    <div class="hub-crumb">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>Dashboard / <span id="crumbDate"></span></span>
+    </div>
+    <h1 class="hub-date" id="hubDate"></h1>
+    <div class="hub-kicker" id="hubKicker"></div>
+
+    <section class="hub-hero">
+      <div>
         <h1>Complete Mock Test</h1>
-        <p>Experience the real test scenario: four sections, one session. Work through Listening, Reading, Writing and Speaking in order, or pick a single section to practise.</p>
-        <div style="display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem;">
-          <a class="btn btn-primary" id="startFull" href="test.html?skill=listening&flow=mock">Start Full Test →</a>
-          <a class="btn btn-secondary" href="result.html">View Last Result</a>
+        <p class="sub">to experience the real test scenario</p>
+        <a class="hub-btn-main" id="startFull" href="test.html?skill=listening&amp;flow=mock">Start Full Test
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="note">Complete all four sections:<br>Listening, Reading, Writing, and Speaking in a single mock test.</p>
+      </div>
+
+      <!-- Hero illustration: headphones, IELTS answer sheet, pencil and books -->
+      <svg class="hub-art" viewBox="0 0 430 230" aria-hidden="true">
+        <ellipse cx="200" cy="120" rx="170" ry="100" fill="#f9c3ce" opacity=".55"/>
+        <path d="M60 170 Q70 40 150 40 Q200 40 215 90" fill="none" stroke="#c4163a" stroke-width="14" stroke-linecap="round"/>
+        <rect x="42" y="95" width="46" height="88" rx="20" fill="#c4163a"/>
+        <rect x="200" y="95" width="46" height="88" rx="20" fill="#c4163a"/>
+        <rect x="50" y="108" width="30" height="62" rx="14" fill="#9b0d28"/>
+        <rect x="208" y="108" width="30" height="62" rx="14" fill="#9b0d28"/>
+        <g transform="rotate(4 200 120)">
+          <rect x="150" y="38" width="128" height="160" rx="10" fill="#fff" stroke="#f5c6d0" stroke-width="2"/>
+          <text x="214" y="74" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="24" fill="#c4163a">IELTS</text>
+          <g stroke="#f2c0cb" stroke-width="6" stroke-linecap="round">
+            <line x1="184" y1="100" x2="262" y2="100"/><line x1="184" y1="122" x2="262" y2="122"/>
+            <line x1="184" y1="144" x2="262" y2="144"/><line x1="184" y1="166" x2="262" y2="166"/>
+          </g>
+          <g stroke="#c4163a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M160 96 l5 5 l9 -10"/><path d="M160 118 l5 5 l9 -10"/><path d="M160 140 l5 5 l9 -10"/><path d="M160 162 l5 5 l9 -10"/>
+          </g>
+        </g>
+        <rect x="300" y="72" width="16" height="130" rx="6" transform="rotate(22 308 137)" fill="#c4163a"/>
+        <polygon points="326,200 320,216 332,216" fill="#f4b27a" transform="rotate(22 320 200)"/>
+        <rect x="300" y="140" width="92" height="22" rx="4" fill="#c4163a"/>
+        <rect x="306" y="120" width="86" height="20" rx="4" fill="#9b0d28"/>
+        <rect x="302" y="162" width="96" height="26" rx="4" fill="#a8122f"/>
+      </svg>
+
+      <aside class="hub-progress">
+        <h4>Your Progress</h4>
+        <div class="hub-ring">
+          <svg viewBox="0 0 128 128">
+            <circle class="track" cx="64" cy="64" r="56" fill="none" stroke-width="12"/>
+            <circle class="bar" id="ringBar" cx="64" cy="64" r="56" fill="none" stroke-width="12" stroke-dasharray="351.86" stroke-dashoffset="351.86"/>
+          </svg>
+          <span id="progressPct">0%</span>
         </div>
-      </div>
-      <div class="card" style="min-width: 220px; text-align:center;">
-        <div class="stat-label">Your progress</div>
-        <div class="score-small" id="progressPct">0%</div>
-        <div class="progress"><span id="progressBar" style="width:0%"></span></div>
-        <div class="stat-label" style="margin-top:.5rem;" id="progressText">0 of 4 sections completed</div>
-      </div>
+        <div class="sections" id="progressText">0 / 4 Sections</div>
+        <div class="bar-line"><i id="progressBar"></i></div>
+      </aside>
     </section>
 
-    <h2 style="margin: 1.5rem 0 .25rem;">Choose Your Section</h2>
-    <p>Complete each section individually or start the full test. Every section follows the IELTS format.</p>
+    <h2 class="hub-h2">Choose Your Section</h2>
+    <p class="hub-lead">Complete each section individually or start the full mock test.</p>
 
-    <section class="grid grid-4" id="skillGrid"></section>
+    <section class="hub-cards" id="skillGrid"></section>
 
-    <div class="notice" style="margin-top:1.25rem;">
+    <div class="notice" style="margin-top: 18px;">
       Writing and Speaking are scored by AI review after you submit. Listening and Reading are scored instantly.
     </div>
   </main>
 
+  <script src="../toefl-sample/vendor/lucide/lucide.min.js"></script>
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
     (async function () {
       await IELTS.ready();
-      var ICONS = { listening: "🎧", reading: "📖", writing: "✍️", speaking: "💬" };
-      var DESC = {
-        listening: "Listen to recordings and answer questions. 30 minutes.",
-        reading: "Three passages with 40 questions. 60 minutes.",
-        writing: "Two tasks: a report and an essay. 60 minutes.",
-        speaking: "Three parts with a live examiner style prompt. 15 minutes."
+
+      var sidebar = document.getElementById("hubSidebar");
+      var topbar = document.querySelector(".topbar");
+      if (sidebar && topbar) sidebar.style.top = topbar.offsetHeight + "px";
+      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+      var collapse = document.getElementById("hubCollapse");
+      if (collapse) collapse.addEventListener("click", function () {
+        document.body.classList.toggle("hub-collapsed");
+      });
+      var sideToday = document.getElementById("sideToday");
+      if (sideToday) sideToday.textContent = "Today, " + new Date().toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric" }).replace(/ (\d{4})$/, ", $1");
+
+      var today = new Date();
+      var longDate = today.toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      var weekdayKicker = today.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "long" }).toUpperCase();
+      document.getElementById("crumbDate").textContent = longDate;
+      document.getElementById("hubDate").textContent = longDate;
+      document.getElementById("hubKicker").textContent = weekdayKicker;
+
+      var ART = {
+        listening:
+          '<svg class="art" viewBox="0 0 190 118" aria-hidden="true"><ellipse cx="95" cy="60" rx="78" ry="54" fill="#f9c3ce" opacity=".55"/>' +
+          '<path d="M46 74 Q48 22 95 22 Q142 22 144 74" fill="none" stroke="#c4163a" stroke-width="9" stroke-linecap="round"/>' +
+          '<rect x="34" y="66" width="24" height="40" rx="10" fill="#c4163a"/><rect x="132" y="66" width="24" height="40" rx="10" fill="#c4163a"/>' +
+          '<g stroke="#e8798f" stroke-width="3" stroke-linecap="round"><line x1="66" y1="86" x2="66" y2="98"/><line x1="74" y1="80" x2="74" y2="104"/><line x1="82" y1="88" x2="82" y2="100"/><line x1="108" y1="86" x2="108" y2="100"/><line x1="116" y1="80" x2="116" y2="104"/><line x1="124" y1="88" x2="124" y2="100"/></g></svg>',
+        reading:
+          '<svg class="art" viewBox="0 0 190 118" aria-hidden="true"><ellipse cx="95" cy="60" rx="80" ry="52" fill="#f9c3ce" opacity=".55"/>' +
+          '<path d="M96 40 Q70 28 36 34 L36 92 Q70 86 96 100 Q122 86 154 92 L154 34 Q120 28 96 40 Z" fill="#fff" stroke="#c4163a" stroke-width="4" stroke-linejoin="round"/>' +
+          '<line x1="96" y1="40" x2="96" y2="100" stroke="#c4163a" stroke-width="3"/>' +
+          '<g stroke="#f2b8c4" stroke-width="4" stroke-linecap="round"><line x1="48" y1="52" x2="84" y2="50"/><line x1="48" y1="64" x2="84" y2="62"/><line x1="48" y1="76" x2="84" y2="74"/><line x1="108" y1="50" x2="142" y2="52"/><line x1="108" y1="62" x2="142" y2="64"/><line x1="108" y1="74" x2="142" y2="76"/></g></svg>',
+        writing:
+          '<svg class="art" viewBox="0 0 190 118" aria-hidden="true"><ellipse cx="95" cy="60" rx="82" ry="52" fill="#f9c3ce" opacity=".55"/>' +
+          '<rect x="56" y="22" width="76" height="90" rx="6" fill="#fff" stroke="#f5c6d0" stroke-width="2" transform="rotate(-6 94 67)"/>' +
+          '<g stroke="#f2b8c4" stroke-width="5" stroke-linecap="round"><line x1="68" y1="46" x2="118" y2="42"/><line x1="68" y1="62" x2="118" y2="58"/><line x1="68" y1="78" x2="112" y2="75"/></g>' +
+          '<rect x="112" y="18" width="12" height="88" rx="3" fill="#c4163a" transform="rotate(30 118 62)"/><polygon points="136,96 132,108 140,108" fill="#f4b27a" transform="rotate(30 136 96)"/></svg>',
+        speaking:
+          '<svg class="art" viewBox="0 0 190 118" aria-hidden="true"><ellipse cx="95" cy="60" rx="84" ry="52" fill="#f9c3ce" opacity=".55"/>' +
+          '<path d="M46 30 H144 Q158 30 158 44 V70 Q158 84 144 84 H92 L70 102 L74 84 H46 Q32 84 32 70 V44 Q32 30 46 30 Z" fill="#c4163a"/>' +
+          '<circle cx="66" cy="57" r="5" fill="#fff"/><circle cx="95" cy="57" r="5" fill="#fff"/><circle cx="124" cy="57" r="5" fill="#fff"/></svg>'
+      };
+      var ICON = {
+        q: '<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg>',
+        t: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>'
+      };
+      var DATA = {
+        listening: { desc: "Answer questions based on audio recordings.", meta: ["40 Questions", "30 Minutes"] },
+        reading: { desc: "Read passages and answer the questions.", meta: ["40 Questions", "60 Minutes"] },
+        writing: { desc: "Complete Task 1 and Task 2 essays.", meta: ["2 Tasks", "60 Minutes"] },
+        speaking: { desc: "Answer questions in a face-to-face test format.", meta: ["3 Parts", "11–14 Minutes"] }
       };
 
       document.getElementById("modeSwitch").innerHTML = IELTS.modeSwitchHTML("ielts");
@@ -67,9 +176,9 @@
       if (!IELTS.user()) {
         var banner = document.createElement("div");
         banner.className = "notice";
-        banner.style.marginBottom = "1rem";
+        banner.style.marginBottom = "14px";
         banner.innerHTML = 'Sign in to start a test and save your results. <a href="../toefl-sample/signup.html">Sign in</a>';
-        document.querySelector(".wrap").prepend(banner);
+        document.querySelector(".hub-wrap").prepend(banner);
       }
       if (IELTS.loadError()) console.warn(IELTS.loadError());
 
@@ -80,22 +189,25 @@
         var isDone = !!latest[skill];
         if (isDone) done++;
         var card = document.createElement("article");
-        card.className = "card skill-card";
+        card.className = "hub-card";
         card.innerHTML =
-          '<div class="skill-icon">' + ICONS[skill] + "</div>" +
-          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+          ART[skill] +
           "<h3>" + IELTS.SKILL_LABEL[skill] + "</h3>" +
-          (isDone ? '<span class="pill ok">Completed</span>' : '<span class="pill">Not started</span>') +
-          "</div>" +
-          "<p>" + DESC[skill] + "</p>" +
-          '<a class="btn btn-primary" href="test.html?skill=' + skill + '">Start Test</a>';
+          '<p class="desc">' + DATA[skill].desc + "</p>" +
+          '<div class="hub-meta"><div>' + ICON.q + "<span>" + DATA[skill].meta[0] + "</span></div>" +
+          "<div>" + ICON.t + "<span>" + DATA[skill].meta[1] + "</span></div></div>" +
+          '<a class="btn-start" href="test.html?skill=' + skill + '">Start Test <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
+          (isDone
+            ? '<div class="btn-second done"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Completed</div>'
+            : '<a class="btn-second" href="result.html?skill=' + skill + '"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Answer Key <svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>');
         grid.appendChild(card);
       });
 
       var pct = Math.round((done / IELTS.SKILLS.length) * 100);
       document.getElementById("progressPct").textContent = pct + "%";
       document.getElementById("progressBar").style.width = pct + "%";
-      document.getElementById("progressText").textContent = done + " of 4 sections completed";
+      document.getElementById("ringBar").style.strokeDashoffset = String(351.86 * (1 - pct / 100));
+      document.getElementById("progressText").textContent = done + " / 4 Sections";
     })();
   </script>
 </body>
