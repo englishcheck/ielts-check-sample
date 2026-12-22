@@ -62,12 +62,11 @@
       <p class="help" style="margin-bottom:1rem;">Fill in the set, then add one item per line. Each line is one question.</p>
       <div class="card" style="margin-bottom:1rem; padding:.8rem 1rem;">
         <strong>Import a set from a file</strong>
-        <p class="help" style="margin:.3rem 0 .6rem;">Listening: choose a .txt file in the February Paket 1 format. Reading: choose the Paket folder, which holds the .docx file and the .jfif diagram. The form fills in every field. Check it, then press Save set.</p>
+        <p class="help" style="margin:.3rem 0 .6rem;">Choose the Paket folder. It holds the .docx file (sections, questions, answer key), the audio files Section_1.mp3 to Section_4.mp3 (Listening), and the picture files (.jpg, .jpeg, .jfif, .png). The form fills in every field and uploads the audio and pictures. Check it, then press Save set.</p>
         <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
           <select id="impSection" aria-label="Section">
             <option value="listening">Listening</option><option value="reading">Reading</option>
           </select>
-          <input type="file" id="impFile" accept=".txt,text/plain">
           <input type="file" id="impFolder" webkitdirectory directory multiple class="hidden">
           <button class="btn btn-secondary" type="button" id="chooseFolderBtn">Choose folder</button>
           <button class="btn btn-secondary" type="button" id="importFileBtn">Import</button>
@@ -145,7 +144,19 @@
     import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
     import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { readingFromDocx } from "./js/docx-reading.js";
+    import { readingFromDocx, listeningFromDocx } from "./js/docx-reading.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js";
+
+    // Asks the server for the developer role (the same call the TOEFL site makes), then refreshes the sign-in token.
+    // The database and storage rules check this role, so a save fails without it.
+    async function grantDeveloperRole() {
+      const user = getAuth(getApp()).currentUser;
+      if (!user) throw new Error("Sign in with the developer account first.");
+      await httpsCallable(getFunctions(getApp(), "asia-southeast1"), "ensureDeveloperRole")();
+      const result = await user.getIdTokenResult(true);
+      if (result.claims.role !== "developer") throw new Error("Developer access was not granted. Sign out, sign in again, and retry.");
+    }
     
     (async function () {
       "use strict";
@@ -372,12 +383,8 @@
       }
       $("fSkill").addEventListener("change", applySkillFields);
 
-      // Reading: a Paket folder holding the .docx (text and answer key) and the .jfif (diagram picture).
-      // Listening: a .txt file in the February Paket 1 format.
+      // Reading and Listening both import from a Paket folder.
       function syncImportInputs() {
-        const reading = $("impSection").value === "reading";
-        $("impFile").classList.toggle("hidden", reading);
-        $("chooseFolderBtn").classList.toggle("hidden", !reading);
         $("impMsg").textContent = "";
       }
       $("impSection").addEventListener("change", syncImportInputs);
@@ -387,6 +394,80 @@
         $("impMsg").textContent = first ? "Folder: " + first.webkitRelativePath.split("/")[0] + ". Press Import." : "";
       });
       syncImportInputs();
+
+      // Listening: .docx (sections, questions, answer key), Section_1.mp3 to Section_4.mp3 (combined
+      // "Section 1 and 3" files are ignored), and any pictures, which go to the section with the map or plan.
+      async function importListeningFolder() {
+        const files = [...$("impFolder").files];
+        const docx = files.find((f) => /\.docx$/i.test(f.name) && !f.name.startsWith("~$"));
+        if (!docx) { $("impMsg").textContent = "Choose the Paket folder. It must contain the .docx file."; return; }
+        const folder = docx.webkitRelativePath.split("/")[0] || "";
+        const audioBySection = {};
+        for (const f of files) {
+          const m = f.name.match(/^section[ _](\d+)\.mp3$/i);
+          if (m) audioBySection[Number(m[1])] = f;
+        }
+        const pictures = files.filter((f) => /\.(jfif|jpe?g|png)$/i.test(f.name));
+        let result;
+        try {
+          result = await listeningFromDocx(new Uint8Array(await docx.arrayBuffer()));
+        } catch (err) {
+          $("impMsg").textContent = "Import stopped: " + err.message;
+          return;
+        }
+        if (result.errors.length) {
+          $("impMsg").textContent = "Import stopped (" + result.errors.length + " problem" + (result.errors.length > 1 ? "s" : "") + "): " + result.errors.slice(0, 3).join(" ");
+          return;
+        }
+        if (result.questions !== 40) {
+          $("impMsg").textContent = "Import stopped: found " + result.questions + " questions. A Listening set needs 40.";
+          return;
+        }
+        const missing = [];
+        for (let n = 1; n <= result.passages; n++) if (!audioBySection[n]) missing.push("Section_" + n + ".mp3");
+        if (missing.length) {
+          $("impMsg").textContent = "Import stopped: missing " + missing.join(", ") + ".";
+          return;
+        }
+        if (!IELTS.isDeveloper()) {
+          $("impMsg").textContent = "Sign in with the developer account to upload the audio and pictures.";
+          return;
+        }
+        const num = (folder.match(/P(\d+)/i) || [])[1];
+        const month = (folder.trim().split(/\s+/).pop() || "");
+        const monthName = /FEBRUARI/i.test(month) ? "February" : month.charAt(0).toUpperCase() + month.slice(1).toLowerCase();
+        resetForm("listening");
+        $("fTitle").value = num ? (monthName ? monthName + " " : "") + "Paket " + num + " · Listening" : folder;
+        $("fInstructions").value = "Listen to each recording and answer the questions. You will hear each recording once.";
+        $("fPassage").value = result.passagesText;
+        $("fItems").value = result.itemsText;
+        $("fTranscript").value = "";
+        refreshTargets();
+        const notes = [];
+        try {
+          for (let n = 1; n <= result.passages; n++) {
+            $("impMsg").textContent = "Uploading audio for Section " + n + "…";
+            const url = await uploadFile("audio", audioBySection[n]);
+            $("assetTarget").value = String(n);
+            attachLine("@audio | " + url, true);
+          }
+          if (pictures.length && result.diagramPassage) {
+            for (const picture of pictures) {
+              $("impMsg").textContent = "Uploading " + picture.name + "…";
+              const url = await uploadFile("problemAssets", picture);
+              $("assetTarget").value = String(result.diagramPassage);
+              attachLine("@image | " + url + " | " + picture.name, false);
+            }
+            notes.push(pictures.length + " picture" + (pictures.length > 1 ? "s" : "") + " added to Section " + result.diagramPassage + ".");
+          } else if (pictures.length) {
+            notes.push("The pictures were not added: no map or plan question was found.");
+          }
+        } catch (err) {
+          notes.push("Upload stopped: " + err.message);
+        }
+        refreshTargets();
+        $("impMsg").textContent = ["Imported " + docx.name + " (40 questions, " + result.passages + " sections, " + result.passages + " audio files)."].concat(notes).join(" ") + " Check it, then press Save set.";
+      }
 
       async function importReadingFolder() {
         const files = [...$("impFolder").files];
@@ -442,26 +523,9 @@
       // Fills the form from a chosen import file. Validation runs first, so errors are shown before anything changes.
       async function importFile() {
         const skill = $("impSection").value;
+        if (!$("impFolder").files.length) { $("impMsg").textContent = "Choose the Paket folder first."; return; }
         if (skill === "reading") return importReadingFolder();
-        const file = $("impFile").files[0];
-        if (!file) { $("impMsg").textContent = "Choose a file first."; return; }
-        let data;
-        try {
-          data = parseImportFile(await file.text(), skill);
-        } catch (err) {
-          $("impMsg").textContent = "Import stopped: " + err.message;
-          return;
-        }
-        resetForm(skill);
-        $("fTitle").value = data.title;
-        if (data.minutes) $("fMinutes").value = data.minutes;
-        $("fInstructions").value = data.instructions;
-        if (data.practice) $("fPractice").value = String(data.practice);
-        $("fPassage").value = data.boxText;
-        $("fItems").value = data.itemsText;
-        $("fTranscript").value = "";
-        refreshTargets();
-        $("impMsg").textContent = "Imported " + file.name + ". Check it, then press Save set.";
+        return importListeningFolder();
       }
       $("importFileBtn").addEventListener("click", importFile);
 
@@ -580,6 +644,12 @@
         bank[skill] = bank[skill] || [];
         bank[skill].unshift(set);
 
+        try {
+          await grantDeveloperRole();
+        } catch (err) {
+          $("formMsg").textContent = "Save stopped: " + err.message;
+          return;
+        }
         const ok = await persistBank(bank);
         if (ok) {
           $("formMsg").textContent = "Saved.";

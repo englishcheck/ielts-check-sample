@@ -83,14 +83,33 @@ const LETTER_OPT = /^([A-H])\s+(.+)$/;
 const ROMAN_OPT = /^(viii|vii|vi|iv|iii|ii|ix|x|v|i)\s+(.+)$/;
 const MCQ_OPT = /^([A-D])\s+(.+)$/;
 
-export function readingFromBlocks(blocks) {
+// Option lines: "A text", "A. text" (letters); "i text" (roman numerals, headings lists).
+const LET = /^([A-H])(?:\.|\s)\s*(.+)$/;
+const ROMAN = /^(viii|vii|vi|iv|iii|ii|ix|x|v|i)\s+(.+)$/;
+const BLANK = /\(?(\d+)\)?\s*_{3,}/g;
+const PROMPT_TABLE = /RESTRICTIONS|^Create (a|an) /;
+
+// Answer key values: "D (kept weather records)" -> "D"; "A — give up" -> "A"; "B, D" -> "B,D".
+function cleanAnswer(v) {
+  let s = String(v).replace(/\s*\([^)]*\)\s*$/, "").trim();
+  if (/^[A-H] — /.test(s)) s = s[0];
+  s = s.replace(/\s*(?:\/|\band\b)\s*/g, ",");
+  if (/^[A-H](,\s*[A-H])+$/.test(s)) s = s.replace(/\s+/g, "");
+  return s;
+}
+
+// kind "reading": "Passage N: Title" sections with text; kind "listening": "SECTION N: Title" with a transcript to skip.
+export function readingFromBlocks(blocks, kind = "reading") {
+  const label = kind === "listening" ? "Section" : "Passage";
   const errors = [];
   const passages = [];
   const groups = [];
   const key = {};
+  const unnumbered = [];
   let mode = "start";
   let passage = null;
   let passageRef = null;
+  let keySection = null;
   let group = null;
 
   for (const b of blocks) {
@@ -101,105 +120,174 @@ export function readingFromBlocks(blocks) {
     const t = b.text;
     if (!t || /^(IMAGE GENERATION PROMPT|CREATOR ONLY|TEXT RESTRICTIONS|ANSWER MARKERS)/.test(t)) continue;
     let m;
-    if ((m = t.match(/^Passage (\d+): (.+)$/))) {
+    if (kind === "reading" && (m = t.match(/^Passage (\d+): (.+)$/))) {
       passage = { part: Number(m[1]), title: m[2].trim(), paras: [] };
       passages.push(passage);
       mode = "passage";
       continue;
     }
-    if ((m = t.match(/^Questions (\d+)–(\d+) \(Passage (\d+)\)$/))) {
+    if (kind === "listening" && (m = t.match(/^SECTION (\d+)(?:\s*[:—–-]\s*(.*))?$/i))) {
+      const n = Number(m[1]);
+      passage = { part: n, title: (m[2] || "").trim() || "Section " + n, paras: [] };
+      passages.push(passage);
+      passageRef = n;
+      mode = "transcript";
+      continue;
+    }
+    if (kind === "listening" && /^QUESTIONS$/i.test(t)) { mode = "group-wait"; continue; }
+    if (mode === "transcript") continue;
+    if (/^ANSWER KEY$/i.test(t)) { mode = "key"; keySection = passageRef; continue; }
+    if ((m = t.match(/^Questions (\d+)[–-](\d+) \(Passage (\d+)\)$/))) {
       passageRef = Number(m[3]);
       mode = "group-wait";
       continue;
     }
-    if ((m = t.match(/^Questions (\d+)–(\d+)$/))) {
-      group = { from: Number(m[1]), to: Number(m[2]), passage: passageRef, lines: [], tables: [], questions: [] };
+    if ((m = t.match(/^Questions (\d+)(?:[–-]| and )(\d+)$/))) {
+      group = { from: Number(m[1]), to: Number(m[2]), passage: passageRef, lines: [], tables: [], questions: [], paras: [] };
       groups.push(group);
       mode = "group";
       continue;
     }
-    if (/^Passage \d+$/.test(t)) { mode = "key"; continue; }
-    if (mode === "key" && (m = t.match(/^(\d+)\.\s*(.+)$/))) { key[Number(m[1])] = m[2].trim(); continue; }
+    if (/^Passage \d+$/.test(t)) { mode = "key"; keySection = null; continue; }
+    if (mode === "key") {
+      if ((m = t.match(/^(\d+)(?:[–-](\d+))?\.\s*(.+)$/))) {
+        const ans = cleanAnswer(m[3]);
+        const from = Number(m[1]), to = m[2] ? Number(m[2]) : from;
+        for (let n = from; n <= to; n++) key[n] = ans;
+      } else {
+        unnumbered.push({ section: keySection, text: cleanAnswer(t) });
+      }
+      continue;
+    }
     if (mode === "passage") {
-      const label = t.match(/^([A-G])\s+(?=[A-Z])/);
-      passage.paras.push(label ? label[1] + "\t" + t.slice(label[0].length) : t);
+      const lab = t.match(/^([A-G])\s+(?=[A-Z])/);
+      passage.paras.push(lab ? lab[1] + "\t" + t.slice(lab[0].length) : t);
       continue;
     }
     if (mode === "group") {
-      if ((m = t.match(/^(\d+)\s*(.*)$/)) && Number(m[1]) >= group.from && Number(m[1]) <= group.to) {
-        const q = { num: Number(m[1]), text: m[2].trim(), opts: [] };
+      if (/^Example:/i.test(t)) continue;
+      if (/^List of /.test(t)) { group.afterList = true; group.lines.push({ kind: "text", text: t }); continue; }
+      const q = t.match(/^(\d+)(?:[–-](\d+))?\.?\s+(.*)$/) || t.match(/^(\d+)(?:[–-](\d+))?\.?()$/);
+      if (q && Number(q[1]) >= group.from && Number(q[1]) <= group.to) {
+        const nq = { num: Number(q[1]), num2: q[2] ? Number(q[2]) : null, text: (q[3] || "").replace(/\s+/g, " ").trim(), opts: [] };
         if (!group.questions.length) group.instrText = group.lines.filter((l) => l.kind === "text").map((l) => l.text).join(" ");
-        group.questions.push(q);
-        group.lines.push({ kind: "q", q });
+        group.questions.push(nq);
+        group.lines.push({ kind: "q", q: nq });
         continue;
       }
-      if (/^List of /.test(t)) { group.afterList = true; group.lines.push({ kind: "text", text: t }); continue; }
+      if (/_{3,}/.test(t)) { group.paras.push(t); continue; }
+      const isChoice = /Choose the correct letter/i.test(group.instrText || "");
       const cur = group.questions[group.questions.length - 1];
-      const isMcq = cur && /Choose the correct letter/.test(group.instrText || "");
-      const m2 = group.afterList ? (t.match(ROMAN_OPT) || t.match(LETTER_OPT)) : (isMcq ? t.match(MCQ_OPT) : null);
-      if (m2) {
-        group.lines.push({ kind: "opt", letter: m2[1], text: m2[2].trim(), q: isMcq ? cur : null });
+      let o = null;
+      if (group.afterList) o = t.match(ROMAN) || t.match(LET);
+      else if (isChoice && cur) o = t.match(LET);
+      else if (/Choose (TWO|THREE|FOUR) letters/i.test(group.instrText || "")) o = t.match(LET);
+      else if (!group.questions.length) o = t.match(LET);
+      if (o) {
+        group.lines.push({ kind: "opt", letter: o[1], text: o[2].trim(), q: isChoice && cur ? cur : null });
         continue;
       }
       group.lines.push({ kind: "text", text: t });
     }
   }
 
-  // Note and table blanks ("23 __________") live only inside the table, so make questions from them.
+  // Blanks that live only in a table or a paragraph ("23 __________") become questions.
   for (const g of groups) {
-    if (!g.tables.length) continue;
     const have = new Set(g.questions.map((q) => q.num));
-    for (const row of g.tables[0]) for (const cell of row) for (const para of cell) {
-      for (const m of para.matchAll(/(\d+) _{3,}/g)) {
+    const sources = [];
+    for (const tb of g.tables) if (!PROMPT_TABLE.test(tb.flat(3).join(" "))) sources.push(...tb.flat(2));
+    sources.push(...g.paras);
+    for (const text of sources) {
+      for (const m of String(text).matchAll(BLANK)) {
         const n = Number(m[1]);
-        if (n >= g.from && n <= g.to && !have.has(n)) { have.add(n); g.questions.push({ num: n, text: "", opts: [] }); }
+        if (n >= g.from && n <= g.to && !have.has(n)) { have.add(n); g.questions.push({ num: n, num2: null, text: "", opts: [] }); }
       }
     }
-    g.questions.sort((a, b) => a.num - b.num);
+    g.questions.sort((x, y) => x.num - y.num);
   }
 
-  // Classify each group and build items
+  // Answers without numbers (some keys list one section's answers in order): assign them to that section's questions.
+  for (const s2 of new Set(unnumbered.map((u) => u.section))) {
+    const list = unnumbered.filter((u) => u.section === s2).map((u) => u.text);
+    const qs = groups.filter((g) => g.passage === s2).flatMap((g) => g.questions).filter((q) => key[q.num] === undefined);
+    if (qs.length === list.length) qs.forEach((q, i) => { key[q.num] = list[i]; });
+  }
+
   const items = [];
   const lines = [];
   let lastPassage = null;
   let lastTableHead = null;
   let diagramPassage = null;
+  let count = 0;
   for (const g of groups) {
-    const instrLines = [];
-    for (const l of g.lines) {
-      if (l.kind === "q") break;
-      if (l.kind === "text") instrLines.push(l.text);
-    }
-    const instr = instrLines.join(" ").replace(/\s+/g, " ").trim();
-    const qs = g.questions;
+    const instr = g.lines.filter((l) => l.kind === "text" && !/^List of /.test(l.text))
+      .map((l) => l.text).join(" ").replace(/\s+/g, " ").trim();
     const looksLike = (re) => re.test(instr);
     let type = null;
     if (looksLike(/Do the following statements/)) type = /YES/.test(instr) ? "ynng" : "tfng";
     else if (looksLike(/Complete the notes/)) type = "note";
+    else if (looksLike(/Complete the summary using the list of words|list of words/i)) type = "summarybox";
+    else if (looksLike(/Complete the summary/)) type = "summary";
     else if (looksLike(/Complete the sentences/)) type = "sentence";
-    else if (looksLike(/Label the diagram/)) type = "diagram";
+    else if (looksLike(/Complete the flow[ -]chart/)) type = "flow";
+    else if (looksLike(/Complete the form/)) type = "form";
+    else if (looksLike(/Label the (diagram|map|plan)|Complete the (map|plan|diagram)/)) type = "diagram";
     else if (looksLike(/Complete the table/)) type = "table";
     else if (looksLike(/correct heading/)) type = "headings";
+    else if (looksLike(/Choose (TWO|THREE|FOUR) letters/i)) type = "mcma";
+    else if (looksLike(/Match each statement|each of the following/)) type = "matchfeat";
     else if (looksLike(/Choose the correct letter/)) type = "mcq";
-    else if (looksLike(/Match each statement/)) type = "matchfeat";
     else if (looksLike(/correct ending/)) type = "matchend";
     else if (looksLike(/Answer the questions/)) type = "short";
     if (!type) { errors.push("Questions " + g.from + "–" + g.to + ": unknown instruction \"" + instr.slice(0, 60) + "\"."); continue; }
 
     if (type === "diagram") diagramPassage = g.passage;
-    if (g.passage !== lastPassage) { lines.push("## Passage " + g.passage); lastPassage = g.passage; }
+    if (g.passage !== lastPassage) { lines.push("## " + label + " " + g.passage); lastPassage = g.passage; }
     lines.push("## Instruction | " + instr);
-    const list = g.lines.filter((l) => l.kind === "opt" && !l.q).map((l) => l.text);
+    const tableOpts = [];
+    for (const tb of g.tables) for (const row of tb) {
+      const cells = row.map((c) => c.join(" ").replace(/\s+/g, " ").trim());
+      if (cells.length === 2 && /^[A-H]$/.test(cells[0])) { tableOpts.push(cells[1]); continue; }
+      for (const cell of row) for (const para of cell) for (const piece of String(para).split(/\s+\/\s+/)) {
+        const o = piece.trim().match(LET); if (o) tableOpts.push(o[2].trim());
+      }
+    }
+    const list = g.lines.filter((l) => l.kind === "opt" && !l.q).map((l) => l.text).concat(tableOpts);
+    const allRows = g.tables.filter((tb) => !PROMPT_TABLE.test(tb.flat(3).join(" ")));
+    const tbl = allRows[0] || null;
+    const cellText = (c) => c.join(" ").replace(/\s+/g, " ").trim();
+    const sharedText = (text, k) => text.replace(BLANK, (_, n) => (Number(n) === k ? "___" : "(" + n + ")"));
+    const sharedSource = type === "note" && tbl ? tbl.flat(2).join(" / ") : g.paras.join(" ");
 
-    // Table and note sources
-    const tbl = g.tables[0] || null;
-    const noteText = tbl && type === "note" ? tbl.flat(2).join(" / ") : null;
     if (type === "table" && tbl) {
-      const head = tbl[0].map((c) => c.join(" ")).join("; ");
-      if (head !== lastTableHead) { lines.push("## table-head | " + head); lastTableHead = head; }
+      const hasHead = !tbl[0].some((c) => BLANK.test(cellText(c))) && tbl.length > 1;
+      if (hasHead) {
+        const head = tbl[0].map(cellText).join("; ");
+        if (head !== lastTableHead) { lines.push("## table-head | " + head); lastTableHead = head; }
+      }
     }
 
-    for (const q of qs) {
+    if (type === "mcma") {
+      const ans = key[g.from];
+      if (ans === undefined) { errors.push("Questions " + g.from + "–" + g.to + ": answer missing in the key."); continue; }
+      const span = g.to - g.from + 1;
+      const perNumber = [];
+      for (let n = g.from; n <= g.to; n++) perNumber.push(key[n]);
+      const single = perNumber.every((v) => v !== undefined && /^[A-H]$/.test(v));
+      const letters = single ? perNumber : ans.split(",");
+      if (letters.length !== span) { errors.push("Questions " + g.from + "–" + g.to + ": the key gives " + letters.length + " answers for " + span + " questions."); continue; }
+      const fromInstr = instr.replace(/^Choose (TWO|THREE|FOUR) letters,?\s*[A-H]\s*[–-]\s*[A-H]\.?\s*/i, "");
+      const prompt = fromInstr || (g.questions.find((q) => q.text) || { text: "" }).text;
+      // Each question number is scored on its own: one single-answer item per number, in key order.
+      for (let i = 0; i < span; i++) {
+        const n = g.from + i;
+        lines.push("mcq | " + prompt + " (answer for question " + n + ") | " + list.join("; ") + " | " + letters[i]);
+        count++;
+      }
+      continue;
+    }
+
+    for (const q of g.questions) {
       const ans = key[q.num];
       if (ans === undefined) { errors.push("Question " + q.num + " has no answer in the key."); continue; }
       let line = null;
@@ -208,47 +296,59 @@ export function readingFromBlocks(blocks) {
         case "ynng":
           line = type + " | " + q.text + " | " + ans; break;
         case "short":
-          line = "short | " + q.text + " | " + ans; break;
+          line = "short | " + q.text.replace(BLANK, "").replace(/_{3,}/g, "").trim() + " | " + ans; break;
         case "sentence":
           line = "sentence | " + q.text.replace(/_{3,}/g, "___") + " | " + ans; break;
         case "diagram":
           line = "diagram | Label for box " + q.num + " | " + ans; break;
-        case "note": {
-          if (!noteText) { errors.push("Question " + q.num + ": note table missing."); break; }
-          const k = q.num;
-          const t2 = noteText.replace(/(\d+) _{3,}/g, (_, n) => (Number(n) === k ? "___" : "(" + n + ")"));
-          line = "note | " + t2 + " | " + ans;
+        case "note":
+        case "summary":
+        case "summarybox": {
+          if (!sharedSource) { errors.push("Question " + q.num + ": shared paragraph missing."); break; }
+          const text = sharedText(sharedSource, q.num);
+          if (type === "summarybox") {
+            const words = g.lines.filter((l) => l.kind === "opt" && !l.q).map((l) => l.text).join("; ");
+            line = "summarybox | " + text + " | " + words + " | " + ans;
+          } else {
+            line = type + " | " + text + " | " + ans;
+          }
           break;
         }
+        case "flow": {
+          const rows = g.tables.filter((tb) => !PROMPT_TABLE.test(tb.flat(3).join(" "))).flatMap((tb) => tb.map((r) => r.map(cellText).join(" "))).concat(g.paras);
+          const row = rows.find((r) => new RegExp("(^|\\s)" + q.num + "\\)?\\s*_{3,}").test(r));
+          if (!row) { errors.push("Question " + q.num + ": flow-chart step missing."); break; }
+          line = "flow | " + sharedText(row, q.num) + " | " + ans;
+          break;
+        }
+        case "form":
         case "table": {
-          const blank = new RegExp("(^|\\s)" + q.num + " _{3,}");
-          const row = tbl.slice(1).find((r) => r.some((c) => blank.test(c.join(" "))));
+          const rows = allRows.length ? allRows[0] : null;
+          const row = rows && rows.find((r) => r.some((c) => new RegExp("(^|\\s)\\(?" + q.num + "\\)?\\s*_{3,}").test(cellText(c))));
           if (!row) { errors.push("Question " + q.num + ": table row missing."); break; }
-          const cells = row.map((c) => c.join(" ").replace(/(\d+) _{3,}/, "___"));
-          line = "table | " + cells.join(" — ") + " | " + ans;
+          line = type + " | " + row.map((c) => sharedText(cellText(c), q.num)).join(" — ") + " | " + ans;
           break;
         }
         case "headings":
           line = "headings | " + q.text + " | " + list.join("; ") + " | " + ans; break;
         case "mcq": {
           const opts = g.lines.filter((l) => l.kind === "opt" && l.q === q).map((l) => l.text);
-          line = "mcq | " + q.text + " | " + opts.join("; ") + " | " + ans; break;
+          line = "mcq | " + q.text.replace(/\s*_{3,}\s*$/, "") + " | " + (opts.length ? opts : list).join("; ") + " | " + ans; break;
         }
         case "matchfeat":
-          line = "matchfeat | " + q.text + " | " + list.join("; ") + " | " + ans; break;
+          line = "matchfeat | " + q.text.replace(/\s*_{3,}\s*$/, "") + " | " + list.join("; ") + " | " + ans; break;
         case "matchend":
-          line = "matchend | " + q.text + " | " + list.join("; ") + " | " + ans; break;
+          line = "matchend | " + q.text.replace(/\s*_{3,}\s*$/, "") + " | " + list.join("; ") + " | " + ans; break;
       }
-      if (line) lines.push(line);
+      if (line) { lines.push(line); count++; }
     }
   }
 
-  const passagesText = passages.map((p) =>
-    "## Passage " + p.part + " | " + p.title + "\n\n" + p.paras.join("\n\n")
-  ).join("\n\n") + "\n";
-  const questions = lines.filter((l) => !l.startsWith("##")).length;
-  if (!questions) errors.push("No questions were found in this file. This layout is not supported yet.");
-  return { passagesText, itemsText: lines.join("\n") + "\n", errors, diagramPassage, passages: passages.length, questions };
+  const passagesText = kind === "listening"
+    ? passages.map((p) => "## Section " + p.part + " | " + p.title).join("\n") + "\n"
+    : passages.map((p) => "## Passage " + p.part + " | " + p.title + "\n\n" + p.paras.join("\n\n")).join("\n\n") + "\n";
+  if (!count) errors.push("No questions were found in this file. This layout is not supported yet.");
+  return { passagesText, itemsText: lines.join("\n") + "\n", errors, diagramPassage, passages: passages.length, questions: count };
 }
 
 export async function readingFromDocx(bytes) {
@@ -256,4 +356,11 @@ export async function readingFromDocx(bytes) {
   const xml = new TextDecoder().decode(files["word/document.xml"]);
   if (!xml) throw new Error("The Word file has no document text.");
   return readingFromBlocks(blocksFromXml(xml));
+}
+
+export async function listeningFromDocx(bytes) {
+  const files = await unzipFiles(bytes);
+  const xml = new TextDecoder().decode(files["word/document.xml"]);
+  if (!xml) throw new Error("The Word file has no document text.");
+  return readingFromBlocks(blocksFromXml(xml), "listening");
 }
