@@ -1,0 +1,90 @@
+/* IELTS Developer Console: the look of the Monthly Package Calendar reference screenshot.
+   Values are taken from the TOEFL developer stylesheet (toefl-sample/css/theme.css and developer.css).
+   Every class is prefixed dc- so the rest of the IELTS pages keep their own styles. */
+
+body.dc-page {
+  font-family: "Poppins", sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(128, 196, 255, 0.18), transparent 36%),
+    radial-gradient(circle at 90% 0%, rgba(23, 100, 170, 0.14), transparent 32%),
+    #eef6ff;
+  color: #18263b;
+}
+
+/* Top bar */
+.dc-sidebar { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid #d8e6f3; backdrop-filter: blur(8px); background: rgba(238, 246, 255, 0.9); }
+.dc-sidebar-inner { width: min(1200px, calc(100% - 2rem)); margin-inline: auto; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.dc-brand { display: flex; align-items: center; }
+.dc-brand img { width: clamp(64px, 9vw, 104px); height: 34px; object-fit: contain; display: block; transform: translateY(-5px); }
+.dc-nav { display: flex; align-items: center; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.dc-nav a { text-decoration: none; color: #214468; font-size: 0.88rem; font-weight: 600; min-height: 44px; padding: 0 0.75rem; border-radius: 10px; display: inline-flex; align-items: center; gap: 0.5rem; transition: background-color 0.18s ease, transform 0.18s ease; }
+.dc-nav a.active, .dc-nav a:hover { background: #dfeefe; transform: translateY(-1px); }
+.dc-profile { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #d8e6f3; border-radius: 999px; background: #fff; flex-shrink: 0; }
+.dc-avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #e2e8f0; color: #475569; font-weight: 800; font-size: 0.8rem; }
+.dc-profile-text { display: flex; flex-direction: column; line-height: 1.15; }
+.dc-profile-name { font-weight: 700; font-size: 0.82rem; color: #0a3258; }
+.dc-profile-plan { font-size: 0.7rem; color: #60728a; }
+
+/* Page frame: same 1200px column as the reference */
+.dc-frame { width: min(1200px, calc(100% - 2rem)); margin: 0 auto; padding: 1rem 0 36px; display: grid; gap: 18px; }
+.dc-frame .card, .dc-frame .hero { border-radius: 22px; }
+
+/* Board (white panel with the calendar) */
+.dc-board { border: 1px solid #d8e6f3; border-radius: 22px; background: #fff; box-shadow: 0 14px 34px rgba(14, 66, 120, 0.12); padding: 18px; display: grid; gap: 12px; }
+.dc-board-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dc-board-head h2 { font-family: "Sora", sans-serif; letter-spacing: -0.02em; font-size: 1.6rem; color: #0a3258; margin: 0; }
+.dc-board-head p { color: #60728a; font-size: 0.86rem; margin: 4px 0 0; }
+.dc-board-actions { display: flex; align-items: center; gap: 10px; }
+.dc-yearly { border: 1px solid #d8e6f3; background: #fff; color: #18263b; border-radius: 8px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+.dc-yearly:hover { background: #f3f6fb; border-color: #1f7ccf; }
+.dc-yearly-label { font-weight: 700; font-size: 0.95rem; min-width: 3.5ch; text-align: center; }
+
+/* Month cards */
+.dc-month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.dc-month-card { appearance: none; cursor: pointer; text-align: left; font: inherit; color: #0a3258; border: 1px solid #d8e6f3; border-radius: 16px; background: linear-gradient(180deg, #fff, #f7fbff); box-shadow: 0 10px 20px rgba(17, 76, 132, 0.08); padding: 14px; display: grid; gap: 10px; min-height: 112px; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.dc-month-card:hover { transform: translateY(-2px); box-shadow: 0 14px 24px rgba(17, 76, 132, 0.12); }
+.dc-month-card:focus-visible { outline: 3px solid rgba(31, 124, 207, 0.22); outline-offset: 2px; }
+.dc-month-card.is-complete { border-color: rgba(31, 124, 207, 0.45); background: linear-gradient(180deg, #f5fbff, #ecf5ff); }
+.dc-month-card.is-active { box-shadow: 0 0 0 2px rgba(31, 124, 207, 0.18), 0 14px 24px rgba(17, 76, 132, 0.12); }
+.dc-month-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.dc-month-head strong { font-family: "Sora", sans-serif; font-size: 0.95rem; letter-spacing: 0.02em; }
+.dc-arrow { font-size: 1.15rem; opacity: 0.55; }
+.dc-ratio { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; text-align: center; }
+.dc-note { font-size: 0.76rem; color: #60728a; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; }
+.dc-status { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 7px 9px; border-radius: 999px; justify-self: start; background: #f2f6fa; color: #4f6478; }
+.dc-month-card.is-complete .dc-status { background: #e6f2ff; color: #1f5ea0; }
+
+/* Month detail (the day grid under the cards) */
+.dc-detail { border: 1px solid #d8e6f3; border-radius: 22px; background: linear-gradient(180deg, #ffffff, #f7fbff); box-shadow: 0 14px 34px rgba(14, 66, 120, 0.12); padding: 16px; display: grid; gap: 12px; }
+.dc-detail-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.dc-detail-head h3 { font-family: "Sora", sans-serif; font-size: 1.1rem; margin: 0; color: #0a3258; }
+.dc-detail-meta { color: #60728a; font-size: 0.82rem; font-weight: 700; }
+.dc-detail-hint { color: #60728a; font-size: 0.82rem; }
+.dc-detail-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.dc-weekday { font-size: 0.72rem; font-weight: 700; color: #60728a; text-transform: uppercase; text-align: center; }
+.dc-day { border: 1px solid #d8e6f3; border-radius: 14px; padding: 10px; min-height: 110px; background: #fff; display: grid; gap: 8px; align-content: start; text-align: left; cursor: pointer; font: inherit; color: #0a3258; }
+.dc-day:hover { border-color: #1f7ccf; }
+.dc-day.is-empty { background: #f8fbfd; border-style: dashed; }
+.dc-day.is-partial { background: linear-gradient(180deg, #fff, #f8fbff); border-color: rgba(214, 69, 69, 0.15); }
+.dc-day.is-complete { background: linear-gradient(180deg, #f5fbff, #ecf5ff); border-color: rgba(31, 124, 207, 0.38); }
+.dc-day.is-selected { outline: 2px solid #1f7ccf; outline-offset: 1px; }
+.dc-day.is-blank { visibility: hidden; }
+.dc-day-no { font-size: 1.45rem; font-weight: 800; line-height: 1; color: #0a3258; }
+.dc-day.is-empty .dc-day-no { color: #b1c0cb; }
+.dc-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.dc-chip { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; background: #eef3f7; color: #7b8c97; }
+.dc-chip.is-done { background: #2878c8; color: #fff; }
+
+/* Day panel (sets for the chosen date) */
+.dc-panel { border: 1px solid #d8e6f3; border-radius: 16px; background: #fff; padding: 14px 16px; display: grid; gap: 8px; }
+.dc-panel-title { font-family: "Sora", sans-serif; font-weight: 700; color: #0a3258; }
+.dc-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid #eef3f7; }
+.dc-row:last-child { border-bottom: 0; }
+.dc-add { display: flex; gap: 8px; flex-wrap: wrap; }
+.dc-add button, .dc-row button { border: 1px solid #d8e6f3; background: #fff; color: #0a3258; border-radius: 10px; padding: 7px 12px; font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+.dc-add button:hover, .dc-row button:hover { background: #f3f6fb; border-color: #1f7ccf; }
+
+@media (max-width: 900px) {
+  .dc-month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dc-nav { display: none; }
+}

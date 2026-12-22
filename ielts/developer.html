@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ielts.css">
+  <link rel="stylesheet" href="css/developer-console.css">
   <style>
     .pg-box { margin-top: .8rem; padding: .8rem 1rem; border: 1px solid #d9dee8; border-radius: 10px; background: #f8fafc; }
     .pg-box[hidden] { display: none; }
@@ -31,46 +32,23 @@
     .pg-steps li.pg-pending .pg-mark::before { content: "○"; }
     .status-ok { color: #067647 !important; font-weight: 600; }
     .status-err { color: #b42318 !important; font-weight: 600; }
-    .cal-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
-    .cal-card { text-align: left; border: 1px solid #d9dee8; border-radius: 12px; background: #fff; padding: .8rem 1rem; cursor: pointer; font: inherit; color: inherit; }
-    .cal-card:hover { border-color: #2e6be6; }
-    .cal-card.is-complete { border-color: #2e6be6; background: #f5f8ff; }
-    .cal-card-top { display: flex; justify-content: space-between; font-weight: 700; font-size: .85rem; letter-spacing: .03em; }
-    .cal-count { text-align: center; font-size: 1.6rem; font-weight: 800; margin: .5rem 0 .2rem; color: #1d2939; }
-    .cal-sub { text-align: center; font-size: .72rem; color: #667085; text-transform: uppercase; letter-spacing: .04em; }
-    .cal-pill { display: inline-block; margin-top: .5rem; font-size: .72rem; font-weight: 700; padding: .15rem .5rem; border-radius: 999px; background: #eef1f6; color: #475467; }
-    .cal-pill.is-complete { background: #e0ecff; color: #1d4ed8; }
-    .cal-pill.is-partial { background: #fef6e0; color: #92400e; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; margin-top: .6rem; }
-    .cal-wd { font-size: .75rem; font-weight: 700; color: #667085; text-align: center; padding: .2rem 0; }
-    .cal-day { border: 1px solid #d9dee8; border-radius: 8px; background: #fff; padding: .4rem; min-height: 64px; text-align: left; cursor: pointer; font: inherit; color: inherit; }
-    .cal-day:hover { border-color: #2e6be6; }
-    .cal-day.is-full { background: #f5f8ff; border-color: #9cb8f0; }
-    .cal-day.is-selected { outline: 2px solid #2e6be6; outline-offset: 1px; }
-    .cal-day.is-blank { visibility: hidden; }
-    .cal-num { font-weight: 700; font-size: .85rem; }
-    .cal-chips { display: flex; gap: .2rem; margin-top: .3rem; }
-    .cal-chip { width: 1.15rem; height: 1.15rem; border-radius: 4px; border: 1px solid #d0d5dd; font-size: .65rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; color: #98a2b3; }
-    .cal-chip.on { background: #2e6be6; border-color: #2e6be6; color: #fff; }
-    .cal-panel { margin-top: 1rem; border: 1px solid #d9dee8; border-radius: 12px; padding: .9rem 1rem; }
-    .cal-row { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .5rem 0; border-bottom: 1px solid #eef1f6; flex-wrap: wrap; }
-    .cal-row:last-child { border-bottom: 0; }
-    @media (max-width: 900px) { .cal-months { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="index.html">Quick Check <span>IELTS</span></a>
-    <div id="modeSwitch"></div>
-    <nav class="nav">
-      <a href="index.html">Mock Test</a>
-      <a href="calendar.html">Calendar</a>
-      <a href="result.html">Result</a>
-      <a class="active" href="developer.html">Developer</a>
-    </nav>
-  </header>
+<body class="dc-page">
+  <aside class="dc-sidebar">
+    <div class="dc-sidebar-inner">
+      <a class="dc-brand" href="index.html"><img src="../asst/icon/QuickCheckLogo.png" alt="Quick Check logo"></a>
+      <ul class="dc-nav">
+        <li><a href="../index.html">🏠 Dashboard</a></li>
+        <li><a href="index.html">🔵 IELTS Mock Test</a></li>
+        <li><a href="calendar.html">🗓️ Schedule</a></li>
+        <li><a class="active" href="developer.html">🧑‍💻 Developer Console</a></li>
+      </ul>
+      <div class="dc-profile"><span class="dc-avatar">?</span><div class="dc-profile-text"><span class="dc-profile-name">Sign in</span><span class="dc-profile-plan">Workspace</span></div></div>
+    </div>
+  </aside>
 
-  <main class="wrap">
+  <main class="dc-frame">
     <section class="hero">
       <div style="max-width:640px;">
         <div class="eyebrow">Developer Console</div>
@@ -93,16 +71,16 @@
       <button type="button" data-tab="editor">Create / Edit Set</button>
     </div>
 
-    <section id="tab-calendar" class="card hidden">
-      <div class="toolbar" style="justify-content:space-between; align-items:flex-start;">
+    <section id="tab-calendar" class="dc-board hidden">
+      <div class="dc-board-head">
         <div>
-          <h2 id="calTitle" style="margin:0;">Monthly Package Calendar</h2>
-          <p class="help" style="margin:.3rem 0 0;">Each day needs one set for each section: Listening, Reading, Writing and Speaking. Choose a day to see and add its sets. Students see the set for each date in the Calendar.</p>
+          <h2 id="calTitle">Monthly Package Calendar</h2>
+          <p>Groups the saved IELTS sets by their scheduled date and shows which sections are ready for each day.</p>
         </div>
-        <div class="toolbar" style="margin:0;">
-          <button class="btn btn-ghost" type="button" id="calPrev" aria-label="Previous">←</button>
-          <strong id="calYear"></strong>
-          <button class="btn btn-ghost" type="button" id="calNext" aria-label="Next">→</button>
+        <div class="dc-board-actions">
+          <button type="button" class="dc-yearly" id="calPrev" aria-label="Previous year">←</button>
+          <span class="dc-yearly-label" id="calYear"></span>
+          <button type="button" class="dc-yearly" id="calNext" aria-label="Next year">→</button>
         </div>
       </div>
       <div id="calBody"></div>
@@ -245,7 +223,6 @@
       const esc = (text) => String(text == null ? "" : text)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-      $("modeSwitch").innerHTML = IELTS.modeSwitchHTML("ielts");
       $("cloudNote").textContent = IELTS.user()
         ? "Saved to the shared IELTS question bank in Firebase."
         : "Not signed in: you can view the sample bank, but saving needs the developer account.";
@@ -319,8 +296,9 @@
       $("filterSkill").addEventListener("change", renderLibrary);
 
       // ---------- Monthly calendar (one set per section for each day) ----------
-      const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-      const SKILL_CHIP = { listening: "L", reading: "R", writing: "W", speaking: "S" };
+      const MONTH_NAMES = ["JANUARI", "FEBRUARI", "MARET", "APRIL", "MEI", "JUNI", "JULI", "AGUSTUS", "SEPTEMBER", "OKTOBER", "NOVEMBER", "DESEMBER"];
+      const WEEKDAYS = ["MIN", "SEN", "SEL", "RAB", "KAM", "JUM", "SAB"];
+      const CHIP = { listening: "L", reading: "R", writing: "W", speaking: "S" };
       let calYear = new Date().getFullYear();
       let calMonth = null;
       let calDay = null;
@@ -337,85 +315,88 @@
         setsOn(date).forEach(function (x) { seen[x.skill] = true; });
         return seen;
       }
+      // A day counts as scheduled when it has any set; it is complete when it has all four sections.
+      function dayStats(y, m) {
+        const n = daysIn(y, m);
+        let scheduled = 0, full = 0;
+        for (let d = 1; d <= n; d++) {
+          const k = Object.keys(sectionsOn(ymd(y, m, d))).length;
+          if (k > 0) scheduled++;
+          if (k === IELTS.SKILLS.length) full++;
+        }
+        return { n: n, scheduled: scheduled, full: full };
+      }
       function renderCalendar() {
-        const body = $("calBody");
+        $("calYear").textContent = String(calYear);
+        $("calTitle").textContent = "Monthly Package Calendar";
+        const cards = MONTH_NAMES.map(function (name, m) {
+          const st = dayStats(calYear, m);
+          const status = st.scheduled === 0 ? "EMPTY" : st.full === st.scheduled ? "COMPLETE" : "PARTIAL";
+          return '<button type="button" class="dc-month-card' + (status === "COMPLETE" ? " is-complete" : "") + (calMonth === m ? " is-active" : "") + '" data-month="' + m + '">' +
+            '<div class="dc-month-head"><strong>' + name + '</strong><span class="dc-arrow">→</span></div>' +
+            '<div class="dc-ratio">' + pad2(st.scheduled) + "/" + st.n + "</div>" +
+            '<div class="dc-note">Scheduled set days for ' + calYear + "</div>" +
+            '<span class="dc-status">' + status + "</span></button>";
+        }).join("");
+        let detail = "";
+        if (calMonth !== null) {
+          const st = dayStats(calYear, calMonth);
+          const first = new Date(calYear, calMonth, 1).getDay();
+          const cells = [];
+          for (let i = 0; i < first; i++) cells.push('<div class="dc-day is-blank"></div>');
+          for (let d = 1; d <= st.n; d++) {
+            const date = ymd(calYear, calMonth, d);
+            const have = sectionsOn(date);
+            const count = Object.keys(have).length;
+            const cls = count === 0 ? "is-empty" : count === IELTS.SKILLS.length ? "is-complete" : "is-partial";
+            cells.push('<button type="button" class="dc-day ' + cls + (calDay === date ? " is-selected" : "") + '" data-day="' + date + '">' +
+              '<span class="dc-day-no">' + d + '</span><span class="dc-chip-row">' +
+              IELTS.SKILLS.map(function (s) {
+                return '<span class="dc-chip' + (have[s] ? " is-done" : "") + '" title="' + IELTS.SKILL_LABEL[s] + '">' + CHIP[s] + "</span>";
+              }).join("") + "</span></button>");
+          }
+          let panel = "";
+          if (calDay) {
+            const sets = setsOn(calDay);
+            const have = sectionsOn(calDay);
+            const dd = Number(calDay.slice(8, 10));
+            panel = '<div class="dc-panel"><div class="dc-panel-title">' + dd + " " + MONTH_NAMES[calMonth] + " " + calYear + "</div>" +
+              (sets.length ? sets.map(function (x) {
+                return '<div class="dc-row"><span><b>' + esc(IELTS.SKILL_LABEL[x.skill]) + "</b> · " + esc(x.title) + " · " + (x.items || []).length + " items</span>" +
+                  '<button type="button" data-cal-edit="' + esc(x.id) + '">Edit</button></div>';
+              }).join("") : '<p class="dc-detail-hint">No sets on this day yet.</p>') +
+              '<div class="dc-add">' + IELTS.SKILLS.filter(function (s) { return !have[s]; }).map(function (s) {
+                return '<button type="button" data-cal-add="' + s + '">+ ' + esc(IELTS.SKILL_LABEL[s]) + " set</button>";
+              }).join("") + "</div></div>";
+          }
+          detail = '<div class="dc-detail">' +
+            '<div class="dc-detail-head"><div><h3>' + MONTH_NAMES[calMonth] + " " + calYear + '</h3>' +
+            '<div class="dc-detail-meta">Scheduled ' + pad2(st.scheduled) + "/" + st.n + " · " + st.full + " fully covered day(s)</div></div>" +
+            '<div class="dc-detail-hint">Open any day to add its Listening, Reading, Writing or Speaking set with that date prefilled.</div></div>' +
+            '<div class="dc-detail-grid">' + WEEKDAYS.map(function (w) { return '<div class="dc-weekday">' + w + "</div>"; }).join("") + cells.join("") + "</div>" +
+            panel + "</div>";
+        }
         const unscheduled = [];
         IELTS.SKILLS.forEach(function (s) { IELTS.setsFor(s).forEach(function (x) { if (!x.date) unscheduled.push(x); }); });
         const note = unscheduled.length
-          ? '<p class="help" style="margin-top:.8rem;">' + unscheduled.length + " set(s) have no date, so students cannot see them in the calendar. Open them in the Problem Set Library and set a date.</p>"
+          ? '<p class="dc-detail-hint">' + unscheduled.length + " set(s) have no date, so students cannot see them in the calendar. Open them in the Problem Set Library and set a date.</p>"
           : "";
-        if (calMonth === null) {
-          $("calTitle").textContent = "Monthly Package Calendar";
-          $("calYear").textContent = String(calYear);
-          body.innerHTML = '<div class="cal-months">' + MONTH_NAMES.map(function (name, m) {
-            const n = daysIn(calYear, m);
-            let scheduled = 0, full = 0;
-            for (let d = 1; d <= n; d++) {
-              const k = Object.keys(sectionsOn(ymd(calYear, m, d))).length;
-              if (k > 0) scheduled++;
-              if (k === IELTS.SKILLS.length) full++;
-            }
-            const status = scheduled === 0 ? "EMPTY" : full === n ? "COMPLETE" : "PARTIAL";
-            const cls = status === "COMPLETE" ? "is-complete" : "";
-            return '<button type="button" class="cal-card ' + cls + '" data-month="' + m + '">' +
-              '<div class="cal-card-top"><span>' + esc(name.toUpperCase()) + "</span><span>→</span></div>" +
-              '<div class="cal-count">' + pad2(full) + "/" + n + "</div>" +
-              '<div class="cal-sub">Days with all four sections</div>' +
-              '<span class="cal-pill ' + (status === "COMPLETE" ? "is-complete" : status === "PARTIAL" ? "is-partial" : "") + '">' + status + "</span></button>";
-          }).join("") + "</div>" + note;
-          return;
-        }
-        $("calTitle").textContent = MONTH_NAMES[calMonth] + " " + calYear;
-        $("calYear").textContent = String(calYear);
-        const first = new Date(calYear, calMonth, 1).getDay();
-        const cells = [];
-        for (let i = 0; i < first; i++) cells.push('<div class="cal-day is-blank"></div>');
-        for (let d = 1; d <= daysIn(calYear, calMonth); d++) {
-          const date = ymd(calYear, calMonth, d);
-          const have = sectionsOn(date);
-          const full = Object.keys(have).length === IELTS.SKILLS.length;
-          cells.push('<button type="button" class="cal-day' + (full ? " is-full" : "") + (calDay === date ? " is-selected" : "") + '" data-day="' + date + '">' +
-            '<span class="cal-num">' + d + '</span><span class="cal-chips">' +
-            IELTS.SKILLS.map(function (s) {
-              return '<span class="cal-chip' + (have[s] ? " on" : "") + '" title="' + IELTS.SKILL_LABEL[s] + '">' + SKILL_CHIP[s] + "</span>";
-            }).join("") + "</span></button>");
-        }
-        let panel = "";
-        if (calDay) {
-          const sets = setsOn(calDay);
-          const have = sectionsOn(calDay);
-          const d = new Date(calDay + "T00:00:00");
-          const label = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-          panel = '<div class="cal-panel"><strong>' + esc(label) + "</strong>" +
-            (sets.length ? sets.map(function (x) {
-              return '<div class="cal-row"><span><b>' + esc(IELTS.SKILL_LABEL[x.skill]) + "</b> · " + esc(x.title) + " · " + (x.items || []).length + " items</span>" +
-                '<button class="btn btn-secondary" type="button" data-cal-edit="' + esc(x.id) + '">Edit</button></div>';
-            }).join("") : '<p class="help">No sets on this day yet.</p>') +
-            '<div class="toolbar" style="margin-top:.7rem;">' + IELTS.SKILLS.filter(function (s) { return !have[s]; }).map(function (s) {
-              return '<button class="btn btn-primary" type="button" data-cal-add="' + s + '">+ ' + esc(IELTS.SKILL_LABEL[s]) + " set</button>";
-            }).join("") + "</div></div>";
-        }
-        body.innerHTML = '<div class="toolbar" style="margin:0 0 .6rem;"><button class="btn btn-ghost" type="button" id="calBack">← All months</button></div>' +
-          '<div class="cal-grid">' + ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(function (w) { return '<div class="cal-wd">' + w + "</div>"; }).join("") +
-          cells.join("") + "</div>" + panel + note;
+        $("calBody").innerHTML = '<div class="dc-month-grid">' + cards + "</div>" + detail + note;
       }
-      $("calPrev").addEventListener("click", function () {
-        if (calMonth === null) calYear--;
-        else if (calMonth === 0) { calMonth = 11; calYear--; } else calMonth--;
-        calDay = null; renderCalendar();
-      });
-      $("calNext").addEventListener("click", function () {
-        if (calMonth === null) calYear++;
-        else if (calMonth === 11) { calMonth = 0; calYear++; } else calMonth++;
-        calDay = null; renderCalendar();
-      });
+      $("calPrev").addEventListener("click", function () { calYear--; calDay = null; renderCalendar(); });
+      $("calNext").addEventListener("click", function () { calYear++; calDay = null; renderCalendar(); });
       $("calBody").addEventListener("click", function (e) {
         const t = e.target.closest("button");
         if (!t) return;
-        if (t.id === "calBack") { calMonth = null; calDay = null; renderCalendar(); }
-        else if (t.dataset.month !== undefined) { calMonth = Number(t.dataset.month); calDay = null; renderCalendar(); }
-        else if (t.dataset.day) { calDay = t.dataset.day; renderCalendar(); }
-        else if (t.dataset.calEdit) { openEditor(t.dataset.calEdit); showTab("editor"); }
+        if (t.dataset.month !== undefined) {
+          const m = Number(t.dataset.month);
+          calMonth = calMonth === m ? null : m;
+          calDay = null;
+          renderCalendar();
+        } else if (t.dataset.day) {
+          calDay = calDay === t.dataset.day ? null : t.dataset.day;
+          renderCalendar();
+        } else if (t.dataset.calEdit) { openEditor(t.dataset.calEdit); showTab("editor"); }
         else if (t.dataset.calAdd) { resetForm(t.dataset.calAdd); $("fDate").value = calDay; showTab("editor"); }
       });
 
