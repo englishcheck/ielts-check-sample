@@ -91,6 +91,7 @@
         <label for="filterSkill" style="margin:0;">Section</label>
         <select id="filterSkill"></select>
         <span class="help" id="libCount"></span>
+        <span class="help" id="libMsg"></span>
       </div>
       <div style="overflow-x:auto;">
         <table>
@@ -192,7 +193,7 @@
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
     import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
-    import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+    import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { readingFromDocx, listeningFromDocx } from "./js/docx-reading.js";
     import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -421,14 +422,34 @@
       showTab("calendar");
 
       // ---------- Persist ----------
-      function persistBank(bank) {
+      function persistBank(bank, msgId) {
         return IELTS.saveBank(bank).then(function () {
           refresh();
           return true;
         }).catch(function (err) {
-          say("formMsg", "Save failed: " + err.message, "err");
+          say(msgId || "formMsg", "Save failed: " + err.message, "err");
           return false;
         });
+      }
+
+      // Uploaded audio and pictures of a set, as their Storage download links.
+      function storageUrlsOf(set) {
+        const urls = [];
+        (set.parts || []).forEach(function (p) {
+          if (p.audio) urls.push(p.audio);
+          (p.images || []).forEach(function (im) { if (im.src) urls.push(im.src); });
+        });
+        return urls.filter(function (u) { return /^https:\/\/firebasestorage\.googleapis\.com\//.test(u); });
+      }
+      // Removes the files from Storage. Files that cannot be removed are returned so the console can say so.
+      async function deleteStorageFiles(urls) {
+        const storage = getStorage(getApp());
+        const failed = [];
+        for (const url of urls) {
+          try { await deleteObject(storageRef(storage, url)); }
+          catch (err) { failed.push(url); }
+        }
+        return failed;
       }
 
       $("libRows").addEventListener("click", function (e) {
@@ -437,11 +458,20 @@
         if (edit) openEditor(edit.dataset.edit);
         if (del) {
           const id = del.dataset.delete;
-          if (pendingDelete !== id) { pendingDelete = id; renderLibrary(); return; }
+          if (pendingDelete !== id) { pendingDelete = id; renderLibrary(); say("libMsg", "Press Confirm delete to remove this set and its uploaded files.", ""); return; }
+          const target = IELTS.findSet(id);
           const bank = JSON.parse(JSON.stringify(IELTS.bank()));
           IELTS.SKILLS.forEach((s) => { bank[s] = (bank[s] || []).filter((set) => set.id !== id); });
           pendingDelete = null;
-          persistBank(bank);
+          say("libMsg", "Deleting…", "");
+          persistBank(bank, "libMsg").then(async function (ok) {
+            if (!ok) return;
+            const urls = target ? storageUrlsOf(target) : [];
+            const failed = urls.length ? await deleteStorageFiles(urls) : [];
+            const removed = urls.length - failed.length;
+            if (failed.length) say("libMsg", "Set deleted. " + removed + " of " + urls.length + " uploaded file(s) removed; " + failed.length + " could not be removed.", "err");
+            else say("libMsg", "Set deleted." + (urls.length ? " " + urls.length + " uploaded file(s) removed." : ""), "ok");
+          });
         }
       });
 
