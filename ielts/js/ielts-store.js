@@ -141,6 +141,9 @@ function findPractice(skill, n) {
 async function saveBank(value) {
   if (!currentUser) throw new Error("Sign in with the developer account to save question sets.");
   const payload = clone(value);
+  // Firebase drops empty lists, so a bank with every set deleted would be missing from the database
+  // and the seed would load again. This marker keeps the node, so an empty bank stays empty.
+  payload.saved = true;
   await set(ref(db, BANK_PATH), payload);
   bankCache = payload;
   bankFromCloud = true;
