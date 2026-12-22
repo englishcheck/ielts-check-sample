@@ -8,6 +8,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ielts.css">
+  <style>
+    .pg-box { margin-top: .8rem; padding: .8rem 1rem; border: 1px solid #d9dee8; border-radius: 10px; background: #f8fafc; }
+    .pg-box[hidden] { display: none; }
+    .pg-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+    .pg-title { font-weight: 600; }
+    .pg-count { font-size: .85rem; color: #475467; }
+    .pg-track { height: 10px; background: #e4e7ec; border-radius: 999px; overflow: hidden; margin: .5rem 0; }
+    .pg-bar { height: 100%; width: 0; background: #2e6be6; transition: width .25s ease; }
+    .pg-box.pg-ok .pg-bar { background: #12b76a; }
+    .pg-box.pg-failed .pg-bar { background: #d92d20; }
+    .pg-sub { font-size: .9rem; color: #344054; min-height: 1.2em; }
+    .pg-steps { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .2rem; font-size: .88rem; }
+    .pg-steps li { display: flex; align-items: center; gap: .5rem; color: #667085; }
+    .pg-steps li .pg-mark { width: 1.1rem; text-align: center; font-weight: 700; }
+    .pg-steps li.pg-active { color: #1d2939; font-weight: 600; }
+    .pg-steps li.pg-active .pg-mark::before { content: "…"; }
+    .pg-steps li.pg-done { color: #067647; }
+    .pg-steps li.pg-done .pg-mark::before { content: "✓"; }
+    .pg-steps li.pg-error { color: #b42318; font-weight: 600; }
+    .pg-steps li.pg-error .pg-mark::before { content: "✕"; }
+    .pg-steps li.pg-pending .pg-mark::before { content: "○"; }
+    .status-ok { color: #067647 !important; font-weight: 600; }
+    .status-err { color: #b42318 !important; font-weight: 600; }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -72,6 +96,7 @@
           <button class="btn btn-secondary" type="button" id="importFileBtn">Import</button>
           <span class="help" id="impMsg"></span>
         </div>
+        <div class="pg-box" id="importProgress" hidden></div>
       </div>
       <form id="setForm" class="grid grid-2" style="gap:0 1.2rem;">
         <div class="field">
@@ -130,6 +155,7 @@
           <textarea id="fItems" rows="10" required style="font-family:ui-monospace,Menlo,monospace; font-size:.85rem;"></textarea>
           <div class="help" id="formatHelp"></div>
         </div>
+        <div class="pg-box" id="saveProgress" hidden style="grid-column:1 / -1;"></div>
         <div style="grid-column:1 / -1; display:flex; gap:.6rem; flex-wrap:wrap;">
           <button class="btn btn-primary" type="submit">Save set</button>
           <button class="btn btn-secondary" type="button" id="cancelBtn">Cancel</button>
@@ -142,7 +168,7 @@
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
     import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
-    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+    import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { readingFromDocx, listeningFromDocx } from "./js/docx-reading.js";
     import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -268,7 +294,7 @@
           refresh();
           return true;
         }).catch(function (err) {
-          $("formMsg").textContent = "Save failed: " + err.message;
+          say("formMsg", "Save failed: " + err.message, "err");
           return false;
         });
       }
@@ -332,12 +358,86 @@
       }
 
       // Uploads go to the audio or problemAssets folder; the rules allow only the developer account to write there.
-      async function uploadFile(folder, file) {
+      // onProgress receives a fraction from 0 to 1 while the file is sent.
+      function uploadFile(folder, file, onProgress) {
         const storage = getStorage(getApp());
         const name = file.name.replace(/[^A-Za-z0-9._-]+/g, "_");
         const path = folder + "/" + (uploadSetId || "unsaved") + "/" + Date.now() + "-" + name;
-        const snap = await uploadBytes(storageRef(storage, path), file, { contentType: file.type || "application/octet-stream" });
-        return getDownloadURL(snap.ref);
+        const task = uploadBytesResumable(storageRef(storage, path), file, { contentType: file.type || "application/octet-stream" });
+        return new Promise(function (resolve, reject) {
+          task.on("state_changed", function (snap) {
+            if (onProgress && snap.totalBytes) onProgress(snap.bytesTransferred / snap.totalBytes);
+          }, reject, function () {
+            getDownloadURL(task.snapshot.ref).then(resolve, reject);
+          });
+        });
+      }
+
+      // A step list with a bar. Step states: pending, active, done, error.
+      function makeProgress(rootId) {
+        const root = $(rootId);
+        let title = "", steps = [], current = 0;
+        function draw(sub, fraction) {
+          const done = steps.filter(function (x) { return x.state === "done"; }).length;
+          const pct = fraction !== undefined ? fraction : (steps.length ? done / steps.length : 0);
+          root.hidden = false;
+          root.querySelector(".pg-title").textContent = title;
+          root.querySelector(".pg-count").textContent = steps.length ? done + " of " + steps.length + " steps done" : "";
+          root.querySelector(".pg-bar").style.width = Math.round(Math.min(1, pct) * 100) + "%";
+          root.querySelector(".pg-sub").textContent = sub || "";
+          root.querySelector(".pg-steps").innerHTML = steps.map(function (x) {
+            return '<li class="pg-' + x.state + '"><span class="pg-mark"></span>' + esc(x.name) + "</li>";
+          }).join("");
+        }
+        function shell() {
+          if (!root.querySelector(".pg-head")) {
+            root.innerHTML = '<div class="pg-head"><span class="pg-title"></span><span class="pg-count"></span></div>' +
+              '<div class="pg-track"><div class="pg-bar"></div></div><div class="pg-sub"></div><ol class="pg-steps"></ol>';
+          }
+          root.classList.remove("pg-ok", "pg-failed");
+        }
+        return {
+          start: function (name, names) {
+            shell();
+            title = name;
+            steps = names.map(function (n) { return { name: n, state: "pending" }; });
+            current = 0;
+            if (steps.length) steps[0].state = "active";
+            draw("");
+          },
+          // Replaces the steps after the current one; the current step stays.
+          setSteps: function (names) {
+            steps = steps.slice(0, current + 1).concat(names.map(function (n) { return { name: n, state: "pending" }; }));
+            draw("");
+          },
+          step: function (i, sub, fraction) {
+            current = i;
+            steps.forEach(function (x, k) { if (k < i && x.state !== "error") x.state = "done"; });
+            if (steps[i]) steps[i].state = "active";
+            draw(sub, (i + (fraction || 0)) / (steps.length || 1));
+          },
+          done: function (msg) {
+            steps.forEach(function (x) { if (x.state !== "error") x.state = "done"; });
+            draw(msg, 1);
+            root.classList.add("pg-ok");
+          },
+          fail: function (msg) {
+            const active = steps.find(function (x) { return x.state === "active"; });
+            if (active) active.state = "error";
+            draw(msg);
+            root.classList.add("pg-failed");
+          }
+        };
+      }
+      const importProgress = makeProgress("importProgress");
+      const saveProgress = makeProgress("saveProgress");
+
+      // Writes a status line. kind: "ok", "err", or "" for neutral.
+      function say(id, text, kind) {
+        const el = $(id);
+        el.textContent = text;
+        el.classList.toggle("status-ok", kind === "ok");
+        el.classList.toggle("status-err", kind === "err");
       }
 
       async function handleUpload(kind, file) {
@@ -400,7 +500,7 @@
       async function importListeningFolder() {
         const files = [...$("impFolder").files];
         const docx = files.find((f) => /\.docx$/i.test(f.name) && !f.name.startsWith("~$"));
-        if (!docx) { $("impMsg").textContent = "Choose the Paket folder. It must contain the .docx file."; return; }
+        if (!docx) { say("impMsg", "Choose the Paket folder. It must contain the .docx file.", "err"); return; }
         const folder = docx.webkitRelativePath.split("/")[0] || "";
         const audioBySection = {};
         for (const f of files) {
@@ -408,52 +508,50 @@
           if (m) audioBySection[Number(m[1])] = f;
         }
         const pictures = files.filter((f) => /\.(jfif|jpe?g|png)$/i.test(f.name));
+        importProgress.start("Importing Listening set", ["Read and check the Word file"]);
+        importProgress.step(0, "Reading " + docx.name + "…");
+        const fail = function (msg) { importProgress.fail(msg); say("impMsg", msg, "err"); };
         let result;
         try {
           result = await listeningFromDocx(new Uint8Array(await docx.arrayBuffer()));
         } catch (err) {
-          $("impMsg").textContent = "Import stopped: " + err.message;
-          return;
+          return fail("Import stopped: " + err.message);
         }
         if (result.errors.length) {
-          $("impMsg").textContent = "Import stopped (" + result.errors.length + " problem" + (result.errors.length > 1 ? "s" : "") + "): " + result.errors.slice(0, 3).join(" ");
-          return;
+          return fail("Import stopped (" + result.errors.length + " problem" + (result.errors.length > 1 ? "s" : "") + "): " + result.errors.slice(0, 3).join(" "));
         }
         if (result.questions !== 40) {
-          $("impMsg").textContent = "Import stopped: found " + result.questions + " questions. A Listening set needs 40.";
-          return;
+          return fail("Import stopped: found " + result.questions + " questions. A Listening set needs 40.");
         }
         const missing = [];
         for (let n = 1; n <= result.passages; n++) if (!audioBySection[n]) missing.push("Section_" + n + ".mp3");
-        if (missing.length) {
-          $("impMsg").textContent = "Import stopped: missing " + missing.join(", ") + ".";
-          return;
-        }
+        if (missing.length) return fail("Import stopped: missing " + missing.join(", ") + ".");
         if (!IELTS.isDeveloper()) {
-          $("impMsg").textContent = "Sign in with the developer account to upload the audio and pictures.";
-          return;
+          return fail("Sign in with the developer account to upload the audio and pictures.");
         }
+        const stepNames = [];
+        for (let n = 1; n <= result.passages; n++) stepNames.push("Upload Section " + n + " audio");
+        const attachPictures = pictures.length && result.diagramPassage;
+        if (attachPictures) stepNames.push("Upload " + pictures.length + " picture" + (pictures.length > 1 ? "s" : ""));
+        stepNames.push("Fill the form");
+        importProgress.setSteps(stepNames);
         const num = (folder.match(/P(\d+)/i) || [])[1];
         const month = (folder.trim().split(/\s+/).pop() || "");
         const monthName = /FEBRUARI/i.test(month) ? "February" : month.charAt(0).toUpperCase() + month.slice(1).toLowerCase();
-        resetForm("listening");
-        $("fTitle").value = num ? (monthName ? monthName + " " : "") + "Paket " + num + " · Listening" : folder;
-        $("fInstructions").value = "Listen to each recording and answer the questions. You will hear each recording once.";
-        $("fPassage").value = result.passagesText;
-        $("fItems").value = result.itemsText;
-        $("fTranscript").value = "";
-        refreshTargets();
         const notes = [];
         try {
           for (let n = 1; n <= result.passages; n++) {
-            $("impMsg").textContent = "Uploading audio for Section " + n + "…";
-            const url = await uploadFile("audio", audioBySection[n]);
+            const file = audioBySection[n];
+            importProgress.step(n, "Uploading " + file.name + " (" + Math.round(file.size / 1048576) + " MB) — 0%");
+            const url = await uploadFile("audio", file, function (f) {
+              importProgress.step(n, "Uploading " + file.name + " — " + Math.round(f * 100) + "%", f);
+            });
             $("assetTarget").value = String(n);
             attachLine("@audio | " + url, true);
           }
-          if (pictures.length && result.diagramPassage) {
+          if (attachPictures) {
+            importProgress.step(result.passages + 1, "Uploading " + pictures.length + " picture(s)…");
             for (const picture of pictures) {
-              $("impMsg").textContent = "Uploading " + picture.name + "…";
               const url = await uploadFile("problemAssets", picture);
               $("assetTarget").value = String(result.diagramPassage);
               attachLine("@image | " + url + " | " + picture.name, false);
@@ -463,36 +561,66 @@
             notes.push("The pictures were not added: no map or plan question was found.");
           }
         } catch (err) {
-          notes.push("Upload stopped: " + err.message);
+          return fail("Upload stopped: " + err.message + ". Nothing is saved yet; choose the folder again to retry.");
         }
+        // The form is filled last, so a failed upload leaves it as it was.
+        importProgress.step(stepNames.length - 1, "Filling the form…");
+        resetForm("listening");
+        $("fTitle").value = num ? (monthName ? monthName + " " : "") + "Paket " + num + " · Listening" : folder;
+        $("fInstructions").value = "Listen to each recording and answer the questions. You will hear each recording once.";
+        $("fPassage").value = result.passagesText;
+        $("fItems").value = result.itemsText;
+        $("fTranscript").value = "";
         refreshTargets();
-        $("impMsg").textContent = ["Imported " + docx.name + " (40 questions, " + result.passages + " sections, " + result.passages + " audio files)."].concat(notes).join(" ") + " Check it, then press Save set.";
+        const summary = "Imported " + docx.name + " (40 questions, " + result.passages + " sections, " + result.passages + " audio files). " + notes.join(" ");
+        importProgress.done("Import finished. Check the form, then press Save set.");
+        say("impMsg", summary.trim() + " Check it, then press Save set.", "ok");
       }
 
       async function importReadingFolder() {
         const files = [...$("impFolder").files];
         const docx = files.find((f) => /\.docx$/i.test(f.name) && !f.name.startsWith("~$"));
         const picture = files.find((f) => /\.(jfif|jpe?g|png)$/i.test(f.name));
-        if (!docx) { $("impMsg").textContent = "Choose the Paket folder. It must contain the .docx file."; return; }
+        if (!docx) { say("impMsg", "Choose the Paket folder. It must contain the .docx file.", "err"); return; }
         const folder = docx.webkitRelativePath.split("/")[0] || "";
+        const names = ["Read and check the Word file"];
+        if (picture) names.push("Upload the picture");
+        names.push("Fill the form");
+        importProgress.start("Importing Reading set", names);
+        importProgress.step(0, "Reading " + docx.name + "…");
+        const fail = function (msg) { importProgress.fail(msg); say("impMsg", msg, "err"); };
         let result;
         try {
           result = await readingFromDocx(new Uint8Array(await docx.arrayBuffer()));
         } catch (err) {
-          $("impMsg").textContent = "Import stopped: " + err.message;
-          return;
+          return fail("Import stopped: " + err.message);
         }
         if (result.errors.length) {
-          $("impMsg").textContent = "Import stopped (" + result.errors.length + " problem" + (result.errors.length > 1 ? "s" : "") + "): " + result.errors.slice(0, 3).join(" ");
-          return;
+          return fail("Import stopped (" + result.errors.length + " problem" + (result.errors.length > 1 ? "s" : "") + "): " + result.errors.slice(0, 3).join(" "));
         }
         if (result.questions !== 40) {
-          $("impMsg").textContent = "Import stopped: found " + result.questions + " questions. A Reading set needs 40.";
-          return;
+          return fail("Import stopped: found " + result.questions + " questions. A Reading set needs 40.");
         }
         const num = (folder.match(/P(\d+)/i) || [])[1];
         const month = (folder.trim().split(/\s+/).pop() || "");
         const monthName = /FEBRUARI/i.test(month) ? "February" : month.charAt(0).toUpperCase() + month.slice(1).toLowerCase();
+        let note = "Imported " + docx.name + " (40 questions).";
+        let pictureUrl = null;
+        if (picture && result.diagramPassage) {
+          if (!IELTS.isDeveloper()) {
+            note += " The picture " + picture.name + " was not added: sign in with the developer account.";
+          } else {
+            importProgress.step(1, "Uploading " + picture.name + "…");
+            try {
+              pictureUrl = await uploadFile("problemAssets", picture, function (f) {
+                importProgress.step(1, "Uploading " + picture.name + " — " + Math.round(f * 100) + "%", f);
+              });
+            } catch (err) {
+              note += " The picture was not uploaded: " + err.message;
+            }
+          }
+        }
+        importProgress.step(names.length - 1, "Filling the form…");
         resetForm("reading");
         $("fTitle").value = num ? (monthName ? monthName + " " : "") + "Paket " + num + " · Reading" : folder;
         $("fMinutes").value = 60;
@@ -501,29 +629,19 @@
         $("fItems").value = result.itemsText;
         $("fTranscript").value = "";
         refreshTargets();
-        let note = "Imported " + docx.name + " (40 questions).";
-        if (picture && result.diagramPassage) {
-          if (!IELTS.isDeveloper()) {
-            note += " The picture " + picture.name + " was not added: sign in with the developer account.";
-          } else {
-            try {
-              $("impMsg").textContent = "Uploading " + picture.name + "…";
-              const url = await uploadFile("problemAssets", picture);
-              $("assetTarget").value = String(result.diagramPassage);
-              attachLine("@image | " + url + " | " + picture.name, false);
-              note += " Picture added to Passage " + result.diagramPassage + ".";
-            } catch (err) {
-              note += " The picture was not uploaded: " + err.message;
-            }
-          }
+        if (pictureUrl) {
+          $("assetTarget").value = String(result.diagramPassage);
+          attachLine("@image | " + pictureUrl + " | " + picture.name, false);
+          note += " Picture added to Passage " + result.diagramPassage + ".";
         }
-        $("impMsg").textContent = note + " Check it, then press Save set.";
+        importProgress.done("Import finished. Check the form, then press Save set.");
+        say("impMsg", note + " Check it, then press Save set.", "ok");
       }
 
       // Fills the form from a chosen import file. Validation runs first, so errors are shown before anything changes.
       async function importFile() {
         const skill = $("impSection").value;
-        if (!$("impFolder").files.length) { $("impMsg").textContent = "Choose the Paket folder first."; return; }
+        if (!$("impFolder").files.length) { say("impMsg", "Choose the Paket folder first.", "err"); return; }
         if (skill === "reading") return importReadingFolder();
         return importListeningFolder();
       }
@@ -614,9 +732,11 @@
           if (!items.length && !errors.length) errors.push("Add at least one item.");
         }
         if (errors.length) {
-          $("formMsg").textContent = errors.slice(0, 3).join(" ");
+          say("formMsg", errors.slice(0, 3).join(" "), "err");
           return;
         }
+        saveProgress.start("Saving set", ["Check the set", "Confirm developer access", "Save to the database"]);
+        saveProgress.step(0, "Set checked: " + items.length + " items.");
         const practice = $("fPractice").value ? Number($("fPractice").value) : null;
         const set = {
           id: setId,
@@ -644,17 +764,23 @@
         bank[skill] = bank[skill] || [];
         bank[skill].unshift(set);
 
+        saveProgress.step(1, "Confirming developer access…");
         try {
           await grantDeveloperRole();
         } catch (err) {
-          $("formMsg").textContent = "Save stopped: " + err.message;
+          saveProgress.fail("Save stopped: " + err.message);
+          say("formMsg", "Save stopped: " + err.message, "err");
           return;
         }
+        saveProgress.step(2, "Writing the set to the database…");
         const ok = await persistBank(bank);
         if (ok) {
-          $("formMsg").textContent = "Saved.";
+          saveProgress.done("Saved.");
+          say("formMsg", "Saved.", "ok");
           resetForm();
           showTab("library");
+        } else {
+          saveProgress.fail("Save failed. See the message below the buttons.");
         }
       });
 
