@@ -134,6 +134,7 @@
     .rs-view { display: flex; align-items: center; justify-content: center; gap: 10px; height: 46px; border-radius: 12px; background: #fdecf3; border: 0; color: var(--rs-navy); font-weight: 600; cursor: pointer; width: 100%; }
     .rs-view:hover { background: #fbdbe8; }
     .rs-view svg { width: 18px; height: 18px; color: var(--rs-red); }
+    .rs-expl td { text-align: left; color: #5b5b7a; background: #fdf6f9; font-size: 13px; line-height: 1.5; }
     .rs-items { display: none; }
     .rs-items.is-open { display: block; }
     .rs-note { font-size: 13px; color: var(--rs-muted); }
@@ -354,7 +355,8 @@
         }).join("");
         const itemRows = sorted.map(function (x) {
           return "<tr><td>" + (x.num || "—") + "</td><td>" + esc(x.given || "—") + "</td><td>" + esc(x.expected || "—") + "</td><td>" +
-            (x.correct ? '<span class="rs-res ok">' + OK + "Correct</span>" : '<span class="rs-res no">' + NO + "Incorrect</span>") + "</td></tr>";
+            (x.correct ? '<span class="rs-res ok">' + OK + "Correct</span>" : '<span class="rs-res no">' + NO + "Incorrect</span>") + "</td></tr>" +
+            (x.explanation ? '<tr class="rs-expl"><td colspan="4">' + esc(x.explanation) + "</td></tr>" : "");
         }).join("");
         const id = "items-" + module;
         return '<div class="rs-card">' +

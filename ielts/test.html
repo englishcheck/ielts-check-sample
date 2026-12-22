@@ -259,7 +259,8 @@
             esc(value || "") + '" autocomplete="off">';
         }
         const inline = it.type === "headings";
-        return '<div class="rd-q' + (inline ? " rd-q-inline" : "") + '" id="q-' + esc(it.id) + '"><div class="rd-qtext"><span class="rd-num">' + it.num + "</span><span>" +
+        const ctx = it.context ? '<div class="rd-ctx">' + esc(it.context) + "</div>" : "";
+        return ctx + '<div class="rd-q' + (inline ? " rd-q-inline" : "") + '" id="q-' + esc(it.id) + '"><div class="rd-qtext"><span class="rd-num">' + it.num + "</span><span>" +
           esc(it.prompt) + "</span></div>" + body + "</div>";
       }
 
@@ -915,6 +916,7 @@
               type: it.type,
               skill: skillOf(module, it),
               correct: scoreItem(module, it, given),
+              explanation: it.explanation || "",
               // What the learner answered and the expected answer, shown on the result page.
               given: Array.isArray(given) ? given.join(", ") : String(given || ""),
               expected: Array.isArray(it.answers) ? it.answers.join(", ") : String(it.answer || "").split("/")[0].trim()

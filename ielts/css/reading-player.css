@@ -139,3 +139,6 @@ body.reading-mode #saveMsg { position: fixed; left: 50%; transform: translateX(-
 .rd-noteactions button { height: 28px; padding: 0 12px; border: 1px solid var(--rd-box); border-radius: 4px; background: #fff; font: 400 13px "Inter", sans-serif; color: var(--rd-ink); cursor: pointer; }
 .rd-noteactions button:first-child { background: var(--rd-blue); border-color: var(--rd-blue); color: #fff; }
 
+/* Text shown above a hand-typed question */
+.rd-ctx { margin: 10px 0 4px; padding: 10px 12px; background: #f7f9fc; border-left: 3px solid var(--rd-blue); border-radius: 4px; font-size: 14px; line-height: 1.6; }
+

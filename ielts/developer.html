@@ -177,8 +177,14 @@
         </div>
         <div class="field" style="grid-column:1 / -1;">
           <label for="fItems">Items (one per line)</label>
-          <textarea id="fItems" rows="10" required style="font-family:ui-monospace,Menlo,monospace; font-size:.85rem;"></textarea>
+          <textarea id="fItems" rows="10" style="font-family:ui-monospace,Menlo,monospace; font-size:.85rem;"></textarea>
           <div class="help" id="formatHelp"></div>
+        </div>
+        <div class="field" id="fieldManual" style="grid-column:1 / -1;">
+          <label>Add question manually</label>
+          <div class="help">Type a question yourself instead of using the list above. Each card is one question: Kolom text (optional, shown above the question), Soal (the question), Jawaban (the answer; use / for other accepted answers), and Pembahasan (explanation, shown to students after the test).</div>
+          <div id="manualList" style="display:grid; gap:.6rem; margin:.5rem 0;"></div>
+          <button class="btn btn-secondary" type="button" id="addManualBtn">+ Add question</button>
         </div>
         <div class="pg-box" id="saveProgress" hidden style="grid-column:1 / -1;"></div>
         <div style="grid-column:1 / -1; display:flex; gap:.6rem; flex-wrap:wrap;">
@@ -637,6 +643,9 @@
           ? 'Start each section with <code class="fmt">## Section 1 | Title</code>. Its audio goes on a line <code class="fmt">@audio | link</code> under the heading (the upload row below adds it). Pictures use <code class="fmt">@image | link | alt text</code>.'
           : 'Start each passage with <code class="fmt">## Passage 1 | Title</code>, then its paragraphs (separate paragraphs with a blank line). A picture for a Diagram Label question goes on a line <code class="fmt">@image | link | alt text</code> under its passage. The upload row below adds it.';
         refreshTargets();
+        $("fieldManual").classList.toggle("hidden", !isReading && !isListening);
+        $("fItems").required = !isReading && !isListening;
+        refreshManualParts();
         $("fPart").closest(".field").classList.toggle("hidden", isReading || isListening);
         $("fieldTranscript").classList.toggle("hidden", !isListening);
         $("fPractice").closest(".field").classList.toggle("hidden", skill === "writing" || skill === "speaking");
@@ -809,6 +818,67 @@
       }
       $("importFileBtn").addEventListener("click", importFile);
 
+      // ---------- Questions typed by hand (Listening and Reading) ----------
+      function partOptionsHTML(selected) {
+        const isListening = $("fSkill").value === "listening";
+        let nums = [];
+        try {
+          nums = (isListening ? parseSectionList($("fPassage").value, "Section") : parseReadingPassages($("fPassage").value)).map(function (p) { return p.part; });
+        } catch (e) { nums = []; }
+        if (!nums.length) return '<option value="">Add a section or passage first</option>';
+        return nums.map(function (n) {
+          return '<option value="' + n + '"' + (String(n) === String(selected) ? " selected" : "") + ">" + (isListening ? "Section " : "Passage ") + n + "</option>";
+        }).join("");
+      }
+      function refreshManualParts() {
+        document.querySelectorAll("#manualList .mp").forEach(function (sel) { sel.innerHTML = partOptionsHTML(sel.value); });
+      }
+      function addManualRow(item) {
+        const row = document.createElement("div");
+        row.className = "card manual-row";
+        row.style.cssText = "padding:.7rem .9rem; display:grid; gap:.45rem;";
+        row.innerHTML =
+          '<div style="display:flex; gap:.5rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">' +
+            '<strong>Hand-typed question</strong>' +
+            '<div style="display:flex; gap:.5rem; align-items:center;"><label class="help" style="margin:0;">Part</label><select class="mp">' +
+              partOptionsHTML(item ? item.part : "") + "</select>" +
+              '<button class="btn btn-secondary" type="button" data-remove-manual>Remove</button></div></div>' +
+          '<label class="help" style="margin:0;">Kolom text (optional, shown above the question)</label>' +
+          '<textarea class="mctx" rows="2"></textarea>' +
+          '<label class="help" style="margin:0;">Soal</label><input type="text" class="msoal">' +
+          '<label class="help" style="margin:0;">Jawaban (use / for other accepted answers)</label><input type="text" class="mans">' +
+          '<label class="help" style="margin:0;">Pembahasan (explanation, shown to students after the test)</label><textarea class="mexp" rows="2"></textarea>';
+        row.querySelector(".mctx").value = item ? item.context || "" : "";
+        row.querySelector(".msoal").value = item ? item.prompt || "" : "";
+        row.querySelector(".mans").value = item ? item.answer || "" : "";
+        row.querySelector(".mexp").value = item ? item.explanation || "" : "";
+        $("manualList").appendChild(row);
+      }
+      function clearManualRows() { $("manualList").innerHTML = ""; }
+      // Adds the hand-typed rows to the items. Empty rows are skipped; a row with text but no Soal or Jawaban is an error.
+      function addManualItems(items, setId, errors) {
+        document.querySelectorAll("#manualList .manual-row").forEach(function (row, idx) {
+          const label = "Hand-typed question " + (idx + 1);
+          const soal = row.querySelector(".msoal").value.trim();
+          const ans = row.querySelector(".mans").value.trim();
+          const ctx = row.querySelector(".mctx").value.trim();
+          const exp = row.querySelector(".mexp").value.trim();
+          const part = parseInt(row.querySelector(".mp").value, 10);
+          if (!soal && !ans && !ctx && !exp) return;
+          if (!soal || !ans) { errors.push(label + ": Soal and Jawaban are required."); return; }
+          if (!part) { errors.push(label + ": choose a part."); return; }
+          const num = items.length + 1;
+          items.push({ id: setId + "-" + num, num: num, type: "short", part: part, instr: "", prompt: soal, answer: ans,
+            context: ctx, explanation: exp, manual: true });
+        });
+      }
+      $("addManualBtn").addEventListener("click", function () { addManualRow(null); });
+      $("manualList").addEventListener("click", function (e) {
+        const b = e.target.closest("[data-remove-manual]");
+        if (b) b.closest(".manual-row").remove();
+      });
+      $("fPassage").addEventListener("input", refreshManualParts);
+
       function resetForm(skill) {
         editingId = null;
         $("setForm").reset();
@@ -818,6 +888,7 @@
         $("fPart").value = 1;
         $("fPractice").value = "";
         $("formMsg").textContent = "";
+        clearManualRows();
         applySkillFields();
       }
 
@@ -840,9 +911,14 @@
           $("fPassage").value = set.passage ? "## Passage 1 | \n\n" + set.passage : "";
         }
         $("fTranscript").value = set.transcript || "";
+        // Hand-typed items go back into their cards; the rest stay as lines.
+        const handItems = (set.items || []).filter(function (it) { return it.manual; });
+        const lineSet = Object.assign({}, set, { items: (set.items || []).filter(function (it) { return !it.manual; }) });
         $("fItems").value = set.parts && set.parts.length && (set.skill === "reading" || set.skill === "listening")
-          ? serializeReadingItems(set, set.skill === "listening" ? "Section" : "Passage")
+          ? serializeReadingItems(lineSet, set.skill === "listening" ? "Section" : "Passage")
           : (set.items || []).map(serializeItem).join("\n");
+        clearManualRows();
+        handItems.forEach(function (it) { addManualRow(it); });
         applySkillFields();
         showTab("editor");
       }
@@ -873,6 +949,7 @@
             const parsed = parseReadingItems($("fItems").value, setId, parts.map((p) => p.part), "listening");
             items = parsed.items;
             errors.push(...parsed.errors);
+            addManualItems(items, setId, errors);
           }
           if (!items.length && !errors.length) errors.push("Add at least one question.");
         } else if (skill === "reading") {
@@ -886,6 +963,7 @@
             const parsed = parseReadingItems($("fItems").value, setId, parts.map((p) => p.part));
             items = parsed.items;
             errors.push(...parsed.errors);
+            addManualItems(items, setId, errors);
           }
           if (!items.length && !errors.length) errors.push("Add at least one question.");
         } else {
