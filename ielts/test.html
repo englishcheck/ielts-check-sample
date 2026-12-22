@@ -884,12 +884,17 @@
         };
         if (skill === "listening" || skill === "reading") {
           const itemResults = items.map(function (it) {
+            const given = state.answers[it.id];
             return {
               id: it.id,
+              num: it.num,
               setId: set.id,
               type: it.type,
               skill: skillOf(module, it),
-              correct: scoreItem(module, it, state.answers[it.id])
+              correct: scoreItem(module, it, given),
+              // What the learner answered and the expected answer, shown on the result page.
+              given: Array.isArray(given) ? given.join(", ") : String(given || ""),
+              expected: Array.isArray(it.answers) ? it.answers.join(", ") : String(it.answer || "").split("/")[0].trim()
             };
           });
           const correct = itemResults.filter((r) => r.correct).length;

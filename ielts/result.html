@@ -3,254 +3,380 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IELTS Test Results | Quick Check</title>
+  <title>Test Results | Quick Check</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ielts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Result page, matched to the Test Results reference (pink dashboard). Colors sampled from the reference. */
+    :root {
+      --rs-red: #e61241;
+      --rs-red-2: #e72e5b;
+      --rs-title: #d20438;
+      --rs-navy: #1b1f4b;
+      --rs-muted: #5b5b7a;
+      --rs-line: #f3d4df;
+      --rs-track: #f4e1f0;
+      --rs-soft: #fdecf3;
+      --rs-green: #16a34a;
+      --rs-card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: "Poppins", system-ui, sans-serif;
+      color: var(--rs-navy);
+      background: linear-gradient(180deg, #fddde8 0%, #fdf1f6 40%, #fff4f9 100%);
+      min-height: 100vh;
+      font-size: 14px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    svg { display: block; }
+
+    /* Left sidebar (190px) */
+    .rs-app { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 100vh; }
+    .rs-side { background: #fefefe; border-right: 1px solid var(--rs-line); padding: 16px 12px; display: flex; flex-direction: column; gap: 12px; position: sticky; top: 0; height: 100vh; }
+    .rs-brand { display: flex; align-items: center; gap: 8px; padding: 2px 6px 10px; font-weight: 800; font-size: 14px; }
+    .rs-logo { width: 30px; height: 30px; border-radius: 8px; background: #111; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+    .rs-search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 10px; background: #f6f6f8; color: #7b7b93; font-size: 13px; }
+    .rs-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    .rs-nav > li > a, .rs-nav > li > button { width: 100%; display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--rs-navy); font-size: 13px; font-weight: 500; cursor: pointer; text-align: left; }
+    .rs-nav > li > a.is-active { background: var(--rs-soft); color: var(--rs-red); font-weight: 600; }
+    .rs-nav svg { width: 18px; height: 18px; flex: none; }
+    .rs-sub { list-style: none; margin: 0 0 4px 36px; padding: 0; display: grid; gap: 2px; font-size: 13px; color: var(--rs-muted); }
+    .rs-sub a { display: block; padding: 4px 0; }
+    .rs-side-foot { margin-top: auto; display: grid; gap: 4px; }
+    .rs-user { display: flex; align-items: center; gap: 10px; padding: 8px 6px; }
+    .rs-avatar { width: 34px; height: 34px; border-radius: 50%; background: #f7c6d4; color: var(--rs-red); display: grid; place-items: center; font-weight: 700; flex: none; }
+    .rs-user b { display: block; font-size: 13px; }
+    .rs-user span { font-size: 12px; color: var(--rs-muted); }
+
+    /* Main column */
+    .rs-main { min-width: 0; }
+    .rs-top { height: 74px; display: flex; align-items: center; gap: 14px; padding: 0 22px; background: rgba(253, 236, 243, 0.85); }
+    .rs-top .rs-search { flex: 1; max-width: 420px; height: 38px; background: #fff; border: 1px solid var(--rs-line); }
+    .rs-bell { position: relative; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: transparent; border: 0; cursor: default; }
+    .rs-top-user { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+    .rs-top-user b { display: block; font-size: 13px; }
+    .rs-top-user span { font-size: 12px; color: var(--rs-muted); }
+
+    .rs-content { padding: 16px 22px 40px; display: grid; gap: 18px; }
+
+    /* Header with the illustration */
+    .rs-hero { position: relative; overflow: hidden; border-radius: 18px; padding: 14px 18px 18px; background: linear-gradient(90deg, #fdecf3, #fde6ee); }
+    .rs-back { color: var(--rs-red); font-size: 13px; font-weight: 600; }
+    .rs-hero h1 { margin: 6px 0 4px; font-size: 40px; line-height: 1.1; color: var(--rs-title); font-weight: 800; letter-spacing: -0.02em; }
+    .rs-hero p { margin: 0; font-size: 16px; color: var(--rs-navy); }
+    .rs-meta { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--rs-navy); }
+    .rs-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .rs-meta svg { width: 16px; height: 16px; color: var(--rs-muted); }
+    .rs-art { position: absolute; right: 26px; top: 10px; width: 300px; height: 170px; pointer-events: none; }
+
+    /* Score row: overall card 1.8 : four skill cards */
+    .rs-scores { display: grid; grid-template-columns: 1.8fr repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .rs-overall { border-radius: 16px; padding: 18px 20px; color: #fff; background: linear-gradient(135deg, #ec3a66, #d20438); box-shadow: 0 10px 22px rgba(210, 4, 56, 0.22); display: flex; flex-direction: column; gap: 4px; }
+    .rs-overall-top { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .rs-trophy { width: 34px; height: 34px; color: #ffcb55; }
+    .rs-overall-score { display: flex; align-items: baseline; gap: 10px; }
+    .rs-overall-score b { font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+    .rs-overall-score span { font-size: 26px; color: #ffd1dc; font-weight: 600; }
+    .rs-overall p { margin: 2px 0 0; font-size: 13px; }
+    .rs-overall p + p { margin-top: 0; opacity: .95; }
+    .rs-skill { border-radius: 16px; padding: 16px 14px 14px; background: var(--rs-card); border: 1px solid var(--rs-line); box-shadow: 0 8px 18px rgba(200, 40, 90, 0.08); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+    .rs-skill-icon { width: 46px; height: 46px; border-radius: 50%; background: #fde3ec; display: grid; place-items: center; }
+    .rs-skill-icon svg { width: 24px; height: 24px; color: var(--rs-red); }
+    .rs-skill h3 { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--rs-navy); }
+    .rs-skill-score { font-size: 26px; font-weight: 800; color: var(--rs-red); line-height: 1.1; }
+    .rs-skill-score small { font-size: 13px; font-weight: 600; color: var(--rs-muted); }
+    .rs-bar { width: 100%; height: 8px; border-radius: 999px; background: var(--rs-track); overflow: hidden; }
+    .rs-bar > span { display: block; height: 100%; background: var(--rs-red); border-radius: 999px; }
+    .rs-pct { font-size: 13px; font-weight: 700; color: var(--rs-navy); align-self: flex-end; }
+    .rs-pending { font-size: 12px; font-weight: 600; color: #9a6a12; background: #fff6e0; border-radius: 999px; padding: 4px 8px; }
+
+    /* AI recommendation */
+    .rs-ai { border-radius: 18px; padding: 16px; background: #fff7fa; border: 1px solid var(--rs-line); display: grid; gap: 14px; }
+    .rs-ai-head { display: flex; align-items: center; gap: 12px; }
+    .rs-ai-icon { width: 44px; height: 44px; border-radius: 50%; background: #fde3ec; display: grid; place-items: center; }
+    .rs-ai-icon svg { width: 22px; height: 22px; color: var(--rs-red); }
+    .rs-ai-head h2 { margin: 0; font-size: 20px; color: var(--rs-navy); font-weight: 700; }
+    .rs-ai-head p { margin: 2px 0 0; font-size: 13px; color: var(--rs-muted); }
+    .rs-prio { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .rs-prio-card { border-radius: 16px; padding: 14px; background: #ffe7f1; border: 1px solid var(--rs-line); display: grid; gap: 12px; align-content: start; }
+    .rs-tag { justify-self: start; background: var(--rs-red); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+    .rs-prio-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .rs-prio-icon { width: 56px; height: 56px; border-radius: 50%; background: #fde3ec; display: grid; place-items: center; }
+    .rs-prio-icon svg { width: 28px; height: 28px; color: var(--rs-red); }
+    .rs-prio-row h4 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--rs-navy); }
+    .rs-prio-row p { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #3d3d66; }
+    .rs-cta { display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 12px; background: var(--rs-red); color: #fff; font-weight: 600; font-size: 14px; box-shadow: 0 6px 14px rgba(230, 18, 65, 0.25); }
+    .rs-cta.is-off { background: #f2c6d3; box-shadow: none; color: #8a3550; }
+    .rs-cta svg { width: 16px; height: 16px; }
+
+    /* Detailed result */
+    .rs-detail-title { font-size: 20px; font-weight: 700; color: var(--rs-navy); margin: 4px 0 -4px; }
+    .rs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .rs-card { border-radius: 18px; padding: 16px; background: #fff; border: 1px solid var(--rs-line); box-shadow: 0 8px 18px rgba(200, 40, 90, 0.07); display: grid; gap: 12px; align-content: start; }
+    .rs-card-head { display: flex; align-items: center; gap: 12px; }
+    .rs-card-head .rs-skill-icon { width: 46px; height: 46px; }
+    .rs-card-head h3 { margin: 0; font-size: 17px; font-weight: 600; flex: 1; }
+    .rs-band { background: #fde8ef; color: var(--rs-red); font-weight: 700; font-size: 15px; padding: 6px 14px; border-radius: 999px; }
+    .rs-progress { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
+    .rs-progress b { font-size: 15px; text-align: right; }
+    table.rs-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--rs-line); border-radius: 12px; overflow: hidden; font-size: 13px; }
+    .rs-table th { background: #fdf6f9; color: var(--rs-muted); font-weight: 600; text-align: center; padding: 10px 8px; border-bottom: 1px solid var(--rs-line); }
+    .rs-table td { text-align: center; padding: 11px 8px; border-bottom: 1px solid #f7e4ec; color: var(--rs-navy); font-weight: 500; }
+    .rs-table tr:last-child td { border-bottom: 0; }
+    .rs-res { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .rs-res svg { width: 16px; height: 16px; }
+    .rs-res.ok { color: var(--rs-green); }
+    .rs-res.no { color: var(--rs-red); }
+    .rs-view { display: flex; align-items: center; justify-content: center; gap: 10px; height: 46px; border-radius: 12px; background: #fdecf3; border: 0; color: var(--rs-navy); font-weight: 600; cursor: pointer; width: 100%; }
+    .rs-view:hover { background: #fbdbe8; }
+    .rs-view svg { width: 18px; height: 18px; color: var(--rs-red); }
+    .rs-items { display: none; }
+    .rs-items.is-open { display: block; }
+    .rs-note { font-size: 13px; color: var(--rs-muted); }
+    .rs-empty { border-radius: 18px; padding: 24px; background: #fff; border: 1px solid var(--rs-line); }
+    .rs-empty h2 { margin: 0 0 6px; font-size: 20px; }
+    .rs-empty a { display: inline-flex; margin-top: 10px; padding: 10px 16px; border-radius: 12px; background: var(--rs-red); color: #fff; font-weight: 600; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1000px) {
+      .rs-app { grid-template-columns: 1fr; }
+      .rs-side { display: none; }
+      .rs-scores { grid-template-columns: 1fr 1fr; }
+      .rs-prio, .rs-cols { grid-template-columns: 1fr; }
+      .rs-art { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="index.html">Quick Check <span>IELTS</span></a>
-    <div id="modeSwitch"></div>
-    <nav class="nav">
-      <a href="index.html">Mock Test</a>
-      <a href="calendar.html">Calendar</a>
-      <a class="active" href="result.html">Result</a>
-      <a href="developer.html" data-developer-only hidden>Developer</a>
-    </nav>
-  </header>
+  <div class="rs-app">
+    <aside class="rs-side" aria-label="Main navigation">
+      <div class="rs-brand"><span class="rs-logo">A</span>Quick Check</div>
+      <div class="rs-search">🔍 Search</div>
+      <ul class="rs-nav">
+        <li><a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a></li>
+        <li><a class="is-active" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Dashboard</a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>Tasks</a></li>
+        <li><button type="button" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6 19c1.5-2.5 10.5-2.5 12 0"/></svg>User</button>
+          <ul class="rs-sub"><li><a href="#">Profile</a></li><li><a href="#">Email Address</a></li><li><a href="#">Organization</a></li></ul>
+        </li>
+        <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Security</a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Account</a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Payment</a></li>
+      </ul>
+      <div class="rs-side-foot">
+        <ul class="rs-nav">
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Setting</a></li>
+          <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Notifications</a></li>
+        </ul>
+        <div class="rs-user"><span class="rs-avatar" id="sideAvatar">S</span><div><b id="sideName">Student</b><span>Student</span></div></div>
+      </div>
+    </aside>
 
-  <main class="wrap">
-    <div id="empty" class="card hidden">
-      <h2>No results yet</h2>
-      <p>Finish a section or the full mock test to see your IELTS result here.</p>
-      <a class="btn btn-primary" href="index.html">Start a Mock Test</a>
+    <div class="rs-main">
+      <div class="rs-top">
+        <div class="rs-search">🔍 Search for practice, tips, or anything...</div>
+        <span class="rs-bell" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1b1f4b" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
+        <div class="rs-top-user"><span class="rs-avatar" id="topAvatar">S</span><div><b id="topName">Student</b><span>Student</span></div></div>
+      </div>
+
+      <div class="rs-content">
+        <div id="empty" class="rs-empty hidden">
+          <h2>No results yet</h2>
+          <p class="rs-note">Finish a mock test to see your band scores and your next steps here.</p>
+          <a href="index.html">Start a Mock Test</a>
+        </div>
+
+        <div id="content" class="hidden" style="display:grid; gap:18px;">
+          <header class="rs-hero">
+            <a class="rs-back" href="index.html">← Back to Practice</a>
+            <h1>Test Results</h1>
+            <p id="heroLine">Great job! Here are your results for IELTS Mock Test.</p>
+            <div class="rs-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>IELTS Mock Test</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="metaDate"></span></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="metaDuration"></span></span>
+            </div>
+            <svg class="rs-art" viewBox="0 0 300 170" aria-hidden="true">
+              <rect x="70" y="14" width="120" height="146" rx="8" fill="#fff" transform="rotate(-8 130 90)" stroke="#f0c9d6"/>
+              <text x="92" y="78" font-family="Sora, sans-serif" font-weight="800" font-size="30" fill="#e61241" transform="rotate(-8 130 90)">IELTS</text>
+              <path d="M96 100h70M96 116h58M96 132h66" stroke="#f3b9c9" stroke-width="5" stroke-linecap="round" transform="rotate(-8 130 90)"/>
+              <path d="M186 58a58 58 0 0 1 116 0v40" fill="none" stroke="#e61241" stroke-width="12" stroke-linecap="round"/>
+              <rect x="180" y="92" width="34" height="58" rx="14" fill="#e61241"/>
+              <rect x="278" y="92" width="34" height="58" rx="14" fill="#e61241"/>
+            </svg>
+          </header>
+
+          <section class="rs-scores" id="scores"></section>
+
+          <section class="rs-ai">
+            <div class="rs-ai-head">
+              <span class="rs-ai-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg></span>
+              <div>
+                <h2>AI Recommendation</h2>
+                <p>Based on your IELTS Mock Test result, here is where to focus next — ordered by your weakest areas.</p>
+              </div>
+            </div>
+            <div class="rs-prio" id="prio"></div>
+          </section>
+
+          <div class="rs-detail-title">Detailed Result</div>
+          <section class="rs-cols" id="detail"></section>
+          <p class="rs-note" id="pendingNote"></p>
+        </div>
+      </div>
     </div>
-
-    <div id="content" class="hidden">
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Test Results</div>
-          <h1>IELTS Mock Test Result</h1>
-          <p id="meta" style="margin:0;"></p>
-        </div>
-        <div class="card" style="min-width:230px; text-align:center;">
-          <div class="stat-label">Overall Score</div>
-          <div class="score-big" id="overall">—</div>
-          <div class="stat-label" id="overallNote">/ 9.0</div>
-        </div>
-      </section>
-
-      <section class="grid grid-4" id="skillCards" style="margin-bottom:1.25rem;"></section>
-
-      <section class="card" style="margin-bottom:1.25rem;" id="analysisCard">
-        <div class="eyebrow">Question Type Analysis</div>
-        <p class="help" style="margin-bottom:.6rem;">Accuracy per question type, from your latest Listening and Reading tests. Types with no questions in the test show “Not tested”.</p>
-        <div style="overflow-x:auto;"><table>
-          <thead><tr><th>Section</th><th>Question type</th><th>Correct</th><th>Accuracy</th><th>Status</th></tr></thead>
-          <tbody id="typeRows"></tbody>
-        </table></div>
-      </section>
-
-      <section class="card" style="margin-bottom:1.25rem;" id="skillCard">
-        <div class="eyebrow">Skills Analysis</div>
-        <p class="help" style="margin-bottom:.6rem;">Quick Check’s internal skill groups. They are not official IELTS sub-scores.</p>
-        <div class="grid grid-2" id="skillBars"></div>
-      </section>
-
-      <section class="grid grid-2" style="margin-bottom:1.25rem;">
-        <div class="card">
-          <div class="eyebrow">Strengths</div>
-          <ul id="strengths" style="margin:0; padding-left:1.1rem; color:var(--muted);"></ul>
-        </div>
-        <div class="card">
-          <div class="eyebrow">Weaknesses</div>
-          <ul id="weaknesses" style="margin:0; padding-left:1.1rem; color:var(--muted);"></ul>
-        </div>
-      </section>
-
-      <section class="card" style="margin-bottom:1.25rem;">
-        <div class="eyebrow">Practice Recommendation</div>
-        <h2 id="recTitle">Your next step</h2>
-        <p id="recBody" style="margin-bottom:.8rem;"></p>
-        <div id="recActions" style="display:flex; gap:.5rem; flex-wrap:wrap;"></div>
-        <p class="help" style="margin-top:.8rem;">Explanations are built from your scores using Quick Check’s rules. The numbers themselves are never changed.</p>
-      </section>
-
-      <section class="card" style="margin-bottom:1.25rem;">
-        <div class="eyebrow">Writing and Speaking</div>
-        <p id="pendingNote" class="help" style="margin:0;"></p>
-      </section>
-
-      <section class="card">
-        <div class="eyebrow">Detailed Result</div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr><th>Section</th><th>Question set</th><th>Date</th><th>Score</th><th>Band</th><th>Status</th><th>Time</th></tr>
-            </thead>
-            <tbody id="detailRows"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-  </main>
+  </div>
 
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
-    import { SKILLS, typeStats, skillStats, recommend, explain } from "./js/ielts-catalog.js";
+    import { typeStats, skillStats, recommend, explain } from "./js/ielts-catalog.js";
 
     (async function () {
       "use strict";
       await IELTS.ready();
-      document.querySelectorAll("[data-developer-only]").forEach((el) => { el.hidden = !IELTS.isDeveloper(); });
-
       const $ = (id) => document.getElementById(id);
       const esc = (text) => String(text == null ? "" : text)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-      $("modeSwitch").innerHTML = IELTS.modeSwitchHTML("ielts");
+      const u = IELTS.user && IELTS.user();
+      const name = (u && (u.displayName || (u.email || "").split("@")[0])) || "Student";
+      $("sideName").textContent = name; $("topName").textContent = name;
+      $("sideAvatar").textContent = name.charAt(0).toUpperCase(); $("topAvatar").textContent = name.charAt(0).toUpperCase();
+
+      const ICON = {
+        listening: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>',
+        reading: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',
+        writing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>',
+        speaking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>'
+      };
+      const TROPHY = '<svg class="rs-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>';
+      const OK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M7 12l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
+      const NO = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e61241"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
       const all = IELTS.results();
-      if (!all.length) {
-        $("empty").classList.remove("hidden");
-        return;
-      }
+      if (!all.length) { $("empty").classList.remove("hidden"); return; }
       $("content").classList.remove("hidden");
 
       const latest = IELTS.latestResultBySkill();
-      const bands = [];
-      const pending = [];
+      const bands = [], pending = [];
       IELTS.SKILLS.forEach((s) => {
         if (latest[s] && latest[s].band != null) bands.push(latest[s].band);
         if (latest[s] && latest[s].status === "pending_ai") pending.push(s);
       });
       const complete = IELTS.SKILLS.every((s) => latest[s]);
+      let overall = null;
+      if (bands.length) overall = Math.round((bands.reduce((a, b) => a + b, 0) / bands.length) * 2) / 2;
+      const message = overall == null ? "Your score appears when the review is complete."
+        : overall >= 7 ? "Excellent work!\nKeep going to reach your target band."
+        : overall >= 6 ? "Good performance!\nKeep going to reach your target band."
+        : "Keep practising.\nFocus on your weakest section below.";
 
-      // Overall band: mean of scored sections, rounded to the nearest 0.5.
-      let overall = "—";
-      if (bands.length) {
-        const mean = bands.reduce((a, b) => a + b, 0) / bands.length;
-        overall = (Math.round(mean * 2) / 2).toFixed(1);
+      const first = all[0];
+      $("metaDate").textContent = "Completed on " + new Date(first.date).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(",", " ·");
+      const mins = Math.round((first.durationSec || 0) / 60);
+      $("metaDuration").textContent = "Duration: " + (mins || "—") + " Minutes";
+      $("heroLine").textContent = "Great job! Here are your results for IELTS Mock Test.";
+
+      // Score row: overall, then one card per section
+      const msgParts = message.split("\n");
+      $("scores").innerHTML =
+        '<div class="rs-overall"><div class="rs-overall-top">' + TROPHY + "Overall Band Score</div>" +
+        '<div class="rs-overall-score"><b>' + (overall == null ? "—" : overall.toFixed(1)) + "</b><span>/ 9.0</span></div>" +
+        "<p>" + esc(msgParts[0]) + "</p>" + (msgParts[1] ? "<p>" + esc(msgParts[1]) + "</p>" : "") + "</div>" +
+        IELTS.SKILLS.map(function (s) {
+          const r = latest[s];
+          let body;
+          if (!r) body = '<span class="rs-pending">Not taken</span>';
+          else if (r.status === "scored") {
+            const pct = r.total ? Math.round((r.correct / r.total) * 100) : 0;
+            body = '<div class="rs-skill-score">' + r.band.toFixed(1) + " <small>/ 9.0</small></div>" +
+              '<div class="rs-bar"><span style="width:' + pct + '%"></span></div><div class="rs-pct">' + pct + "%</div>";
+          } else {
+            body = '<span class="rs-pending">Pending AI review</span>';
+          }
+          return '<div class="rs-skill"><span class="rs-skill-icon">' + ICON[s] + "</span><h3>" + IELTS.SKILL_LABEL[s] + "</h3>" + body + "</div>";
+        }).join("");
+
+      // Recommendation: first two priorities from the weakest scored skills
+      const moduleRows = (m) => (latest[m] && latest[m].itemResults) || [];
+      const analysed = ["listening", "reading"].map(function (m) { return { module: m, rows: moduleRows(m) }; }).filter(function (x) { return x.rows.length; });
+      const primary = analysed[0];
+      let rec = null, skills = null;
+      if (primary) {
+        skills = skillStats(primary.module, primary.rows);
+        rec = recommend(primary.module, skills);
       }
-      $("overall").textContent = overall;
-      $("overallNote").textContent = complete && !pending.length ? "/ 9.0" : "Partial · " + bands.length + " of 4 scored";
-      $("meta").textContent = "Last completed " + new Date(all[0].date).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) +
-        " · Test type: IELTS Academic";
+      const practiceCard = function (n, module, title, text, link) {
+        const published = !!(link && IELTS.findPractice(link.module, link.n));
+        const btn = published
+          ? '<a class="rs-cta" href="test.html?skill=' + link.module + "&practice=" + link.n + '">Start ' + esc(IELTS.SKILL_LABEL[link.module]) + " Practice " + ICON_ARROW + "</a>"
+          : '<span class="rs-cta is-off">' + (link ? "Not published yet" : "No priority yet") + "</span>";
+        return '<div class="rs-prio-card"><span class="rs-tag">Priority ' + n + "</span>" +
+          '<div class="rs-prio-row"><span class="rs-prio-icon">' + ICON[module] + "</span><div><h4>" + esc(IELTS.SKILL_LABEL[module]) + " Practice<br>" + esc(title) + "</h4>" +
+          "<p>" + esc(text) + "</p></div></div>" + btn + "</div>";
+      };
+      const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      if (rec && (rec.status === "none" || rec.status === "maintain")) {
+        $("prio").innerHTML = practiceCard(1, primary.module, "Keep it up", rec.message, null) +
+          practiceCard(2, primary.module, "Take another mock test", "Your scores are strong. Keep practising with another set.", null);
+      } else if (rec) {
+        const alt = (rec.alternatives || [])[0];
+        $("prio").innerHTML = practiceCard(1, primary.module, rec.primary.title, explain(primary.module, rec), rec.primary) +
+          (alt ? practiceCard(2, alt.module, alt.title, "Second priority from your weakest areas.", alt)
+            : practiceCard(2, primary.module, "No second priority yet", "Complete the other section to see a second priority.", null));
+      } else {
+        $("prio").innerHTML = '<div class="rs-prio-card"><span class="rs-tag">Priority 1</span><p>Take a Listening or Reading test to get your recommendation.</p><a class="rs-cta" href="index.html">Start a Mock Test</a></div>';
+      }
 
-      // Skill cards
-      const cards = $("skillCards");
-      IELTS.SKILLS.forEach((s) => {
-        const r = latest[s];
-        let inner;
-        if (!r) {
-          inner = '<span class="pill">Not taken</span><p style="margin-top:.5rem;">Start this section to see your score.</p>';
-        } else if (r.status === "scored") {
-          const pct = r.total ? Math.round((r.correct / r.total) * 100) : 0;
-          inner = '<div class="stat-label">Band score</div><div class="score-small">' + r.band.toFixed(1) + " / 9.0</div>" +
-            '<div class="stat-label">' + r.correct + " of " + r.total + " correct</div>" +
-            '<div class="progress"><span style="width:' + pct + '%"></span></div>';
-        } else if (s === "writing") {
-          inner = '<span class="pill warn">Pending AI review</span><div class="stat-label" style="margin-top:.5rem;">Words per task: ' +
-            Object.values(r.wordCounts || {}).join(", ") + "</div>";
-        } else {
-          inner = '<span class="pill warn">Pending AI review</span><div class="stat-label" style="margin-top:.5rem;">Answers recorded: ' +
-            (r.recorded || 0) + " of " + (r.total || 0) + "</div>";
+      // Detailed result: one card per Listening or Reading section
+      const cardFor = function (module, groupSize) {
+        const r = latest[module];
+        const rows = moduleRows(module);
+        if (!r || !rows.length) {
+          return '<div class="rs-card"><div class="rs-card-head"><span class="rs-skill-icon">' + ICON[module] + "</span><h3>" + IELTS.SKILL_LABEL[module] + "</h3></div><p class=\"rs-note\">Not taken yet.</p></div>";
         }
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = "<h3>" + IELTS.SKILL_LABEL[s] + "</h3>" + inner;
-        cards.appendChild(card);
+        const pct = r.total ? Math.round((r.correct / r.total) * 100) : 0;
+        const sorted = rows.slice().sort(function (a, b) { return (a.num || 0) - (b.num || 0); });
+        const groups = [];
+        for (let i = 0; i < sorted.length; i += groupSize) groups.push(sorted.slice(i, i + groupSize));
+        const tableRows = groups.map(function (g) {
+          const from = g[0].num || (groups.indexOf(g) * groupSize + 1);
+          const to = g[g.length - 1].num || (from + g.length - 1);
+          const allRight = g.every(function (x) { return x.correct; });
+          return "<tr><td>" + from + "–" + to + "</td><td>" + esc(g.map(function (x) { return x.given || "—"; }).join(", ")) +
+            "</td><td>" + esc(g.map(function (x) { return x.expected || "—"; }).join(", ")) + "</td><td>" +
+            (allRight ? '<span class="rs-res ok">' + OK + "Correct</span>" : '<span class="rs-res no">' + NO + "Incorrect</span>") + "</td></tr>";
+        }).join("");
+        const itemRows = sorted.map(function (x) {
+          return "<tr><td>" + (x.num || "—") + "</td><td>" + esc(x.given || "—") + "</td><td>" + esc(x.expected || "—") + "</td><td>" +
+            (x.correct ? '<span class="rs-res ok">' + OK + "Correct</span>" : '<span class="rs-res no">' + NO + "Incorrect</span>") + "</td></tr>";
+        }).join("");
+        const id = "items-" + module;
+        return '<div class="rs-card">' +
+          '<div class="rs-card-head"><span class="rs-skill-icon">' + ICON[module] + "</span><h3>" + IELTS.SKILL_LABEL[module] + '</h3><span class="rs-band">Band ' + r.band.toFixed(1) + "</span></div>" +
+          '<div class="rs-progress"><div class="rs-bar"><span style="width:' + pct + '%"></span></div><b>' + pct + "%</b></div>" +
+          '<table class="rs-table"><thead><tr><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr></thead>' +
+          "<tbody>" + tableRows + "</tbody></table>" +
+          '<button type="button" class="rs-view" data-toggle="' + id + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>View Answer &amp; Explanation ' + ICON_ARROW + "</button>" +
+          '<div class="rs-items" id="' + id + '"><table class="rs-table"><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr></thead><tbody>' + itemRows + "</tbody></table>" +
+          '<p class="rs-note">Answers from tests taken before this update show "—" for answers.</p></div></div>';
+      };
+      $("detail").innerHTML = cardFor("listening", 5) + cardFor("reading", 10);
+      document.getElementById("detail").addEventListener("click", function (e) {
+        const b = e.target.closest("[data-toggle]");
+        if (b) document.getElementById(b.dataset.toggle).classList.toggle("is-open");
       });
+
       $("pendingNote").textContent = pending.length
         ? IELTS.SKILL_LABEL[pending[0]] + (pending.length > 1 ? " and " + IELTS.SKILL_LABEL[pending[1]] : "") +
           " are waiting for AI review. Their scores are not included in the overall band until the review is complete."
-        : "Writing and Speaking are fully reviewed.";
-
-      // ---------- Question type and skill analysis (Listening and Reading) ----------
-      const moduleRows = (m) => (latest[m] && latest[m].itemResults) || [];
-      const listening = moduleRows("listening");
-      const reading = moduleRows("reading");
-      const analysed = [
-        { module: "listening", rows: listening },
-        { module: "reading", rows: reading }
-      ].filter((x) => x.rows.length);
-
-      const typeRowsHTML = [];
-      analysed.forEach((x) => {
-        typeStats(x.rows).forEach((t) => {
-          const status = t.pct == null ? "Not tested" : t.pct >= 80 ? "Strength" : t.pct >= 50 ? "Developing" : "Weakness";
-          typeRowsHTML.push("<tr><td>" + esc(IELTS.SKILL_LABEL[x.module]) + "</td><td>" + esc(t.label) + "</td><td>" +
-            t.correct + " / " + t.total + "</td><td>" + t.pct + "%</td><td>" + status + "</td></tr>");
-        });
-      });
-      $("typeRows").innerHTML = typeRowsHTML.join("") || '<tr><td colspan="5" class="help">Take a Listening or Reading test to see question-type analysis.</td></tr>';
-
-      // Skill bars: use the module that has data (Listening first, then Reading).
-      const primary = analysed[0];
-      let skillsForRec = null;
-      let recMarkup = "";
-      if (primary) {
-        skillsForRec = skillStats(primary.module, primary.rows);
-        const skillBars = Object.values(skillsForRec).map((s) => {
-          const label = s.pct == null ? "Not tested" : s.category === "high_priority" ? "High priority weakness"
-            : s.category === "weakness" ? "Weakness" : s.category === "developing" ? "Developing" : "Strength";
-          const width = s.pct == null ? 0 : s.pct;
-          return '<div class="card"><div style="display:flex;justify-content:space-between;gap:.5rem;"><strong>' + esc(s.label) +
-            '</strong><span class="pill ' + (s.category === "strength" ? "ok" : s.category === "not_tested" ? "" : "warn") + '">' + esc(label) + "</span></div>" +
-            '<div class="progress"><span style="width:' + width + '%"></span></div>' +
-            '<div class="stat-label" style="margin-top:.4rem;">' + (s.pct == null ? "Belum diuji" : s.pct + "% · " + s.correct + " of " + s.total + " correct") +
-            " · Evidence: " + esc(s.evidence.replace("_", " ").toLowerCase()) + "</div></div>";
-        }).join("");
-        $("skillBars").innerHTML = skillBars;
-
-        const rec = recommend(primary.module, skillsForRec);
-        const strengths = Object.values(skillsForRec).filter((s) => s.category === "strength").map((s) => s.label);
-        const weak = Object.values(skillsForRec).filter((s) => s.pct != null && s.category !== "strength" && s.category !== "developing")
-          .sort((a, b) => a.pct - b.pct).map((s) => s.label + " (" + s.pct + "%)");
-        $("strengths").innerHTML = strengths.map((x) => "<li>" + esc(x) + "</li>").join("") || "<li>No strong skill yet.</li>";
-        $("weaknesses").innerHTML = weak.map((x) => "<li>" + esc(x) + "</li>").join("") || "<li>No priority weakness detected.</li>";
-
-        $("recTitle").textContent = rec.status === "none" ? "No analysis yet"
-          : rec.status === "maintain" ? "Keep it up" : "Focus on " + rec.skill.label;
-        $("recBody").textContent = explain(primary.module, rec);
-
-        const actions = [];
-        const link = (p, primaryBtn) => {
-          const published = !!IELTS.findPractice(p.module, p.n);
-          const cls = primaryBtn ? "btn btn-primary" : "btn btn-secondary";
-          const label = (primaryBtn ? "Start " : "Alternative: ") + p.title;
-          return published
-            ? '<a class="' + cls + '" href="test.html?skill=' + p.module + "&practice=" + p.n + '">' + esc(label) + "</a>"
-            : '<span class="pill warn">' + esc(label) + " · belum tersedia</span>";
-        };
-        if (rec.primary) actions.push(link(rec.primary, true));
-        (rec.alternatives || []).forEach((p) => actions.push(link(p, false)));
-        if (rec.status === "none" || rec.status === "maintain") {
-          actions.push('<a class="btn btn-secondary" href="index.html">Take a mock test</a>');
-        }
-        $("recActions").innerHTML = actions.join("");
-      } else {
-        $("skillBars").innerHTML = '<p class="help">Skills analysis appears after a Listening or Reading test.</p>';
-        $("recTitle").textContent = "Take a Listening or Reading test";
-        $("recBody").textContent = "Scores for Writing and Speaking need AI review, so the skill analysis uses Listening and Reading only.";
-        $("strengths").innerHTML = "<li>—</li>";
-        $("weaknesses").innerHTML = "<li>—</li>";
-        $("recActions").innerHTML = '<a class="btn btn-primary" href="index.html">Start a Mock Test</a>';
-      }
-
-      // ---------- Detailed rows ----------
-      $("detailRows").innerHTML = all.slice(0, 20).map((r) => {
-        const score = r.status === "scored" ? r.correct + " / " + r.total
-          : r.skill === "writing" ? Object.values(r.wordCounts || {}).join(" + ") + " words" : (r.recorded || 0) + " recorded";
-        const band = r.band != null ? r.band.toFixed(1) : "—";
-        const status = r.status === "scored" ? '<span class="pill ok">Scored</span>' : '<span class="pill warn">AI review</span>';
-        const mins = Math.floor((r.durationSec || 0) / 60) + "m " + ((r.durationSec || 0) % 60) + "s";
-        return "<tr><td>" + esc(IELTS.SKILL_LABEL[r.skill]) + "</td><td>" + esc(r.setTitle) + "</td><td>" +
-          esc(new Date(r.date).toLocaleDateString("en-US", { dateStyle: "medium" })) + "</td><td>" + esc(score) +
-          "</td><td>" + band + "</td><td>" + status + "</td><td>" + mins + "</td></tr>";
-      }).join("");
+        : (complete ? "All four sections are reviewed." : "Take the other sections to complete your overall band.");
     })();
   </script>
 </body>
