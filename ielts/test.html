@@ -51,9 +51,32 @@
         "IELTS " + IELTS.SKILL_LABEL[skill] + (flow === "mock" ? " · Mock Test" : (practiceN ? " · Practice " + practiceN : ""));
 
       let set = null;
+      let nextDate = null;
       if (params.get("set")) set = IELTS.findSet(params.get("set"));
       else if (practiceN) set = IELTS.findPractice(skill, practiceN);
-      else set = IELTS.setsFor(skill)[0] || null;
+      else {
+        // A mock test is only the set scheduled for today's date in the developer calendar.
+        const todayKey = IELTS.dayKey(new Date());
+        const scheduled = IELTS.setsFor(skill).filter(function (x) { return x.date; });
+        set = scheduled.find(function (x) { return x.date === todayKey; }) || null;
+        if (!set) {
+          const later = scheduled.filter(function (x) { return x.date > todayKey; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+          nextDate = later.length ? later[0].date : null;
+        }
+      }
+
+      if (!set && !practiceN && !params.get("set")) {
+        const label = IELTS.SKILL_LABEL[skill];
+        root.innerHTML =
+          '<div class="card"><h2>No ' + label + ' test scheduled for today</h2>' +
+          "<p>" + (nextDate
+            ? "Your next " + label + " test is scheduled for " + nextDate + "."
+            : "There is no " + label + " test scheduled yet. Please check back later.") + "</p>" +
+          '<a class="btn btn-primary" href="index.html">Back to IELTS Mock Test</a></div>';
+        timerEl.textContent = "--:--";
+        document.getElementById("submitBtn").disabled = true;
+        return;
+      }
 
       if (!set) {
         root.innerHTML =
