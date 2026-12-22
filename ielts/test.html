@@ -235,7 +235,8 @@
           body = '<input class="rd-input" type="text" data-id="' + esc(it.id) + '" aria-label="Answer ' + it.num + '" value="' +
             esc(value || "") + '" autocomplete="off">';
         }
-        return '<div class="rd-q" id="q-' + esc(it.id) + '"><div class="rd-qtext"><span class="rd-num">' + it.num + "</span><span>" +
+        const inline = it.type === "headings";
+        return '<div class="rd-q' + (inline ? " rd-q-inline" : "") + '" id="q-' + esc(it.id) + '"><div class="rd-qtext"><span class="rd-num">' + it.num + "</span><span>" +
           esc(it.prompt) + "</span></div>" + body + "</div>";
       }
 
@@ -315,8 +316,12 @@
           const sub = text.slice(a, b);
           const local = marks.filter(function (m) { return m.at >= a && m.at + m.len <= b; })
             .map(function (m) { return { at: m.at - a, len: m.len, it: m.it }; });
-          const html = paragraphHTML(sub, local, makeInput);
-          if (!local.length && sub.trim().length <= 60 && bounds.length > 1) {
+          const dash = /^\s*-\s+/.exec(sub);
+          const html = paragraphHTML(dash ? sub.slice(dash[0].length) : sub, dash ? local.map(function (m) { return { at: m.at - dash[0].length, len: m.len, it: m.it }; }) : local, makeInput);
+          if (dash && asList) {
+            if (!open) { out += '<ul class="rd-notes">'; open = true; }
+            out += '<li class="rd-ndash">' + html + "</li>";
+          } else if (!local.length && sub.trim().length <= 60 && bounds.length > 1) {
             close();
             out += '<div class="rd-nhead">' + html + "</div>";
           } else if (asList) {
@@ -354,13 +359,13 @@
           let placed = false;
           const cells = String(it.prompt).split(" — ").map(function (c) {
             const m = /_{2,}/.exec(c);
-            if (m) { placed = true; return "<td>" + esc(c.slice(0, m.index)) + textInput(it) + esc(c.slice(m.index + m[0].length)) + "</td>"; }
+            if (m) { placed = true; return "<td>" + esc(c.slice(0, m.index)) + numTag(it) + textInput(it) + esc(c.slice(m.index + m[0].length)) + "</td>"; }
             return "<td>" + esc(c) + "</td>";
           });
-          if (!placed) cells.push("<td>" + textInput(it) + "</td>");
-          return '<tr><td class="rd-tnum">' + it.num + "</td>" + cells.join("") + "</tr>";
+          if (!placed) cells.push("<td>" + numTag(it) + textInput(it) + "</td>");
+          return "<tr>" + cells.join("") + "</tr>";
         }).join("");
-        const heads = list[0].headers && list[0].headers.length ? '<thead><tr><th></th>' + list[0].headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead>" : "";
+        const heads = list[0].headers && list[0].headers.length ? '<thead><tr>' + list[0].headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead>" : "";
         return '<table class="rd-table">' + heads + "<tbody>" + rows + "</tbody></table>";
       }
 
@@ -398,8 +403,8 @@
       function typeBody(list, part, sp) {
         switch (list[0].type) {
           case "matchfeat": return wordListHTML(list, sp.title) + gridHTML(list);
-          case "headings":
-          case "matchend": return wordListHTML(list, sp.title) + list.map(readingQ).join("");
+          case "headings": return wordListHTML(list, sp.title) + list.map(readingQ).join("");
+          case "matchend": return list.map(readingQ).join("") + wordListHTML(list, sp.title);
           case "summary": return mergedHTML(list, "para");
           case "summarybox": return wordListHTML(list, sp.title) + mergedHTML(list, "box");
           case "note": return mergedHTML(list, "list");
