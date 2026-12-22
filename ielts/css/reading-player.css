@@ -124,3 +124,18 @@ body.reading-mode #saveMsg { position: fixed; left: 50%; transform: translateX(-
 .rd-labels { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 14px; }
 .rd-label-row { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--rd-ink); }
 .rd-table thead th { padding: 6px 10px; border: 1px solid var(--rd-box); background: #f9fafb; text-align: left; font-weight: 700; font-size: 13px; }
+
+/* Highlights, notes and the right-click menu on the passage */
+.rd-hl { background: #fff1a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+.rd-note-flag { color: #b45309; font-size: 10px; margin-left: 2px; }
+.rd-menu { position: fixed; z-index: 30; min-width: 170px; background: #fff; border: 1px solid var(--rd-box); border-radius: 6px; box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18); padding: 4px; display: grid; }
+.rd-menu button { text-align: left; border: 0; background: transparent; padding: 7px 10px; font: 400 13px "Inter", sans-serif; color: var(--rd-ink); border-radius: 4px; cursor: pointer; }
+.rd-menu button:hover { background: var(--rd-soft); }
+.rd-menu.hidden, .rd-notebox.hidden, .rd-menu .hidden { display: none; }
+.rd-notebox { position: fixed; z-index: 30; width: 360px; max-width: calc(100vw - 16px); background: #fff; border: 1px solid var(--rd-box); border-radius: 8px; box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18); padding: 10px; display: grid; gap: 8px; }
+.rd-notebox textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--rd-box); border-radius: 4px; padding: 6px 8px; font: 400 13px "Inter", sans-serif; resize: vertical; }
+.rd-notehead { font-size: 13px; font-weight: 700; color: var(--rd-ink); }
+.rd-noteactions { display: flex; gap: 8px; justify-content: flex-end; }
+.rd-noteactions button { height: 28px; padding: 0 12px; border: 1px solid var(--rd-box); border-radius: 4px; background: #fff; font: 400 13px "Inter", sans-serif; color: var(--rd-ink); cursor: pointer; }
+.rd-noteactions button:first-child { background: var(--rd-blue); border-color: var(--rd-blue); color: #fff; }
+

@@ -456,7 +456,7 @@
         const total = ordered.length;
         const inPart = function (p) { return ordered.filter(function (it) { return partOf(it) === p; }); };
         const passageHTML = function (p) {
-          const paras = String(p.passage || "").split(/\n\n+/).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+          const paras = String(p.passage || "").split(/\n\n+/).map(function (t, i) { return '<p data-pi="' + i + '">' + paraHTML(p.part, i, t) + "</p>"; }).join("");
           return '<div class="rd-eyebrow">READING PASSAGE ' + p.part + '</div><h2 class="rd-ptitle">' + esc(p.title) + "</h2>" + paras + imagesHTML(p.images);
         };
         const navHTML = parts.map(function (p) {
@@ -521,6 +521,145 @@
           const idx = cur ? ordered.findIndex(function (x) { return x.id === cur.dataset.jump; }) : -1;
           goTo(ordered[Math.min(ordered.length - 1, Math.max(0, idx + delta))].id);
         }
+
+        // ---------- Highlights and notes on the passage (saved in this browser, per set) ----------
+        const markKey = "ielts-marks-" + set.id;
+        let marks = [];
+        try { marks = JSON.parse(localStorage.getItem(markKey) || "[]"); } catch (e) { marks = []; }
+        const saveMarks = function () { localStorage.setItem(markKey, JSON.stringify(marks)); };
+        const idOf = function () { return "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+
+        // Paragraph text with its highlights. Overlapping highlights show the one added last.
+        function paraHTML(partNo, pi, text) {
+          const mine = marks.filter(function (m) { return m.part === partNo && m.pi === pi; });
+          if (!mine.length) return esc(text);
+          const cuts = [0, text.length];
+          mine.forEach(function (m) { cuts.push(Math.min(m.start, text.length), Math.min(m.end, text.length)); });
+          const pts = cuts.filter(function (v, i, arr) { return arr.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+          let out = "";
+          for (let i = 0; i < pts.length - 1; i++) {
+            const a = pts[i], b = pts[i + 1];
+            const seg = text.slice(a, b);
+            const cover = mine.filter(function (m) { return m.start <= a && m.end >= b; });
+            if (!cover.length) { out += esc(seg); continue; }
+            const top = cover[cover.length - 1];
+            out += '<mark class="rd-hl" data-mark="' + esc(top.id) + '"' + (top.note ? ' title="' + esc(top.note) + '"' : "") + ">" + esc(seg) + "</mark>";
+            if (top.note && b === top.end) out += '<sup class="rd-note-flag" aria-label="Has a note">✎</sup>';
+          }
+          return out;
+        }
+        function paintPassage() {
+          const panel = document.getElementById("rdPassage");
+          const part = parts.find(function (x) { return x.part === curPart; });
+          if (!part) return;
+          const top = panel.scrollTop;
+          panel.innerHTML = passageHTML(part);
+          panel.scrollTop = top;
+        }
+
+        // Adds the menu and note box once.
+        root.insertAdjacentHTML("beforeend",
+          '<div class="rd-menu hidden" id="rdMenu" role="menu">' +
+            '<button type="button" data-act="hl" role="menuitem">Highlight</button>' +
+            '<button type="button" data-act="note" role="menuitem">Add note</button>' +
+            '<button type="button" data-act="editnote" role="menuitem">Edit note</button>' +
+            '<button type="button" data-act="unhl" role="menuitem">Remove highlight</button>' +
+          "</div>" +
+          '<div class="rd-notebox hidden" id="rdNoteBox" role="dialog" aria-label="Note">' +
+            '<div class="rd-notehead">Note on the passage</div>' +
+            '<textarea id="rdNoteText" rows="3" maxlength="400" placeholder="Write your note"></textarea>' +
+            '<div class="rd-noteactions"><button type="button" id="rdNoteSave">Save note</button><button type="button" id="rdNoteCancel">Cancel</button></div>' +
+          "</div>");
+        const menu = document.getElementById("rdMenu");
+        const noteBox = document.getElementById("rdNoteBox");
+        const noteText = document.getElementById("rdNoteText");
+        let pending = null;   // { part, pi, start, end, text } for a new highlight from the selection
+        let target = null;    // mark id under the pointer, if any
+        let noteFor = null;   // mark id whose note is being written
+
+        function closestPara(node) {
+          const el = node && node.nodeType === 3 ? node.parentElement : node;
+          const p = el && el.closest ? el.closest("p[data-pi]") : null;
+          return p && p.closest("#rdPassage") ? p : null;
+        }
+        function selectionSpan() {
+          const sel = window.getSelection();
+          if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+          const range = sel.getRangeAt(0);
+          const a = closestPara(range.startContainer), b = closestPara(range.endContainer);
+          if (!a || a !== b) return null;
+          const pre = document.createRange();
+          pre.selectNodeContents(a);
+          pre.setEnd(range.startContainer, range.startOffset);
+          const start = pre.toString().length;
+          const text = range.toString();
+          if (!text.trim()) return null;
+          return { part: curPart, pi: Number(a.dataset.pi), start: start, end: start + text.length, text: text };
+        }
+        function hideMenu() { menu.classList.add("hidden"); }
+        function hideNote() { noteBox.classList.add("hidden"); noteFor = null; }
+        function placeAt(el, x, y) {
+          el.style.left = Math.min(x, window.innerWidth - el.offsetWidth - 8) + "px";
+          el.style.top = Math.min(y, window.innerHeight - el.offsetHeight - 8) + "px";
+        }
+
+        const passageEl = document.getElementById("rdPassage");
+        passageEl.addEventListener("contextmenu", function (e) {
+          const mk = e.target.closest && e.target.closest("mark.rd-hl");
+          const span = selectionSpan();
+          if (!span && !mk) return;
+          e.preventDefault();
+          hideNote();
+          pending = span;
+          target = mk ? mk.dataset.mark : null;
+          menu.querySelector('[data-act="hl"]').classList.toggle("hidden", !span);
+          menu.querySelector('[data-act="note"]').classList.toggle("hidden", !span);
+          const onMark = target ? marks.find(function (m) { return m.id === target; }) : null;
+          menu.querySelector('[data-act="editnote"]').classList.toggle("hidden", !onMark);
+          menu.querySelector('[data-act="unhl"]').classList.toggle("hidden", !onMark);
+          menu.classList.remove("hidden");
+          placeAt(menu, e.clientX, e.clientY);
+        });
+        document.addEventListener("click", function (e) {
+          if (!menu.contains(e.target)) hideMenu();
+          if (!noteBox.contains(e.target) && !(e.target.closest && e.target.closest("mark.rd-hl, [data-act]"))) hideNote();
+        });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") { hideMenu(); hideNote(); } });
+
+        function openNote(id) {
+          const m = marks.find(function (x) { return x.id === id; });
+          if (!m) return;
+          noteFor = id;
+          noteText.value = m.note || "";
+          noteBox.classList.remove("hidden");
+          placeAt(noteBox, (window.innerWidth - noteBox.offsetWidth) / 2, window.innerHeight - noteBox.offsetHeight - 80);
+          noteText.focus();
+        }
+        menu.addEventListener("click", function (e) {
+          const act = e.target.closest("[data-act]");
+          if (!act) return;
+          hideMenu();
+          if (act.dataset.act === "hl" && pending) {
+            marks.push(Object.assign({ id: idOf(), note: "" }, pending));
+            saveMarks(); paintPassage(); window.getSelection().removeAllRanges();
+          } else if (act.dataset.act === "note" && pending) {
+            const m = Object.assign({ id: idOf(), note: "" }, pending);
+            marks.push(m);
+            saveMarks(); paintPassage(); window.getSelection().removeAllRanges();
+            openNote(m.id);
+          } else if (act.dataset.act === "editnote" && target) {
+            openNote(target);
+          } else if (act.dataset.act === "unhl" && target) {
+            marks = marks.filter(function (m) { return m.id !== target; });
+            saveMarks(); paintPassage();
+          }
+        });
+        document.getElementById("rdNoteSave").addEventListener("click", function () {
+          const m = marks.find(function (x) { return x.id === noteFor; });
+          if (m) { m.note = noteText.value.trim(); saveMarks(); paintPassage(); }
+          hideNote();
+        });
+        document.getElementById("rdNoteCancel").addEventListener("click", hideNote);
 
         setPart(parts[0] ? parts[0].part : 1);
         document.getElementById("rdQuestions").addEventListener("scroll", function () { setPart(visiblePart()); });
