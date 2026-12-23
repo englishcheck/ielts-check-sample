@@ -120,20 +120,9 @@
           <span class="help" id="impMsg"></span>
         </div>
         <div class="pg-box" id="importProgress" hidden></div>
-      </div>
-        <div class="card" id="fieldManual" style="margin-bottom:1rem;">
-          <div class="stat-label" style="font-size:1rem; font-weight:700; color:var(--ielts-dark);">Manual Input</div>
-          <div class="help">Type a question yourself instead of using the list above. Each card is one question. Kolom text is optional and shows above the question. Jawaban: use / for other accepted answers. Pembahasan is the explanation shown to students after the test.</div>
-          <div style="overflow-x:auto; margin:.5rem 0;">
-            <table class="manual-table">
-              <thead><tr><th>Kolom text</th><th>Soal</th><th>Jawaban</th><th>Pembahasan</th><th>Part</th><th></th></tr></thead>
-              <tbody id="manualList"></tbody>
-            </table>
-          </div>
-          <button class="btn btn-secondary" type="button" id="addManualBtn">+ Add question</button>
-        </div>
-
-      <form id="setForm" class="card grid grid-2" style="gap:0 1.2rem;">
+        <details style="margin-top:1rem;">
+          <summary style="cursor:pointer; font-weight:700;">Set details</summary>
+      <form id="setForm" class="grid grid-2" style="gap:0 1.2rem; margin-top:.6rem;">
         <div class="field">
           <label for="fSkill">Section</label>
           <select id="fSkill">
@@ -206,6 +195,21 @@
           <span class="help" id="formMsg" style="align-self:center;"></span>
         </div>
       </form>
+        </details>
+      </div>
+        <div class="card" id="fieldManual" style="margin-bottom:1rem;">
+          <div class="stat-label" style="font-size:1rem; font-weight:700; color:var(--ielts-dark);">Manual Input</div>
+          <div class="help">Type a question yourself instead of using the list above. Each card is one question. Kolom text is optional and shows above the question. Jawaban: use / for other accepted answers. Pembahasan is the explanation shown to students after the test.</div>
+          <div style="overflow-x:auto; margin:.5rem 0;">
+            <table class="manual-table">
+              <thead><tr><th>Kolom text</th><th>Soal</th><th>Jawaban</th><th>Pembahasan</th><th>Part</th><th></th></tr></thead>
+              <tbody id="manualList"></tbody>
+            </table>
+          </div>
+          <button class="btn btn-secondary" type="button" id="addManualBtn">+ Add question</button>
+        </div>
+
+
     </section>
   </main>
 
