@@ -115,6 +115,12 @@ body.reading-mode #saveMsg { position: fixed; left: 50%; transform: translateX(-
 .rd-wgrid-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 18px; }
 .rd-wgrid .rd-wl { font-size: 14px; line-height: 1.5; }
 .rd-wgrid .rd-wl b { min-width: 18px; }
+/* Summary with a box: passage, dropdowns and word list in one card. */
+.rd-sumcard { margin: 14px 0 6px; padding: 18px 22px 20px; border: 1px solid #d9dde3; border-radius: 8px; background: #fff; }
+.rd-sumcard p.rd-summary { margin: 0; font-size: 15px; line-height: 2.15; }
+.rd-sumcard .rd-numtag { color: #6d28d9; font-weight: 700; }
+.rd-sumcard select.rd-inline { min-width: 74px; height: 26px; font-size: 13px; }
+.rd-sumcard .rd-wgrid { margin: 18px 0 0; background: #f9fafb; }
 .rd-multi { margin: 6px 0 14px; }
 .rd-mq { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
 .rd-multi .rd-opts.rd-stack { margin-left: 0; }

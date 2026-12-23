@@ -466,7 +466,7 @@
           case "headings": return wordListHTML(list, sp.title) + list.map(readingQ).join("");
           case "matchend": return list.map(readingQ).join("") + wordListHTML(list, sp.title);
           case "summary": return mergedHTML(list, "para");
-          case "summarybox": return mergedHTML(list, "box") + wordGridHTML(list);
+          case "summarybox": return '<div class="rd-sumcard">' + mergedHTML(list, "box") + wordGridHTML(list) + "</div>";
           case "note": return mergedHTML(list, "list");
           case "sentence": return list.map(sentenceRow).join("");
           case "table": return tableHTML(list);
