@@ -32,6 +32,10 @@
     .pg-steps li.pg-pending .pg-mark::before { content: "○"; }
     .status-ok { color: #067647 !important; font-weight: 600; }
     .status-err { color: #b42318 !important; font-weight: 600; }
+      .manual-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 760px; }
+    .manual-table th { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #d8e6f3; color: #0a3258; font-weight: 700; }
+    .manual-table td { padding: 0.4rem 0.5rem; vertical-align: top; border-bottom: 1px solid #eef3f8; }
+    .manual-table input, .manual-table textarea, .manual-table select { width: 100%; box-sizing: border-box; }
   </style>
 </head>
 <body class="dc-page">
@@ -103,8 +107,8 @@
     <section id="tab-editor" class="card hidden">
       <h2 id="editorTitle">Create question set</h2>
       <p class="help" style="margin-bottom:1rem;">Fill in the set, then add one item per line. Each line is one question.</p>
-      <div class="card" style="margin-bottom:1rem; padding:.8rem 1rem;">
-        <strong>Import a set from a file</strong>
+      <details class="card" style="margin-bottom:1rem; padding:.8rem 1rem;">
+        <summary style="cursor:pointer; font-weight:700;">Import a set from a file (automatic extraction)</summary>
         <p class="help" style="margin:.3rem 0 .6rem;">Choose the Paket folder. It holds the .docx file (sections, questions, answer key), the audio files Section_1.mp3 to Section_4.mp3 (Listening), and the picture files (.jpg, .jpeg, .jfif, .png). The form fills in every field and uploads the audio and pictures. Check it, then press Save set.</p>
         <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
           <select id="impSection" aria-label="Section">
@@ -116,7 +120,7 @@
           <span class="help" id="impMsg"></span>
         </div>
         <div class="pg-box" id="importProgress" hidden></div>
-      </div>
+      </details>
       <form id="setForm" class="grid grid-2" style="gap:0 1.2rem;">
         <div class="field">
           <label for="fSkill">Section</label>
@@ -182,7 +186,12 @@
         <div class="field" id="fieldManual" style="grid-column:1 / -1;">
           <label>Add question manually</label>
           <div class="help">Type a question yourself instead of using the list above. Each card is one question. Kolom text is optional and shows above the question. Jawaban: use / for other accepted answers. Pembahasan is the explanation shown to students after the test.</div>
-          <div id="manualList" style="display:grid; gap:.6rem; margin:.5rem 0;"></div>
+          <div style="overflow-x:auto; margin:.5rem 0;">
+            <table class="manual-table">
+              <thead><tr><th>Kolom text</th><th>Soal</th><th>Jawaban</th><th>Pembahasan</th><th>Part</th><th></th></tr></thead>
+              <tbody id="manualList"></tbody>
+            </table>
+          </div>
           <button class="btn btn-secondary" type="button" id="addManualBtn">+ Add question</button>
         </div>
         <div class="pg-box" id="saveProgress" hidden style="grid-column:1 / -1;"></div>
@@ -856,20 +865,15 @@
         document.querySelectorAll("#manualList .mp").forEach(function (sel) { sel.innerHTML = partOptionsHTML(sel.value); });
       }
       function addManualRow(item) {
-        const row = document.createElement("div");
-        row.className = "card manual-row";
-        row.style.cssText = "padding:.7rem .9rem; display:grid; gap:.45rem;";
+        const row = document.createElement("tr");
+        row.className = "manual-row";
         row.innerHTML =
-          '<div style="display:flex; gap:.5rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">' +
-            '<strong>Question</strong>' +
-            '<div style="display:flex; gap:.5rem; align-items:center;"><label class="help" style="margin:0;">Part</label><select class="mp">' +
-              partOptionsHTML(item ? item.part : "") + "</select>" +
-              '<button class="btn btn-secondary" type="button" data-remove-manual>Remove</button></div></div>' +
-          '<label style="margin:0; font-weight:600;">Kolom text</label>' +
-          '<textarea class="mctx" rows="2"></textarea>' +
-          '<label style="margin:0; font-weight:600;">Soal</label><input type="text" class="msoal">' +
-          '<label style="margin:0; font-weight:600;">Jawaban</label><input type="text" class="mans">' +
-          '<label style="margin:0; font-weight:600;">Pembahasan</label><textarea class="mexp" rows="2"></textarea>';
+          '<td><textarea class="mctx" rows="2" aria-label="Kolom text"></textarea></td>' +
+          '<td><input type="text" class="msoal" aria-label="Soal"></td>' +
+          '<td><input type="text" class="mans" aria-label="Jawaban"></td>' +
+          '<td><textarea class="mexp" rows="2" aria-label="Pembahasan"></textarea></td>' +
+          '<td><select class="mp" aria-label="Part">' + partOptionsHTML(item ? item.part : "") + "</select></td>" +
+          '<td><button class="btn btn-secondary" type="button" data-remove-manual>Remove</button></td>';
         row.querySelector(".mctx").value = item ? item.context || "" : "";
         row.querySelector(".msoal").value = item ? item.prompt || "" : "";
         row.querySelector(".mans").value = item ? item.answer || "" : "";
