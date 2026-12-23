@@ -730,6 +730,9 @@
         if (result.questions !== 40) {
           return fail("Import stopped: found " + result.questions + " questions. A Listening set needs 40.");
         }
+        if (result.passages !== 4) {
+          return fail("Import stopped: found " + result.passages + " Listening sections. A Listening set needs 4 (Section 1 to 4). If this is a Reading folder, choose Reading in the dropdown.");
+        }
         const missing = [];
         for (let n = 1; n <= result.passages; n++) if (!audioBySection[n]) missing.push("Section_" + n + ".mp3");
         if (missing.length) return fail("Import stopped: missing " + missing.join(", ") + ".");
@@ -779,10 +782,14 @@
         $("fItems").value = result.itemsText;
         $("fTranscript").value = "";
         refreshTargets();
-        attachments.forEach(function (a) {
-          $("assetTarget").value = a.num;
-          attachLine(a.line, a.isAudio);
-        });
+        try {
+          attachments.forEach(function (a) {
+            $("assetTarget").value = a.num;
+            attachLine(a.line, a.isAudio);
+          });
+        } catch (err) {
+          return fail("Filling the form stopped: " + err.message + " Nothing is saved yet; check the folder and try again.");
+        }
         const summary = "Imported " + docx.name + " (40 questions, " + result.passages + " sections, " + result.passages + " audio files). " + notes.join(" ");
         importProgress.done("Import finished. Check the form, then press Save set.");
         say("impMsg", summary.trim() + " Check it, then press Save set.", "ok");
