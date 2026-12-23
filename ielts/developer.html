@@ -392,8 +392,9 @@
             const have = sectionsOn(date);
             const count = Object.keys(have).length;
             const cls = count === 0 ? "is-empty" : count === IELTS.SKILLS.length ? "is-complete" : "is-partial";
-            cells.push('<button type="button" class="dc-day ' + cls + (calDay === date ? " is-selected" : "") + '" data-day="' + date + '">' +
-              '<span class="dc-day-no">' + d + '</span>' + ((d - 1) % 5 === 0 ? '<span class="dc-mock">Mock Test</span>' : '') + '<span class="dc-chip-row">' +
+            const isMock = (d - 1) % 5 === 0;
+            cells.push('<button type="button" class="dc-day ' + cls + (isMock ? " is-mock" : "") + (calDay === date ? " is-selected" : "") + '" data-day="' + date + '">' +
+              '<span class="dc-day-no">' + d + '</span>' + (isMock ? '<span class="dc-mock">Mock Test</span>' : '') + '<span class="dc-chip-row">' +
               IELTS.SKILLS.map(function (s) {
                 return '<span class="dc-chip' + (have[s] ? " is-done" : "") + '" title="' + IELTS.SKILL_LABEL[s] + '">' + CHIP[s] + "</span>";
               }).join("") + "</span></button>");
@@ -406,7 +407,8 @@
             panel = '<div class="dc-panel"><div class="dc-panel-title">' + dd + " " + MONTH_NAMES[calMonth] + " " + calYear + "</div>" +
               (sets.length ? sets.map(function (x) {
                 return '<div class="dc-row"><span><b>' + esc(IELTS.SKILL_LABEL[x.skill]) + "</b> · " + esc(x.title) + " · " + (x.items || []).length + " items</span>" +
-                  '<button type="button" data-cal-edit="' + esc(x.id) + '">Edit</button></div>';
+                  '<span><a class="dc-preview" href="test.html?set=' + encodeURIComponent(x.id) + '" target="_blank" rel="noopener">Preview test</a> ' +
+                  '<button type="button" data-cal-edit="' + esc(x.id) + '">Edit</button></span></div>';
               }).join("") : '<p class="dc-detail-hint">No sets on this day yet.</p>') +
               '<div class="dc-add">' + IELTS.SKILLS.filter(function (s) { return !have[s]; }).map(function (s) {
                 return '<button type="button" data-cal-add="' + s + '">+ ' + esc(IELTS.SKILL_LABEL[s]) + " set</button>";
