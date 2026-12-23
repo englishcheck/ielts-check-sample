@@ -208,6 +208,11 @@
           </div>
           <button class="btn btn-secondary" type="button" id="addManualBtn">+ Add question</button>
         </div>
+        <div class="card" id="fieldSmart" style="margin-bottom:1rem;">
+          <div class="stat-label" style="font-size:1rem; font-weight:700; color:var(--ielts-dark);">Smart Paste</div>
+          <div class="help">The same boxes as the TOEFL editor, one set per part. <strong>Question Input</strong>: a number line starts each question (use the test's own numbers, so Part 2 can start at 11), then its text, then options <code class="fmt">(A)</code> to <code class="fmt">(D)</code>. <strong>Answer Key</strong>: one line per question, e.g. <code class="fmt">11. C</code>. <strong>Explanation</strong> (optional): <code class="fmt">11. text</code>, shown to students after the test.</div>
+          <div id="smartParts"></div>
+        </div>
 
 
     </section>
@@ -215,7 +220,7 @@
 
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
-    import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems } from "./js/ielts-catalog.js";
+    import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems, parseSmartBlocks, serializeSmartBlocks } from "./js/ielts-catalog.js";
     import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { readingFromDocx, listeningFromDocx } from "./js/docx-reading.js";
@@ -696,6 +701,8 @@
           : 'Start each passage with <code class="fmt">## Passage 1 | Title</code>, then its paragraphs (separate paragraphs with a blank line). A picture for a Diagram Label question goes on a line <code class="fmt">@image | link | alt text</code> under its passage. The upload row below adds it.';
         refreshTargets();
         $("fieldManual").classList.toggle("hidden", !isReading && !isListening);
+        $("fieldSmart").classList.toggle("hidden", !isReading && !isListening);
+        renderSmartBoxes();
         $("fItems").required = !isReading && !isListening;
         refreshManualParts();
         $("fPart").closest(".field").classList.toggle("hidden", isReading || isListening);
@@ -941,6 +948,64 @@
       });
       $("fPassage").addEventListener("input", refreshManualParts);
 
+      // ---------- Smart Paste (Listening and Reading): question input, answer key and explanation per part ----------
+      const SMART_QUESTION_PLACEHOLDER = "1. What does the man suggest?\n(A) Cancel the trip\n(B) Take a taxi\n(C) Leave earlier\n(D) Book a room";
+      function readSmartBoxes() {
+        const out = {};
+        document.querySelectorAll("#smartParts .smart-part").forEach(function (box) {
+          out[box.dataset.part] = {
+            questions: box.querySelector(".smart-q").value,
+            key: box.querySelector(".smart-key").value,
+            explanation: box.querySelector(".smart-exp").value
+          };
+        });
+        return out;
+      }
+      // Rebuilds one box set per section or passage, keeping what was typed for parts that still exist.
+      function renderSmartBoxes(values) {
+        const keep = values || readSmartBoxes();
+        const isListening = $("fSkill").value === "listening";
+        let nums = [];
+        try {
+          nums = (isListening ? parseSectionList($("fPassage").value, "Section") : parseReadingPassages($("fPassage").value)).map(function (p) { return p.part; });
+        } catch (e) { nums = []; }
+        const host = $("smartParts");
+        if (!nums.length) {
+          host.innerHTML = '<p class="help">Add a ' + (isListening ? "section" : "passage") + " heading above first.</p>";
+          return;
+        }
+        host.innerHTML = nums.map(function (n) {
+          return '<details class="smart-part" data-part="' + n + '" open style="margin-top:.6rem;">' +
+            '<summary style="cursor:pointer; font-weight:700;">' + (isListening ? "Section " : "Passage ") + n + "</summary>" +
+            '<div class="grid grid-2" style="gap:.6rem 1.2rem; margin-top:.5rem;">' +
+            '<div class="field" style="grid-column:1 / -1;"><label>Question Input (Smart Paste)</label><textarea class="smart-q" rows="8" style="font-family:ui-monospace,Menlo,monospace; font-size:.85rem;"></textarea></div>' +
+            '<div class="field"><label>Answer Key</label><textarea class="smart-key" rows="5" style="font-family:ui-monospace,Menlo,monospace; font-size:.85rem;"></textarea></div>' +
+            '<div class="field"><label>Explanation (optional)</label><textarea class="smart-exp" rows="5"></textarea></div>' +
+            "</div></details>";
+        }).join("");
+        host.querySelectorAll(".smart-part").forEach(function (box) {
+          const v = keep[box.dataset.part] || {};
+          const q = box.querySelector(".smart-q"), k = box.querySelector(".smart-key"), x = box.querySelector(".smart-exp");
+          q.value = v.questions || "";
+          q.placeholder = SMART_QUESTION_PLACEHOLDER;
+          k.value = v.key || "";
+          k.placeholder = "1. B\n2. A";
+          x.value = v.explanation || "";
+        });
+      }
+      // Turns the boxes into items for the set. Each part is parsed on its own; empty boxes are skipped.
+      function addSmartItems(items, setId, errors, partNums) {
+        const boxes = readSmartBoxes();
+        partNums.forEach(function (p) {
+          const b = boxes[p] || {};
+          if (!(b.questions || "").trim() && !(b.key || "").trim() && !(b.explanation || "").trim()) return;
+          const r = parseSmartBlocks(p, b.questions, b.key, b.explanation, setId);
+          items.push(...r.items);
+          errors.push(...r.errors);
+        });
+      }
+      $("fPassage").addEventListener("input", function () { renderSmartBoxes(); });
+
       function resetForm(skill) {
         editingId = null;
         $("setForm").reset();
@@ -951,6 +1016,7 @@
         $("fPractice").value = "";
         $("formMsg").textContent = "";
         clearManualRows();
+        renderSmartBoxes({});
         applySkillFields();
       }
 
@@ -975,10 +1041,20 @@
         $("fTranscript").value = set.transcript || "";
         // Hand-typed items go back into their cards; the rest stay as lines.
         const handItems = (set.items || []).filter(function (it) { return it.manual; });
-        const lineSet = Object.assign({}, set, { items: (set.items || []).filter(function (it) { return !it.manual; }) });
+        const lineSet = Object.assign({}, set, { items: (set.items || []).filter(function (it) { return !it.manual && !it.smart; }) });
         $("fItems").value = set.parts && set.parts.length && (set.skill === "reading" || set.skill === "listening")
           ? serializeReadingItems(lineSet, set.skill === "listening" ? "Section" : "Passage")
           : (set.items || []).map(serializeItem).join("\n");
+        const smartByPart = {};
+        (set.items || []).filter(function (it) { return it.smart; }).forEach(function (it) {
+          (smartByPart[it.part] = smartByPart[it.part] || []).push(it);
+        });
+        const smartValues = {};
+        Object.keys(smartByPart).forEach(function (p) {
+          const txt = serializeSmartBlocks(smartByPart[p]);
+          smartValues[p] = { questions: txt.questions, key: txt.key, explanation: txt.explanation };
+        });
+        renderSmartBoxes(smartValues);
         clearManualRows();
         handItems.forEach(function (it) { addManualRow(it); });
         applySkillFields();
@@ -1011,6 +1087,7 @@
             const parsed = parseReadingItems($("fItems").value, setId, parts.map((p) => p.part), "listening");
             items = parsed.items;
             errors.push(...parsed.errors);
+            addSmartItems(items, setId, errors, parts.map((p) => p.part));
             addManualItems(items, setId, errors);
           }
           if (!items.length && !errors.length) errors.push("Add at least one question.");
@@ -1025,6 +1102,7 @@
             const parsed = parseReadingItems($("fItems").value, setId, parts.map((p) => p.part));
             items = parsed.items;
             errors.push(...parsed.errors);
+            addSmartItems(items, setId, errors, parts.map((p) => p.part));
             addManualItems(items, setId, errors);
           }
           if (!items.length && !errors.length) errors.push("Add at least one question.");
@@ -1038,6 +1116,13 @@
             }
           });
           if (!items.length && !errors.length) errors.push("Add at least one item.");
+        }
+        if (skill === "listening" || skill === "reading") {
+          const seen = {};
+          items.forEach(function (it) {
+            if (seen[it.id]) errors.push("Question " + it.num + " appears more than once. Give each question its own number.");
+            seen[it.id] = true;
+          });
         }
         if (errors.length) {
           say("formMsg", errors.slice(0, 3).join(" "), "err");

@@ -501,3 +501,96 @@ export function parseImportFile(text, section) {
     itemsText,
   };
 }
+
+// ---------- Smart Paste (Listening and Reading), the same three boxes as the TOEFL editor ----------
+// One set of boxes per part (Section or Passage). Numbers are the test's own numbers, so Part 2 can start at 11.
+//   Question input: "12. question text" starts a question, its lines are the prompt, then options "(A) text",
+//                   "A. text" or "A) text" in order from A. Two or more options.
+//   Answer key:     "12. B" (one per line).
+//   Explanation:    "12. text" (optional). Lines under it, without a number, continue the same explanation.
+const SMART_OPTION_RE = /^\(?([A-Za-z])[\.\)]\s*(.+)$/;
+const SMART_NUMBER_RE = /^(\d+)[\.\):\-]?\s*(.*)$/;
+const SMART_LETTERS = "ABCDEFGHIJ";
+
+export function parseSmartBlocks(part, questionsText, keyText, explanationText, idPrefix) {
+  const items = [];
+  const errors = [];
+  const blocks = [];
+  let cur = null;
+  let expected = null;
+  String(questionsText || "").split("\n").forEach(function (raw) {
+    const line = raw.trim();
+    if (!line) return;
+    const n = line.match(SMART_NUMBER_RE);
+    const startsBlock = n && (expected === null || parseInt(n[1], 10) === expected) && (!cur || cur.options.length >= 2);
+    if (startsBlock) {
+      cur = { num: parseInt(n[1], 10), prompt: n[2] ? [n[2]] : [], options: [] };
+      blocks.push(cur);
+      expected = cur.num + 1;
+      return;
+    }
+    if (!cur) {
+      errors.push("Part " + part + ": the question input must start with the question number, e.g. 1.");
+      return;
+    }
+    const o = line.match(SMART_OPTION_RE);
+    if (o) cur.options.push({ letter: o[1].toUpperCase(), text: o[2].trim() });
+    else if (cur.options.length) cur.options[cur.options.length - 1].text += " " + line;
+    else cur.prompt.push(line);
+  });
+
+  const key = {};
+  String(keyText || "").split("\n").forEach(function (raw) {
+    const m = raw.trim().match(/^(\d+)\s*[\.\):\-]?\s*[\.\):\-]?\s*([A-Za-z])\b/);
+    if (m) key[parseInt(m[1], 10)] = m[2].toUpperCase();
+  });
+
+  const explanation = {};
+  let last = null;
+  String(explanationText || "").split("\n").forEach(function (raw) {
+    const line = raw.trim();
+    if (!line) return;
+    const m = line.match(/^(\d+)[\.\):\-]?\s+(.*)$/);
+    if (m) { last = parseInt(m[1], 10); explanation[last] = m[2]; }
+    else if (last !== null) explanation[last] += " " + line;
+  });
+
+  const known = {};
+  blocks.forEach(function (b) {
+    known[b.num] = true;
+    const label = "Question " + b.num + " (part " + part + ")";
+    const prompt = b.prompt.join(" ").trim();
+    const letters = b.options.map(function (o) { return o.letter; });
+    const sequential = letters.every(function (l, i) { return l === SMART_LETTERS[i]; });
+    const answer = key[b.num];
+    const before = errors.length;
+    if (!prompt) errors.push(label + ": add the question text.");
+    if (b.options.length < 2 || !sequential) errors.push(label + ": options must be (A), (B) … in order, at least two.");
+    if (!answer) errors.push(label + ": no answer in the Answer Key.");
+    else if (!letters.includes(answer)) errors.push(label + ": the answer " + answer + " is not one of its options.");
+    if (errors.length > before) return;
+    items.push({
+      id: idPrefix + "-" + b.num, num: b.num, type: "mcq", part: part, instr: "",
+      prompt: prompt, options: b.options.map(function (o) { return o.text; }), answer: answer,
+      explanation: explanation[b.num] || "", smart: true
+    });
+  });
+  Object.keys(key).forEach(function (n) {
+    if (!known[n]) errors.push("Part " + part + ": the Answer Key has " + n + ", but there is no question " + n + " in the question input.");
+  });
+  return { items: items, errors: errors };
+}
+
+// The reverse of parseSmartBlocks, used when an existing set is opened for editing.
+export function serializeSmartBlocks(items) {
+  const sorted = (items || []).slice().sort(function (a, b) { return a.num - b.num; });
+  return {
+    questions: sorted.map(function (it) {
+      return [it.num + ". " + it.prompt].concat(it.options.map(function (o, i) { return "(" + SMART_LETTERS[i] + ") " + o; })).join("\n");
+    }).join("\n\n"),
+    key: sorted.map(function (it) { return it.num + ". " + it.answer; }).join("\n"),
+    explanation: sorted.filter(function (it) { return it.explanation; }).map(function (it) {
+      return it.num + ". " + String(it.explanation).replace(/\s*\n\s*/g, " ");
+    }).join("\n")
+  };
+}
