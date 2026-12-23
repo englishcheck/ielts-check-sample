@@ -789,7 +789,9 @@
         }
         // The form is filled last, so a failed upload leaves it as it was.
         importProgress.step(stepNames.length - 1, "Filling the form…");
+        const keepDateL = $("fDate").value;
         resetForm("listening");
+        $("fDate").value = keepDateL;
         $("fTitle").value = num ? (monthName ? monthName + " " : "") + "Paket " + num + " · Listening" : folder;
         $("fInstructions").value = "Listen to each recording and answer the questions. You will hear each recording once.";
         $("fPassage").value = result.passagesText;
@@ -853,7 +855,9 @@
           }
         }
         importProgress.step(names.length - 1, "Filling the form…");
+        const keepDateR = $("fDate").value;
         resetForm("reading");
+        $("fDate").value = keepDateR;
         $("fTitle").value = num ? (monthName ? monthName + " " : "") + "Paket " + num + " · Reading" : folder;
         $("fMinutes").value = 60;
         $("fInstructions").value = "Read each passage and answer the questions. You have 60 minutes for all 40 questions.";
