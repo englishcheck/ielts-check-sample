@@ -108,6 +108,8 @@ export function scoreItem(module, item, given) {
     const e = (item.answers || []).map(norm).sort();
     return g.length === e.length && g.every((v, i) => v === e[i]);
   }
+  // "Choose TWO letters" groups store the whole selection on each number: it is correct when it contains this number's letter.
+  if (Array.isArray(given)) return given.map(norm).includes(norm(item.answer));
   if (norm(given) === "") return false;
   if (family === "text") {
     // Developer may list alternative answers separated by "/".

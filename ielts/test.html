@@ -437,7 +437,30 @@
         return '<table class="rd-grid"><thead>' + head + "</thead><tbody>" + rows + "</tbody></table>";
       }
 
+      // "Choose TWO letters" groups: one checkbox list for the whole group, limited to the number asked for.
+      const MULTI_WORDS = { TWO: 2, THREE: 3, FOUR: 4 };
+      function multiHTML(list) {
+        const word = /^Choose (TWO|THREE|FOUR) letters/i.exec(list[0].instr || "")[1].toUpperCase();
+        const need = MULTI_WORDS[word];
+        const ids = list.map(function (it) { return it.id; }).join(" ");
+        const first = list[0];
+        const prompt = String(first.prompt || "").replace(/ \(answer for question \d+\)$/, "");
+        const sel = Array.isArray(state.answers[first.id]) ? state.answers[first.id] : [];
+        const full = sel.length >= need;
+        const opts = (first.options || []).map(function (o, i) {
+          const label = (first.labels && first.labels[i]) || LETTERS[i];
+          const on = sel.indexOf(label) >= 0;
+          return '<label class="rd-opt"><input type="checkbox" data-group="' + esc(ids) + '" value="' + esc(label) + '"' +
+            (on ? " checked" : "") + (!on && full ? " disabled" : "") + "><span>" + esc(label) + "   " + esc(o) + "</span></label>";
+        }).join("");
+        return '<div class="rd-multi" data-need="' + need + '" data-word="' + word + '"><div class="rd-mq">' + esc(prompt) + '</div>' +
+          '<div class="rd-opts rd-stack">' + opts + "</div>" +
+          '<div class="rd-mcount">Select exactly ' + word + " options (" + sel.length + " of " + need + " selected)</div></div>";
+      }
+
       function typeBody(list, part, sp) {
+        const mw = list[0].type === "mcq" ? /^Choose (TWO|THREE|FOUR) letters/i.exec(list[0].instr || "") : null;
+        if (mw && list.length === MULTI_WORDS[mw[1].toUpperCase()]) return multiHTML(list);
         switch (list[0].type) {
           case "matchfeat": return wordListHTML(list, sp.title) + gridHTML(list);
           case "headings": return wordListHTML(list, sp.title) + list.map(readingQ).join("");
@@ -1012,6 +1035,17 @@
       });
       root.addEventListener("change", function (e) {
         const el = e.target;
+        if (el.type === "checkbox" && el.dataset && el.dataset.group) {
+          // One selection shared by every number in the group; stop at the number asked for.
+          const box = el.closest(".rd-multi");
+          const picked = Array.from(box.querySelectorAll('input[type="checkbox"]:checked')).map((i) => i.value);
+          el.dataset.group.split(" ").forEach(function (gid) { state.answers[gid] = picked.slice(); });
+          const need = Number(box.dataset.need);
+          box.querySelectorAll('input[type="checkbox"]').forEach(function (b) { b.disabled = !b.checked && picked.length >= need; });
+          box.querySelector(".rd-mcount").textContent = "Select exactly " + box.dataset.word + " options (" + picked.length + " of " + need + " selected)";
+          updateQnav();
+          return;
+        }
         const id = el.dataset && el.dataset.id;
         if (!id) return;
         if (el.tagName === "SELECT") {

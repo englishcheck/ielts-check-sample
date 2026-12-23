@@ -115,6 +115,12 @@ body.reading-mode #saveMsg { position: fixed; left: 50%; transform: translateX(-
 .rd-wgrid-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 18px; }
 .rd-wgrid .rd-wl { font-size: 14px; line-height: 1.5; }
 .rd-wgrid .rd-wl b { min-width: 18px; }
+.rd-multi { margin: 6px 0 14px; }
+.rd-mq { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.rd-multi .rd-opts.rd-stack { margin-left: 0; }
+.rd-multi .rd-opt { font-size: 14px; padding: 3px 0; }
+.rd-multi input[type="checkbox"] { width: 16px; height: 16px; margin-right: 10px; accent-color: var(--rd-blue); }
+.rd-mcount { margin-top: 8px; font-size: 13px; color: #6b7280; }
 .rd-table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 13px; }
 .rd-table td { border: 1px solid var(--rd-box); padding: 5px 8px; vertical-align: middle; }
 .rd-table td.rd-tnum { width: 36px; text-align: center; font-weight: 700; }
