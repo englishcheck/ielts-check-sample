@@ -85,6 +85,9 @@ const MCQ_OPT = /^([A-D])\s+(.+)$/;
 
 // Option lines: "A text", "A. text" (letters); "i text" (roman numerals, headings lists).
 const LET = /^([A-H])(?:\.|\s)\s*(.+)$/;
+// Option written with no space before its text ("Ato test"); only read after a question has started.
+const LET_TIGHT = /^([A-H])(?=[a-z])(.+)$/;
+const INSTRUCTION_START = /^(Complete|Choose|Write|Answer|Do |Match|Which|Label|List|Passage)/;
 const ROMAN = /^(viii|vii|vi|iv|iii|ii|ix|x|v|i)\s+(.+)$/;
 const BLANK = /\(?(\d+)\)?\.?\s*_{3,}/g;
 const PROMPT_TABLE = /RESTRICTIONS|^(txt\b[\s\/]*)?Create (a|an) /;
@@ -158,7 +161,7 @@ export function readingFromBlocks(blocks, kind = "reading") {
       mode = "group-wait";
       continue;
     }
-    if ((m = t.match(/^Questions (\d+)(?:[–-]| and )(\d+)$/))) {
+    if ((m = t.match(/^Questions (\d+)(?:[–-]| and | to )(\d+)$/))) {
       group = { from: Number(m[1]), to: Number(m[2]), passage: passageRef, lines: [], tables: [], questions: [], paras: [] };
       groups.push(group);
       mode = "group";
@@ -184,7 +187,7 @@ export function readingFromBlocks(blocks, kind = "reading") {
     if (mode === "group") {
       if (/^Example:/i.test(t)) continue;
       if (/^List of /.test(t)) { group.afterList = true; group.lines.push({ kind: "text", text: t }); continue; }
-      const q = t.match(/^(\d+)(?:[–-](\d+))?\.?\s+(.*)$/) || t.match(/^(\d+)(?:[–-](\d+))?\.?()$/);
+      const q = t.match(/^(\d+)(?:[–-](\d+))?\.?\s*(.*)$/);
       if (q && Number(q[1]) >= group.from && Number(q[1]) <= group.to) {
         const nq = { num: Number(q[1]), num2: q[2] ? Number(q[2]) : null, text: (q[3] || "").replace(/\s+/g, " ").trim(), opts: [] };
         if (!group.questions.length) group.instrText = group.lines.filter((l) => l.kind === "text").map((l) => l.text).join(" ");
@@ -200,6 +203,7 @@ export function readingFromBlocks(blocks, kind = "reading") {
       else if (isChoice && cur) o = t.match(LET);
       else if (/Choose (TWO|THREE|FOUR) letters/i.test(group.instrText || "")) o = t.match(LET);
       else if (!group.questions.length) o = t.match(LET);
+      if (!o && group.questions.length && !INSTRUCTION_START.test(t)) o = t.match(LET_TIGHT);
       if (o) {
         group.lines.push({ kind: "opt", letter: o[1], text: o[2].trim(), q: isChoice && cur ? cur : null });
         continue;
@@ -268,7 +272,12 @@ export function readingFromBlocks(blocks, kind = "reading") {
     for (const tb of g.tables) for (const row of tb) {
       const cells = row.map((c) => c.join(" ").replace(/\s+/g, " ").trim());
       // Two-cell rows are "A | text" (letters) or "i | text" (roman numerals, headings lists).
-      if (cells.length === 2 && (/^[A-H]$/.test(cells[0]) || /^(x|ix|viii|vii|vi|iv|v|iii|ii|i)$/i.test(cells[0]))) { tableOpts.push(cells[1]); continue; }
+      // Option pairs in a row: "A | text" (letters) or "i | text" (roman numerals), one or more pairs per row.
+      const isLabel = (c) => /^[A-H]$/.test(c) || /^(x|ix|viii|vii|vi|iv|v|iii|ii|i)$/i.test(c);
+      if (cells.length >= 2 && cells.length % 2 === 0 && cells.every((c, i) => (i % 2 === 0) === isLabel(c) || (i % 2 === 1 && c))) {
+        for (let i = 1; i < cells.length; i += 2) tableOpts.push(cells[i]);
+        continue;
+      }
       for (const cell of row) for (const para of cell) for (const piece of String(para).split(/\s+\/\s+/)) {
         const o = piece.trim().match(LET); if (o) tableOpts.push(o[2].trim());
       }
@@ -314,7 +323,7 @@ export function readingFromBlocks(blocks, kind = "reading") {
     }
 
     // Matching Information: the paragraph letters come from the instruction's range, e.g. "A–G".
-    const paraRange = instr.match(/(?:paragraphs?|letters?),?\s*([A-H])\s*[–-]\s*([A-H])/i);
+    const paraRange = instr.match(/(?:paragraphs?|letters?),?\s*([A-H])\s*(?:[–-]|to)\s*([A-H])/i);
     const paraOpts = paraRange
       ? Array.from({ length: paraRange[2].toUpperCase().charCodeAt(0) - paraRange[1].toUpperCase().charCodeAt(0) + 1 },
           (_, i) => "Paragraph " + String.fromCharCode(paraRange[1].toUpperCase().charCodeAt(0) + i))
