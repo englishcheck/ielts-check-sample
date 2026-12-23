@@ -129,8 +129,10 @@
         var rs = resultsOn(key);
         return task.type === "mock" ? rs.length > 0 : rs.some(function (r) { return r.skill === task.skill; });
       }
-      function hrefFor(task) {
-        return task.type === "mock" ? "index.html" : "test.html?skill=" + task.skill;
+      // Each link carries the day that was clicked, so the test opens for that date.
+      function hrefFor(task, key) {
+        if (task.type === "mock") return "index.html" + (key ? "?date=" + key : "");
+        return "test.html?skill=" + task.skill + (key ? "&date=" + key : "");
       }
 
       function monthDays() {
@@ -178,7 +180,7 @@
         var task = taskFor(date);
         var done = isDone(key, task);
         var label = task.type === "mock" ? "Mock Test" : "Practice";
-        var tile = '<a class="plan-tile ' + task.type + (done ? " is-done" : "") + '" href="' + hrefFor(task) +
+        var tile = '<a class="plan-tile ' + task.type + (done ? " is-done" : "") + '" href="' + hrefFor(task, key) +
           '"' + (task.type === "mock" ? ' target="_top"' : '') + ' title="' + label + (task.type === "practice" ? " · " + IELTS.SKILL_LABEL[task.skill] : "") + '">' +
           (task.type === "mock" ? "Mock Test" : "") + "</a>";
         var pencil = task.type === "practice" ? PENCIL : "";
@@ -204,7 +206,7 @@
           return '<div class="plan-row"><b>' + date.toLocaleString("en-US", { day: "numeric", month: "short" }) +
             "</b><span>" + label + "</span>" +
             (isDone(key, task) ? '<span class="plan-meta">✓ Done</span>' :
-              '<a class="plan-btn" href="' + hrefFor(task) + '"' + (task.type === "mock" ? ' target="_top"' : '') + '>Open</a>') + "</div>";
+              '<a class="plan-btn" href="' + hrefFor(task, key) + '"' + (task.type === "mock" ? ' target="_top"' : '') + '>Open</a>') + "</div>";
         }).join("");
       }
 

@@ -133,12 +133,17 @@
       var sideToday = document.getElementById("sideToday");
       if (sideToday) sideToday.textContent = "Today, " + new Date().toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric" }).replace(/ (\d{4})$/, ", $1");
 
-      var today = new Date();
+      // A date from the calendar (?date=YYYY-MM-DD) shows that day; otherwise today.
+      var pickedKey = new URLSearchParams(location.search).get("date");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(pickedKey || "")) pickedKey = null;
+      var dateQuery = pickedKey ? "&date=" + pickedKey : "";
+      var today = pickedKey ? new Date(pickedKey + "T00:00:00") : new Date();
       var longDate = today.toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric" });
       var weekdayKicker = today.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "long" }).toUpperCase();
       document.getElementById("crumbDate").textContent = longDate;
       document.getElementById("hubDate").textContent = longDate;
       document.getElementById("hubKicker").textContent = weekdayKicker;
+      document.getElementById("startFull").href = "test.html?skill=listening&flow=mock" + dateQuery;
 
       var ART = {
         listening:
@@ -197,7 +202,7 @@
           '<p class="desc">' + DATA[skill].desc + "</p>" +
           '<div class="hub-meta"><div>' + ICON.q + "<span>" + DATA[skill].meta[0] + "</span></div>" +
           "<div>" + ICON.t + "<span>" + DATA[skill].meta[1] + "</span></div></div>" +
-          '<a class="btn-start" href="test.html?skill=' + skill + '">Start Test <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
+          '<a class="btn-start" href="test.html?skill=' + skill + dateQuery + '">Start Test <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
           (isDone
             ? '<div class="btn-second done"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Completed</div>'
             : '<a class="btn-second" href="result.html?skill=' + skill + '"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Answer Key <svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>');

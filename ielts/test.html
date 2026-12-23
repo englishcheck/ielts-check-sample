@@ -52,11 +52,13 @@
 
       let set = null;
       let nextDate = null;
+      // A date from the calendar (?date=YYYY-MM-DD) selects that day's set; otherwise today's.
+      const pickedDate = /^\d{4}-\d{2}-\d{2}$/.test(params.get("date") || "") ? params.get("date") : null;
       if (params.get("set")) set = IELTS.findSet(params.get("set"));
       else if (practiceN) set = IELTS.findPractice(skill, practiceN);
       else {
         // A mock test is only the set scheduled for today's date in the developer calendar.
-        const todayKey = IELTS.dayKey(new Date());
+        const todayKey = pickedDate || IELTS.dayKey(new Date());
         const scheduled = IELTS.setsFor(skill).filter(function (x) { return x.date; });
         set = scheduled.find(function (x) { return x.date === todayKey; }) || null;
         if (!set) {
@@ -68,7 +70,7 @@
       if (!set && !practiceN && !params.get("set")) {
         const label = IELTS.SKILL_LABEL[skill];
         root.innerHTML =
-          '<div class="card"><h2>No ' + label + ' test scheduled for today</h2>' +
+          '<div class="card"><h2>No ' + label + ' test scheduled for ' + (pickedDate || "today") + '</h2>' +
           "<p>" + (nextDate
             ? "Your next " + label + " test is scheduled for " + nextDate + "."
             : "There is no " + label + " test scheduled yet. Please check back later.") + "</p>" +
@@ -978,7 +980,7 @@
           return;
         }
         if (flow === "mock" && next) {
-          window.location.href = "test.html?skill=" + next + "&flow=mock";
+          window.location.href = "test.html?skill=" + next + "&flow=mock" + (pickedDate ? "&date=" + pickedDate : "");
         } else {
           window.location.href = "result.html";
         }
