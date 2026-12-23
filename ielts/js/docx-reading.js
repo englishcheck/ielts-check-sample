@@ -87,7 +87,7 @@ const MCQ_OPT = /^([A-D])\s+(.+)$/;
 const LET = /^([A-H])(?:\.|\s)\s*(.+)$/;
 const ROMAN = /^(viii|vii|vi|iv|iii|ii|ix|x|v|i)\s+(.+)$/;
 const BLANK = /\(?(\d+)\)?\.?\s*_{3,}/g;
-const PROMPT_TABLE = /RESTRICTIONS|^(txt\s*\/\s*)?Create (a|an) /;
+const PROMPT_TABLE = /RESTRICTIONS|^(txt\b[\s\/]*)?Create (a|an) /;
 
 // Answer key values: "D (kept weather records)" -> "D"; "A — give up" -> "A"; "B, D" -> "B,D".
 function cleanAnswer(v) {
@@ -114,6 +114,19 @@ export function readingFromBlocks(blocks, kind = "reading") {
 
   for (const b of blocks) {
     if (b.kind === "tbl") {
+      // Answer keys are sometimes laid out as tables: "27 | C | 34 | B" (number, answer, number, answer).
+      if (mode === "key") {
+        for (const row of b.rows) {
+          const cells = row.map((c) => c.join(" ").replace(/\s+/g, " ").trim());
+          for (let i = 0; i + 1 < cells.length; i++) {
+            if (/^\d+$/.test(cells[i]) && cells[i + 1]) {
+              key[Number(cells[i])] = cleanAnswer(cells[i + 1]);
+              i++;
+            }
+          }
+        }
+        continue;
+      }
       if (group) group.tables.push(b.rows);
       continue;
     }
@@ -153,7 +166,8 @@ export function readingFromBlocks(blocks, kind = "reading") {
     }
     if (/^Passage \d+$/.test(t)) { mode = "key"; keySection = Number(t.match(/\d+/)[0]); continue; }
     if (mode === "key") {
-      if ((m = t.match(/^(\d+)(?:[–-](\d+))?\.\s*(.+)$/))) {
+      // Keys are "12. B" or "12 B"; a line with no number is kept for the order-based fallback below.
+      if ((m = t.match(/^(\d+)(?:[–-](\d+))?(?:\.\s*|\s+)(.+)$/))) {
         const ans = cleanAnswer(m[3]);
         const from = Number(m[1]), to = m[2] ? Number(m[2]) : from;
         for (let n = from; n <= to; n++) key[n] = ans;
@@ -253,7 +267,8 @@ export function readingFromBlocks(blocks, kind = "reading") {
     const tableOpts = [];
     for (const tb of g.tables) for (const row of tb) {
       const cells = row.map((c) => c.join(" ").replace(/\s+/g, " ").trim());
-      if (cells.length === 2 && /^[A-H]$/.test(cells[0])) { tableOpts.push(cells[1]); continue; }
+      // Two-cell rows are "A | text" (letters) or "i | text" (roman numerals, headings lists).
+      if (cells.length === 2 && (/^[A-H]$/.test(cells[0]) || /^(x|ix|viii|vii|vi|iv|v|iii|ii|i)$/i.test(cells[0]))) { tableOpts.push(cells[1]); continue; }
       for (const cell of row) for (const para of cell) for (const piece of String(para).split(/\s+\/\s+/)) {
         const o = piece.trim().match(LET); if (o) tableOpts.push(o[2].trim());
       }
@@ -263,7 +278,10 @@ export function readingFromBlocks(blocks, kind = "reading") {
     const tbl = allRows[0] || null;
     const cellText = (c) => c.join(" ").replace(/\s+/g, " ").trim();
     const sharedText = (text, k) => text.replace(BLANK, (_, n) => (Number(n) === k ? "___" : "(" + n + ")"));
-    const sharedSource = type === "note" && tbl ? tbl.flat(2).join(" / ") : g.paras.join(" ");
+    // Summary text sits in a paragraph, or in a table cell when the summary is laid out as a table.
+    const sharedSource = type === "note" && tbl ? tbl.flat(2).join(" / ")
+      : g.paras.length ? g.paras.join(" ")
+      : allRows.flatMap((tb) => tb.map((r) => r.map(cellText).join(" "))).join(" ");
 
     if (type === "table" && tbl) {
       const hasHead = !tbl[0].some((c) => BLANK.test(cellText(c))) && tbl.length > 1;
@@ -322,7 +340,7 @@ export function readingFromBlocks(blocks, kind = "reading") {
           if (!sharedSource) { errors.push("Question " + q.num + ": shared paragraph missing."); break; }
           const text = sharedText(sharedSource, q.num);
           if (type === "summarybox") {
-            const words = g.lines.filter((l) => l.kind === "opt" && !l.q).map((l) => l.text).join("; ");
+            const words = (g.lines.filter((l) => l.kind === "opt" && !l.q).map((l) => l.text).join("; ")) || list.join("; ");
             line = "summarybox | " + text + " | " + words + " | " + ans;
           } else {
             line = type + " | " + text + " | " + ans;
