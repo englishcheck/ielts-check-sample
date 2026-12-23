@@ -104,7 +104,7 @@
       </div>
     </section>
 
-    <section id="tab-editor" class="card hidden">
+    <section id="tab-editor" class="hidden">
       <h2 id="editorTitle">Create question set</h2>
       <p class="help" style="margin-bottom:1rem;">Fill in the set, then add one item per line. Each line is one question.</p>
       <div class="card" id="cardAuto" style="margin-bottom:1rem; width:100%;">
@@ -121,7 +121,19 @@
         </div>
         <div class="pg-box" id="importProgress" hidden></div>
       </div>
-      <form id="setForm" class="grid grid-2" style="gap:0 1.2rem;">
+        <div class="card" id="fieldManual" style="margin-bottom:1rem;">
+          <div class="stat-label" style="font-size:1rem; font-weight:700; color:var(--ielts-dark);">Manual Input</div>
+          <div class="help">Type a question yourself instead of using the list above. Each card is one question. Kolom text is optional and shows above the question. Jawaban: use / for other accepted answers. Pembahasan is the explanation shown to students after the test.</div>
+          <div style="overflow-x:auto; margin:.5rem 0;">
+            <table class="manual-table">
+              <thead><tr><th>Kolom text</th><th>Soal</th><th>Jawaban</th><th>Pembahasan</th><th>Part</th><th></th></tr></thead>
+              <tbody id="manualList"></tbody>
+            </table>
+          </div>
+          <button class="btn btn-secondary" type="button" id="addManualBtn">+ Add question</button>
+        </div>
+
+      <form id="setForm" class="card grid grid-2" style="gap:0 1.2rem;">
         <div class="field">
           <label for="fSkill">Section</label>
           <select id="fSkill">
@@ -186,17 +198,6 @@
           <textarea id="fItems" rows="10" style="font-family:ui-monospace,Menlo,monospace; font-size:.85rem;"></textarea>
           <div class="help" id="formatHelp"></div>
           </details>
-        </div>
-        <div class="card" id="fieldManual" style="grid-column:1 / -1; margin-bottom:1rem;">
-          <div class="stat-label" style="font-size:1rem; font-weight:700; color:var(--ielts-dark);">Manual Input</div>
-          <div class="help">Type a question yourself instead of using the list above. Each card is one question. Kolom text is optional and shows above the question. Jawaban: use / for other accepted answers. Pembahasan is the explanation shown to students after the test.</div>
-          <div style="overflow-x:auto; margin:.5rem 0;">
-            <table class="manual-table">
-              <thead><tr><th>Kolom text</th><th>Soal</th><th>Jawaban</th><th>Pembahasan</th><th>Part</th><th></th></tr></thead>
-              <tbody id="manualList"></tbody>
-            </table>
-          </div>
-          <button class="btn btn-secondary" type="button" id="addManualBtn">+ Add question</button>
         </div>
         <div class="pg-box" id="saveProgress" hidden style="grid-column:1 / -1;"></div>
         <div style="grid-column:1 / -1; display:flex; gap:.6rem; flex-wrap:wrap;">
