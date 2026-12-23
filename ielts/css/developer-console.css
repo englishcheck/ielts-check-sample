@@ -70,6 +70,7 @@ body.dc-page {
 .dc-day.is-selected { outline: 2px solid #1f7ccf; outline-offset: 1px; }
 .dc-day.is-blank { visibility: hidden; }
 .dc-day-no { font-size: 1.45rem; font-weight: 800; line-height: 1; color: #0a3258; }
+.dc-mock { justify-self: start; padding: 3px 9px; border-radius: 999px; background: linear-gradient(170deg, #c9243f 0%, #8f1027 60%, #7a0c22 100%); color: #fff; font-size: 0.68rem; font-weight: 700; box-shadow: 0 6px 12px rgba(122, 12, 34, 0.3); }
 .dc-day.is-empty .dc-day-no { color: #b1c0cb; }
 .dc-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .dc-chip { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; background: #eef3f7; color: #7b8c97; }

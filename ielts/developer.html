@@ -393,7 +393,7 @@
             const count = Object.keys(have).length;
             const cls = count === 0 ? "is-empty" : count === IELTS.SKILLS.length ? "is-complete" : "is-partial";
             cells.push('<button type="button" class="dc-day ' + cls + (calDay === date ? " is-selected" : "") + '" data-day="' + date + '">' +
-              '<span class="dc-day-no">' + d + '</span><span class="dc-chip-row">' +
+              '<span class="dc-day-no">' + d + '</span>' + ((d - 1) % 5 === 0 ? '<span class="dc-mock">Mock Test</span>' : '') + '<span class="dc-chip-row">' +
               IELTS.SKILLS.map(function (s) {
                 return '<span class="dc-chip' + (have[s] ? " is-done" : "") + '" title="' + IELTS.SKILL_LABEL[s] + '">' + CHIP[s] + "</span>";
               }).join("") + "</span></button>");
