@@ -120,7 +120,7 @@
           <span class="help" id="impMsg"></span>
         </div>
         <div class="pg-box" id="importProgress" hidden></div>
-        <details style="margin-top:1rem;">
+        <details id="setDetails" style="margin-top:1rem;" open>
           <summary style="cursor:pointer; font-weight:700;">Set details</summary>
       <form id="setForm" class="grid grid-2" style="gap:0 1.2rem; margin-top:.6rem;">
         <div class="field">
@@ -440,7 +440,17 @@
           calDay = calDay === t.dataset.day ? null : t.dataset.day;
           renderCalendar();
         } else if (t.dataset.calEdit) { openEditor(t.dataset.calEdit); showTab("editor"); }
-        else if (t.dataset.calAdd) { resetForm(t.dataset.calAdd); $("fDate").value = calDay; showTab("editor"); }
+        else if (t.dataset.calAdd) {
+          // The section and the date come from the calendar selection. They are set after the tab opens,
+          // so nothing that runs when the editor is shown can clear them.
+          const skill = t.dataset.calAdd, date = calDay || "";
+          resetForm(skill);
+          showTab("editor");
+          $("fSkill").value = skill;
+          applySkillFields();
+          $("fDate").value = date;
+          $("setDetails").open = true;
+        }
       });
 
       // Tabs
@@ -459,6 +469,8 @@
 
       function showTab(name) {
         document.querySelector('[data-tab="' + name + '"]').click();
+        // The date and section are in Set details, so it opens whenever the editor does.
+        if (name === "editor") $("setDetails").open = true;
       }
 
       showTab("calendar");
