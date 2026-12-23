@@ -44,7 +44,7 @@
         <li><a href="calendar.html">🗓️ Schedule</a></li>
         <li><a class="active" href="developer.html">🧑‍💻 Developer Console</a></li>
       </ul>
-      <div class="dc-profile"><span class="dc-avatar">?</span><div class="dc-profile-text"><span class="dc-profile-name">Sign in</span><span class="dc-profile-plan">Workspace</span></div></div>
+      <div class="dc-profile"><span class="dc-avatar" id="dcAvatar">?</span><div class="dc-profile-text"><span class="dc-profile-name" id="dcName">Sign in</span><span class="dc-profile-plan" id="dcPlan">Workspace</span></div></div>
     </div>
   </aside>
 
@@ -218,6 +218,25 @@
     (async function () {
       "use strict";
       await IELTS.ready();
+      // Profile pill: the signed-in user's photo and name. Signed out, it keeps "Sign in".
+      const who = IELTS.user();
+      if (who) {
+        const shownName = who.displayName || (who.email || "").split("@")[0] || "Signed in";
+        const avatar = document.getElementById("dcAvatar");
+        if (who.photoURL) {
+          const img = document.createElement("img");
+          img.src = who.photoURL;
+          img.alt = "";
+          img.referrerPolicy = "no-referrer";
+          img.style.cssText = "width:100%; height:100%; border-radius:50%; object-fit:cover;";
+          avatar.textContent = "";
+          avatar.appendChild(img);
+        } else {
+          avatar.textContent = shownName.charAt(0).toUpperCase();
+        }
+        document.getElementById("dcName").textContent = shownName;
+        document.getElementById("dcPlan").textContent = IELTS.isDeveloper() ? "Developer" : "Workspace";
+      }
       if (!IELTS.isDeveloper()) {
         document.querySelector("main").innerHTML =
           '<section class="card"><h2>Developer access only</h2>' +
@@ -710,6 +729,8 @@
         const month = (folder.trim().split(/\s+/).pop() || "");
         const monthName = /FEBRUARI/i.test(month) ? "February" : month.charAt(0).toUpperCase() + month.slice(1).toLowerCase();
         const notes = [];
+        // Uploaded files are attached after the form is filled, because the section list is only there then.
+        const attachments = [];
         try {
           for (let n = 1; n <= result.passages; n++) {
             const file = audioBySection[n];
@@ -717,15 +738,13 @@
             const url = await uploadFile("audio", file, function (f) {
               importProgress.step(n, "Uploading " + file.name + " — " + Math.round(f * 100) + "%", f);
             });
-            $("assetTarget").value = String(n);
-            attachLine("@audio | " + url, true);
+            attachments.push({ num: String(n), line: "@audio | " + url, isAudio: true });
           }
           if (attachPictures) {
             importProgress.step(result.passages + 1, "Uploading " + pictures.length + " picture(s)…");
             for (const picture of pictures) {
               const url = await uploadFile("problemAssets", picture);
-              $("assetTarget").value = String(result.diagramPassage);
-              attachLine("@image | " + url + " | " + picture.name, false);
+              attachments.push({ num: String(result.diagramPassage), line: "@image | " + url + " | " + picture.name, isAudio: false });
             }
             notes.push(pictures.length + " picture" + (pictures.length > 1 ? "s" : "") + " added to Section " + result.diagramPassage + ".");
           } else if (pictures.length) {
@@ -743,6 +762,10 @@
         $("fItems").value = result.itemsText;
         $("fTranscript").value = "";
         refreshTargets();
+        attachments.forEach(function (a) {
+          $("assetTarget").value = a.num;
+          attachLine(a.line, a.isAudio);
+        });
         const summary = "Imported " + docx.name + " (40 questions, " + result.passages + " sections, " + result.passages + " audio files). " + notes.join(" ");
         importProgress.done("Import finished. Check the form, then press Save set.");
         say("impMsg", summary.trim() + " Check it, then press Save set.", "ok");
