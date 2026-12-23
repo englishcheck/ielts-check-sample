@@ -107,8 +107,8 @@
     <section id="tab-editor" class="card hidden">
       <h2 id="editorTitle">Create question set</h2>
       <p class="help" style="margin-bottom:1rem;">Fill in the set, then add one item per line. Each line is one question.</p>
-      <details class="card" style="margin-bottom:1rem; padding:.8rem 1rem;">
-        <summary style="cursor:pointer; font-weight:700;">Import a set from a file (automatic extraction)</summary>
+      <div class="card" id="cardAuto" style="margin-bottom:1rem; width:100%;">
+        <div class="stat-label" style="font-size:1rem; font-weight:700; color:var(--ielts-dark);">Automatic Import</div>
         <p class="help" style="margin:.3rem 0 .6rem;">Choose the Paket folder. It holds the .docx file (sections, questions, answer key), the audio files Section_1.mp3 to Section_4.mp3 (Listening), and the picture files (.jpg, .jpeg, .jfif, .png). The form fills in every field and uploads the audio and pictures. Check it, then press Save set.</p>
         <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
           <select id="impSection" aria-label="Section">
@@ -120,7 +120,7 @@
           <span class="help" id="impMsg"></span>
         </div>
         <div class="pg-box" id="importProgress" hidden></div>
-      </details>
+      </div>
       <form id="setForm" class="grid grid-2" style="gap:0 1.2rem;">
         <div class="field">
           <label for="fSkill">Section</label>
@@ -163,7 +163,8 @@
           <div class="help" id="passageHelp"></div>
         </div>
         <div class="field" id="fieldAssets" style="grid-column:1 / -1;">
-          <label>Upload audio or image</label>
+          <details>
+          <summary style="cursor:pointer; font-weight:700; margin-bottom:.4rem;">Upload audio or image</summary>
           <div class="help">Files are stored in Firebase Storage. Choose the section or passage, pick a file, and its link is added to the box above. A second audio for the same section replaces the first.</div>
           <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.4rem;">
             <select id="assetTarget" aria-label="Section or passage"></select>
@@ -173,18 +174,21 @@
             <button class="btn btn-secondary" type="button" id="uploadImageBtn">Upload image</button>
             <span class="help" id="assetMsg"></span>
           </div>
+          </details>
         </div>
         <div class="field" id="fieldTranscript" style="grid-column:1 / -1;">
           <label for="fTranscript">Listening transcript (read aloud in the test)</label>
           <textarea id="fTranscript" rows="3"></textarea>
         </div>
         <div class="field" style="grid-column:1 / -1;">
-          <label for="fItems">Items (one per line)</label>
+          <details>
+          <summary style="cursor:pointer; font-weight:700; margin-bottom:.4rem;">Items (one per line)</summary>
           <textarea id="fItems" rows="10" style="font-family:ui-monospace,Menlo,monospace; font-size:.85rem;"></textarea>
           <div class="help" id="formatHelp"></div>
+          </details>
         </div>
-        <div class="field" id="fieldManual" style="grid-column:1 / -1;">
-          <label>Add question manually</label>
+        <div class="card" id="fieldManual" style="grid-column:1 / -1; margin-bottom:1rem;">
+          <div class="stat-label" style="font-size:1rem; font-weight:700; color:var(--ielts-dark);">Manual Input</div>
           <div class="help">Type a question yourself instead of using the list above. Each card is one question. Kolom text is optional and shows above the question. Jawaban: use / for other accepted answers. Pembahasan is the explanation shown to students after the test.</div>
           <div style="overflow-x:auto; margin:.5rem 0;">
             <table class="manual-table">
