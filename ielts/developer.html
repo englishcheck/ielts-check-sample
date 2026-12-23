@@ -684,6 +684,8 @@
       function applySkillFields() {
         const skill = $("fSkill").value;
         const isReading = skill === "reading", isListening = skill === "listening";
+        // The Automatic Import section follows the set's section.
+        if (isReading || isListening) $("impSection").value = skill;
         $("fieldPassage").classList.toggle("hidden", !isReading && !isListening);
         $("fieldAssets").classList.toggle("hidden", !isReading && !isListening);
         $("passageLabel").textContent = isListening ? "Listening sections" : "Reading passages";
