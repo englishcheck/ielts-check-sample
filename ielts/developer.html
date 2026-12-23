@@ -67,8 +67,7 @@
       <button type="button" data-tab="calendar">Monthly Calendar</button>
       <button type="button" data-tab="mock">Mock Test</button>
       <button type="button" data-tab="practice">Practice Test</button>
-      <button type="button" data-tab="library">Problem Set Library</button>
-      <button type="button" data-tab="editor">Create / Edit Set</button>
+      <button type="button" data-tab="editor">Create Set</button>
     </div>
 
     <section id="tab-calendar" class="dc-board hidden">
@@ -182,7 +181,7 @@
         </div>
         <div class="field" id="fieldManual" style="grid-column:1 / -1;">
           <label>Add question manually</label>
-          <div class="help">Type a question yourself instead of using the list above. Each card is one question: Kolom text (optional, shown above the question), Soal (the question), Jawaban (the answer; use / for other accepted answers), and Pembahasan (explanation, shown to students after the test).</div>
+          <div class="help">Type a question yourself instead of using the list above. Each card is one question. Kolom text is optional and shows above the question. Jawaban: use / for other accepted answers. Pembahasan is the explanation shown to students after the test.</div>
           <div id="manualList" style="display:grid; gap:.6rem; margin:.5rem 0;"></div>
           <button class="btn btn-secondary" type="button" id="addManualBtn">+ Add question</button>
         </div>
@@ -405,7 +404,7 @@
         const unscheduled = [];
         IELTS.SKILLS.forEach(function (s) { IELTS.setsFor(s).forEach(function (x) { if (!x.date) unscheduled.push(x); }); });
         const note = unscheduled.length
-          ? '<p class="dc-detail-hint">' + unscheduled.length + " set(s) have no date, so students cannot see them in the calendar. Open them in the Problem Set Library and set a date.</p>"
+          ? '<p class="dc-detail-hint">' + unscheduled.length + " set(s) have no date, so students cannot see them in the calendar. Open them in the Mock Test list and set a date.</p>"
           : "";
         $("calBody").innerHTML = '<div class="dc-month-grid">' + cards + "</div>" + detail + note;
       }
@@ -862,15 +861,15 @@
         row.style.cssText = "padding:.7rem .9rem; display:grid; gap:.45rem;";
         row.innerHTML =
           '<div style="display:flex; gap:.5rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">' +
-            '<strong>Hand-typed question</strong>' +
+            '<strong>Question</strong>' +
             '<div style="display:flex; gap:.5rem; align-items:center;"><label class="help" style="margin:0;">Part</label><select class="mp">' +
               partOptionsHTML(item ? item.part : "") + "</select>" +
               '<button class="btn btn-secondary" type="button" data-remove-manual>Remove</button></div></div>' +
-          '<label class="help" style="margin:0;">Kolom text (optional, shown above the question)</label>' +
+          '<label style="margin:0; font-weight:600;">Kolom text</label>' +
           '<textarea class="mctx" rows="2"></textarea>' +
-          '<label class="help" style="margin:0;">Soal</label><input type="text" class="msoal">' +
-          '<label class="help" style="margin:0;">Jawaban (use / for other accepted answers)</label><input type="text" class="mans">' +
-          '<label class="help" style="margin:0;">Pembahasan (explanation, shown to students after the test)</label><textarea class="mexp" rows="2"></textarea>';
+          '<label style="margin:0; font-weight:600;">Soal</label><input type="text" class="msoal">' +
+          '<label style="margin:0; font-weight:600;">Jawaban</label><input type="text" class="mans">' +
+          '<label style="margin:0; font-weight:600;">Pembahasan</label><textarea class="mexp" rows="2"></textarea>';
         row.querySelector(".mctx").value = item ? item.context || "" : "";
         row.querySelector(".msoal").value = item ? item.prompt || "" : "";
         row.querySelector(".mans").value = item ? item.answer || "" : "";
@@ -947,7 +946,7 @@
       }
 
       $("newBtn").addEventListener("click", function () { resetForm("listening"); showTab("editor"); });
-      $("cancelBtn").addEventListener("click", function () { resetForm(); showTab("library"); });
+      $("cancelBtn").addEventListener("click", function () { resetForm(); showTab("mock"); });
 
       $("setForm").addEventListener("submit", async function (e) {
         e.preventDefault();
@@ -1048,7 +1047,7 @@
           saveProgress.done("Saved.");
           say("formMsg", "Saved.", "ok");
           resetForm();
-          showTab("library");
+          showTab("mock");
         } else {
           saveProgress.fail("Save failed. See the message below the buttons.");
         }
