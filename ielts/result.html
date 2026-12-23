@@ -113,30 +113,37 @@
     .rs-cta.is-off { background: #f2c6d3; box-shadow: none; color: #8a3550; }
     .rs-cta svg { width: 16px; height: 16px; }
 
-    /* Detailed result */
-    .rs-detail-title { font-size: 20px; font-weight: 700; color: var(--rs-navy); margin: 4px 0 -4px; }
-    .rs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .rs-card { border-radius: 18px; padding: 16px; background: #fff; border: 1px solid var(--rs-line); box-shadow: 0 8px 18px rgba(200, 40, 90, 0.07); display: grid; gap: 12px; align-content: start; }
-    .rs-card-head { display: flex; align-items: center; gap: 12px; }
-    .rs-card-head .rs-skill-icon { width: 46px; height: 46px; }
-    .rs-card-head h3 { margin: 0; font-size: 17px; font-weight: 600; flex: 1; }
-    .rs-band { background: #fde8ef; color: var(--rs-red); font-weight: 700; font-size: 15px; padding: 6px 14px; border-radius: 999px; }
-    .rs-progress { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
-    .rs-progress b { font-size: 15px; text-align: right; }
-    table.rs-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--rs-line); border-radius: 12px; overflow: hidden; font-size: 13px; }
-    .rs-table th { background: #fdf6f9; color: var(--rs-muted); font-weight: 600; text-align: center; padding: 10px 8px; border-bottom: 1px solid var(--rs-line); }
-    .rs-table td { text-align: center; padding: 11px 8px; border-bottom: 1px solid #f7e4ec; color: var(--rs-navy); font-weight: 500; }
-    .rs-table tr:last-child td { border-bottom: 0; }
-    .rs-res { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-    .rs-res svg { width: 16px; height: 16px; }
-    .rs-res.ok { color: var(--rs-green); }
-    .rs-res.no { color: var(--rs-red); }
-    .rs-view { display: flex; align-items: center; justify-content: center; gap: 10px; height: 46px; border-radius: 12px; background: #fdecf3; border: 0; color: var(--rs-navy); font-weight: 600; cursor: pointer; width: 100%; }
-    .rs-view:hover { background: #fbdbe8; }
-    .rs-view svg { width: 18px; height: 18px; color: var(--rs-red); }
-    .rs-expl td { text-align: left; color: #5b5b7a; background: #fdf6f9; font-size: 13px; line-height: 1.5; }
-    .rs-items { display: none; }
-    .rs-items.is-open { display: block; }
+    /* Detailed result: filter tabs, one card per section, part tabs, answer rows */
+    .rs-detail-title { font-size: 22px; font-weight: 700; color: var(--rs-navy); margin: 4px 0 0; }
+    .rs-filter { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--rs-line); }
+    .rs-filter button { height: 38px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--rs-line); background: #fff; color: var(--rs-navy); font-weight: 600; font-size: 13px; cursor: pointer; }
+    .rs-filter button.is-active { background: var(--rs-navy); border-color: var(--rs-navy); color: #fff; }
+    .rs-detail { display: grid; gap: 18px; }
+    .rs-detail-card { border-radius: 18px; padding: 22px; background: #fff; border: 1px solid var(--rs-line); box-shadow: 0 8px 18px rgba(200, 40, 90, 0.07); }
+    .rs-detail-head { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+    .rs-detail-head h3 { margin: 0 0 4px; font-size: 17px; font-weight: 700; color: var(--rs-navy); }
+    .rs-detail-head p { margin: 0; font-size: 13px; color: var(--rs-muted); }
+    .rs-pill { padding: 6px 12px; border-radius: 999px; background: var(--rs-soft); color: var(--rs-navy); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .rs-parts { display: flex; gap: 6px; margin: 18px 0 16px; border-bottom: 1px solid var(--rs-line); overflow-x: auto; }
+    .rs-parts button { padding: 10px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--rs-muted); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .rs-parts button.is-active { color: var(--rs-red); border-bottom-color: var(--rs-red); }
+    .rs-part { display: none; gap: 8px; }
+    .rs-part.is-active { display: grid; }
+    .rs-chip { display: grid; grid-template-columns: 26px minmax(0, 1fr) 1px minmax(0, 1fr) 20px; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #fdf6f9; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02); }
+    .rs-chip-num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700; }
+    .rs-chip-num.is-ok { background: var(--rs-green); }
+    .rs-chip-num.is-bad { background: var(--rs-red); }
+    .rs-chip-sec { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+    .rs-chip-val { font-size: 16px; font-weight: 700; color: var(--rs-navy); line-height: 1; }
+    .rs-chip-lbl { font-size: 9px; font-weight: 700; color: #8a7d8a; letter-spacing: 0.04em; margin-top: 3px; text-transform: uppercase; white-space: nowrap; }
+    .rs-chip-sep { width: 1px; height: 18px; background: #e7d5dd; }
+    .rs-chip-status { display: flex; align-items: center; justify-content: center; }
+    .rs-chip-status svg { width: 20px; height: 20px; }
+    .rs-explain-text { display: none; margin: 0 0 0 40px; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid #f7e4ec; color: #5b5b7a; font-size: 13px; line-height: 1.5; }
+    .rs-detail-card.show-explain .rs-explain-text { display: block; }
+    .rs-detail-foot { display: flex; justify-content: flex-end; margin-top: 16px; }
+    .rs-explain-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px; border: 0; background: var(--rs-red); color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .rs-explain-btn svg { width: 16px; height: 16px; }
     .rs-note { font-size: 13px; color: var(--rs-muted); }
     .rs-empty { border-radius: 18px; padding: 24px; background: #fff; border: 1px solid var(--rs-line); }
     .rs-empty h2 { margin: 0 0 6px; font-size: 20px; }
@@ -148,7 +155,9 @@
       .rs-app { grid-template-columns: 1fr; }
       .rs-side { display: none; }
       .rs-scores { grid-template-columns: 1fr 1fr; }
-      .rs-prio, .rs-cols { grid-template-columns: 1fr; }
+      .rs-prio { grid-template-columns: 1fr; }
+      .rs-detail-head { grid-template-columns: 46px minmax(0, 1fr); }
+      .rs-detail-head .rs-pill { grid-column: 1 / -1; justify-self: start; }
       .rs-art { display: none; }
     }
   </style>
@@ -223,8 +232,9 @@
             <div class="rs-prio" id="prio"></div>
           </section>
 
-          <div class="rs-detail-title">Detailed Result</div>
-          <section class="rs-cols" id="detail"></section>
+          <h2 class="rs-detail-title">Detailed Result</h2>
+          <nav class="rs-filter" id="filters" aria-label="Filter sections"></nav>
+          <section class="rs-detail" id="detail"></section>
           <p class="rs-note" id="pendingNote"></p>
         </div>
       </div>
@@ -348,45 +358,76 @@
         $("prio").innerHTML = '<div class="rs-prio-card"><span class="rs-tag">Priority 1</span><p>Take a Listening or Reading test to get your recommendation.</p><a class="rs-cta" href="index.html">Start a Mock Test</a></div>';
       }
 
-      // Detailed result: one card per Listening or Reading section
-      const cardFor = function (module, groupSize) {
+      // Detailed result: one card per section. Listening rows group into parts and Reading rows into passages, by their set.
+      const DETAIL_MODULES = ["listening", "reading"];
+      const SECTION_NUM = { listening: 1, reading: 2 };
+      const SECTION_NAME = { listening: "Listening Comprehension", reading: "Reading Comprehension" };
+      const cardFor = function (module) {
         const r = latest[module];
-        const rows = moduleRows(module);
+        const rows = moduleRows(module).slice().sort(function (a, b) { return (a.num || 0) - (b.num || 0); });
+        const headHtml = function (sub, pill) {
+          return '<div class="rs-detail-head"><span class="rs-skill-icon">' + ICON[module] + "</span><div><h3>Section " +
+            SECTION_NUM[module] + ": " + SECTION_NAME[module] + "</h3><p>" + sub + "</p></div>" + pill + "</div>";
+        };
         if (!r || !rows.length) {
-          return '<div class="rs-card"><div class="rs-card-head"><span class="rs-skill-icon">' + ICON[module] + "</span><h3>" + IELTS.SKILL_LABEL[module] + "</h3></div><p class=\"rs-note\">Not taken yet.</p></div>";
+          return '<article class="rs-detail-card" data-section="' + module + '">' + headHtml("Not taken yet.", "") + "</article>";
         }
         const pct = r.total ? Math.round((r.correct / r.total) * 100) : 0;
-        const sorted = rows.slice().sort(function (a, b) { return (a.num || 0) - (b.num || 0); });
-        const groups = [];
-        for (let i = 0; i < sorted.length; i += groupSize) groups.push(sorted.slice(i, i + groupSize));
-        const tableRows = groups.map(function (g) {
-          const from = g[0].num || (groups.indexOf(g) * groupSize + 1);
-          const to = g[g.length - 1].num || (from + g.length - 1);
-          const allRight = g.every(function (x) { return x.correct; });
-          return "<tr><td>" + from + "–" + to + "</td><td>" + esc(g.map(function (x) { return x.given || "—"; }).join(", ")) +
-            "</td><td>" + esc(g.map(function (x) { return x.expected || "—"; }).join(", ")) + "</td><td>" +
-            (allRight ? '<span class="rs-res ok">' + OK + "Correct</span>" : '<span class="rs-res no">' + NO + "Incorrect</span>") + "</td></tr>";
+        const setOrder = [], bySet = {};
+        rows.forEach(function (x) {
+          const k = String(x.setId || "1");
+          if (!bySet[k]) { bySet[k] = []; setOrder.push(k); }
+          bySet[k].push(x);
+        });
+        const partWord = module === "listening" ? "Part " : "Passage ";
+        const parts = setOrder.map(function (k, i) { return { label: partWord + (i + 1), rows: bySet[k] }; });
+        const tabs = parts.map(function (p, i) {
+          return '<button type="button" data-part="' + i + '" class="' + (i ? "" : "is-active") + '">' + esc(p.label) + "</button>";
         }).join("");
-        const itemRows = sorted.map(function (x) {
-          return "<tr><td>" + (x.num || "—") + "</td><td>" + esc(x.given || "—") + "</td><td>" + esc(x.expected || "—") + "</td><td>" +
-            (x.correct ? '<span class="rs-res ok">' + OK + "Correct</span>" : '<span class="rs-res no">' + NO + "Incorrect</span>") + "</td></tr>" +
-            (x.explanation ? '<tr class="rs-expl"><td colspan="4">' + esc(x.explanation) + "</td></tr>" : "");
+        const panels = parts.map(function (p, i) {
+          const chips = p.rows.map(function (x) {
+            const ok = !!x.correct;
+            return '<div class="rs-chip"><span class="rs-chip-num ' + (ok ? "is-ok" : "is-bad") + '">' + esc(x.num || "") + "</span>" +
+              '<div class="rs-chip-sec"><span class="rs-chip-val">' + esc(x.given || "—") + '</span><span class="rs-chip-lbl">Your answer</span></div>' +
+              '<span class="rs-chip-sep"></span>' +
+              '<div class="rs-chip-sec"><span class="rs-chip-val">' + esc(x.expected || "—") + '</span><span class="rs-chip-lbl">Correct</span></div>' +
+              '<span class="rs-chip-status">' + (ok ? OK : NO) + "</span></div>" +
+              (x.explanation ? '<p class="rs-explain-text">' + esc(x.explanation) + "</p>" : "");
+          }).join("");
+          return '<div class="rs-part' + (i ? "" : " is-active") + '" data-panel="' + i + '">' + chips + "</div>";
         }).join("");
-        const id = "items-" + module;
-        return '<div class="rs-card">' +
-          '<div class="rs-card-head"><span class="rs-skill-icon">' + ICON[module] + "</span><h3>" + IELTS.SKILL_LABEL[module] + '</h3><span class="rs-band">Band ' + r.band.toFixed(1) + "</span></div>" +
-          '<div class="rs-progress"><div class="rs-bar"><span style="width:' + pct + '%"></span></div><b>' + pct + "%</b></div>" +
-          '<table class="rs-table"><thead><tr><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr></thead>' +
-          "<tbody>" + tableRows + "</tbody></table>" +
-          '<button type="button" class="rs-view" data-toggle="' + id + '">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>View Answer &amp; Explanation ' + ICON_ARROW + "</button>" +
-          '<div class="rs-items" id="' + id + '"><table class="rs-table"><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr></thead><tbody>' + itemRows + "</tbody></table>" +
-          '<p class="rs-note">Answers from tests taken before this update show "—" for answers.</p></div></div>';
+        const hasExplanation = rows.some(function (x) { return x.explanation; });
+        const pill = '<span class="rs-pill">' + pct + " / 100</span>";
+        return '<article class="rs-detail-card" data-section="' + module + '">' +
+          headHtml(r.correct + " / " + r.total + " correct answers", pill) +
+          '<div class="rs-parts">' + tabs + "</div>" + panels +
+          (hasExplanation ? '<div class="rs-detail-foot"><button type="button" class="rs-explain-btn" data-explain><span>View Explanation</span>' + ICON_ARROW + "</button></div>" : "") +
+          "</article>";
       };
-      $("detail").innerHTML = cardFor("listening", 5) + cardFor("reading", 10);
-      document.getElementById("detail").addEventListener("click", function (e) {
-        const b = e.target.closest("[data-toggle]");
-        if (b) document.getElementById(b.dataset.toggle).classList.toggle("is-open");
+      $("detail").innerHTML = DETAIL_MODULES.map(cardFor).join("");
+      $("filters").innerHTML = '<button type="button" class="is-active" data-filter="all">All Sections</button>' +
+        DETAIL_MODULES.map(function (m) { return '<button type="button" data-filter="' + m + '">' + SECTION_NAME[m] + "</button>"; }).join("");
+      $("filters").addEventListener("click", function (e) {
+        const b = e.target.closest("[data-filter]");
+        if (!b) return;
+        $("filters").querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+        $("detail").querySelectorAll(".rs-detail-card").forEach(function (card) {
+          card.style.display = b.dataset.filter === "all" || card.dataset.section === b.dataset.filter ? "" : "none";
+        });
+      });
+      $("detail").addEventListener("click", function (e) {
+        const part = e.target.closest("[data-part]");
+        if (part) {
+          const card = part.closest(".rs-detail-card");
+          card.querySelectorAll("[data-part]").forEach(function (t) { t.classList.toggle("is-active", t === part); });
+          card.querySelectorAll("[data-panel]").forEach(function (p) { p.classList.toggle("is-active", p.dataset.panel === part.dataset.part); });
+          return;
+        }
+        const ex = e.target.closest("[data-explain]");
+        if (ex) {
+          const open = ex.closest(".rs-detail-card").classList.toggle("show-explain");
+          ex.querySelector("span").textContent = open ? "Hide Explanation" : "View Explanation";
+        }
       });
 
       $("pendingNote").textContent = pending.length
