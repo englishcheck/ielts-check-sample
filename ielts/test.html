@@ -303,6 +303,17 @@
           }).join("") + "</div>";
       }
 
+      // Summary with a box: the word list sits under the passage, in four columns.
+      function wordGridHTML(list) {
+        const first = list[0];
+        if (!first.options || !first.options.length) return "";
+        return '<div class="rd-wgrid"><div class="rd-wltitle">List of Words/Phrases:</div><div class="rd-wgrid-items">' +
+          first.options.map(function (o, i) {
+            const l = (first.labels && first.labels[i]) || LETTERS[i];
+            return '<div class="rd-wl"><b>' + esc(l) + "</b><span>" + esc(o) + "</span></div>";
+          }).join("") + "</div></div>";
+      }
+
       // Each item's blank inside a shared paragraph: the first item's own blank is "___",
       // every other item's blank is written as "(n)".
       function blankMarks(text, list) {
@@ -432,7 +443,7 @@
           case "headings": return wordListHTML(list, sp.title) + list.map(readingQ).join("");
           case "matchend": return list.map(readingQ).join("") + wordListHTML(list, sp.title);
           case "summary": return mergedHTML(list, "para");
-          case "summarybox": return wordListHTML(list, sp.title) + mergedHTML(list, "box");
+          case "summarybox": return mergedHTML(list, "box") + wordGridHTML(list);
           case "note": return mergedHTML(list, "list");
           case "sentence": return list.map(sentenceRow).join("");
           case "table": return tableHTML(list);
