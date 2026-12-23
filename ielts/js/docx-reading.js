@@ -86,8 +86,8 @@ const MCQ_OPT = /^([A-D])\s+(.+)$/;
 // Option lines: "A text", "A. text" (letters); "i text" (roman numerals, headings lists).
 const LET = /^([A-H])(?:\.|\s)\s*(.+)$/;
 const ROMAN = /^(viii|vii|vi|iv|iii|ii|ix|x|v|i)\s+(.+)$/;
-const BLANK = /\(?(\d+)\)?\s*_{3,}/g;
-const PROMPT_TABLE = /RESTRICTIONS|^Create (a|an) /;
+const BLANK = /\(?(\d+)\)?\.?\s*_{3,}/g;
+const PROMPT_TABLE = /RESTRICTIONS|^(txt\s*\/\s*)?Create (a|an) /;
 
 // Answer key values: "D (kept weather records)" -> "D"; "A — give up" -> "A"; "B, D" -> "B,D".
 function cleanAnswer(v) {
@@ -121,8 +121,11 @@ export function readingFromBlocks(blocks, kind = "reading") {
     if (!t || /^(IMAGE GENERATION PROMPT|CREATOR ONLY|TEXT RESTRICTIONS|ANSWER MARKERS)/.test(t)) continue;
     let m;
     if (kind === "reading" && (m = t.match(/^Passage (\d+): (.+)$/))) {
+      // "Passage 2: Questions 14–26" heads a question range inside the passage, it is not a new passage.
+      if (/^Questions\s+\d+/i.test(m[2].trim())) { passageRef = Number(m[1]); continue; }
       passage = { part: Number(m[1]), title: m[2].trim(), paras: [] };
       passages.push(passage);
+      passageRef = passage.part;
       mode = "passage";
       continue;
     }
@@ -148,7 +151,7 @@ export function readingFromBlocks(blocks, kind = "reading") {
       mode = "group";
       continue;
     }
-    if (/^Passage \d+$/.test(t)) { mode = "key"; keySection = null; continue; }
+    if (/^Passage \d+$/.test(t)) { mode = "key"; keySection = Number(t.match(/\d+/)[0]); continue; }
     if (mode === "key") {
       if ((m = t.match(/^(\d+)(?:[–-](\d+))?\.\s*(.+)$/))) {
         const ans = cleanAnswer(m[3]);
@@ -220,6 +223,7 @@ export function readingFromBlocks(blocks, kind = "reading") {
   let diagramPassage = null;
   let count = 0;
   for (const g of groups) {
+    const countAtStart = count;
     const instr = g.lines.filter((l) => l.kind === "text" && !/^List of /.test(l.text))
       .map((l) => l.text).join(" ").replace(/\s+/g, " ").trim();
     const looksLike = (re) => re.test(instr);
@@ -239,6 +243,8 @@ export function readingFromBlocks(blocks, kind = "reading") {
     else if (looksLike(/Choose the correct letter/)) type = "mcq";
     else if (looksLike(/correct ending/)) type = "matchend";
     else if (looksLike(/Answer the questions/)) type = "short";
+    // Matching Information: "Passage 2 has seven paragraphs, A–G. Which paragraph contains …?"
+    else if (looksLike(/Which paragraph contains|paragraphs?,?\s*[A-H]\s*[–-]\s*[A-H]\.?\s*Which/i)) type = "matchinfo";
     if (!type) { errors.push("Questions " + g.from + "–" + g.to + ": unknown instruction \"" + instr.slice(0, 60) + "\"."); continue; }
 
     if (type === "diagram") diagramPassage = g.passage;
@@ -277,7 +283,9 @@ export function readingFromBlocks(blocks, kind = "reading") {
       const letters = single ? perNumber : ans.split(",");
       if (letters.length !== span) { errors.push("Questions " + g.from + "–" + g.to + ": the key gives " + letters.length + " answers for " + span + " questions."); continue; }
       const fromInstr = instr.replace(/^Choose (TWO|THREE|FOUR) letters,?\s*[A-H]\s*[–-]\s*[A-H]\.?\s*/i, "");
-      const prompt = fromInstr || (g.questions.find((q) => q.text) || { text: "" }).text;
+      // The question itself is the last sentence ending in "?", e.g. "Which TWO of the following … are true?"
+      const asked = (instr.match(/([^.]*\?)\s*$/) || [])[1];
+      const prompt = asked || fromInstr || (g.questions.find((q) => q.text) || { text: "" }).text;
       // Each question number is scored on its own: one single-answer item per number, in key order.
       for (let i = 0; i < span; i++) {
         const n = g.from + i;
@@ -286,6 +294,13 @@ export function readingFromBlocks(blocks, kind = "reading") {
       }
       continue;
     }
+
+    // Matching Information: the paragraph letters come from the instruction's range, e.g. "A–G".
+    const paraRange = instr.match(/(?:paragraphs?|letters?),?\s*([A-H])\s*[–-]\s*([A-H])/i);
+    const paraOpts = paraRange
+      ? Array.from({ length: paraRange[2].toUpperCase().charCodeAt(0) - paraRange[1].toUpperCase().charCodeAt(0) + 1 },
+          (_, i) => "Paragraph " + String.fromCharCode(paraRange[1].toUpperCase().charCodeAt(0) + i))
+      : null;
 
     for (const q of g.questions) {
       const ans = key[q.num];
@@ -316,7 +331,7 @@ export function readingFromBlocks(blocks, kind = "reading") {
         }
         case "flow": {
           const rows = g.tables.filter((tb) => !PROMPT_TABLE.test(tb.flat(3).join(" "))).flatMap((tb) => tb.map((r) => r.map(cellText).join(" "))).concat(g.paras);
-          const row = rows.find((r) => new RegExp("(^|\\s)" + q.num + "\\)?\\s*_{3,}").test(r));
+          const row = rows.find((r) => new RegExp("(^|\\s)" + q.num + "\\)?\\.?\\s*_{3,}").test(r));
           if (!row) { errors.push("Question " + q.num + ": flow-chart step missing."); break; }
           line = "flow | " + sharedText(row, q.num) + " | " + ans;
           break;
@@ -324,7 +339,7 @@ export function readingFromBlocks(blocks, kind = "reading") {
         case "form":
         case "table": {
           const rows = allRows.length ? allRows[0] : null;
-          const row = rows && rows.find((r) => r.some((c) => new RegExp("(^|\\s)\\(?" + q.num + "\\)?\\s*_{3,}").test(cellText(c))));
+          const row = rows && rows.find((r) => r.some((c) => new RegExp("(^|\\s)\\(?" + q.num + "\\)?\\.?\\s*_{3,}").test(cellText(c))));
           if (!row) { errors.push("Question " + q.num + ": table row missing."); break; }
           line = type + " | " + row.map((c) => sharedText(cellText(c), q.num)).join(" — ") + " | " + ans;
           break;
@@ -337,11 +352,17 @@ export function readingFromBlocks(blocks, kind = "reading") {
         }
         case "matchfeat":
           line = "matchfeat | " + q.text.replace(/\s*_{3,}\s*$/, "") + " | " + list.join("; ") + " | " + ans; break;
+        case "matchinfo":
+          if (!paraOpts) { errors.push("Questions " + g.from + "–" + g.to + ": the paragraph range (e.g. A–G) is missing from the instruction."); break; }
+          line = "matchinfo | " + q.text.replace(/\s*_{3,}\s*$/, "") + " | " + paraOpts.join("; ") + " | " + ans; break;
         case "matchend":
           line = "matchend | " + q.text.replace(/\s*_{3,}\s*$/, "") + " | " + list.join("; ") + " | " + ans; break;
       }
       if (line) { lines.push(line); count++; }
     }
+    // Every question number in a group must come out as an item; a short group is reported, not skipped.
+    const made = count - countAtStart, span = g.to - g.from + 1;
+    if (made !== span) errors.push("Questions " + g.from + "–" + g.to + ": " + made + " of " + span + " questions were imported. Check the layout of this group.");
   }
 
   const passagesText = kind === "listening"
