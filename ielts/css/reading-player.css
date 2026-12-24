@@ -39,7 +39,7 @@ body.reading-mode #saveMsg { position: fixed; left: 50%; transform: translateX(-
 .rd-audio:empty { display: none; }
 .rd-audio audio { height: 34px; width: 300px; }
 .rd-panels-solo { grid-template-columns: minmax(0, 1fr); }
-.rd-panels-solo .rd-questions { max-width: 1100px; width: 100%; margin: 18px auto 0; background: #fff; border: 1px solid var(--rd-line); border-radius: 8px; box-sizing: border-box; }
+.rd-panels-solo .rd-questions { width: auto; margin: 18px 20px 0; background: #fff; border: 1px solid var(--rd-line); border-radius: 8px; box-sizing: border-box; }
 .rd-range-top { font-size: 13px; color: var(--rd-ink); }
 
 .rd-panels { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
