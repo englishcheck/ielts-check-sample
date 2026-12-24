@@ -461,3 +461,53 @@ export async function writingFromDocx(bytes) {
   if (!xml) throw new Error("The Word file has no document text.");
   return writingFromBlocks(blocksFromXml(xml));
 }
+
+// Speaking: the script (.txt) has the examiner's lines, split by [SPLIT]. Each block with a question
+// is one item; the cue card block is Part 2; questions after it are Part 3. The examiner's voice is
+// text-to-speech in the test, so the audio files in the zip are not needed.
+export function speakingFromText(text) {
+  const raw = String(text || "").split(/\r?\n/).map((l) => l.trim());
+  const blocks = [[]];
+  raw.forEach((l) => {
+    if (l === "[SPLIT]") blocks.push([]);
+    else if (l) blocks[blocks.length - 1].push(l);
+  });
+  const items = [];
+  const errors = [];
+  let seenCue = false;
+  let inCue = false;
+  let cueLines = [];
+  blocks.forEach((lines) => {
+    if (lines.some((l) => l === "[CUE CARD]")) {
+      const body = lines.slice(lines.indexOf("[CUE CARD]") + 1, lines.indexOf("[/CUE CARD]") > -1 ? lines.indexOf("[/CUE CARD]") : lines.length);
+      const topic = body[0] || "";
+      const said = body.indexOf("You should say:");
+      const bullets = said >= 0 ? body.slice(said + 1) : body.slice(1);
+      seenCue = true;
+      items.push({ type: "cue", prompt: topic, bullets, seconds: 120, part: 2 });
+      return;
+    }
+    if (lines.length && lines.every((l) => /^W:/.test(l))) return;
+    // The examiner's question is the block's text without its lead-in ("Thank you.", "Now, I'd like…").
+    const joined = lines.map((l) => l.replace(/^M:\s*/, "")).join(" ").replace(/\s+/g, " ").trim();
+    const hasQuestion = (joined.match(/[^.!?]*\?/g) || []).some((q) => q.trim().split(/\s+/).length >= 4);
+    if (!hasQuestion) return;
+    const prompt = (joined.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [])
+      .map((x) => x.trim())
+      .filter((x) => !/^(Thank you|Now, I'd like|Now, in this)/i.test(x))
+      .join(" ")
+      .trim();
+    if (!prompt) return;
+    const part = seenCue ? 3 : 1;
+    items.push({ type: "speak", prompt, seconds: part === 1 ? 30 : 60, part });
+  });
+  if (!seenCue) errors.push("No Part 2 cue card was found in the script.");
+  if (!items.length) errors.push("No examiner questions were found in the script.");
+  return { items, errors };
+}
+
+export function speakingLines(items) {
+  return items.map((it) => it.type === "cue"
+    ? ["cue", it.prompt, it.bullets.join("; "), it.seconds, it.part].join(" | ")
+    : ["speak", it.prompt, it.seconds, it.part].join(" | "));
+}

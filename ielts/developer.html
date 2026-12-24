@@ -112,7 +112,7 @@
         <p class="help" style="margin:.3rem 0 .6rem;">Choose the Paket folder. It holds the .docx file (sections, questions, answer key), the audio files Section_1.mp3 to Section_4.mp3 (Listening), and the picture files (.jpg, .jpeg, .jfif, .png). The form fills in every field and uploads the audio and pictures. Check it, then press Save set.</p>
         <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
           <select id="impSection" aria-label="Section">
-            <option value="listening">Listening</option><option value="reading">Reading</option><option value="writing">Writing</option>
+            <option value="listening">Listening</option><option value="reading">Reading</option><option value="writing">Writing</option><option value="speaking">Speaking</option>
           </select>
           <input type="file" id="impFolder" webkitdirectory directory multiple class="hidden">
           <button class="btn btn-secondary" type="button" id="chooseFolderBtn">Choose folder</button>
@@ -223,7 +223,7 @@
     import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems, parseSmartBlocks, serializeSmartBlocks } from "./js/ielts-catalog.js";
     import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { readingFromDocx, listeningFromDocx, writingFromDocx } from "./js/docx-reading.js?v=20261224w";
+    import { readingFromDocx, listeningFromDocx, writingFromDocx, speakingFromText, speakingLines } from "./js/docx-reading.js?v=20261224s";
     import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js";
 
@@ -692,7 +692,7 @@
         const skill = $("fSkill").value;
         const isReading = skill === "reading", isListening = skill === "listening";
         // The Automatic Import section follows the set's section.
-        if (isReading || isListening) $("impSection").value = skill;
+        if (["reading", "listening", "writing", "speaking"].includes(skill)) $("impSection").value = skill;
         $("fieldPassage").classList.toggle("hidden", !isReading && !isListening);
         $("fieldAssets").classList.toggle("hidden", !isReading && !isListening);
         $("passageLabel").textContent = isListening ? "Listening sections" : "Reading passages";
@@ -822,6 +822,41 @@
 
       // Writing: the .docx has Task 1 and Task 2 (minutes, prompt, minimum words). A picture in the folder
       // is the Task 1 chart or diagram; it is uploaded and attached to Task 1.
+      // Speaking: the folder holds the examiner script (.txt) and a zip of audio. The examiner's voice is
+      // generated in the test, so only the script is read. Part 1 and Part 3 questions come from the
+      // script; the Part 2 cue card is one item with its bullet points.
+      async function importSpeakingFolder() {
+        const files = [...$("impFolder").files];
+        const script = files.find((f) => /SPEAKING.*\.txt$/i.test(f.name));
+        if (!script) { say("impMsg", "Choose the Paket folder. It must contain the SPEAKING .txt script.", "err"); return; }
+        const folder = script.webkitRelativePath.split("/")[0] || "";
+        importProgress.start("Importing Speaking set", ["Read and check the script", "Fill the form"]);
+        importProgress.step(0, "Reading " + script.name + "…");
+        const fail = function (msg) { importProgress.fail(msg); say("impMsg", msg, "err"); };
+        let result;
+        try {
+          result = speakingFromText(await script.text());
+        } catch (err) {
+          return fail("Import stopped: " + err.message);
+        }
+        if (result.errors.length) return fail("Import stopped: " + result.errors.join(" "));
+        const num = (folder.match(/P(\d+)/i) || [])[1];
+        const month = (folder.trim().split(/\s+/).pop() || "");
+        const monthName = /FEBRUARI/i.test(month) ? "February" : month.charAt(0).toUpperCase() + month.slice(1).toLowerCase();
+        const keepDate = $("fDate").value;
+        importProgress.step(1, "Filling the form…");
+        resetForm("speaking");
+        $("fDate").value = keepDate;
+        $("fTitle").value = num ? (monthName ? monthName + " " : "") + "Paket " + num + " · Speaking" : folder;
+        $("fInstructions").value = "Listen to the examiner's question and record your answer. Recording starts automatically when the audio ends.";
+        $("fItems").value = speakingLines(result.items).join("\n");
+        refreshTargets();
+        const p1 = result.items.filter((i) => i.part === 1).length;
+        const p3 = result.items.filter((i) => i.part === 3).length;
+        importProgress.done("Import finished. Check the form, then press Save set.");
+        say("impMsg", "Imported " + script.name + " (Part 1: " + p1 + " questions, Part 2: 1 cue card, Part 3: " + p3 + " questions). Check it, then press Save set.", "ok");
+      }
+
       async function importWritingFolder() {
         const files = [...$("impFolder").files];
         const docx = files.find((f) => /\.docx$/i.test(f.name) && !f.name.startsWith("~$"));
@@ -939,6 +974,7 @@
         if (!$("impFolder").files.length) { say("impMsg", "Choose the Paket folder first.", "err"); return; }
         if (skill === "reading") return importReadingFolder();
         if (skill === "writing") return importWritingFolder();
+        if (skill === "speaking") return importSpeakingFolder();
         return importListeningFolder();
       }
       $("importFileBtn").addEventListener("click", importFile);
