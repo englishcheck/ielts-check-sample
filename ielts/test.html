@@ -525,9 +525,10 @@
               return '<button type="button" data-jump="' + esc(it.id) + '" class="' + (isAnswered(it.id) ? "is-answered" : "") + (flags[it.id] ? " is-flagged" : "") + '">' + it.num + "</button>";
             }).join("") + "</div></div>";
         }).join("");
-        const questionsHTML = parts.map(function (p) {
+        // Only the passage on screen has its questions shown; other numbers are reached from the footer.
+        const questionsFor = function (p) {
           return '<section class="rd-part" data-part="' + p.part + '">' + groupsHTML(inPart(p.part), p) + "</section>";
-        }).join("");
+        };
 
         root.innerHTML =
           '<div class="rd-shell">' +
@@ -536,7 +537,7 @@
             '<div class="rd-range-top" id="rdCount"></div></div>' +
             '<div class="rd-panels">' +
               '<section class="rd-passage" id="rdPassage"></section>' +
-              '<section class="rd-questions" id="rdQuestions">' + questionsHTML + "</section>" +
+              '<section class="rd-questions" id="rdQuestions"></section>' +
             "</div>" +
             '<nav class="rd-bottom" aria-label="Question navigation">' +
               '<button type="button" class="rd-review" id="rdReview"><span class="rd-box"></span>Review <span class="rd-flag">⚑</span></button>' +
@@ -551,6 +552,11 @@
           curPart = p;
           const part = parts.find(function (x) { return x.part === p; });
           if (part) document.getElementById("rdPassage").innerHTML = passageHTML(part);
+          if (part) {
+            const panel = document.getElementById("rdQuestions");
+            panel.innerHTML = questionsFor(part);
+            panel.scrollTop = 0;
+          }
           const own = inPart(p);
           document.getElementById("rdPartLabel").textContent = "Part " + p;
           document.getElementById("rdPartSub").textContent = own.length ? "Read the text below and answer questions " + own[0].num + " – " + own[own.length - 1].num : "";
@@ -561,16 +567,6 @@
             b.setAttribute("aria-pressed", on ? "true" : "false");
           });
         }
-        function visiblePart() {
-          const panel = document.getElementById("rdQuestions");
-          let found = parts[0] ? parts[0].part : 1;
-          // Compare on-screen positions: offsetTop is measured from a positioned ancestor, not the scrolling panel.
-          const top = panel.getBoundingClientRect().top;
-          panel.querySelectorAll(".rd-part").forEach(function (sec) {
-            if (sec.getBoundingClientRect().top - top <= 80) found = Number(sec.dataset.part);
-          });
-          return found;
-        }
         function markCurrent(id) {
           document.querySelectorAll(".rd-nav [data-jump]").forEach(function (b) {
             b.classList.toggle("is-current", b.dataset.jump === id);
@@ -579,9 +575,9 @@
         function goTo(id) {
           const it = ordered.find(function (x) { return x.id === id; });
           if (!it) return;
+          setPart(partOf(it));
           const target = document.getElementById("q-" + id) || document.querySelector('[data-id="' + id + '"]');
           if (target) target.scrollIntoView({ block: "center" });
-          setPart(partOf(it));
           markCurrent(id);
         }
         function step(delta) {
@@ -737,16 +733,10 @@
         passSwitch.addEventListener("click", function (e) {
           const b = e.target.closest("[data-pass]");
           if (!b) return;
-          const p = Number(b.dataset.pass);
-          const panel = document.getElementById("rdQuestions");
-          const sec = panel.querySelector('.rd-part[data-part="' + p + '"]');
-          setPart(p);
-          // Instant jump: a smooth scroll would pass through earlier parts and flicker the passage.
-          if (sec) panel.scrollTop += sec.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+          setPart(Number(b.dataset.pass));
         });
 
         setPart(parts[0] ? parts[0].part : 1);
-        document.getElementById("rdQuestions").addEventListener("scroll", function () { setPart(visiblePart()); });
         root.querySelector(".rd-bottom").addEventListener("click", function (e) {
           const b = e.target.closest && e.target.closest("[data-jump]");
           if (b) goTo(b.dataset.jump);
