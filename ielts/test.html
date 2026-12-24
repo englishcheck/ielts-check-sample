@@ -214,7 +214,6 @@
       function audioPlayerHTML(src) {
         return '<div class="ap"><audio preload="metadata" src="' + esc(src) + '"></audio>' +
           '<button type="button" class="ap-btn" data-ap="restart" title="Restart" aria-label="Restart">⏮</button>' +
-          '<button type="button" class="ap-btn" data-ap="back" title="Back 10 seconds" aria-label="Back 10 seconds">⟲<small>10</small></button>' +
           '<button type="button" class="ap-btn ap-play" data-ap="play" title="Play" aria-label="Play">' + AP_PLAY + "</button>" +
           '<button type="button" class="ap-btn ap-fwd" data-ap="fwd" title="Forward 10 seconds" aria-label="Forward 10 seconds">' + AP_FWD + "</button>" +
           '<span class="ap-time" data-ap-time>0:00 / 0:00</span>' +
@@ -320,7 +319,6 @@
           if (!b || !a) return;
           const k = b.dataset.ap;
           if (k === "play") { if (a.paused) a.play(); else a.pause(); }
-          if (k === "back") a.currentTime = Math.max(0, a.currentTime - 10);
           if (k === "fwd") a.currentTime = Math.min(isFinite(a.duration) ? a.duration : a.currentTime + 10, a.currentTime + 10);
           if (k === "restart") a.currentTime = 0;
           if (k === "volbtn") {
