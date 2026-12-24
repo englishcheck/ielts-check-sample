@@ -247,8 +247,8 @@ export function explain(module, rec) {
 //         | prompt | Option A; Option B; Option C | B    (answer = option letter)
 //     mcma | prompt | Option A; Option B; Option C; Option D | A,C
 //   writing:   essay | task prompt | minimum words | minutes
-//   speaking:  speak | examiner question | seconds to answer | part (1–3)
-//              cue | topic | bullet one; bullet two | seconds to answer | part (2)
+//   speaking:  speak | examiner question | seconds to answer | part (1–3) | optional audio URL
+//              cue | topic | bullet one; bullet two | seconds to answer | part (2) | optional audio URL
 export function parseItemLine(skill, line, idPrefix, num) {
   const parts = line.split("|").map((p) => p.trim());
   const code = (parts[0] || "").toLowerCase();
@@ -263,12 +263,14 @@ export function parseItemLine(skill, line, idPrefix, num) {
   if (skill === "speaking") {
     if (code === "speak") {
       if (!parts[1]) throw new Error("Speaking question needs text.");
-      return { ...base, prompt: parts[1], seconds: int(parts[2], 60), part: int(parts[3], 1) };
+      const audio = (parts[4] || "").trim();
+      return { ...base, prompt: parts[1], seconds: int(parts[2], 60), part: int(parts[3], 1), ...(audio ? { audio } : {}) };
     }
     if (code === "cue") {
       const bullets = (parts[2] || "").split(";").map((b) => b.trim()).filter(Boolean);
       if (!parts[1] || !bullets.length) throw new Error("Cue card needs a topic and bullet points.");
-      return { ...base, prompt: parts[1], bullets, seconds: int(parts[3], 120), part: int(parts[4], 2) };
+      const cueAudio = (parts[5] || "").trim();
+      return { ...base, prompt: parts[1], bullets, seconds: int(parts[3], 120), part: int(parts[4], 2), ...(cueAudio ? { audio: cueAudio } : {}) };
     }
     throw new Error('Speaking items must start with "speak" or "cue".');
   }
@@ -310,8 +312,8 @@ export function parseItemLine(skill, line, idPrefix, num) {
 export function serializeItem(item) {
   const t = item.type;
   if (item.words) return ["essay", item.prompt, item.words, item.minutes].join(" | ");
-  if (t === "speak") return ["speak", item.prompt, item.seconds, item.part].join(" | ");
-  if (t === "cue") return ["cue", item.prompt, item.bullets.join("; "), item.seconds, item.part].join(" | ");
+  if (t === "speak") return ["speak", item.prompt, item.seconds, item.part, item.audio || ""].join(" | ").replace(/ \| $/, "");
+  if (t === "cue") return ["cue", item.prompt, item.bullets.join("; "), item.seconds, item.part, item.audio || ""].join(" | ").replace(/ \| $/, "");
   if (item.answers) return [t, item.prompt, item.options.join("; "), item.answers.join(",")].join(" | ");
   if (item.options) return [t, item.prompt, item.options.join("; "), item.answer].join(" | ");
   return [t, item.prompt, item.answer].join(" | ");

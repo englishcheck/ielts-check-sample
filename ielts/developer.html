@@ -220,10 +220,10 @@
 
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
-    import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems, parseSmartBlocks, serializeSmartBlocks } from "./js/ielts-catalog.js";
+    import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems, parseSmartBlocks, serializeSmartBlocks } from "./js/ielts-catalog.js?v=20261224a";
     import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { readingFromDocx, listeningFromDocx, writingFromDocx, speakingFromText, speakingLines } from "./js/docx-reading.js?v=20261224s";
+    import { readingFromDocx, listeningFromDocx, writingFromDocx, speakingFromText, speakingLines } from "./js/docx-reading.js?v=20261224a";
     import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js";
 
@@ -822,15 +822,21 @@
 
       // Writing: the .docx has Task 1 and Task 2 (minutes, prompt, minimum words). A picture in the folder
       // is the Task 1 chart or diagram; it is uploaded and attached to Task 1.
-      // Speaking: the folder holds the examiner script (.txt) and a zip of audio. The examiner's voice is
-      // generated in the test, so only the script is read. Part 1 and Part 3 questions come from the
-      // script; the Part 2 cue card is one item with its bullet points.
+      // Speaking: the folder holds the examiner script (.txt) and the recorded examiner clips
+      // (Section_3_Bagian_N.mp3). Clip N is the examiner's recording for the Nth spoken block of the
+      // script. Each clip is uploaded to the audio folder and its URL is written into that question's line.
+      // The full-section mp3 is not used. A question without a clip falls back to the browser voice.
       async function importSpeakingFolder() {
         const files = [...$("impFolder").files];
         const script = files.find((f) => /SPEAKING.*\.txt$/i.test(f.name));
         if (!script) { say("impMsg", "Choose the Paket folder. It must contain the SPEAKING .txt script.", "err"); return; }
         const folder = script.webkitRelativePath.split("/")[0] || "";
-        importProgress.start("Importing Speaking set", ["Read and check the script", "Fill the form"]);
+        const clipFiles = {};
+        files.forEach((f) => {
+          const m = f.name.match(/^Section_3_Bagian_(\d+)\.mp3$/i);
+          if (m) clipFiles[Number(m[1])] = f;
+        });
+        importProgress.start("Importing Speaking set", ["Read and check the script", "Upload the examiner clips", "Fill the form"]);
         importProgress.step(0, "Reading " + script.name + "…");
         const fail = function (msg) { importProgress.fail(msg); say("impMsg", msg, "err"); };
         let result;
@@ -840,21 +846,33 @@
           return fail("Import stopped: " + err.message);
         }
         if (result.errors.length) return fail("Import stopped: " + result.errors.join(" "));
+        const needed = [...new Set(result.items.map((i) => i.clip))].sort((x, y) => x - y);
+        const missing = needed.filter((n) => !clipFiles[n]);
+        const audioByClip = {};
+        importProgress.step(1, "Uploading " + needed.filter((n) => clipFiles[n]).length + " examiner clips…");
+        try {
+          for (const n of needed.filter((n) => clipFiles[n])) {
+            audioByClip[n] = await uploadFile("audio", clipFiles[n]);
+          }
+        } catch (err) {
+          return fail("Upload stopped: " + err.message + ". Nothing is saved yet; choose the folder again to retry.");
+        }
         const num = (folder.match(/P(\d+)/i) || [])[1];
         const month = (folder.trim().split(/\s+/).pop() || "");
         const monthName = /FEBRUARI/i.test(month) ? "February" : month.charAt(0).toUpperCase() + month.slice(1).toLowerCase();
         const keepDate = $("fDate").value;
-        importProgress.step(1, "Filling the form…");
+        importProgress.step(2, "Filling the form…");
         resetForm("speaking");
         $("fDate").value = keepDate;
         $("fTitle").value = num ? (monthName ? monthName + " " : "") + "Paket " + num + " · Speaking" : folder;
         $("fInstructions").value = "Listen to the examiner's question and record your answer. Recording starts automatically when the audio ends.";
-        $("fItems").value = speakingLines(result.items).join("\n");
+        $("fItems").value = speakingLines(result.items, audioByClip).join("\n");
         refreshTargets();
         const p1 = result.items.filter((i) => i.part === 1).length;
         const p3 = result.items.filter((i) => i.part === 3).length;
         importProgress.done("Import finished. Check the form, then press Save set.");
-        say("impMsg", "Imported " + script.name + " (Part 1: " + p1 + " questions, Part 2: 1 cue card, Part 3: " + p3 + " questions). Check it, then press Save set.", "ok");
+        const warn = missing.length ? " Missing clips for: " + missing.join(", ") + " (the browser voice will read these questions)." : "";
+        say("impMsg", "Imported " + script.name + " (Part 1: " + p1 + " questions, Part 2: 1 cue card, Part 3: " + p3 + " questions, " + Object.keys(audioByClip).length + " examiner clips)." + warn + " Check it, then press Save set.", missing.length ? "err" : "ok");
       }
 
       async function importWritingFolder() {

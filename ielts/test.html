@@ -32,7 +32,7 @@
 
   <script type="module">
     import { IELTS } from "./js/ielts-store.js";
-    import { typeOf, skillOf, scoreItem } from "./js/ielts-catalog.js?v=20261223c";
+    import { typeOf, skillOf, scoreItem } from "./js/ielts-catalog.js?v=20261224a";
 
     (async function () {
       "use strict";
@@ -1156,19 +1156,50 @@
       function startItem() {
         const it = items[state.speak.index];
         clearTimers();
+        stopClip();
         if (it.type === "cue") {
-          state.speak.phase = "prep";
-          renderSpeaking();
-          countdown(60, function () { startRecording(it); });
+          // The cue card clip (the examiner reading the topic) plays first, then the preparation countdown.
+          const prepare = function () {
+            state.speak.phase = "prep";
+            renderSpeaking();
+            countdown(60, function () { startRecording(it); });
+          };
+          if (it.audio) {
+            state.speak.phase = "examiner";
+            renderSpeaking();
+            playClip(it.audio, prepare, it.prompt);
+          } else {
+            prepare();
+          }
         } else {
           state.speak.phase = "examiner";
           renderSpeaking();
           const t0 = Date.now();
-          playExaminer(it.prompt, function () {
+          const finish = function () {
             state.speak.examDur = (Date.now() - t0) / 1000;
             startRecording(it);
-          });
+          };
+          if (it.audio) playClip(it.audio, finish, it.prompt);
+          else playExaminer(it.prompt, finish);
         }
+      }
+
+      // The examiner's recorded clip. If it cannot play, the browser voice reads the question instead.
+      function playClip(url, done, fallbackText) {
+        const a = new Audio(url);
+        a.volume = state.speak.volume == null ? 1 : state.speak.volume;
+        state.speak.clip = a;
+        let finished = false;
+        const once = function () { if (!finished) { finished = true; done(); } };
+        a.onended = once;
+        a.onerror = function () { stopClip(); playExaminer(fallbackText, once); };
+        const p = a.play();
+        if (p && p.catch) p.catch(function () { stopClip(); playExaminer(fallbackText, once); });
+      }
+
+      function stopClip() {
+        const a = state.speak.clip;
+        if (a) { a.onended = null; a.onerror = null; a.pause(); state.speak.clip = null; }
       }
 
       function playExaminer(text, done) {

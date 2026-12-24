@@ -463,8 +463,9 @@ export async function writingFromDocx(bytes) {
 }
 
 // Speaking: the script (.txt) has the examiner's lines, split by [SPLIT]. Each block with a question
-// is one item; the cue card block is Part 2; questions after it are Part 3. The examiner's voice is
-// text-to-speech in the test, so the audio files in the zip are not needed.
+// is one item; the cue card block is Part 2; questions after it are Part 3. Each spoken block has a
+// recorded clip (Section_3_Bagian_N.mp3, N counted over the spoken blocks). The [CUE CARD] block is
+// display only: the clip after it is the examiner reading the cue card, which belongs to the cue item.
 export function speakingFromText(text) {
   const raw = String(text || "").split(/\r?\n/).map((l) => l.trim());
   const blocks = [[]];
@@ -475,19 +476,18 @@ export function speakingFromText(text) {
   const items = [];
   const errors = [];
   let seenCue = false;
-  let inCue = false;
-  let cueLines = [];
+  let clip = 0;
   blocks.forEach((lines) => {
+    if (!lines.length) return;
     if (lines.some((l) => l === "[CUE CARD]")) {
-      const body = lines.slice(lines.indexOf("[CUE CARD]") + 1, lines.indexOf("[/CUE CARD]") > -1 ? lines.indexOf("[/CUE CARD]") : lines.length);
-      const topic = body[0] || "";
+      const end = lines.indexOf("[/CUE CARD]");
+      const body = lines.slice(lines.indexOf("[CUE CARD]") + 1, end > -1 ? end : lines.length);
       const said = body.indexOf("You should say:");
-      const bullets = said >= 0 ? body.slice(said + 1) : body.slice(1);
       seenCue = true;
-      items.push({ type: "cue", prompt: topic, bullets, seconds: 120, part: 2 });
+      items.push({ type: "cue", prompt: body[0] || "", bullets: said >= 0 ? body.slice(said + 1) : body.slice(1), seconds: 120, part: 2, clip: clip + 1 });
       return;
     }
-    if (lines.length && lines.every((l) => /^W:/.test(l))) return;
+    clip++;
     // The examiner's question is the block's text without its lead-in ("Thank you.", "Now, I'd like…").
     const joined = lines.map((l) => l.replace(/^M:\s*/, "")).join(" ").replace(/\s+/g, " ").trim();
     const hasQuestion = (joined.match(/[^.!?]*\?/g) || []).some((q) => q.trim().split(/\s+/).length >= 4);
@@ -499,15 +499,20 @@ export function speakingFromText(text) {
       .trim();
     if (!prompt) return;
     const part = seenCue ? 3 : 1;
-    items.push({ type: "speak", prompt, seconds: part === 1 ? 30 : 60, part });
+    items.push({ type: "speak", prompt, seconds: part === 1 ? 30 : 60, part, clip });
   });
   if (!seenCue) errors.push("No Part 2 cue card was found in the script.");
   if (!items.length) errors.push("No examiner questions were found in the script.");
   return { items, errors };
 }
 
-export function speakingLines(items) {
-  return items.map((it) => it.type === "cue"
-    ? ["cue", it.prompt, it.bullets.join("; "), it.seconds, it.part].join(" | ")
-    : ["speak", it.prompt, it.seconds, it.part].join(" | "));
+// audioByClip: clip number → uploaded audio URL. A question without a clip gets no audio and the
+// browser voice is used in the test.
+export function speakingLines(items, audioByClip = {}) {
+  return items.map((it) => {
+    const url = audioByClip[it.clip] || "";
+    return it.type === "cue"
+      ? ["cue", it.prompt, it.bullets.join("; "), it.seconds, it.part, url].join(" | ").replace(/ \| $/, "")
+      : ["speak", it.prompt, it.seconds, it.part, url].join(" | ").replace(/ \| $/, "");
+  });
 }
