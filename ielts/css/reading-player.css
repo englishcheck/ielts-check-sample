@@ -48,7 +48,7 @@ body.reading-mode #saveMsg { position: fixed; left: 50%; transform: translateX(-
 .ap-seek { flex: 1 1 auto; min-width: 160px; accent-color: var(--rd-ink); }
 .ap-fwd { color: #000; }
 .ap-volwrap { position: relative; flex: none; margin-left: 10px; }
-.ap-vol-pop { position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%); width: 40px; height: 120px; padding: 10px 0; background: #fff; border: 1px solid var(--rd-box); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.12); z-index: 5; display: flex; align-items: center; justify-content: center; }
+.ap-vol-pop { position: absolute; top: 38px; left: 50%; transform: translateX(-50%); width: 40px; height: 120px; padding: 10px 0; background: #fff; border: 1px solid var(--rd-box); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.12); z-index: 5; display: flex; align-items: center; justify-content: center; }
 .ap-vol-pop[hidden] { display: none; }
 .ap-vol-pop .ap-vol-range { width: 100px; transform: rotate(-90deg); margin: 0; accent-color: var(--rd-ink); }
 .rd-panels.rd-panels-solo { grid-template-columns: minmax(0, 1fr); }
