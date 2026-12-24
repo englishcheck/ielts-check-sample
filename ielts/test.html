@@ -558,8 +558,10 @@
         function visiblePart() {
           const panel = document.getElementById("rdQuestions");
           let found = parts[0] ? parts[0].part : 1;
+          // Compare on-screen positions: offsetTop is measured from a positioned ancestor, not the scrolling panel.
+          const top = panel.getBoundingClientRect().top;
           panel.querySelectorAll(".rd-part").forEach(function (sec) {
-            if (sec.offsetTop - panel.scrollTop <= 80) found = Number(sec.dataset.part);
+            if (sec.getBoundingClientRect().top - top <= 80) found = Number(sec.dataset.part);
           });
           return found;
         }
