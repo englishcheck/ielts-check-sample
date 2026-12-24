@@ -120,6 +120,15 @@ export function readingFromBlocks(blocks, kind = "reading") {
       // Answer keys are sometimes laid out as tables: "27 | C | 34 | B" (number, answer, number, answer).
       if (mode === "key") {
         for (const row of b.rows) {
+          // A cell may hold several key lines, one per paragraph, e.g. "1.FALSE" then "2.TRUE".
+          row.forEach((c) => c.forEach((para) => {
+            const txt = String(para).replace(/\s+/g, " ").trim();
+            const kv = txt.match(/^(\d+)(?:[–-](\d+))?(?:\.\s*|\s+)(.+)$/);
+            if (!kv) return;
+            const from = Number(kv[1]), to = kv[2] ? Number(kv[2]) : from;
+            for (let n = from; n <= to; n++) key[n] = cleanAnswer(kv[3]);
+          }));
+          // Or the number and the answer sit in two cells: "27 | C".
           const cells = row.map((c) => c.join(" ").replace(/\s+/g, " ").trim());
           for (let i = 0; i + 1 < cells.length; i++) {
             if (/^\d+$/.test(cells[i]) && cells[i + 1]) {
