@@ -421,3 +421,43 @@ export async function listeningFromDocx(bytes) {
   if (!xml) throw new Error("The Word file has no document text.");
   return readingFromBlocks(blocksFromXml(xml), "listening");
 }
+
+// Writing: "WRITING TASK 1" / "WRITING TASK 2" sections. Each task gives its minutes, the prompt
+// (paragraphs before "Write at least N words."), and the minimum words. The IMAGE GENERATION PROMPT
+// block is for the picture maker and is not part of the candidate's question.
+export function writingFromBlocks(blocks) {
+  const paras = blocks.filter((b) => b.kind !== "tbl" && b.text).map((b) => b.text.trim()).filter(Boolean);
+  const tasks = [];
+  let cur = null;
+  for (const t of paras) {
+    let m;
+    if ((m = t.match(/^WRITING TASK (\d)$/i))) {
+      cur = { n: Number(m[1]), minutes: null, words: null, lines: [], done: false, skipping: false };
+      tasks.push(cur);
+      continue;
+    }
+    if (!cur || cur.done) continue;
+    if (/^IMAGE GENERATION PROMPT/i.test(t)) { cur.skipping = true; continue; }
+    if (cur.skipping) continue;
+    if ((m = t.match(/^You should spend about (\d+) minutes/i))) { cur.minutes = Number(m[1]); continue; }
+    if ((m = t.match(/^Write at least (\d+) words/i))) { cur.words = Number(m[1]); cur.done = true; continue; }
+    if (/^Write about the following topic:?$/i.test(t)) continue;
+    cur.lines.push(t);
+  }
+  const errors = [];
+  const items = tasks.map((task) => {
+    const prompt = task.lines.join(" ").replace(/\s+/g, " ").trim();
+    if (!prompt) errors.push("Task " + task.n + ": the question text is missing.");
+    if (!task.words) errors.push("Task " + task.n + ": the line \"Write at least … words\" is missing.");
+    return { num: task.n, part: 1, type: "essay", prompt, words: task.words || 150, minutes: task.minutes || (task.n === 1 ? 20 : 40) };
+  });
+  if (items.length !== 2) errors.push("A Writing set needs 2 tasks. Found " + items.length + ".");
+  return { items, errors };
+}
+
+export async function writingFromDocx(bytes) {
+  const files = await unzipFiles(bytes);
+  const xml = new TextDecoder().decode(files["word/document.xml"]);
+  if (!xml) throw new Error("The Word file has no document text.");
+  return writingFromBlocks(blocksFromXml(xml));
+}

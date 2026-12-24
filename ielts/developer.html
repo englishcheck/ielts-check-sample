@@ -112,7 +112,7 @@
         <p class="help" style="margin:.3rem 0 .6rem;">Choose the Paket folder. It holds the .docx file (sections, questions, answer key), the audio files Section_1.mp3 to Section_4.mp3 (Listening), and the picture files (.jpg, .jpeg, .jfif, .png). The form fills in every field and uploads the audio and pictures. Check it, then press Save set.</p>
         <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
           <select id="impSection" aria-label="Section">
-            <option value="listening">Listening</option><option value="reading">Reading</option>
+            <option value="listening">Listening</option><option value="reading">Reading</option><option value="writing">Writing</option>
           </select>
           <input type="file" id="impFolder" webkitdirectory directory multiple class="hidden">
           <button class="btn btn-secondary" type="button" id="chooseFolderBtn">Choose folder</button>
@@ -223,7 +223,7 @@
     import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems, parseSmartBlocks, serializeSmartBlocks } from "./js/ielts-catalog.js";
     import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { readingFromDocx, listeningFromDocx } from "./js/docx-reading.js?v=20261223b";
+    import { readingFromDocx, listeningFromDocx, writingFromDocx } from "./js/docx-reading.js?v=20261224w";
     import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js";
 
@@ -820,6 +820,56 @@
         say("impMsg", summary.trim() + " Check it, then press Save set.", "ok");
       }
 
+      // Writing: the .docx has Task 1 and Task 2 (minutes, prompt, minimum words). A picture in the folder
+      // is the Task 1 chart or diagram; it is uploaded and attached to Task 1.
+      async function importWritingFolder() {
+        const files = [...$("impFolder").files];
+        const docx = files.find((f) => /\.docx$/i.test(f.name) && !f.name.startsWith("~$"));
+        if (!docx) { say("impMsg", "Choose the Paket folder. It must contain the .docx file.", "err"); return; }
+        const folder = docx.webkitRelativePath.split("/")[0] || "";
+        const picture = files.find((f) => /\.(jfif|jpe?g|png)$/i.test(f.name));
+        importProgress.start("Importing Writing set", ["Read and check the Word file", picture ? "Upload the Task 1 picture" : "No picture to upload", "Fill the form"]);
+        importProgress.step(0, "Reading " + docx.name + "…");
+        const fail = function (msg) { importProgress.fail(msg); say("impMsg", msg, "err"); };
+        let result;
+        try {
+          result = await writingFromDocx(new Uint8Array(await docx.arrayBuffer()));
+        } catch (err) {
+          return fail("Import stopped: " + err.message);
+        }
+        if (result.errors.length) {
+          return fail("Import stopped (" + result.errors.length + " problem" + (result.errors.length > 1 ? "s" : "") + "): " + result.errors.slice(0, 3).join(" "));
+        }
+        let pictureUrl = null;
+        if (picture) {
+          try {
+            importProgress.step(1, "Uploading " + picture.name + "…");
+            pictureUrl = await uploadFile("problemAssets", picture);
+          } catch (err) {
+            return fail("Upload stopped: " + err.message + ". Nothing is saved yet; choose the folder again to retry.");
+          }
+        }
+        const num = (folder.match(/P(\d+)/i) || [])[1];
+        const month = (folder.trim().split(/\s+/).pop() || "");
+        const monthName = /FEBRUARI/i.test(month) ? "February" : month.charAt(0).toUpperCase() + month.slice(1).toLowerCase();
+        const keepDate = $("fDate").value;
+        importProgress.step(picture ? 2 : 1, "Filling the form…");
+        resetForm("writing");
+        $("fDate").value = keepDate;
+        $("fTitle").value = num ? (monthName ? monthName + " " : "") + "Paket " + num + " · Writing" : folder;
+        $("fInstructions").value = "Read the task carefully. Write your answer in the space below.";
+        const lines = [];
+        result.items.forEach(function (it, i) {
+          lines.push(["essay", it.prompt, it.words, it.minutes].join(" | "));
+          if (i === 0 && pictureUrl) lines.push("@image | " + pictureUrl + " | " + picture.name);
+        });
+        $("fItems").value = lines.join("\n");
+        refreshTargets();
+        const summary = "Imported " + docx.name + " (2 tasks" + (pictureUrl ? ", 1 picture for Task 1" : ", no picture") + ").";
+        importProgress.done("Import finished. Check the form, then press Save set.");
+        say("impMsg", summary + " Check it, then press Save set.", "ok");
+      }
+
       async function importReadingFolder() {
         const files = [...$("impFolder").files];
         const docx = files.find((f) => /\.docx$/i.test(f.name) && !f.name.startsWith("~$"));
@@ -888,6 +938,7 @@
         const skill = $("impSection").value;
         if (!$("impFolder").files.length) { say("impMsg", "Choose the Paket folder first.", "err"); return; }
         if (skill === "reading") return importReadingFolder();
+        if (skill === "writing") return importWritingFolder();
         return importListeningFolder();
       }
       $("importFileBtn").addEventListener("click", importFile);
@@ -1109,6 +1160,11 @@
         } else {
           const lines = $("fItems").value.split("\n").map((l) => l.trim()).filter(Boolean);
           lines.forEach((line, idx) => {
+            if (skill === "writing" && /^@image\s*\|/.test(line)) {
+              const url = line.split("|")[1].trim();
+              if (items.length) items[items.length - 1].image = url;
+              return;
+            }
             try {
               items.push(parseItemLine(skill, line, setId, items.length + 1));
             } catch (err) {
