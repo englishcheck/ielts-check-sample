@@ -20,6 +20,7 @@
       <span class="rd-clock"><span class="timer" id="timer">--:--</span><span class="rd-only rd-label">minutes left</span><button class="rd-only rd-chip" id="rdHide" type="button">Hide</button></span>
       <button class="rd-only rd-chip" type="button" tabindex="-1">Settings</button>
       <button class="rd-only rd-chip" type="button" tabindex="-1">Help</button>
+      <button class="rd-only rd-chip" id="rdFull" type="button">Full screen</button>
       <button class="rd-only rd-chip" type="button" tabindex="-1">Test Information</button>
       <button class="btn btn-secondary" id="submitBtn" type="button">Submit section</button>
     </div>
@@ -504,6 +505,16 @@
         document.getElementById("rdTestName").textContent = "IELTS Academic Reading";
         const u = IELTS.user && IELTS.user();
         document.getElementById("rdCandidate").textContent = (u && u.displayName) || "Guest";
+        // Full screen for the whole test page; the button label follows the current state.
+        const fullBtn = document.getElementById("rdFull");
+        const fullOk = !!document.documentElement.requestFullscreen;
+        const syncFull = function () { fullBtn.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen"; };
+        if (!fullOk) fullBtn.hidden = true;
+        fullBtn.onclick = function () {
+          if (document.fullscreenElement) document.exitFullscreen();
+          else document.documentElement.requestFullscreen().catch(function () {});
+        };
+        document.addEventListener("fullscreenchange", syncFull);
         document.getElementById("rdHide").onclick = function () {
           const t = document.getElementById("timer");
           t.classList.toggle("is-hidden");
