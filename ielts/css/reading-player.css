@@ -38,7 +38,7 @@ body.reading-mode #saveMsg { position: fixed; left: 50%; transform: translateX(-
 .rd-subright { display: flex; align-items: center; gap: 18px; }
 .rd-audio:empty { display: none; }
 .rd-audio audio { height: 34px; width: 300px; }
-.rd-panels-solo { grid-template-columns: minmax(0, 1fr); }
+.rd-panels.rd-panels-solo { grid-template-columns: minmax(0, 1fr); }
 .rd-panels-solo .rd-questions { width: auto; margin: 18px 20px 0; background: #fff; border: 1px solid var(--rd-line); border-radius: 8px; box-sizing: border-box; }
 .rd-range-top { font-size: 13px; color: var(--rd-ink); }
 
