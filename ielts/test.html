@@ -915,34 +915,69 @@
 
       // ---------- Writing ----------
       function renderWriting() {
+        testChrome("IELTS Academic Writing");
+        document.body.classList.add("writing-mode");
         const it = items[state.task];
         const minWords = it.words || 150;
-        const tabs = items.map((x, i) =>
-          '<button type="button" class="btn ' + (i === state.task ? "btn-primary" : "btn-secondary") + '" data-task="' + i + '">Task ' + (i + 1) +
-          " · " + (x.minutes || 20) + " min</button>").join(" ");
+        const n = state.task + 1;
+        // Task 1 (with a chart): the description, then the instruction "Summarise…".
+        // Task 2 (no chart): the topic in a box, then the "Give reasons…" instruction.
+        const full = String(it.prompt || "").trim();
+        let body;
+        if (it.image) {
+          const at = full.indexOf("Summarise the information");
+          body = at > 0
+            ? "<p>" + esc(full.slice(0, at).trim()) + "</p><p>" + esc(full.slice(at).trim()) + "</p>"
+            : "<p>" + esc(full) + "</p>";
+        } else {
+          const at = full.indexOf("Give reasons for your answer");
+          const topic = at > 0 ? full.slice(0, at).trim() : full;
+          const tail = at > 0 ? full.slice(at).trim() : "";
+          body = '<p class="wr-lead">Write about the following topic:</p><div class="wr-topic">' + esc(topic) + "</div>" +
+            (tail ? "<p>" + esc(tail) + "</p>" : "");
+        }
+        const paras = body;
+        const tabs = items.map(function (x, i) {
+          return '<button type="button" class="wr-tab' + (i === state.task ? " is-active" : "") + '" data-task="' + i + '">Task ' + (i + 1) +
+            ' <span class="wr-num">' + (i + 1) + "</span></button>";
+        }).join("");
         root.innerHTML =
-          '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;">' + tabs + "</div>" +
-          '<div class="test-layout"><section class="pane passage"><div class="eyebrow">Writing Task ' + (state.task + 1) + " of " + items.length + "</div>" +
-          "<h2>" + esc(set.title) + "</h2><p>" + esc(set.instructions) + "</p><p><strong>" + esc(it.prompt) + "</strong></p>" +
-          (it.image ? imagesHTML([{ src: it.image, alt: "Task visual" }]) : "") +
-          '<p class="help">Minimum ' + minWords + " words. You should spend about " + (it.minutes || 20) + " minutes on this task.</p></section>" +
-          '<section class="pane"><label for="essay">Write your answer in the space below.</label>' +
-          '<textarea id="essay" data-id="' + esc(it.id) + '" style="min-height:360px;">' + esc(state.answers[it.id] || "") + "</textarea>" +
-          '<div class="counter" id="wc"></div></section></div>';
+          '<div class="rd-shell wr-shell">' +
+            '<div class="rd-subhead"><div><div class="rd-subtitle">Task ' + n + '</div><div class="rd-subsub">You should spend about ' + (it.minutes || 20) + " minutes on this task.</div></div>" +
+            '<div class="rd-range-top">Task ' + n + " of " + items.length + "</div></div>" +
+            '<div class="wr-panels">' +
+              '<section class="wr-prompt"><h3>Writing Task ' + n + "</h3>" +
+                (it.image ? "" : "<p>You should spend about " + (it.minutes || 40) + " minutes on this task.</p>") + paras +
+                "<p>Write at least " + minWords + " words.</p>" +
+                (it.image ? '<div class="wr-chart"><img src="' + esc(it.image) + '" alt="Task visual"></div>' : "") + "</section>" +
+              '<div class="wr-handle" aria-hidden="true"></div>' +
+              '<section class="wr-answer"><label for="essay">Write your answer in the space below.</label>' +
+                '<textarea id="essay" data-id="' + esc(it.id) + '" spellcheck="true">' + esc(state.answers[it.id] || "") + "</textarea>" +
+                '<div class="wr-count" id="wc"></div></section>' +
+            "</div>" +
+            '<nav class="rd-bottom wr-bottom">' +
+              '<button type="button" class="rd-review" id="wrReview"><span class="rd-box"></span>Review <span class="rd-flag">⚑</span></button>' +
+              '<div class="wr-tabs">' + tabs + "</div>" +
+              '<div class="rd-prevnext"><button type="button" class="rd-btn" id="wrPrev"' + (state.task === 0 ? " disabled" : "") + ">‹ Previous</button>" +
+              '<button type="button" class="rd-btn" id="wrNext"' + (state.task >= items.length - 1 ? " disabled" : "") + ">Next ›</button></div>" +
+            "</nav></div>";
 
         const area = document.getElementById("essay");
         const count = function () {
           const words = (area.value.trim().match(/\S+/g) || []).length;
-          document.getElementById("wc").textContent = "Word count: " + words + (words < minWords ? " (minimum " + minWords + ")" : " ✓");
+          document.getElementById("wc").textContent = "Word count: " + words;
         };
         area.addEventListener("input", function () {
           state.answers[it.id] = area.value; // each task keeps its own answer
           count();
         });
         count();
-        root.querySelectorAll("[data-task]").forEach((b) => {
+        root.querySelectorAll("[data-task]").forEach(function (b) {
           b.addEventListener("click", function () { state.task = Number(b.dataset.task); renderWriting(); });
         });
+        document.getElementById("wrPrev").onclick = function () { if (state.task > 0) { state.task--; renderWriting(); } };
+        document.getElementById("wrNext").onclick = function () { if (state.task < items.length - 1) { state.task++; renderWriting(); } };
+        document.getElementById("wrReview").onclick = function () { this.classList.toggle("is-on"); };
       }
 
       // ---------- Speaking ----------
