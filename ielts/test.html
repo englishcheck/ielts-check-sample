@@ -100,7 +100,7 @@
         blobs: {},
         recordings: {},
         task: 0,
-        speak: { index: 0, phase: "idle", recorder: null, chunks: [], timers: [] },
+        speak: { index: 0, phase: "idle", recorder: null, chunks: [], timers: [], volume: 1, examDur: 0 },
         remaining: 0,
         timerId: null,
         submitted: false,
@@ -1010,45 +1010,146 @@
         state.speak.timers = [];
       }
 
+      // Speaking layout: examiner question on the left, candidate response on the right, test flow above.
+      const SP_PART_LABEL = { 2: "Describe a Topic", 3: "Discussion" };
+      function spMicConnected() { return !!(navigator.mediaDevices && window.MediaRecorder); }
+      function spChrome() {
+        testChrome("IELTS Speaking");
+        document.body.classList.add("speaking-mode");
+        let center = document.getElementById("spCenter");
+        if (!center) {
+          center = document.createElement("div");
+          center.id = "spCenter";
+          center.className = "sp-center";
+          document.querySelector(".test-bar").insertBefore(center, document.querySelector(".test-bar .test-actions"));
+        }
+        // Volume for the examiner audio, in the header.
+        const actions = document.querySelector(".test-bar .test-actions");
+        if (actions && !document.getElementById("spVolWrap")) {
+          const wrap = document.createElement("div");
+          wrap.id = "spVolWrap";
+          wrap.className = "sp-vol";
+          wrap.innerHTML = '<span class="sp-vol-label">Volume</span><span class="sp-vol-icon" aria-hidden="true">🔊</span>' +
+            '<input id="spVol" type="range" min="0" max="1" step="0.1" value="' + (state.speak.volume == null ? 1 : state.speak.volume) + '" aria-label="Volume">';
+          actions.insertBefore(wrap, actions.firstChild);
+        }
+        return center;
+      }
+
       function renderSpeaking() {
+        const center = spChrome();
         const it = items[state.speak.index];
         const phase = state.speak.phase;
-        const isLast = state.speak.index >= items.length - 1;
+        const idx = state.speak.index;
+        const isLast = idx >= items.length - 1;
         const answered = phase === "done";
+        const part = partOf(it);
+        const dur = state.speak.examDur ? fmt(Math.round(state.speak.examDur)) : "--:--";
+        const micOk = spMicConnected();
+
+        center.innerHTML =
+          '<div class="sp-mic ' + (micOk ? "is-on" : "is-off") + '">' + (micOk ? "Microphone Connected" : "Microphone unavailable") + "</div>" +
+          '<div class="sp-where">Part ' + part + (SP_PART_LABEL[part] ? " — " + SP_PART_LABEL[part] : "") + " <span>|</span> Question " + (idx + 1) + " of " + items.length + "</div>";
+
+        // Test flow: examiner audio → recording → finish answering → ready for next question.
+        const stepCls = function (on, done) { return "sp-step" + (on ? " is-active" : "") + (done ? " is-done" : ""); };
+        const examDone = phase !== "examiner" && phase !== "idle" && phase !== "prep";
+        const flow =
+          '<div class="sp-flow"><span class="sp-flow-label">Test Flow:</span>' +
+          '<span class="' + stepCls(phase === "examiner", examDone) + '">[1] Examiner Audio: ' + (phase === "examiner" ? "Playing" : examDone ? "Finished (" + dur + ")" : "Waiting") + (examDone ? ' <b class="sp-ok">✓</b>' : "") + "</span>" +
+          '<span class="sp-arrow">→</span>' +
+          '<span class="' + stepCls(phase === "recording", phase === "done") + '">[2 &amp; 3] Recording: ' + (phase === "recording" ? 'ACTIVE <i class="sp-dot"></i>' : phase === "done" ? "Finished" : "Waiting") + "</span>" +
+          '<span class="sp-arrow">→</span>' +
+          '<span class="' + stepCls(false, phase === "done") + '">[4] Finish Answering</span>' +
+          '<span class="sp-arrow">→</span>' +
+          '<span class="' + stepCls(false, answered) + '">[5] Ready for Next Question</span></div>';
+
+        const leftLabel = phase === "examiner" ? "Examiner Question — Audio Playing" : answered || phase === "recording" ? "Examiner Question — Audio Completed" : "Examiner Question";
+        const questionBox = it.type === "cue"
+          ? '<div class="sp-qbox"><div class="sp-qlabel">Cue card</div><p class="sp-qtext">' + esc(it.prompt) + "</p><ul>" +
+            (it.bullets || []).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></div>"
+          : '<div class="sp-qbox"><div class="sp-qlabel">Question ' + (idx + 1) + ':</div><p class="sp-qtext">"' + esc(it.prompt) + '"</p></div>';
+        const examinerLine = phase === "examiner" ? "The examiner is asking the question."
+          : answered || phase === "recording" ? "The examiner has finished asking the question. Recording started automatically." : "";
+
+        const right =
+          phase === "recording"
+            ? '<div class="sp-rec-pill"><span class="sp-rec-dot"></span>RECORDING ANSWER</div>' +
+              '<div class="sp-time" id="speakTime"></div>' +
+              '<div class="sp-wave" aria-hidden="true">' + Array.from({ length: 40 }, function (_, i) { return '<i style="height:' + (8 + ((i * 37) % 30)) + 'px"></i>'; }).join("") + "</div>" +
+              '<p class="sp-speak-now">Speak into your headset microphone now.</p>' +
+              '<button type="button" class="sp-finish" id="stopRecBtn"><span class="sp-stop"></span>Finish Answering</button>' +
+              '<p class="sp-hint">Click \'Finish Answering\' when you are done speaking to save your response.</p>'
+          : phase === "prep"
+            ? '<div class="sp-time" id="speakTime"></div><p class="sp-speak-now">Preparation time. Recording starts automatically.</p>'
+          : phase === "examiner"
+            ? '<p class="sp-speak-now">Please listen to the examiner\'s question.</p>'
+          : phase === "idle"
+            ? '<button class="sp-begin" type="button" id="beginBtn">Begin speaking test</button>'
+          : '<div class="sp-saved">Answer saved.</div>' +
+            (state.recordings[it.id] ? '<audio class="sp-audio" controls src="' + state.recordings[it.id] + '"></audio>' : "");
+
         root.innerHTML =
-          '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;">' + partStatus() + "</div>" +
-          '<div class="test-layout single"><section class="pane">' +
-          '<div class="eyebrow">Part ' + partOf(it) + " · Question " + (state.speak.index + 1) + " of " + items.length + "</div>" +
-          "<h2>" + esc(set.title) + "</h2>" +
-          '<div class="notice" style="margin-top:0;">' + esc(set.instructions) + "</div>" +
-          '<div class="card" style="margin:1rem 0;">' +
-          (it.type === "cue"
-            ? '<div class="stat-label">Cue card</div><p style="font-weight:600;color:var(--text);">' + esc(it.prompt) + "</p><ul>" +
-              it.bullets.map((b) => "<li>" + esc(b) + "</li>").join("") + "</ul>" +
-              '<p class="help">You have 1 minute to prepare, then speak for 1 to 2 minutes.</p>'
-            : '<div class="stat-label">Examiner question</div><p style="font-size:1.1rem;color:var(--text);font-weight:600;">' + esc(it.prompt) + "</p>") +
-          '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;">' +
-          '<span class="' + (phase === "recording" ? "rec-state" : "pill" + (answered ? " ok" : "")) + '">' +
-          (phase === "recording" ? '<span class="rec-live"></span>' : "") + (PHASE_LABEL[phase] || "Ready") + "</span>" +
-          '<span class="stat-label" id="speakTime"></span></div></div>' +
-          '<div style="display:flex;gap:.6rem;flex-wrap:wrap;">' +
-          (phase === "idle" ? '<button class="btn btn-primary" type="button" id="beginBtn">Begin speaking test</button>' : "") +
-          (phase === "recording" ? '<button class="btn btn-secondary" type="button" id="stopRecBtn">■ Finish answering</button>' : "") +
-          (answered && !isLast ? '<button class="btn btn-primary" type="button" id="nextQBtn">Next question →</button>' : "") +
-          (answered && isLast ? '<button class="btn btn-primary" type="button" id="finishBtn">Finish section</button>' : "") +
-          "</div>" +
-          (state.recordings[it.id] ? '<div style="margin-top:1rem;"><audio controls src="' + state.recordings[it.id] + '"></audio></div>' : "") +
-          '<p class="help" id="micNote" style="margin-top:.8rem;"></p></section></div>';
+          '<div class="rd-shell sp-shell">' +
+            '<div class="rd-subhead sp-subhead"><div><div class="rd-subtitle">Part ' + part + (SP_PART_LABEL[part] ? " — " + SP_PART_LABEL[part] : "") + '</div>' +
+            '<div class="rd-subsub">Listen to the examiner\'s question and record your answer. Recording starts automatically when the audio ends.</div></div>' +
+            '<div class="sp-right"><div class="rd-range-top">Question ' + (idx + 1) + " of " + items.length + '</div><span class="sp-mode">Testing Mode — Auto-Transition Active</span></div></div>' +
+            flow +
+            '<div class="sp-panels">' +
+              '<section class="sp-left"><div class="sp-panel-label">' + leftLabel + '</div>' +
+                '<div class="sp-examiner"><div class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 64 64" width="72" height="72"><circle cx="32" cy="24" r="12" fill="#9ca3af"/><path d="M14 58c2-12 10-18 18-18s16 6 18 18" fill="#9ca3af"/><path d="M19 22c0-9 6-14 13-14s13 5 13 14" fill="none" stroke="#4b5563" stroke-width="4"/></svg></div></div>' +
+                '<div class="sp-progress"><div class="sp-prog-head">' +
+                  (answered || phase === "recording" ? '<span class="sp-ok">✓</span> <b>Examiner Audio Finished</b> <span>(' + dur + " / " + dur + ")</span>" : phase === "examiner" ? "<b>Examiner Audio Playing</b>" : "<b>Examiner Audio</b>") +
+                  '</div><div class="sp-bar"><i style="width:' + (answered || phase === "recording" ? "100" : phase === "examiner" ? "50" : "0") + '%"></i></div></div>' +
+                questionBox +
+                (examinerLine ? '<p class="sp-line">' + examinerLine + "</p>" : "") +
+              "</section>" +
+              '<section class="sp-right-panel"><div class="sp-panel-label">' +
+                (phase === "recording" ? "Candidate Response — Recording Active" : answered ? "Candidate Response — Answer Saved" : phase === "prep" ? "Candidate Response — Preparation" : "Candidate Response — Waiting") +
+                '</div><div class="sp-response">' + right + '<p class="sp-mic-note" id="micNote"></p></div>' +
+                '<div class="sp-next-wrap"><button type="button" class="sp-next" id="nextQBtn"' + (answered ? "" : " disabled") + ">Next Question →</button>" +
+                '<p class="sp-hint">' + (answered ? (isLast ? "" : "") : "Available after finishing your answer") + "</p></div>" +
+              "</section>" +
+            "</div>" +
+            '<nav class="rd-bottom sp-bottom">' +
+              '<button type="button" class="rd-review" id="spReview"><span class="rd-box"></span>Review <span class="rd-flag">⚑</span></button>' +
+              '<div class="sp-parts">' + spPartsHTML(idx, phase) + "</div>" +
+              '<div class="rd-prevnext"><button type="button" class="rd-btn" disabled>‹ Previous</button>' +
+              (answered && isLast ? '<button type="button" class="rd-btn sp-foot-next" id="finishBtn">Finish section</button>'
+                : '<button type="button" class="rd-btn sp-foot-next" id="footNextBtn"' + (answered ? "" : " disabled") + ">Next Question ›</button>") + "</div>" +
+            "</nav></div>";
 
         const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
-        bind("beginBtn", startItem);
-        bind("stopRecBtn", stopRecording);
-        bind("nextQBtn", function () {
+        const goNext = function () {
           state.speak.index++;
           state.speak.phase = "idle";
+          state.speak.examDur = 0;
           startItem();
-        });
+        };
+        bind("beginBtn", startItem);
+        bind("stopRecBtn", stopRecording);
+        bind("nextQBtn", goNext);
+        bind("footNextBtn", goNext);
         bind("finishBtn", function () { submit(false); });
+        bind("spReview", function () { this.classList.toggle("is-on"); });
+        const vol = document.getElementById("spVol");
+        if (vol) vol.oninput = function () { state.speak.volume = Number(vol.value); };
+      }
+
+      // Part buttons in the footer: finished questions have a tick, the current one is red, the rest are plain.
+      function spPartsHTML(idx, phase) {
+        const groups = {};
+        items.forEach(function (it, i) { (groups[partOf(it)] = groups[partOf(it)] || []).push(i); });
+        return Object.keys(groups).map(function (p) {
+          const btns = groups[p].map(function (i) {
+            const done = i < idx || (i === idx && phase === "done");
+            const cur = i === idx && phase !== "done";
+            return '<span class="sp-q' + (done ? " is-done" : "") + (cur ? " is-current" : "") + '">' + (i + 1) +
+              (done ? ' <b class="sp-ok">✓</b>' : cur ? ' <i class="sp-dot"></i>' : "") + "</span>";
+          }).join("");
+          return '<span class="sp-part"><span class="sp-plabel">Part ' + p + "</span>" +
+            (SP_PART_LABEL[p] ? '<span class="sp-ptopic">' + SP_PART_LABEL[p] + "</span>" : "") + btns + "</span>";
+        }).join("");
       }
 
       // Examiner audio ends → recording starts automatically (no Record button per question).
@@ -1062,7 +1163,11 @@
         } else {
           state.speak.phase = "examiner";
           renderSpeaking();
-          playExaminer(it.prompt, function () { startRecording(it); });
+          const t0 = Date.now();
+          playExaminer(it.prompt, function () {
+            state.speak.examDur = (Date.now() - t0) / 1000;
+            startRecording(it);
+          });
         }
       }
 
@@ -1070,6 +1175,7 @@
         if (!("speechSynthesis" in window)) { setTimeout(done, 1500); return; }
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
+        u.volume = state.speak.volume == null ? 1 : state.speak.volume;
         u.onend = done;
         u.onerror = done;
         window.speechSynthesis.speak(u);
