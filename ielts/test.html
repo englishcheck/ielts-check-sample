@@ -533,7 +533,6 @@
         root.innerHTML =
           '<div class="rd-shell">' +
             '<div class="rd-subhead"><div><div class="rd-subtitle" id="rdPartLabel"></div><div class="rd-subsub" id="rdPartSub"></div></div>' +
-            '<div class="rd-pswitch" id="rdPswitch" role="group" aria-label="Choose passage"></div>' +
             '<div class="rd-range-top" id="rdCount"></div></div>' +
             '<div class="rd-panels">' +
               '<section class="rd-passage" id="rdPassage"></section>' +
@@ -561,11 +560,6 @@
           document.getElementById("rdPartLabel").textContent = "Part " + p;
           document.getElementById("rdPartSub").textContent = own.length ? "Read the text below and answer questions " + own[0].num + " – " + own[own.length - 1].num : "";
           document.getElementById("rdCount").textContent = "Questions " + (own.length ? own[0].num + " – " + own[own.length - 1].num : "") + " of " + total;
-          document.querySelectorAll("#rdPswitch [data-pass]").forEach(function (b) {
-            const on = Number(b.dataset.pass) === p;
-            b.classList.toggle("is-active", on);
-            b.setAttribute("aria-pressed", on ? "true" : "false");
-          });
         }
         function markCurrent(id) {
           document.querySelectorAll(".rd-nav [data-jump]").forEach(function (b) {
@@ -724,17 +718,6 @@
           hideNote();
         });
         document.getElementById("rdNoteCancel").addEventListener("click", hideNote);
-
-        // Passage buttons: show that passage and move the questions to its first part.
-        const passSwitch = document.getElementById("rdPswitch");
-        passSwitch.innerHTML = parts.map(function (x) {
-          return '<button type="button" data-pass="' + x.part + '">Passage ' + x.part + "</button>";
-        }).join("");
-        passSwitch.addEventListener("click", function (e) {
-          const b = e.target.closest("[data-pass]");
-          if (!b) return;
-          setPart(Number(b.dataset.pass));
-        });
 
         setPart(parts[0] ? parts[0].part : 1);
         root.querySelector(".rd-bottom").addEventListener("click", function (e) {
