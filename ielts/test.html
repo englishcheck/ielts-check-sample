@@ -260,6 +260,7 @@
           goTo(ordered[Math.min(ordered.length - 1, Math.max(0, idx + delta))].id);
         }
 
+        bindEnterNext(ordered, goTo);
         root.querySelector(".rd-nav").addEventListener("click", function (e) {
           const b = e.target.closest("[data-jump]");
           if (b) goTo(b.dataset.jump);
@@ -578,6 +579,36 @@
         document.getElementById("submitBtn").classList.add("rd-submit");
       }
 
+      // Enter moves to the next question, in any part. Buttons, selects and text areas keep their own Enter behaviour.
+      function bindEnterNext(ordered, goTo) {
+        const idOf = function (el) {
+          if (!el) return null;
+          if (el.dataset && el.dataset.id) return el.dataset.id;
+          if (el.dataset && el.dataset.group) return el.dataset.group.split(" ")[0];
+          return null;
+        };
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" || e.isComposing || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+          const t = e.target;
+          if (t && t.closest && t.closest("button, a, textarea, select, audio, [contenteditable='true']")) return;
+          if (t && t.tagName === "INPUT" && t.type === "range") return;
+          if (document.querySelector(".rd-menu:not(.hidden), .rd-notebox:not(.hidden)")) return;
+          e.preventDefault();
+          // The question being answered is the focused one; otherwise the one marked current in the footer.
+          let cur = idOf(document.activeElement);
+          if (!cur) {
+            const marked = document.querySelector(".rd-nav [data-jump].is-current");
+            cur = marked ? marked.dataset.jump : null;
+          }
+          const idx = ordered.findIndex(function (x) { return x.id === cur; });
+          if (idx >= ordered.length - 1) return;
+          const next = ordered[idx + 1];
+          goTo(next.id);
+          const el = document.querySelector('[data-id="' + next.id + '"], [data-group~="' + next.id + '"]');
+          if (el && typeof el.focus === "function") el.focus({ preventScroll: true });
+        });
+      }
+
       function renderReading() {
         testChrome("IELTS Academic Reading");
 
@@ -649,6 +680,8 @@
           const idx = cur ? ordered.findIndex(function (x) { return x.id === cur.dataset.jump; }) : -1;
           goTo(ordered[Math.min(ordered.length - 1, Math.max(0, idx + delta))].id);
         }
+
+        bindEnterNext(ordered, goTo);
 
         // ---------- Highlights and notes on the passage (saved in this browser, per set) ----------
         const markKey = "ielts-marks-" + set.id;
