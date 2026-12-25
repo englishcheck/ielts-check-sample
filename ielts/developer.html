@@ -841,7 +841,7 @@
         const folder = script.webkitRelativePath.split("/")[0] || "";
         const clipFiles = {};
         files.forEach((f) => {
-          const m = f.name.match(/^Section_3_Bagian_(\d+)\.mp3$/i);
+          const m = f.name.match(/_Bagian_(\d+)\.mp3$/i);
           if (m) clipFiles[Number(m[1])] = f;
         });
         // Some Paket folders keep the clips in a zip (for example "P2 SPEAKING FEBRUARI.zip"). Read the zip when no loose clips are present.
@@ -851,7 +851,7 @@
             const entries = await unzipFiles(new Uint8Array(await zip.arrayBuffer()));
             Object.keys(entries).forEach((name) => {
               const base = name.split("/").pop();
-              const m = base.match(/^Section_3_Bagian_(\d+)\.mp3$/i);
+              const m = base.match(/_Bagian_(\d+)\.mp3$/i);
               if (m) clipFiles[Number(m[1])] = new File([entries[name]], base, { type: "audio/mpeg" });
             });
           } catch (err) {
