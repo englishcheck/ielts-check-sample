@@ -103,6 +103,7 @@ export function relativeTime(timestamp, now = Date.now(), locale = "en") {
     if (!Number.isFinite(timestamp)) return "Just now";
     const seconds = Math.max(0, Math.floor((now - timestamp) / 1000));
     if (seconds < 60) return locale.startsWith("id") ? "Baru saja" : "Just now";
+    if (seconds >= 7 * 86400) return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(new Date(timestamp));
     const [unit, divisor] = seconds < 3600 ? ["minute", 60] : seconds < 86400 ? ["hour", 3600] : ["day", 86400];
     return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(-Math.floor(seconds / divisor), unit);
 }
