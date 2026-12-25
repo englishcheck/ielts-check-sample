@@ -58,7 +58,7 @@
                         <span id="composerAvatar" class="avatar" aria-hidden="true">QC</span>
                         <div class="composer-fields">
                             <label class="sr-only" for="postBody">Share something with the community</label>
-                            <textarea id="postBody" rows="2" maxlength="4000" placeholder="Share something with the community..." required></textarea>
+                            <textarea id="postBody" rows="1" maxlength="4000" placeholder="Share something with the community..." required></textarea>
                             <div class="composer-context">
                                 <label class="composer-visibility">
                                     <span class="sr-only" data-i18n="Audience">Audience</span>
@@ -71,7 +71,7 @@
                                 <span id="composerCount" class="composer-count">0 / 4000</span>
                             </div>
                             <p id="postVisibilityHint" class="helper">Sign in to read public posts and participate.</p>
-                            <details class="composer-keywords">
+                            <details class="composer-keywords" id="postKeywordsPanel">
                                 <summary><span data-i18n="Learning keywords">Learning keywords</span> <span id="keywordCount" class="helper" aria-live="polite"></span></summary>
                                 <p id="keywordHelp" class="helper" data-i18n="Choose up to three topics (optional).">Choose up to three topics (optional).</p>
                                 <div id="postKeywords" class="keyword-choices" role="group" aria-labelledby="keywordHelp"></div>
@@ -93,7 +93,13 @@
                     </div>
                     <div class="composer-toolbar">
                         <div class="composer-tools">
-                            <button type="button" id="attachButton" data-tooltip="Photo or video"><i class="ti ti-photo" aria-hidden="true"></i><span class="sr-only" data-i18n="Photo or video">Photo or video</span></button>
+                            <button type="button" id="attachButton" data-tooltip="Photo or video"><i class="ti ti-photo" aria-hidden="true"></i><span data-i18n="Media">Media</span></button>
+                            <button type="button" id="tagTopicButton" aria-controls="postKeywordsPanel" aria-expanded="false"><i class="ti ti-tag" aria-hidden="true"></i><span data-i18n="Tag Topic">Tag Topic</span></button>
+                            <span class="topic-chips" role="group" aria-label="Quick topics">
+                                <button type="button" class="topic-chip" data-quick-topic="IELTS" aria-pressed="false">#IELTS</button>
+                                <button type="button" class="topic-chip" data-quick-topic="Speaking" aria-pressed="false">#Speaking</button>
+                                <button type="button" class="topic-chip" data-quick-topic="Vocabulary" aria-pressed="false">#Vocabulary</button>
+                            </span>
                             <div class="upload-info">
                                 <button type="button" id="uploadInfoButton" aria-expanded="false" aria-controls="uploadInfoPopup">
                                     <svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
@@ -104,10 +110,10 @@
                                     <p>PNG, JPEG or WebP pictures up to 40 MB. Pictures over 2 MB are compressed before upload. MP4 or WebM videos up to 20 MB and 60 seconds.</p>
                                 </div>
                             </div>
-                            <button type="button" data-compose="questions" data-tooltip="Ask a Question"><i class="ti ti-help-circle" aria-hidden="true"></i><span class="sr-only" data-i18n="Ask a Question">Ask a Question</span></button>
-                            <button type="button" data-compose="tips" data-tooltip="Create a Post"><i class="ti ti-edit" aria-hidden="true"></i><span class="sr-only" data-i18n="Create a Post">Create a Post</span></button>
+                            <button type="button" data-compose="questions" data-tooltip="Ask a Question"><i class="ti ti-help-circle" aria-hidden="true"></i><span data-i18n="Question">Question</span></button>
+                            <button type="button" data-compose="tips" data-tooltip="Share a resource"><i class="ti ti-file-text" aria-hidden="true"></i><span data-i18n="Resource">Resource</span></button>
                         </div>
-                        <button class="primary-button" id="publishButton" type="submit" disabled>Post</button>
+                        <button class="primary-button" id="publishButton" type="submit" disabled><i class="ti ti-plus" aria-hidden="true"></i><span id="publishLabel" data-i18n="Create Post">Create Post</span></button>
                     </div>
                     <input id="mediaInput" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" hidden>
                     <p class="form-error" id="composerError" role="alert" hidden></p>

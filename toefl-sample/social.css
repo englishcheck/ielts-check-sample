@@ -501,3 +501,21 @@ html[data-theme="dark"] .explore-page .welcome.promo-banner video { filter:brigh
 
 .explore-profile-avatar { text-decoration: none; }
 .explore-profile-avatar:hover, .explore-profile-avatar:focus-visible { text-decoration: none; }
+/* ---- Explore composer: single input row, toolbar with topic chips and Create Post ---- */
+.explore-page .post-composer { padding: 16px; }
+.explore-page #postBody { min-height: 44px; padding: 11px 14px; border: 1px solid var(--social-line); border-radius: 12px; background: #f6fafb; font-size: 14px; resize: vertical; }
+.explore-page .composer-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--social-line); }
+.explore-page .composer-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.explore-page .composer-tools > button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: var(--social-muted); font-size: 13px; font-weight: 600; }
+.explore-page .composer-tools > button .ti { font-size: 17px; }
+.explore-page .composer-tools > button[aria-expanded="true"] { background: var(--social-wash); color: var(--social-blue); }
+.explore-page .topic-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 6px; }
+.explore-page .topic-chip { min-height: 30px; padding: 0 10px; border: 1px solid var(--social-line); border-radius: 999px; background: #fff; color: var(--social-blue); font-size: 12px; font-weight: 600; }
+.explore-page .topic-chip[aria-pressed="true"] { background: var(--social-wash); border-color: var(--social-blue); }
+.explore-page #publishButton { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 10px; }
+.explore-page #publishButton .ti { font-size: 17px; }
+
+.explore-page .post-composer .composer-tools > button { width: auto; min-height: 36px; padding: 0 10px; white-space: nowrap; justify-content: flex-start; }
+.explore-page .post-composer .composer-tools .upload-info > button { width: 36px; justify-content: center; padding: 0; }
+.explore-page .post-composer .composer-tools button.topic-chip { width: auto; min-height: 30px; padding: 0 10px; border-radius: 999px; white-space: nowrap; justify-content: center; }
+.explore-page .composer-toolbar > .composer-tools { flex: 1 1 auto; min-width: 0; }

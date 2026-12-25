@@ -121,6 +121,8 @@ window.QCPrefs?.addTranslations("id", {
     "Share something with the community": "Bagikan sesuatu dengan komunitas",
     "Share something with the community...": "Bagikan sesuatu dengan komunitas...",
     "What would you like to share, {name}?": "Apa yang ingin Anda bagikan, {name}?",
+    "What would you like to share about English today, {name}?": "Apa yang ingin Anda bagikan tentang bahasa Inggris hari ini, {name}?",
+    "Media": "Media", "Tag Topic": "Tag topik", "Question": "Pertanyaan", "Resource": "Sumber", "Create Post": "Buat postingan",
     "Post title": "Judul postingan", "Give your post a title": "Beri judul postingan Anda",
     "Category": "Kategori", "Community group": "Grup komunitas", "Everyone": "Semua orang",
     "Tips & Resources": "Tips & Sumber Belajar", "Questions": "Pertanyaan",
@@ -270,7 +272,26 @@ const expandedPosts = new Set();
 const pending = new Set();
 const privateMedia = new Map();
 let composerKeywords = [];
+function syncQuickTopics() {
+    document.querySelectorAll("[data-quick-topic]").forEach((chip) => {
+        chip.setAttribute("aria-pressed", String(composerKeywords.includes(chip.dataset.quickTopic)));
+    });
+}
+function toggleTopic(keyword) {
+    if (publishing || !state.uid) return;
+    const selected = composerKeywords.includes(keyword);
+    if (!selected && composerKeywords.length >= 3) return;
+    composerKeywords = selected ? composerKeywords.filter((value) => value !== keyword) : [...composerKeywords, keyword];
+    renderKeywordChoices();
+}
+document.querySelectorAll("[data-quick-topic]").forEach((chip) => chip.addEventListener("click", () => toggleTopic(chip.dataset.quickTopic)));
+$("tagTopicButton").addEventListener("click", () => {
+    const panel = $("postKeywordsPanel");
+    panel.open = !panel.open;
+    $("tagTopicButton").setAttribute("aria-expanded", String(panel.open));
+});
 function renderKeywordChoices() {
+    syncQuickTopics();
     const root = $("postKeywords");
     root.replaceChildren();
     for (const keyword of LEARNING_KEYWORDS) {
@@ -284,6 +305,7 @@ function renderKeywordChoices() {
             composerKeywords = [...root.querySelectorAll("input:checked")].map(option => option.value);
             root.querySelectorAll("input").forEach(option => option.disabled = publishing || (!option.checked && composerKeywords.length >= 3));
             $("keywordCount").textContent = tr("{count} / 3 selected", { count: composerKeywords.length });
+            syncQuickTopics();
         });
         label.append(input, element("span", "", keyword));
         root.append(label);
@@ -904,7 +926,7 @@ function resetComposer() {
     clearPreview();
     $("editingHint").hidden = true;
     $("composerError").hidden = true;
-    $("publishButton").textContent = tr("Post");
+    $("publishLabel").textContent = tr("Create Post");
     composerCategory = "tips";
     composerGroupId = "";
     composerKeywords = [];
@@ -944,7 +966,7 @@ function editPost(post) {
     }
     $("editingHint").hidden = false;
     $("attachButton").disabled = true;
-    $("publishButton").textContent = tr("Save changes");
+    $("publishLabel").textContent = tr("Save changes");
     startComposer(post.category);
     updateComposerUI();
     $("postForm").scrollIntoView({ block: "center", behavior: "instant" });
@@ -1102,12 +1124,12 @@ function renderIdentity() {
         ? tr("Share your progress, ask questions, and connect with learners on the same journey.")
         : tr("Connect, share, and grow together with other English learners. Ask questions, get tips, and find your study buddies!");
     $("composerAvatar").replaceWith(Object.assign(avatar(person(state.uid)), { id: "composerAvatar" }));
-    $("postBody").placeholder = name ? tr("What would you like to share, {name}?", { name }) : tr("Share something with the community...");
+    $("postBody").placeholder = name ? tr("What would you like to share about English today, {name}?", { name }) : tr("Share something with the community...");
     const level = person(state.uid).level;
     $("buddyCopy").textContent = level
         ? tr("Find learners at level {level} and plan your next practice session together.", { level })
         : tr("Find the perfect study buddy based on your goals and learning level.");
-    if (!publishing) $("publishButton").textContent = tr(editingId ? "Save changes" : "Post");
+    if (!publishing) $("publishLabel").textContent = tr(editingId ? "Save changes" : "Create Post");
     updateComposerUI();
     if (!syncError) {
         $("communityStatus").textContent = tr(!state.uid ? "Sign in to take part in the community." : state.loading ? "Loading your community..." : state.connected ? "You're connected to the community." : "You are offline. Reconnect before making changes.");
@@ -1404,7 +1426,7 @@ $("postForm").addEventListener("submit", async (event) => {
         publishing = false;
         fields.forEach((field, index) => { field.disabled = disabled[index]; });
         $("attachButton").disabled = !state.uid || Boolean(editingId);
-        submit.textContent = tr(editingId ? "Save changes" : "Post");
+        submit.textContent = tr(editingId ? "Save changes" : "Create Post");
         updateComposerUI();
     }
 });
