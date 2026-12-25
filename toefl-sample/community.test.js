@@ -287,7 +287,7 @@ test("community subscriptions reset all private state on account changes and dis
     const states = [];
     const stop = fixture.context.subscribeCommunity((state) => states.push(state), () => {});
     fixture.auth({ uid: "alice" });
-    for (const key of ["users/alice", "partnerDirectory", "community_posts", "community_members", "community_blocks/alice", "community_follows/alice"]) fixture.emit(key, { example: true });
+    for (const key of ["users/alice", "partnerDirectory", "community_posts", "community_members", "community_blocks/alice", "community_follows/alice", "community_followers/alice"]) fixture.emit(key, { example: true });
     assert.equal(states.at(-1).loading, false);
     fixture.auth({ uid: "bob" });
     assert.equal(states.at(-1).uid, "bob");

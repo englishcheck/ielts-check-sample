@@ -24,14 +24,23 @@
                     <div class="explore-profile-content">
                         <a class="explore-profile-avatar" id="exploreProfileAvatar" href="profile.html" aria-label="View your profile"><span class="avatar">QC</span></a>
                         <h2><a id="exploreProfileName" href="profile.html">Your profile</a></h2>
-                        <p class="explore-profile-bio" id="exploreProfileBio">Sign in to connect with other learners.</p>
-                        <p class="explore-profile-location" id="exploreProfileLocation" hidden></p>
                         <p class="explore-profile-level" id="exploreProfileLevel" hidden></p>
+                        <p class="explore-profile-bio" id="exploreProfileBio" hidden>Sign in to connect with other learners.</p>
+                        <p class="explore-profile-location" id="exploreProfileLocation" hidden></p>
                         <div class="explore-profile-stats" aria-label="Your activity">
                             <div><strong id="statFollowing">–</strong><span data-i18n="Following">Following</span></div>
+                            <div><strong id="statFollowers">–</strong><span data-i18n="Followers">Followers</span></div>
                             <div><strong id="statPosts">–</strong><span data-i18n="Posts">Posts</span></div>
                         </div>
-                        <a class="explore-profile-link" id="exploreProfileLink" href="signup.html">Sign in</a>
+                        <section class="explore-profile-section" id="profileInterestsSection" aria-labelledby="profileInterestsTitle" hidden>
+                            <h3 id="profileInterestsTitle" data-i18n="Learning Interests">Learning Interests</h3>
+                            <div id="profileInterests" class="profile-chip-row"></div>
+                        </section>
+                        <section class="explore-profile-section" id="profileGoalSection" aria-labelledby="profileGoalTitle" hidden>
+                            <h3 id="profileGoalTitle" data-i18n="Practice Goal">Practice Goal</h3>
+                            <p id="profileGoal" class="explore-profile-goal"></p>
+                        </section>
+                        <a class="explore-profile-link" id="exploreProfileLink" href="signup.html" data-i18n="View Profile">View Profile</a>
                         <p class="form-error" id="exploreProfileError" role="alert" hidden></p>
                     </div>
                 </article>

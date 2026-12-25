@@ -26,7 +26,7 @@ export function subscribeCommunity(callback, onError) {
         listeners.forEach((unsubscribe) => unsubscribe());
         listeners = [];
         postLocations.clear();
-        const state = { uid: user?.uid || null, user, loading: Boolean(user), connected: false, profile: {}, profiles: {}, posts: {}, members: {}, blocks: {}, follows: {} };
+        const state = { uid: user?.uid || null, user, loading: Boolean(user), connected: false, profile: {}, profiles: {}, posts: {}, members: {}, blocks: {}, follows: {}, followers: {} };
         callback({ ...state });
         if (!user) {
             state.loading = false;
@@ -62,13 +62,14 @@ export function subscribeCommunity(callback, onError) {
             ["profiles", ref(db, "partnerDirectory")],
             ["members", ref(db, "community_members")],
             ["blocks", ref(db, `community_blocks/${user.uid}`)],
-            ["follows", ref(db, `community_follows/${user.uid}`)]
+            ["follows", ref(db, `community_follows/${user.uid}`)],
+            ["followers", ref(db, `community_followers/${user.uid}`)]
         ].forEach(([key, target]) => {
             listeners.push(onValue(target, (snapshot) => {
                 if (version !== generation) return;
                 state[key] = snapshot.val() || {};
                 ready.add(key);
-                state.loading = ready.size < 5;
+                state.loading = ready.size < 6;
                 publish();
             }, (error) => { if (version === generation) onError(error); }));
         });
