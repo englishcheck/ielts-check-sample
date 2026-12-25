@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ielts.css">
-  <link rel="stylesheet" href="css/reading-player.css?v=20261224r">
+  <link rel="stylesheet" href="css/reading-player.css?v=20261224s">
 </head>
 <body>
   <header class="test-bar">
@@ -630,8 +630,31 @@
       }
 
       // Header setup shared by the Reading and Listening players.
+      // The test screens are designed for one fixed composition (1280 × 800). The whole page sits in a stage
+      // that is scaled to fit the window, so zoom or window size changes the size, never the layout.
+      const STAGE_W = 1280, STAGE_H = 800;
+      function ensureStage() {
+        if (document.getElementById("stage")) return;
+        const stage = document.createElement("div");
+        stage.id = "stage";
+        const kids = [document.querySelector("header.test-bar"), document.getElementById("saveMsg"), document.getElementById("root")];
+        document.body.insertBefore(stage, kids[0]);
+        kids.forEach((el) => { if (el) stage.appendChild(el); });
+        fitStage();
+        window.addEventListener("resize", fitStage);
+      }
+      function fitStage() {
+        const stage = document.getElementById("stage");
+        if (!stage) return;
+        const k = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+        stage.style.transform = "scale(" + k + ")";
+        stage.style.left = ((window.innerWidth - STAGE_W * k) / 2) + "px";
+        stage.style.top = ((window.innerHeight - STAGE_H * k) / 2) + "px";
+      }
+
       function testChrome(testName) {
         document.body.classList.add("reading-mode");
+        ensureStage();
         document.getElementById("sectionTitle").textContent = "";
         document.getElementById("rdTestName").textContent = testName;
         const u = IELTS.user && IELTS.user();
