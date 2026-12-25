@@ -656,3 +656,5 @@ html[data-theme="dark"] .explore-page .welcome.promo-banner video { filter:brigh
 .explore-profile-link::after { content: " \2192"; }
 .explore-page .explore-profile-link:hover { background: #f0fafb; }
 
+.explore-page .community-page { max-width: none; width: 100%; padding: 24px 24px 48px; }
+.explore-page .community-layout { grid-template-columns: 217px minmax(0, 1fr) 300px; }
