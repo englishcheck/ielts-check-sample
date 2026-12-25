@@ -684,3 +684,6 @@ html[data-theme="dark"] .explore-page .welcome.promo-banner video { filter:brigh
 .premium-rocket { position: absolute; right: 12px; bottom: 8px; font-size: 44px; line-height: 1; }
 
 .explore-page .premium-card h2 { color: #fff; }
+.explore-page .suggested-row { min-height: 40px; padding: 3px 0; gap: 10px; }
+.explore-page .suggested-row .avatar { width: 30px; height: 30px; font-size: 10px; }
+.explore-page .popular-course { padding: 6px 0; }
