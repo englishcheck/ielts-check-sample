@@ -658,3 +658,29 @@ html[data-theme="dark"] .explore-page .welcome.promo-banner video { filter:brigh
 
 .explore-page .community-page { max-width: none; width: 100%; padding: 24px 24px 48px; }
 .explore-page .community-layout { grid-template-columns: 217px minmax(0, 1fr) 300px; }
+/* ---- Explore right rail: layout, sizes and colours from the approved reference ---- */
+.explore-page .community-sidebar { gap: 18px; }
+.explore-page .community-sidebar > .card, .explore-page .community-sidebar > .sidebar-card { padding: 16px 16px 0; border-radius: 14px; border: 1px solid #ededed; }
+.explore-page .community-sidebar .card-heading { margin: 0 0 12px; }
+.explore-page .community-sidebar h2 { font-size: 14px; font-weight: 700; color: #152a57; margin: 0; }
+.suggested-list { gap: 0; }
+.suggested-row { min-height: 54px; padding: 4px 0; gap: 10px; }
+.suggested-row .avatar { width: 34px; height: 34px; font-size: 11px; }
+.suggested-person strong { font-size: 13px; font-weight: 700; color: #152a57; }
+.suggested-person span { font-size: 12px; color: #5b6b7d; }
+.explore-page .follow-button { width: 82px; min-height: 26px; height: 26px; padding: 0; border-radius: 8px; background: #438994; color: #fff; font-size: 12px; font-weight: 700; justify-content: center; }
+.explore-page .follow-button.secondary-button { background: #fff; color: #438994; border: 1px solid #438994; }
+.popular-course-list { gap: 0; }
+.popular-course { padding: 10px 0; border-bottom: 1px solid #ededed; }
+.popular-course:last-child { border-bottom: 0; }
+.popular-course h3 { font-size: 13px; font-weight: 700; color: #152a57; line-height: 1.35; }
+.popular-course p { font-size: 11px; color: #5b6b7d; margin-top: 2px; }
+.sidebar-see-all { display: block; width: calc(100% + 32px); margin: 12px -16px 0; padding: 12px 0; border: 0; border-top: 1px solid #ededed; background: transparent; color: #438994; font-size: 12px; font-weight: 700; text-align: center; }
+.premium-card { position: relative; overflow: hidden; height: 137px; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #152a57 0%, #488f9a 100%); color: #fff; }
+.premium-copy { position: relative; z-index: 1; max-width: 190px; }
+.premium-card h2 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #fff; }
+.premium-card p { margin: 0 0 10px; font-size: 12px; line-height: 1.4; color: #e3f0f2; }
+.premium-button { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 12px; border-radius: 8px; background: #fcfdff; color: #152a57; font-size: 12px; font-weight: 700; text-decoration: none; }
+.premium-rocket { position: absolute; right: 12px; bottom: 8px; font-size: 44px; line-height: 1; }
+
+.explore-page .premium-card h2 { color: #fff; }

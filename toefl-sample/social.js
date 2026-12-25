@@ -123,6 +123,8 @@ window.QCPrefs?.addTranslations("id", {
     "What would you like to share, {name}?": "Apa yang ingin Anda bagikan, {name}?",
     "What would you like to share about English today, {name}?": "Apa yang ingin Anda bagikan tentang bahasa Inggris hari ini, {name}?",
     "English Learner": "Pelajar bahasa Inggris", "Not set yet": "Belum diatur",
+    "Upgrade to Premium": "Tingkatkan ke Premium", "Go Premium": "Pilih Premium",
+    "Unlock personalized matching, advanced filters & certificate courses": "Buka pencocokan yang dipersonalisasi, filter lanjutan & kursus bersertifikat",
     "Followers": "Pengikut", "Learning Interests": "Minat belajar", "Practice Goal": "Tujuan latihan", "View Profile": "Lihat profil",
     "Media": "Media", "Tag Topic": "Tag topik", "Question": "Pertanyaan", "Resource": "Sumber", "Create Post": "Buat postingan",
     "Post title": "Judul postingan", "Give your post a title": "Beri judul postingan Anda",
@@ -545,6 +547,11 @@ function matchesSearch(post) {
     return text.includes(searchQuery.replace(/^#/, ""));
 }
 $("exploreSearchForm").addEventListener("submit", (event) => event.preventDefault());
+$("suggestedSeeAll").addEventListener("click", () => openPeople("all"));
+$("popularSeeAll").addEventListener("click", () => {
+    selectContentType("course");
+    $("postFeed").scrollIntoView({ block: "start", behavior: "instant" });
+});
 $("exploreSearch").addEventListener("input", () => {
     searchQuery = $("exploreSearch").value.trim().toLocaleLowerCase();
     renderFeed();
