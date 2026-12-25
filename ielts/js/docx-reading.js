@@ -194,7 +194,9 @@ export function readingFromBlocks(blocks, kind = "reading") {
     if (/^Passage \d+$/.test(t)) { mode = "key"; keySection = Number(t.match(/\d+/)[0]); continue; }
     if (mode === "key") {
       // Keys are "12. B" or "12 B"; a line with no number is kept for the order-based fallback below.
-      if ((m = t.match(/^(\d+)(?:[–-](\d+))?(?:\.\s*|\s+)(.+)$/))) {
+      // A number is a question number only when a word follows it ("12. stables", "1.FALSE", "12 stables").
+      // An answer that starts with digits ("3.40", "02200 800461") is not, so it is kept as an answer in order.
+      if ((m = t.match(/^(\d+)(?:[–-](\d+))?(?:\.\s*(?=[A-Za-z(])|\.\s+(?=\S)|\s+(?=[A-Za-z(]))(.+)$/))) {
         const ans = cleanAnswer(m[3]);
         const from = Number(m[1]), to = m[2] ? Number(m[2]) : from;
         for (let n = from; n <= to; n++) key[n] = ans;
