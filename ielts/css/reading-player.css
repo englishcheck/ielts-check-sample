@@ -269,18 +269,18 @@ body.speaking-mode .rd-clock { display: none; }
 .sp-q.is-current { border-color: #dc2626; color: #dc2626; }
 .sp-foot-next:disabled { opacity: .5; }
 
-/* Responsive test screens. A shorter or narrower window (browser zoom, small laptops) lets the page scroll,
-   keeps the footer reachable, wraps the header and footer, and stacks the two panels when the width is small.
-   These rules come last so they override the fixed-height rules above. */
-body.reading-mode { overflow-y: auto; }
+/* Responsive test screens. The screen fills the window; each column (passage, questions, candidate response)
+   scrolls on its own, and the header and footer stay in place. A narrow window stacks the two columns, each
+   with its own scroll. These rules come last so they override the fixed-height rules above. */
+body.reading-mode { overflow: hidden; }
 body.reading-mode .test-bar { height: auto; min-height: 57px; flex-wrap: wrap; padding: 8px 14px; row-gap: 6px; }
 body.reading-mode .test-bar > * { min-width: 0; }
-#root { height: auto; min-height: calc(100vh - 57px); }
-.rd-shell, .sp-shell, .wr-shell { height: auto; min-height: calc(100vh - 57px); }
+#root { height: calc(100vh - 57px); min-height: 0; }
+.rd-shell, .sp-shell, .wr-shell { height: 100%; min-height: 0; }
 .rd-subhead { height: auto; min-height: 52px; flex-wrap: wrap; gap: 8px; padding: 8px 14px; }
-.rd-panels, .sp-panels, .wr-panels { flex: 1 0 auto; min-height: 420px; }
+.rd-panels, .sp-panels, .wr-panels { flex: 1; min-height: 0; }
 .rd-bottom, .sp-bottom, .wr-bottom { position: sticky; bottom: 0; z-index: 5; height: auto; min-height: 46px; flex-wrap: wrap; padding: 8px 14px; row-gap: 8px; }
-.rd-questions, .rd-passage, .sp-left, .sp-right-panel { min-height: 0; }
+.rd-questions, .rd-passage, .sp-left, .sp-right-panel { min-height: 0; overflow-y: auto; }
 @media (max-width: 1100px) {
   .sp-center { display: none; }
   .sp-flow { margin: 10px 14px; font-size: 12px; }
@@ -288,8 +288,7 @@ body.reading-mode .test-bar > * { min-width: 0; }
   .sp-panels { padding: 0 14px 14px; gap: 14px; }
 }
 @media (max-width: 900px) {
-  .rd-panels, .sp-panels, .wr-panels { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none; }
-  .sp-panels > section { min-height: 380px; }
+  .rd-panels, .sp-panels, .wr-panels { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
   .wr-panels .wr-handle { display: none; }
   .rd-subright, .sp-right { margin-left: 0; align-items: flex-start; }
 }
