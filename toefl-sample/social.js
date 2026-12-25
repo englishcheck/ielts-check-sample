@@ -122,6 +122,7 @@ window.QCPrefs?.addTranslations("id", {
     "Share something with the community...": "Bagikan sesuatu dengan komunitas...",
     "What would you like to share, {name}?": "Apa yang ingin Anda bagikan, {name}?",
     "What would you like to share about English today, {name}?": "Apa yang ingin Anda bagikan tentang bahasa Inggris hari ini, {name}?",
+    "English Learner": "Pelajar bahasa Inggris", "Not set yet": "Belum diatur",
     "Followers": "Pengikut", "Learning Interests": "Minat belajar", "Practice Goal": "Tujuan latihan", "View Profile": "Lihat profil",
     "Media": "Media", "Tag Topic": "Tag topik", "Question": "Pertanyaan", "Resource": "Sumber", "Create Post": "Buat postingan",
     "Post title": "Judul postingan", "Give your post a title": "Beri judul postingan Anda",
@@ -1006,9 +1007,8 @@ function renderProfileCard() {
     $("exploreProfileLocation").textContent = location;
     $("exploreProfileLocation").hidden = !location;
     const level = $("exploreProfileLevel");
-    level.replaceChildren();
-    level.hidden = !signedIn || !profile.level;
-    if (!level.hidden) level.append(icon("school"), element("span", "", tr("Level {level}", { level: profile.level })));
+    level.replaceChildren(element("span", "", [signedIn && profile.level ? profile.level : "", tr("English Learner")].filter(Boolean).join(" \u2022 ")));
+    level.hidden = false;
     $("exploreProfileLink").href = href;
     $("exploreProfileLink").textContent = tr(signedIn ? "View Profile" : "Sign in");
     const interests = signedIn ? String(profileDetails.interests || "").split(",").map((value) => value.trim()).filter(Boolean).slice(0, 6) : [];
@@ -1016,8 +1016,8 @@ function renderProfileCard() {
     $("profileInterestsSection").hidden = !interests.length;
     const preferences = signedIn ? exploreData?.preferences : null;
     const goal = [preferences?.goals?.[0], preferences?.styles?.[0]].filter(Boolean).join(" - ");
-    $("profileGoal").textContent = goal;
-    $("profileGoalSection").hidden = !goal;
+    $("profileGoal").textContent = goal || (signedIn ? tr("Not set yet") : "\u2013");
+    $("profileGoalSection").hidden = false;
     $("exploreProfileLink").textContent = tr(signedIn ? "View your profile" : "Sign in");
     $("manageBlocks").hidden = !signedIn || embeddedProfile;
 }
