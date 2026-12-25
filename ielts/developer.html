@@ -223,7 +223,7 @@
     import { TYPES, parseItemLine, serializeItem, parseReadingPassages, parseSectionList, serializeSectionList, parseImportFile, parseReadingItems, serializeReadingPassages, serializeReadingItems, parseSmartBlocks, serializeSmartBlocks } from "./js/ielts-catalog.js?v=20261224a";
     import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
     import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { readingFromDocx, listeningFromDocx, writingFromDocx, speakingFromText, speakingLines } from "./js/docx-reading.js?v=20261224a";
+    import { readingFromDocx, listeningFromDocx, writingFromDocx, speakingFromText, speakingLines, unzipFiles } from "./js/docx-reading.js?v=20261225z";
     import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js";
 
@@ -644,6 +644,14 @@
             draw(msg, 1);
             root.classList.add("pg-ok");
           },
+          // Back to the default look: hidden, no green, no steps.
+          reset: function () {
+            steps = [];
+            title = "";
+            root.classList.remove("pg-ok", "pg-failed");
+            root.hidden = true;
+            root.innerHTML = "";
+          },
           fail: function (msg) {
             const active = steps.find(function (x) { return x.state === "active"; });
             if (active) active.state = "error";
@@ -836,6 +844,20 @@
           const m = f.name.match(/^Section_3_Bagian_(\d+)\.mp3$/i);
           if (m) clipFiles[Number(m[1])] = f;
         });
+        // Some Paket folders keep the clips in a zip (for example "P2 SPEAKING FEBRUARI.zip"). Read the zip when no loose clips are present.
+        const zip = files.find((f) => /\.zip$/i.test(f.name));
+        if (!Object.keys(clipFiles).length && zip) {
+          try {
+            const entries = await unzipFiles(new Uint8Array(await zip.arrayBuffer()));
+            Object.keys(entries).forEach((name) => {
+              const base = name.split("/").pop();
+              const m = base.match(/^Section_3_Bagian_(\d+)\.mp3$/i);
+              if (m) clipFiles[Number(m[1])] = new File([entries[name]], base, { type: "audio/mpeg" });
+            });
+          } catch (err) {
+            return fail("Could not read " + zip.name + ": " + err.message);
+          }
+        }
         importProgress.start("Importing Speaking set", ["Read and check the script", "Upload the examiner clips", "Fill the form"]);
         importProgress.step(0, "Reading " + script.name + "…");
         const fail = function (msg) { importProgress.fail(msg); say("impMsg", msg, "err"); };
@@ -1280,6 +1302,8 @@
         const ok = await persistBank(bank);
         if (ok) {
           saveProgress.done("Saved.");
+          importProgress.reset();
+          saveProgress.reset();
           say("formMsg", "Saved.", "ok");
           resetForm();
           showTab("mock");
