@@ -1,4 +1,4 @@
-import { subscribeCommunity, subscribePostActivity, savePost, removePost, setPostLike, addComment, deleteComment, reportCommunityContent, setCommunityBlock, loadPrivateMedia, recordExploreInteraction } from "./js/community.js?v=20261110-explore-keywords";
+import { subscribeCommunity, subscribePostActivity, savePost, removePost, setPostLike, addComment, deleteComment, reportCommunityContent, setCommunityBlock, setCommunityFollow, loadPrivateMedia, recordExploreInteraction } from "./js/community.js?v=20261125-follow";
 import { getExploreFeed } from "./js/explore-service.js?v=20261104-learning-setup";
 import { GROUPS, CATEGORIES, LEARNING_KEYWORDS, selectPosts, selectPeople, safeMediaURL, relativeTime, imageFrameLayout, imageDisplaySettings, validateMediaFile } from "./js/community-model.js?v=20261110-explore-keywords";
 import { resolveDisplayName } from "./js/account-menu.js?v=20261030-prefs";
@@ -20,7 +20,7 @@ window.QCPrefs?.addTranslations("id", {
     "Choose up to three topics (optional).": "Pilih hingga tiga topik (opsional).",
     "{count} / 3 selected": "{count} / 3 dipilih",
     "Based on eight survey preferences: goals, target level, partner age, partner gender, learning style, test timeline, skills and practice time. Missing answers score zero.": "Berdasarkan delapan preferensi survei: tujuan, target tingkat, usia teman, gender teman, gaya belajar, target waktu ujian, keterampilan, dan waktu latihan. Jawaban kosong bernilai nol.",
-    "Following": "Koneksi", "Global": "Global", "Recommended": "Rekomendasi",
+    "Following": "Mengikuti", "Follow": "Ikuti", "Unfollow": "Berhenti mengikuti", "Followed.": "Diikuti.", "Unfollowed.": "Tidak lagi diikuti.", "Global": "Global", "Recommended": "Rekomendasi",
     "Refresh recommendations": "Perbarui rekomendasi",
     "Edit learning preferences": "Edit preferensi belajar",
     "Learning goals": "Tujuan belajar", "English proficiency level": "Tingkat kemampuan bahasa Inggris",
@@ -632,6 +632,8 @@ function makePost(post) {
         if (post.authorId === state.uid) actions.append(button(tr("Edit"), "", () => editPost(post)));
         else {
             actions.append(button(tr("Report"), "", () => reportContent(post.id, "post", post.id)));
+            const followed = state.follows?.[post.authorId] === true;
+            actions.append(button(tr(followed ? "Unfollow" : "Follow"), "", () => updateFollow(post.authorId, !followed)));
             const blocked = state.blocks?.[post.authorId] === true;
             actions.append(button(tr(blocked ? "Unblock" : "Block account"), "", () => {
                 if (blocked) updateBlock(post.authorId, false);
@@ -937,6 +939,17 @@ function reportContent(postId, targetType, targetId) {
     $("reportError").hidden = true;
     $("reportReason").value = "spam";
     $("reportDialog").showModal();
+}
+// Follow or unfollow, then reload the Explore feed so the Following tab reflects it.
+async function updateFollow(uid, enabled) {
+    if (!state.connected) return showError(new Error(tr("You are offline. Reconnect before making changes.")));
+    try {
+        await setCommunityFollow(uid, enabled);
+        $("liveStatus").textContent = tr(enabled ? "Followed." : "Unfollowed.");
+        loadExplore(true);
+    } catch (error) {
+        showError(error);
+    }
 }
 async function updateBlock(uid, blocked) {
     if (!state.uid) return showError(new Error(tr("Sign in to take part in the community.")));

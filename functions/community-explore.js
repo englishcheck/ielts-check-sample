@@ -59,6 +59,25 @@ exports.saveExplorePreferences = onCall(options, async request => {
     });
     return { preferences: data };
 });
+// Follow or unfollow another learner. Writes both sides of the relation; only this function writes them.
+exports.setCommunityFollow = onCall(options, async request => {
+    const uid = user(request), { targetUid, enabled } = request.data || {};
+    if (typeof enabled !== "boolean") throw new HttpsError("invalid-argument", "Choose follow or unfollow.");
+    valid(() => validateId(targetUid));
+    if (targetUid === uid) throw new HttpsError("invalid-argument", "You cannot follow your own account.");
+    await limited(uid, "follow", 120);
+    if (enabled) {
+        if (!(await db().ref(`community_profiles/${targetUid}`).get()).val()) throw new HttpsError("not-found", "This account is not available.");
+        const [block, reverse] = await Promise.all([db().ref(`community_blocks/${uid}/${targetUid}`).get(), db().ref(`community_blocks/${targetUid}/${uid}`).get()]);
+        if (block.val() || reverse.val()) throw new HttpsError("permission-denied", "This account is blocked.");
+    }
+    await db().ref().update({
+        [`community_follows/${uid}/${targetUid}`]: enabled ? true : null,
+        [`community_followers/${targetUid}/${uid}`]: enabled ? true : null
+    });
+    return { following: enabled };
+});
+
 exports.recordExploreInteraction = onCall(options, async request => {
     const uid = user(request), { postId, postLocation, kind, enabled } = request.data || {};
     if (!["save", "share", "view"].includes(kind) || typeof enabled !== "boolean" || (kind !== "save" && !enabled)) throw new HttpsError("invalid-argument", "Choose a valid Explore interaction.");
@@ -94,12 +113,17 @@ exports.getExploreFeed = onCall(options, async request => {
     ]);
     const prefs = preferences({ viewTracking: false, discoverable: false, ...prefsSnap.val() });
     const blocks = blocksSnap.val() || {}, directory = directorySnap.val() || {};
-    const network = new Set(Object.entries(contactsSnap.val() || {}).filter(([, contact]) => contact.status === "connected").map(([id]) => id));
-    await Promise.all([...network].map(async id => {
-        if ((await db().ref(`message_contacts/${id}/${uid}/status`).get()).val() !== "connected") network.delete(id);
+    // Messaging connections: only used for friends-only posts.
+    const connections = new Set(Object.entries(contactsSnap.val() || {}).filter(([, contact]) => contact.status === "connected").map(([id]) => id));
+    await Promise.all([...connections].map(async id => {
+        if ((await db().ref(`message_contacts/${id}/${uid}/status`).get()).val() !== "connected") connections.delete(id);
     }));
+    // Follows (Following = people I follow; Followers = people who follow me). Social score uses both.
+    const [followingSnap, followersSnap] = await Promise.all([db().ref(`community_follows/${uid}`).limitToLast(500).get(), db().ref(`community_followers/${uid}`).limitToLast(500).get()]);
+    const following = new Set(Object.keys(followingSnap.val() || {}));
+    const social = new Set([...following, ...Object.keys(followersSnap.val() || {})]);
     const authors = new Set([...Object.values(postsSnap.val() || {}).map(post => post.authorId), ...Object.keys(directory),
-        ...Object.values(coursesSnap.val() || {}).map(course => course.teacherId), ...network]);
+        ...Object.values(coursesSnap.val() || {}).map(course => course.teacherId), ...connections, ...social]);
     const reverseBlocks = new Set();
     await Promise.all([...authors].filter(id => id && id !== uid).map(async id => {
         if ((await db().ref(`community_blocks/${id}/${uid}`).get()).val()) reverseBlocks.add(id);
@@ -131,16 +155,16 @@ exports.getExploreFeed = onCall(options, async request => {
     }
     const ranked = publicPosts.map(([id, post]) => ({
         id, type: "post", authorId: post.authorId, createdAt: post.createdAt,
-        score: engagement(signals[id]) + learningScore(post.keywords, interests), network: networkScore(signals[id], network)
+        score: engagement(signals[id]) + learningScore(post.keywords, interests), network: networkScore(signals[id], social)
     })).sort((a, b) => b.score - a.score || b.createdAt - a.createdAt || a.id.localeCompare(b.id));
     const privateRows = [];
-    if (mode === "following") await Promise.all([uid, ...network].filter(allowed).map(async id => {
+    if (mode === "following") await Promise.all([uid, ...connections].filter(allowed).map(async id => {
         const posts = (await db().ref(`community_private_posts/${id}`).orderByChild("createdAt").limitToLast(30).get()).val() || {};
         for (const [postId, post] of Object.entries(posts)) if (!post.deletedAt) privateRows.push({ id: postId, type: "post", authorId: id, createdAt: post.createdAt, score: learningScore(post.keywords, interests) });
     }));
-    const secondary = mode === "following" ? ranked.filter(post => !network.has(post.authorId) && post.authorId !== uid) : ranked.filter(post => post.network > 0).sort((a, b) => b.network - a.network || b.score - a.score);
+    const secondary = mode === "following" ? ranked.filter(post => !following.has(post.authorId) && post.authorId !== uid) : ranked.filter(post => post.network > 0).sort((a, b) => b.network - a.network || b.score - a.score);
     const reserved = new Set(mode === "global" ? secondary.slice(0, 6).map(post => post.id) : []);
-    const primary = mode === "following" ? [...ranked.filter(post => network.has(post.authorId)), ...privateRows.filter(post => network.has(post.authorId))].sort((a, b) => b.createdAt - a.createdAt) : ranked.filter(post => !reserved.has(post.id));
+    const primary = mode === "following" ? [...ranked.filter(post => following.has(post.authorId)), ...privateRows.filter(post => connections.has(post.authorId))].sort((a, b) => b.createdAt - a.createdAt) : ranked.filter(post => !reserved.has(post.id));
     const extra = mode === "following" ? [...ranked, ...privateRows].filter(post => post.authorId === uid).sort((a, b) => b.createdAt - a.createdAt) : [];
     const partners = Object.entries(partnersSnap.val() || {}).filter(([id]) => id !== uid && allowed(id) && directory[id])
         .map(([id, profile]) => ({ type: "partner", id, profile: directory[id], practice: profile,

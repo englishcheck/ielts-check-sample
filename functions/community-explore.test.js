@@ -76,6 +76,7 @@ test("Following and Global execute exact feed quotas with reciprocal connections
     const data = {
         explore_preferences: { viewer: complete }, community_posts: {}, explore_signals: {}, community_likes: {},
         message_contacts: { viewer: { friend: { status: "connected" }, oneWay: { status: "connected" } }, friend: { viewer: { status: "connected" } } },
+        community_follows: { viewer: { friend: true } }, community_followers: { viewer: {} },
         partnerDirectory: {}, explore_practice_profiles: {}, tutor_courses: {},
         community_private_posts: { friend: { private: { authorId: "friend", createdAt: 200, visibility: "friends" } } }
     };
@@ -131,4 +132,23 @@ test("view consent gates interest hints and friends-only signals never enter pub
     await call("recordExploreInteraction", { postId: "private", postLocation: "community_private_posts/friend/private", kind: "save", enabled: true });
     assert.equal(data.explore_signals.private, undefined);
     assert.equal(data.explore_user_actions.viewer["private:friend:private"].save, true);
+});
+
+test("Follow writes both sides, refuses self and blocked accounts, and feeds the Following tab", async () => {
+    const data = { community_profiles: { target: { bio: "" }, blocked: { bio: "" } }, community_blocks: { blocked: { viewer: true } },
+        community_posts: { p1: { authorId: "target", createdAt: 1, keywords: ["IELTS"] } }, explore_signals: {}, community_likes: {},
+        explore_preferences: {}, message_contacts: {}, partnerDirectory: {}, explore_practice_profiles: {}, tutor_courses: {} };
+    const call = harness(data);
+    await assert.rejects(call("setCommunityFollow", { targetUid: "viewer", enabled: true }), { code: "invalid-argument" });
+    await assert.rejects(call("setCommunityFollow", { targetUid: "nobody", enabled: true }), { code: "not-found" });
+    await assert.rejects(call("setCommunityFollow", { targetUid: "blocked", enabled: true }), { code: "permission-denied" });
+    await assert.rejects(call("setCommunityFollow", { targetUid: "target", enabled: "yes" }), { code: "invalid-argument" });
+    assert.equal((await call("setCommunityFollow", { targetUid: "target", enabled: true })).following, true);
+    assert.equal(data.community_follows.viewer.target, true);
+    assert.equal(data.community_followers.target.viewer, true);
+    const feed = await call("getExploreFeed", { mode: "following" });
+    assert.ok(feed.items.some(item => item.type === "post" && item.authorId === "target"), "followed author appears in Following");
+    assert.equal((await call("setCommunityFollow", { targetUid: "target", enabled: false })).following, false);
+    assert.equal(data.community_follows.viewer.target, undefined);
+    assert.equal(data.community_followers.target.viewer, undefined);
 });

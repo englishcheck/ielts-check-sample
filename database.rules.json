@@ -247,6 +247,12 @@
         }
       }
     },
+    "community_follows": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": false }
+    },
+    "community_followers": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": false }
+    },
     "community_blocks": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",

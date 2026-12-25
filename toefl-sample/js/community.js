@@ -26,7 +26,7 @@ export function subscribeCommunity(callback, onError) {
         listeners.forEach((unsubscribe) => unsubscribe());
         listeners = [];
         postLocations.clear();
-        const state = { uid: user?.uid || null, user, loading: Boolean(user), connected: false, profile: {}, profiles: {}, posts: {}, members: {}, blocks: {} };
+        const state = { uid: user?.uid || null, user, loading: Boolean(user), connected: false, profile: {}, profiles: {}, posts: {}, members: {}, blocks: {}, follows: {} };
         callback({ ...state });
         if (!user) {
             state.loading = false;
@@ -61,13 +61,14 @@ export function subscribeCommunity(callback, onError) {
             ["profile", ref(db, `users/${user.uid}`)],
             ["profiles", ref(db, "partnerDirectory")],
             ["members", ref(db, "community_members")],
-            ["blocks", ref(db, `community_blocks/${user.uid}`)]
+            ["blocks", ref(db, `community_blocks/${user.uid}`)],
+            ["follows", ref(db, `community_follows/${user.uid}`)]
         ].forEach(([key, target]) => {
             listeners.push(onValue(target, (snapshot) => {
                 if (version !== generation) return;
                 state[key] = snapshot.val() || {};
                 ready.add(key);
-                state.loading = ready.size < 4;
+                state.loading = ready.size < 5;
                 publish();
             }, (error) => { if (version === generation) onError(error); }));
         });
@@ -214,6 +215,14 @@ export async function reportCommunityContent(id, targetType, targetId, reason) {
     await httpsCallable(functions, "createCommunityReport")({
         postId: id, postLocation: postPath(id), targetType, targetId: targetType === "post" ? id : targetId, reason
     });
+}
+// Follow or unfollow another learner through the server, which writes both sides of the relation.
+export async function setCommunityFollow(uid, enabled) {
+    requireUser();
+    requireId(uid);
+    const auth = getAuth();
+    const functions = getFunctions(auth.app, "asia-southeast1");
+    return (await httpsCallable(functions, "setCommunityFollow")({ targetUid: uid, enabled })).data;
 }
 export async function setCommunityBlock(uid, blocked) {
     const user = requireUser();

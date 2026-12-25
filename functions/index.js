@@ -72,3 +72,4 @@ exports.getExploreFeed = communityExplore.getExploreFeed;
 exports.getExploreSetup = communityExplore.getExploreSetup;
 exports.saveExplorePreferences = communityExplore.saveExplorePreferences;
 exports.recordExploreInteraction = communityExplore.recordExploreInteraction;
+exports.setCommunityFollow = communityExplore.setCommunityFollow;
