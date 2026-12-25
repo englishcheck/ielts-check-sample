@@ -420,7 +420,50 @@ function renderPeople() {
         if (!people.length) list.append(element("p", "helper", tr("No other learners are online right now. Find a study buddy to connect later.")));
         people.slice(0, 5).forEach((profile) => list.append(personRow(profile)));
     }
+    renderSideSections();
     if ($("peopleDialog").open) renderPeopleResults();
+}
+function suggestedRow(profile) {
+    const row = element("div", "suggested-row");
+    const followed = state.follows?.[profile.id] === true;
+    const info = element("a", "suggested-person");
+    info.href = `profile.html?uid=${encodeURIComponent(profile.id)}`;
+    info.append(element("strong", "", profile.displayName), element("span", "", profile.level || ""));
+    row.append(avatar(profile), info, button(tr(followed ? "Following" : "Follow"), followed ? "secondary-button follow-button" : "primary-button follow-button", () => updateFollow(profile.id, !followed)));
+    return row;
+}
+function renderSideSections() {
+    const signedIn = Boolean(state.uid) && !state.loading;
+    const suggested = $("suggestedList");
+    suggested.replaceChildren();
+    if (!signedIn) suggested.append(element("p", "helper", tr("Sign in to see suggested learners.")));
+    else {
+        const people = selectPeople(state.profiles, state.uid, { level: person(state.uid).level }).filter((profile) => !state.blocks?.[profile.id]).slice(0, 3);
+        if (!people.length) suggested.append(element("p", "helper", tr("No suggestions yet.")));
+        people.forEach((profile) => suggested.append(suggestedRow(profile)));
+    }
+    const courses = $("popularCourseList");
+    courses.replaceChildren();
+    const items = (exploreData?.items || []).filter((item) => item.type === "course").slice(0, 3);
+    if (!items.length) courses.append(element("p", "helper", tr("Courses will appear here.")));
+    items.forEach((item) => {
+        const link = element("a", "popular-course");
+        link.href = `tutor-check.html?course=${encodeURIComponent(item.id)}`;
+        link.append(element("h3", "", item.course.title), element("p", "helper", item.course.teacherName || ""));
+        courses.append(link);
+    });
+    $("statFollowing").textContent = signedIn ? Object.keys(state.follows || {}).length : "–";
+    $("statPosts").textContent = signedIn ? Object.values(state.posts || {}).filter((post) => post.authorId === state.uid).length : "–";
+    const prefs = signedIn ? exploreData?.preferences : null;
+    $("partnerPrefs").hidden = !prefs;
+    if (prefs) {
+        const rows = [["Target level", prefs.level], ["Test timeline", prefs.timeline], ["Learning style", (prefs.styles || []).join(", ")], ["Active time", (prefs.activity || []).join(", ")]];
+        $("partnerPrefRows").replaceChildren(...rows.filter(([, value]) => value).map(([label, value]) => {
+            const row = element("div", "pref-row");
+            row.append(element("span", "", tr(label)), element("strong", "", value));
+            return row;
+        }));
+    }
 }
 function renderPeopleResults() {
     const people = selectPeople(state.profiles, state.uid, {
@@ -472,6 +515,7 @@ function emptyFeed(title, copy) {
     return node;
 }
 function renderFeed() {
+    renderSideSections();
     if (syncError && state.uid && !Object.keys(state.posts).length) {
         const errorPanel = element("div", "card empty-feed");
         errorPanel.append(element("p", "form-error", tr("Community sync failed. Refresh to retry.")), button(tr("Retry"), "secondary-button", () => location.reload()));
@@ -513,7 +557,7 @@ function renderFeed() {
     }
     posts.forEach((post) => {
         const author = person(post.authorId);
-        const signature = JSON.stringify([post, author.displayName, author.photoURL, author.level, developer, locale()]);
+        const signature = JSON.stringify([post, author.displayName, author.photoURL, author.level, developer, locale(), state.uid, state.follows?.[post.authorId] === true, state.blocks?.[post.authorId] === true]);
         let entry = cards.get(post.id);
         if (!entry || entry.signature !== signature) {
             releasePrivateMedia(post.id);
@@ -623,6 +667,10 @@ function makePost(post) {
     copy.append(authorName, time);
     copy.append(element("span", "post-audience", tr(post.visibility === "friends" ? "Friends only" : "Public")));
     header.append(avatar(author), copy, element("span", `category-badge category-${post.category}`, tr(CATEGORIES[post.category] || "Post")));
+    if (state.uid && post.authorId !== state.uid && !state.blocks?.[post.authorId]) {
+        const followed = state.follows?.[post.authorId] === true;
+        header.append(button(tr(followed ? "Following" : "Follow"), followed ? "secondary-button post-follow" : "primary-button post-follow", () => updateFollow(post.authorId, !followed)));
+    }
     if (state.uid) {
         const menu = element("details", "post-menu");
         const summary = element("summary");
@@ -632,8 +680,6 @@ function makePost(post) {
         if (post.authorId === state.uid) actions.append(button(tr("Edit"), "", () => editPost(post)));
         else {
             actions.append(button(tr("Report"), "", () => reportContent(post.id, "post", post.id)));
-            const followed = state.follows?.[post.authorId] === true;
-            actions.append(button(tr(followed ? "Unfollow" : "Follow"), "", () => updateFollow(post.authorId, !followed)));
             const blocked = state.blocks?.[post.authorId] === true;
             actions.append(button(tr(blocked ? "Unblock" : "Block account"), "", () => {
                 if (blocked) updateBlock(post.authorId, false);

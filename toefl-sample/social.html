@@ -27,6 +27,10 @@
                         <p class="explore-profile-bio" id="exploreProfileBio">Sign in to connect with other learners.</p>
                         <p class="explore-profile-location" id="exploreProfileLocation" hidden></p>
                         <p class="explore-profile-level" id="exploreProfileLevel" hidden></p>
+                        <div class="explore-profile-stats" aria-label="Your activity">
+                            <div><strong id="statFollowing">–</strong><span data-i18n="Following">Following</span></div>
+                            <div><strong id="statPosts">–</strong><span data-i18n="Posts">Posts</span></div>
+                        </div>
                         <a class="explore-profile-link" id="exploreProfileLink" href="signup.html">Sign in</a>
                         <p class="form-error" id="exploreProfileError" role="alert" hidden></p>
                     </div>
@@ -36,6 +40,10 @@
                     <a href="message.html"><i class="ti ti-message-circle" aria-hidden="true"></i><span data-i18n>Message</span></a>
                     <a href="social.html" aria-current="page"><i class="ti ti-world" aria-hidden="true"></i><span data-i18n>Explore</span></a>
                 </nav>
+                <section class="card partner-prefs" id="partnerPrefs" aria-labelledby="partnerPrefsTitle" hidden>
+                    <h2 id="partnerPrefsTitle" data-i18n="Partner Preferences">Partner Preferences</h2>
+                    <div id="partnerPrefRows"></div>
+                </section>
             </aside>
             <section class="main-column" aria-label="Community feed">
                 <header class="welcome promo-banner">
@@ -116,7 +124,7 @@
                 <section id="exploreControls" class="card explore-controls" aria-label="Explore recommendations">
                     <div class="feed-toolbar">
                         <nav class="feed-tabs" aria-label="Explore feed">
-                            <button type="button" data-explore-mode="following" aria-pressed="false" data-i18n="Following">Following</button>
+                            <button type="button" data-explore-mode="following" aria-pressed="false"><span data-i18n="Following">Following</span><small class="tab-mix">60% Feed • 20% Recommended • 10% Partners • 10% Courses</small></button>
                             <button type="button" data-explore-mode="global" aria-pressed="true" data-i18n="Global">Global</button>
                         </nav>
                         <button id="refreshExplore" type="button" class="text-button" data-i18n="Refresh recommendations">Refresh recommendations</button>
@@ -141,6 +149,14 @@
             </section>
 
             <aside class="community-sidebar" aria-label="Community connections">
+                <section class="card sidebar-card" aria-labelledby="suggestedTitle">
+                    <div class="card-heading"><h2 id="suggestedTitle" data-i18n="Suggested for You">Suggested for You</h2></div>
+                    <div id="suggestedList" class="suggested-list"><p class="helper">Loading suggestions...</p></div>
+                </section>
+                <section class="card sidebar-card" aria-labelledby="popularCoursesTitle">
+                    <div class="card-heading"><h2 id="popularCoursesTitle" data-i18n="Popular Courses">Popular Courses</h2></div>
+                    <div id="popularCourseList" class="popular-course-list"><p class="helper">Courses will appear here.</p></div>
+                </section>
                 <section class="tutor-promotion" aria-labelledby="tutorPromotionTitle">
                     <div class="tutor-promotion-copy">
                         <p class="tutor-promotion-eyebrow" data-i18n="Become a Tutor">Become a Tutor</p>
