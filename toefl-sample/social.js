@@ -536,6 +536,16 @@ function emptyFeed(title, copy) {
     } else node.append(button(tr("Create a Post"), "secondary-button", () => startComposer(category === "all" ? "tips" : category)));
     return node;
 }
+let searchQuery = "";
+function matchesSearch(post) {
+    const text = [post.body, ...(post.keywords || []), person(post.authorId).displayName].join(" ").toLocaleLowerCase();
+    return text.includes(searchQuery.replace(/^#/, ""));
+}
+$("exploreSearchForm").addEventListener("submit", (event) => event.preventDefault());
+$("exploreSearch").addEventListener("input", () => {
+    searchQuery = $("exploreSearch").value.trim().toLocaleLowerCase();
+    renderFeed();
+});
 function renderFeed() {
     renderSideSections();
     if (syncError && state.uid && !Object.keys(state.posts).length) {
@@ -547,8 +557,9 @@ function renderFeed() {
     }
     if (state.loading && !Object.keys(state.posts).length) return;
     const likes = Object.fromEntries([...activity].map(([id, value]) => [id, value.likes]));
-    let posts = selectPosts(state.posts, { category, groupId, sort: $("postSort").value, likes }).filter((post) => !profileAuthor || post.authorId === profileAuthor).slice(0, 100);
-    const recommended = !profileAuthor && category === "all" && !groupId &&
+    let posts = selectPosts(state.posts, { category, groupId, sort: $("postSort").value, likes }).filter((post) => !profileAuthor || post.authorId === profileAuthor)
+        .filter((post) => !searchQuery || matchesSearch(post)).slice(0, 100);
+    const recommended = !profileAuthor && category === "all" && !groupId && !searchQuery &&
         ($("postSort").value === "recommended" || ["partner", "course"].includes(contentType)) && exploreData;
     let items = posts.map(post => ({ type: "post", id: post.id }));
     if (recommended) {
