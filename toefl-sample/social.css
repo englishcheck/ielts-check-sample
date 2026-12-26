@@ -770,3 +770,8 @@ body.explore-page.qcnav .community-page { max-width: none; width: 100%; }
 .explore-page .keep-learning-card h2 { margin: 0 0 8px; }
 .explore-page .partner-prefs-head { margin-bottom: 6px; }
 
+.explore-page #exploreProfileLink { display: none !important; }
+/* Explore typeface: Inter, matching the approved reference. Icons keep their own icon font. */
+body.explore-page { --tf-font: "Inter", system-ui, sans-serif; font-family: "Inter", system-ui, sans-serif; }
+.explore-page button, .explore-page input, .explore-page select, .explore-page textarea { font-family: inherit; }
+
