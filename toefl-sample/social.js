@@ -477,7 +477,9 @@ function renderSideSections() {
     items.forEach((item) => {
         const link = element("a", "popular-course");
         link.href = `tutor-check.html?course=${encodeURIComponent(item.id)}`;
-        link.append(element("h3", "", item.course.title), element("p", "helper", item.course.teacherName || ""));
+        const title = element("h3", "", item.course.title);
+        title.title = item.course.title;
+        link.append(title, element("p", "helper", item.course.teacherName || ""));
         courses.append(link);
     });
     $("statFollowing").textContent = signedIn ? Object.keys(state.follows || {}).length : "–";

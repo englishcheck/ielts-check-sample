@@ -702,3 +702,7 @@ html[data-theme="dark"] .explore-page .welcome.promo-banner video { filter:brigh
 .partner-prefs-edit { font-size: 12px; font-weight: 600; color: #1a9099; text-decoration: none; }
 
 body.explore-page.qcnav .community-page { max-width: none; width: 100%; }
+/* Course titles and teacher lines stay on one row; the full title shows on hover. */
+.explore-page .popular-course h3, .explore-page .popular-course p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.explore-page .popular-course { min-width: 0; }
+
