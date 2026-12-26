@@ -709,3 +709,14 @@ body.explore-page.qcnav .community-page { max-width: none; width: 100%; }
 .explore-page #manageBlocks { display: none !important; }
 .explore-page #refreshExplore { display: none !important; }
 .explore-page .community-sidebar { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; }
+.explore-page .community-sidebar { position: sticky; top: 24px; align-self: start; max-height: none; overflow: visible; }
+.explore-page .explore-profile-rail { position: sticky; top: 24px; align-self: start; }
+/* ---- Explore filter bar: one row of chips, divider and hashtags (approved reference) ---- */
+.explore-page .feed-toolbar:has(.explore-content-tabs) { justify-content: flex-start; }
+.explore-page .sort-label { display: none !important; }
+.explore-page .explore-content-tabs { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; }
+.explore-page .explore-content-tabs button { min-height: 28px; height: 28px; padding: 0 12px; border: 1px solid #dfe6ec; border-radius: 999px; background: #fff; color: #2d3a50; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.explore-page .explore-content-tabs button[aria-pressed="true"] { background: #142355; border-color: #142355; color: #fff; font-weight: 600; }
+.explore-page .chip-divider { width: 1px; height: 18px; margin: 0 6px; background: #cfd8de; flex: 0 0 auto; }
+.explore-page .hashtag-chip[aria-pressed="true"] { background: #e6f8fc; border-color: #1a9099; color: #0c2254; }
+
