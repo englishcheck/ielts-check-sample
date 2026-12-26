@@ -831,3 +831,14 @@ body.explore-page { --tf-font: "Inter", system-ui, sans-serif; font-family: "Int
 
 /* Keep the Graphic-focused label on one line. */
 .explore-page .graphic-choice { white-space: nowrap; flex: 0 0 auto; }
+
+/* Premium card matches the approved reference: two-line copy, white button, larger rocket, soft circles. */
+.explore-page .premium-card { height: auto; min-height: 136px; padding: 16px 18px; background: linear-gradient(135deg, #152a57 0%, #488f9a 100%); }
+.explore-page .premium-card::before, .explore-page .premium-card::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.explore-page .premium-card::before { width: 110px; height: 110px; right: -34px; top: -40px; background: rgba(255, 255, 255, 0.08); }
+.explore-page .premium-card::after { width: 130px; height: 130px; left: 28px; bottom: -78px; background: rgba(255, 255, 255, 0.06); }
+.explore-page .premium-copy { max-width: 232px; }
+.explore-page .premium-card h2 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+.explore-page .premium-card p { margin: 0 0 12px; font-size: 12px; line-height: 1.45; }
+.explore-page .premium-button { height: 30px; padding: 0 14px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #152a57; background: #fff; }
+.explore-page .premium-rocket { right: 14px; bottom: 8px; font-size: 56px; z-index: 1; }
