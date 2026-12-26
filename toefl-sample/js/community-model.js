@@ -54,13 +54,14 @@ export function imageFrameLayout(width, height, settings = {}) {
     return { ratio: Math.max(4 / 5, width / height), fit: tall ? imageDisplaySettings(settings).imageFit : "contain", tall };
 }
 
-export function validatePost({ title, body, category, groupId = "", visibility = "public", keywords = [], imageFormat = "auto", imageFit = "contain", imageX = 50, imageY = 50 }, developer = false) {
+export function validatePost({ title, body, category, groupId = "", visibility = "public", keywords = [], imageFormat = "auto", imageFit = "contain", imageX = 50, imageY = 50, postLayout = "text" }, developer = false) {
     if (!Array.isArray(keywords) || keywords.length > 3 || new Set(keywords).size !== keywords.length ||
         keywords.some(tag => !LEARNING_KEYWORDS.includes(tag))) throw new Error("Choose up to three distinct learning keywords.");
     const result = { title: String(title || "").trim(), body: String(body || "").trim(), category, groupId, visibility, keywords };
     if (!["auto", "portrait", "square", "landscape"].includes(imageFormat) || !["contain", "cover"].includes(imageFit) ||
         ![imageX, imageY].every(value => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100)) throw new Error("Choose valid picture framing settings.");
-    Object.assign(result, { imageFormat, imageFit, imageX, imageY });
+    if (!["text", "graphic"].includes(postLayout)) throw new Error("Choose a valid post layout.");
+    Object.assign(result, { imageFormat, imageFit, imageX, imageY, postLayout });
     if (!["public", "friends"].includes(visibility)) throw new Error("Choose Public or Friends only.");
     if (!result.title || result.title.length > 120) throw new Error("Enter a post title of 1 to 120 characters.");
     if (!result.body || result.body.length > 4000) throw new Error("Write a post of 1 to 4,000 characters.");

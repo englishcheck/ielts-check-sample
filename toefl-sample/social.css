@@ -749,4 +749,9 @@ body.explore-page.qcnav .community-page { max-width: none; width: 100%; }
 .explore-page .post-actions { gap: 22px; }
 .explore-page .post-actions .action-label { display: none; }
 .explore-page .post-actions button { min-height: 28px; padding: 0; border: 0; background: transparent; color: #5b6b7d; font-size: 13px; gap: 6px; }
+/* ---- Post layouts: text-focused (media right) and graphic-focused (caption above media) ---- */
+.explore-page .graphic-choice { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #3d4a5c; cursor: pointer; margin-left: 8px; }
+.explore-page .post-main:not(:has(> .post-media)) { display: block; }
+.explore-page .post-main.layout-graphic { display: block; }
+.explore-page .post-main.layout-graphic > .post-media { width: 100%; height: auto; max-height: 520px; aspect-ratio: auto; object-fit: contain; margin-top: 12px; }
 

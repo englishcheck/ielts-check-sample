@@ -42,6 +42,7 @@ function validateCommunityPost(input, uid, postId, isModerator = false) {
         ![input.imageX ?? 50, input.imageY ?? 50].every(value => Number.isFinite(value) && value >= 0 && value <= 100)) {
         throw new TypeError("Invalid image framing.");
     }
+    if (!["text", "graphic"].includes(input.postLayout || "text")) throw new TypeError("Invalid post layout.");
     const mediaURL = String(input.mediaURL || "");
     const mediaPath = String(input.mediaPath || "");
     const mediaType = String(input.mediaType || "");
@@ -67,6 +68,7 @@ function validateCommunityPost(input, uid, postId, isModerator = false) {
         groupId: input.groupId || "", visibility: input.visibility || "public",
         imageFormat: input.imageFormat || "auto", imageFit: input.imageFit || "contain",
         imageX: input.imageX ?? 50, imageY: input.imageY ?? 50,
+        postLayout: input.postLayout || "text",
         mediaURL, mediaPath, mediaType,
         mediaKey: privatePost ? String(input.mediaKey || "") : "",
         mediaIV: privatePost ? String(input.mediaIV || "") : "",

@@ -26,7 +26,7 @@ window.QCPrefs?.addTranslations("id", {
     "Learning goals": "Tujuan belajar", "English proficiency level": "Tingkat kemampuan bahasa Inggris",
     "Practice skills": "Keterampilan latihan", "Learning style": "Gaya belajar",
     "Save preferences": "Simpan preferensi", "Save": "Simpan", "Saved": "Tersimpan",
-    "Practice Partner": "Teman latihan", "Practice partner": "Teman latihan", "Teacher or course": "Tutor atau kursus",
+    "Graphic-focused (infographic or video)": "Fokus grafis (infografis atau video)", "Practice Partner": "Teman latihan", "Practice partner": "Teman latihan", "Teacher or course": "Tutor atau kursus",
     "View course": "Lihat kursus", "{score}% practice match": "Kecocokan latihan {score}%",
     "Based on your selected goals, level, skills and learning style.": "Berdasarkan tujuan, tingkat, keterampilan, dan gaya belajar yang Anda pilih.",
     "Loading recommendations...": "Memuat rekomendasi...",
@@ -740,6 +740,7 @@ function makePost(post) {
     }
     const text = element("div", "post-text");
     const mainRow = element("div", "post-main");
+    if (post.postLayout === "graphic") mainRow.classList.add("layout-graphic");
     mainRow.append(text);
     node.append(header, mainRow);
     const body = element("p", "post-body");
@@ -967,6 +968,7 @@ function editPost(post) {
     composerCategory = post.category;
     composerGroupId = post.groupId || "";
     $("postVisibility").value = post.visibility || "public";
+    $("postGraphic").checked = post.postLayout === "graphic";
     composerKeywords = Array.isArray(post.keywords) ? [...post.keywords] : [];
     renderKeywordChoices();
     if (post.mediaType === "image" && post.mediaURL) {
@@ -1443,7 +1445,7 @@ $("postForm").addEventListener("submit", async (event) => {
     $("composerError").hidden = true;
     const fields = [...$("postForm").querySelectorAll("input, textarea, select, button")];
     const disabled = fields.map((field) => field.disabled);
-    const input = { title: $("postBody").value.trim().slice(0, 80).split("\n")[0], body: $("postBody").value, category: composerCategory, groupId: composerGroupId, visibility: $("postVisibility").value, keywords: composerKeywords, ...framingSettings() };
+    const input = { title: $("postBody").value.trim().slice(0, 80).split("\n")[0], body: $("postBody").value, category: composerCategory, groupId: composerGroupId, visibility: $("postVisibility").value, postLayout: $("postGraphic").checked ? "graphic" : "text", keywords: composerKeywords, ...framingSettings() };
     closeUploadInfo();
     fields.forEach((field) => { field.disabled = true; });
     try {
