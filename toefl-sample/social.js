@@ -1602,7 +1602,7 @@ $("postForm").addEventListener("submit", async (event) => {
     const version = authVersion;
     const submit = $("publishButton");
     submit.disabled = true;
-    submit.textContent = tr(file?.type.startsWith("image/") && file.size > 2 * 1024 * 1024 ? "Compressing picture..." : "Saving...");
+    $("publishLabel").textContent = tr(file?.type.startsWith("image/") && file.size > 2 * 1024 * 1024 ? "Compressing picture..." : "Saving...");
     $("composerError").hidden = true;
     const fields = [...$("postForm").querySelectorAll("input, textarea, select, button")];
     const disabled = fields.map((field) => field.disabled);
@@ -1626,7 +1626,7 @@ $("postForm").addEventListener("submit", async (event) => {
         publishing = false;
         fields.forEach((field, index) => { field.disabled = disabled[index]; });
         $("attachButton").disabled = !state.uid || Boolean(editingId);
-        submit.textContent = tr(editingId ? "Save changes" : "Create Post");
+        $("publishLabel").textContent = tr(editingId ? "Save changes" : "Create Post");
         updateComposerUI();
     }
 });
