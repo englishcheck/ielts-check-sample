@@ -63,6 +63,23 @@ function validateCommunityPost(input, uid, postId, isModerator = false) {
         !["image/png", "image/jpeg", "image/webp", "video/mp4", "video/webm"].includes(input.mediaMime) ||
         (mediaType === "video") !== String(input.mediaMime || "").startsWith("video/")
     )) throw new TypeError("Private media must be encrypted.");
+    let mediaGallery = null;
+    if (input.mediaGallery && typeof input.mediaGallery === "object") {
+        if (privatePost || mediaType !== "image") throw new TypeError("Multiple pictures need a public picture post.");
+        const keys = Object.keys(input.mediaGallery);
+        if (keys.length > 3 || keys.some(key => !["1", "2", "3"].includes(key))) throw new TypeError("Choose up to 4 pictures.");
+        mediaGallery = {};
+        for (const key of keys) {
+            const item = input.mediaGallery[key] || {};
+            const url = String(item.mediaURL || "");
+            const path = String(item.mediaPath || "");
+            if (url.length > 2048 || !url.startsWith("https://firebasestorage.googleapis.com/") ||
+                path !== `community/${uid}/${postId}/attachment-${key}`) {
+                throw new TypeError("Media must belong to this account and post.");
+            }
+            mediaGallery[key] = { mediaURL: url, mediaPath: path };
+        }
+    }
     return {
         authorId: uid, title, body, category: input.category, keywords: keywords(input.keywords || []),
         groupId: input.groupId || "", visibility: input.visibility || "public",
@@ -70,6 +87,7 @@ function validateCommunityPost(input, uid, postId, isModerator = false) {
         imageX: input.imageX ?? 50, imageY: input.imageY ?? 50,
         postLayout: input.postLayout || "text",
         mediaURL, mediaPath, mediaType,
+        ...(mediaGallery ? { mediaGallery } : {}),
         mediaKey: privatePost ? String(input.mediaKey || "") : "",
         mediaIV: privatePost ? String(input.mediaIV || "") : "",
         ...(privatePost ? { mediaMime: String(input.mediaMime || "") } : {})

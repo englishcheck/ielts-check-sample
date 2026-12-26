@@ -71,7 +71,7 @@
                 <section id="exploreControls" class="card explore-controls" aria-label="Explore recommendations">
                     <div class="feed-toolbar">
                         <nav class="feed-tabs" aria-label="Explore feed">
-                            <button type="button" data-explore-mode="following" aria-pressed="false"><span data-i18n="Following">Following</span><small class="tab-mix">60% Feed • 20% Recommended • 10% Partners • 10% Courses</small></button>
+                            <button type="button" data-explore-mode="following" aria-pressed="false"><span data-i18n="Following">Following</span></button>
                             <button type="button" data-explore-mode="global" aria-pressed="true" data-i18n="Global">Global</button>
                         </nav>
                         <button id="refreshExplore" type="button" class="text-button" data-i18n="Refresh recommendations">Refresh recommendations</button>
@@ -163,7 +163,7 @@
                         </div>
                         <button class="primary-button" id="publishButton" type="submit" disabled><i class="ti ti-plus" aria-hidden="true"></i><span id="publishLabel" data-i18n="Create Post">Create Post</span></button>
                     </div>
-                    <input id="mediaInput" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" hidden>
+                    <input id="mediaInput" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" multiple hidden>
                     <p class="form-error" id="composerError" role="alert" hidden></p>
                     <p id="editingHint" class="helper" hidden>Editing your post. <button type="button" id="cancelEdit" class="text-button">Cancel</button></p>
                 </form>

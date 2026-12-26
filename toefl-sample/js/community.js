@@ -131,7 +131,7 @@ export function subscribePostActivity(id, callback, onError) {
     return () => stops.forEach((stop) => stop());
 }
 
-export async function savePost(input, file, developer, editingId = null) {
+export async function savePost(input, file, developer, editingId = null, extraFiles = []) {
     const user = requireUser();
     const post = validatePost(input, developer);
     if (editingId) {
@@ -154,9 +154,22 @@ export async function savePost(input, file, developer, editingId = null) {
         }
         if (auth.currentUser?.uid !== user.uid) throw new Error("Your account changed. Sign in again before posting.");
     }
+    const extras = [];
+    if (extraFiles.length) {
+        if (post.visibility === "friends" || extraFiles.length > 3) throw new Error("Choose up to 4 pictures on a public post.");
+        for (const extra of extraFiles) {
+            if (validateMediaFile(extra) !== "image") throw new Error("Choose pictures only for multiple attachments.");
+            let result;
+            try { result = await compressImageToLimit(extra, 2 * 1024 * 1024); }
+            catch (error) { throw new Error("This picture could not be compressed. Choose another picture and try again.", { cause: error }); }
+            if (result.blob.size > 2 * 1024 * 1024) throw new Error("The compressed picture must be 2 MB or smaller.");
+            extras.push(result.blob);
+        }
+    }
     const collection = post.visibility === "friends" ? `community_private_posts/${user.uid}` : "community_posts";
     const target = push(ref(db, collection));
     let uploaded = null;
+    const extraRefs = [];
     const media = { mediaURL: "", mediaPath: "", mediaType: "", mediaKey: "", mediaIV: "", ...(post.visibility === "friends" ? { mediaMime: file?.type || "" } : {}) };
     try {
         if (file) {
@@ -177,10 +190,24 @@ export async function savePost(input, file, developer, editingId = null) {
         if (uploaded) {
             media.mediaURL = await getDownloadURL(uploaded);
         }
+        if (extras.length) {
+            media.mediaGallery = {};
+            for (let index = 0; index < extras.length; index++) {
+                const path = `community/${user.uid}/${target.key}/attachment-${index + 1}`;
+                const extraRef = storageRef(getStorage(auth.app), path);
+                extraRefs.push(extraRef);
+                await uploadBytes(extraRef, extras[index], { contentType: extras[index].type });
+                media.mediaGallery[String(index + 1)] = { mediaURL: await getDownloadURL(extraRef), mediaPath: path };
+            }
+        }
         const functions = getFunctions(auth.app, "asia-southeast1");
         await httpsCallable(functions, "publishCommunityPost")({ postId: target.key, post: { ...post, ...media } });
         postLocations.set(target.key, `${collection}/${target.key}`);
     } catch (error) {
+        for (const extraRef of extraRefs) {
+            try { await deleteObject(extraRef); }
+            catch (cleanupError) { console.error("[Community] Could not clean up an unpublished attachment:", cleanupError); }
+        }
         if (uploaded) {
             try { await deleteObject(uploaded); }
             catch (cleanupError) { console.error("[Community] Could not clean up an unpublished attachment:", cleanupError); }

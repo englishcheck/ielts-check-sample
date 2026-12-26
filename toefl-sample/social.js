@@ -233,6 +233,8 @@ let moderationTarget = null;
 let moderationStop = null;
 let moderationUid = null;
 let file = null;
+let extraFiles = [];
+let extraPreviewURLs = [];
 let previewURL = "";
 let mediaValidationPending = false;
 let publishing = false;
@@ -693,6 +695,21 @@ function recommendationSection(type, rows) {
     section.append(heading, rail);
     return section;
 }
+function buildGallery(post) {
+    if (post.visibility === "friends" || post.mediaType !== "image" || !post.mediaGallery) return null;
+    const urls = [post.mediaURL, ...Object.keys(post.mediaGallery).sort().map((key) => post.mediaGallery[key]?.mediaURL)]
+        .map(safeMediaURL).filter(Boolean).slice(0, 4);
+    if (urls.length < 2) return null;
+    const gallery = element("div", `post-gallery count-${urls.length}`);
+    urls.forEach((url) => {
+        const image = element("img", "post-gallery-item");
+        image.src = url;
+        image.alt = tr("Community post attachment");
+        image.loading = "lazy";
+        gallery.append(image);
+    });
+    return gallery;
+}
 function makePost(post) {
     const node = element("article", "card post-card");
     node.id = `post-${post.id}`;
@@ -760,7 +777,9 @@ function makePost(post) {
         text.append(more);
     }
     if (post.groupId) text.append(button(tr(GROUPS.find((group) => group.id === post.groupId)?.name || ""), "text-button post-group-link", () => chooseGroup(post.groupId)));
-    const url = safeMediaURL(post.mediaURL);
+    const multiMedia = buildGallery(post);
+    if (multiMedia) mainRow.append(multiMedia);
+    const url = multiMedia ? "" : safeMediaURL(post.mediaURL);
     if (url) {
         const media = element(post.mediaType === "video" ? "video" : "img", "post-media");
         if (post.mediaType !== "video") formatFeedImage(media, post);
@@ -914,9 +933,20 @@ function startComposer(value) {
     if (!editingId) composerCategory = value;
     $("postBody").focus();
 }
+function checkExtraFiles(selectedFiles, mediaKind) {
+    const extras = selectedFiles.slice(1);
+    if (!extras.length) return [];
+    if (mediaKind !== "image" || $("postVisibility").value === "friends") throw new Error("Multiple attachments must be pictures on a public post.");
+    if (selectedFiles.length > 4) throw new Error("Choose up to 4 pictures.");
+    for (const extra of extras) if (validateMediaFile(extra) !== "image") throw new Error("Choose pictures only for multiple attachments.");
+    return extras;
+}
 function clearPreview() {
     if (previewURL) URL.revokeObjectURL(previewURL);
     previewURL = "";
+    extraPreviewURLs.forEach((url) => URL.revokeObjectURL(url));
+    extraPreviewURLs = [];
+    extraFiles = [];
     file = null;
     mediaValidationPending = false;
     $("mediaInput").value = "";
@@ -1386,11 +1416,15 @@ document.querySelectorAll("[data-image-fit]").forEach(button => button.addEventL
 }));
 $("resetImageFraming").addEventListener("click", resetImageFraming);
 $("mediaInput").addEventListener("change", () => {
-    const selected = $("mediaInput").files[0];
+    const selectedFiles = [...$("mediaInput").files];
+    const selected = selectedFiles[0];
     if (!selected) return;
     clearPreview();
     let mediaKind;
-    try { mediaKind = validateMediaFile(selected); }
+    try {
+        mediaKind = validateMediaFile(selected);
+        extraFiles = checkExtraFiles(selectedFiles, mediaKind);
+    }
     catch (error) {
         showError(new Error(tr(error.message)), $("composerError"));
         return;
@@ -1427,6 +1461,13 @@ $("mediaInput").addEventListener("change", () => {
     preview.src = previewURL;
     if (mediaKind === "image") preview.alt = tr("Attachment preview");
     $("mediaPreview").append(preview, button(tr("Remove attachment"), "text-button", clearPreview));
+    extraFiles.forEach((extra) => {
+        const thumb = element("img", "extra-preview");
+        thumb.src = URL.createObjectURL(extra);
+        extraPreviewURLs.push(thumb.src);
+        thumb.alt = tr("Attachment preview");
+        $("mediaPreview").append(thumb);
+    });
     $("mediaPreview").hidden = false;
     if (mediaKind === "image") updateImageFraming();
     updatePublishAvailability();
@@ -1449,7 +1490,7 @@ $("postForm").addEventListener("submit", async (event) => {
     closeUploadInfo();
     fields.forEach((field) => { field.disabled = true; });
     try {
-        const id = await savePost(input, file, developer, editingId);
+        const id = await savePost(input, file, developer, editingId, extraFiles);
         if (version !== authVersion) return;
         resetComposer();
         category = "all";

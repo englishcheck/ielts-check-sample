@@ -364,6 +364,7 @@
         "mediaURL": { ".validate": "newData.isString() && newData.val().length <= 2048 && (data.exists() ? newData.val() === data.val() : newData.val() === '' || newData.val().beginsWith('https://firebasestorage.googleapis.com/'))" },
         "mediaPath": { ".validate": "newData.isString() && (data.exists() ? newData.val() === data.val() : newData.val() === '' || newData.val() === 'community/' + auth.uid + '/' + $post + '/attachment')" },
         "mediaType": { ".validate": "newData.isString() && (data.exists() ? newData.val() === data.val() : (newData.val() === '' && newData.parent().child('mediaURL').val() === '' && newData.parent().child('mediaPath').val() === '') || ((newData.val() === 'image' || newData.val() === 'video') && newData.parent().child('mediaURL').val() !== '' && newData.parent().child('mediaPath').val() !== ''))" },
+        "mediaGallery": { ".validate": "newData.hasChildren(['1'])", "$index": { ".validate": "($index === '1' || $index === '2' || $index === '3') && newData.hasChildren(['mediaURL', 'mediaPath']) && newData.child('mediaURL').isString() && newData.child('mediaURL').val().length <= 2048 && newData.child('mediaPath').isString()" } },
         "$other": { ".validate": false }
       }
     },
