@@ -808,3 +808,9 @@ body.explore-page { --tf-font: "Inter", system-ui, sans-serif; font-family: "Int
 .explore-page .course-card h3 { margin: 0; font-size: 13px; font-weight: 700; color: #0c2254; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .explore-page .course-summary { margin: 0; font-size: 12px; color: #5b6b7d; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .explore-page .course-view { display: flex; align-items: center; justify-content: center; height: 32px; border: 1px solid #1a9099; border-radius: 8px; color: #1a9099; background: #fff; font-size: 12px; font-weight: 600; text-decoration: none; margin-top: auto; }
+
+/* Side rails stay fixed in place on wide screens; below the navbar, at the page's own side margins. */
+@media (min-width: 1101px) {
+    body.explore-page .explore-profile-rail { position: fixed; top: 80px; left: max(24px, calc((100vw - 1248px) / 2 + 24px)); width: 217px; }
+    body.explore-page .community-sidebar { position: fixed; top: 80px; right: max(24px, calc((100vw - 1248px) / 2 + 24px)); width: 300px; max-height: calc(100vh - 96px); }
+}
