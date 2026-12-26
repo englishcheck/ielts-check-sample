@@ -568,10 +568,10 @@ function renderFeed() {
     }
     if (state.loading && !Object.keys(state.posts).length) return;
     const likes = Object.fromEntries([...activity].map(([id, value]) => [id, value.likes]));
-    let posts = selectPosts(state.posts, { category, groupId, sort: $("postSort").value, likes }).filter((post) => !profileAuthor || post.authorId === profileAuthor)
+    let posts = selectPosts(state.posts, { category, groupId, sort: "latest", likes }).filter((post) => !profileAuthor || post.authorId === profileAuthor)
         .filter((post) => !searchQuery || matchesSearch(post)).slice(0, 100);
     const recommended = !profileAuthor && category === "all" && !groupId && !searchQuery &&
-        ($("postSort").value === "recommended" || ["partner", "course"].includes(contentType)) && exploreData;
+        ["partner", "course"].includes(contentType) && exploreData;
     let items = posts.map(post => ({ type: "post", id: post.id }));
     if (recommended) {
         items = exploreData.items.filter(item => item.type === "post" ? state.posts[item.id] && !state.posts[item.id].deletedAt :
