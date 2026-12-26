@@ -819,3 +819,12 @@ body.explore-page { --tf-font: "Inter", system-ui, sans-serif; font-family: "Int
 @media (min-width: 1101px) {
     body.explore-page .community-layout > .main-column { grid-column: 2; }
 }
+
+/* Wide screens: rails sit at the left and right edges; the feed fills the space between them. */
+@media (min-width: 1101px) {
+    body.explore-page .community-page { max-width: none; padding-left: 24px; padding-right: 24px; }
+    body.explore-page .community-layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 324px 0 241px; }
+    body.explore-page .community-layout > .main-column { grid-column: 1; }
+    body.explore-page .explore-profile-rail { position: fixed; top: 80px; left: 24px; width: 217px; }
+    body.explore-page .community-sidebar { position: fixed; top: 80px; right: 24px; width: 300px; max-height: calc(100vh - 96px); }
+}
