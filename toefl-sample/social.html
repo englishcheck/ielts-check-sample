@@ -67,6 +67,17 @@
                         <button class="primary-button explore-search-button" type="submit" data-i18n="Search">Search</button>
                     </form>
                 </div>
+                <section id="exploreControls" class="card explore-controls" aria-label="Explore recommendations">
+                    <div class="feed-toolbar">
+                        <nav class="feed-tabs" aria-label="Explore feed">
+                            <button type="button" data-explore-mode="following" aria-pressed="false"><span data-i18n="Following">Following</span><small class="tab-mix">60% Feed • 20% Recommended • 10% Partners • 10% Courses</small></button>
+                            <button type="button" data-explore-mode="global" aria-pressed="true" data-i18n="Global">Global</button>
+                        </nav>
+                        <button id="refreshExplore" type="button" class="text-button" data-i18n="Refresh recommendations">Refresh recommendations</button>
+                    </div>
+                    <p id="exploreStatus" class="helper" role="status"></p>
+                    <p id="exploreError" class="form-error" role="alert" hidden></p>
+                </section>
                 <header class="welcome promo-banner">
                     <h1 id="welcomeTitle" class="sr-only">Welcome to Quick Check Explore!</h1>
                     <p id="welcomeCopy" class="sr-only">Connect, share, and grow together with other English learners. Ask questions, get tips, and find your study buddies!</p>
@@ -148,17 +159,6 @@
                     <p id="moderationError" class="form-error" role="alert" hidden></p>
                 </section>
 
-                <section id="exploreControls" class="card explore-controls" aria-label="Explore recommendations">
-                    <div class="feed-toolbar">
-                        <nav class="feed-tabs" aria-label="Explore feed">
-                            <button type="button" data-explore-mode="following" aria-pressed="false"><span data-i18n="Following">Following</span><small class="tab-mix">60% Feed • 20% Recommended • 10% Partners • 10% Courses</small></button>
-                            <button type="button" data-explore-mode="global" aria-pressed="true" data-i18n="Global">Global</button>
-                        </nav>
-                        <button id="refreshExplore" type="button" class="text-button" data-i18n="Refresh recommendations">Refresh recommendations</button>
-                    </div>
-                    <p id="exploreStatus" class="helper" role="status"></p>
-                    <p id="exploreError" class="form-error" role="alert" hidden></p>
-                </section>
                 <div class="feed-toolbar">
                     <nav class="feed-tabs explore-content-tabs" aria-label="Explore content">
                         <button type="button" data-content-type="all" aria-pressed="true" data-i18n="All">All</button>

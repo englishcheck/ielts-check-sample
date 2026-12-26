@@ -1163,6 +1163,7 @@ function renderIdentity() {
     if (!syncError) {
         $("communityStatus").textContent = tr(!state.uid ? "Sign in to take part in the community." : state.loading ? "Loading your community..." : state.connected ? "You're connected to the community." : "You are offline. Reconnect before making changes.");
         $("communityStatus").dataset.state = state.connected || !state.uid ? "" : "error";
+        $("communityStatus").hidden = Boolean(state.uid) && state.connected && !state.loading;
     }
 }
 const unsubscribe = subscribeCommunity(async (next) => {

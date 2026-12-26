@@ -706,3 +706,6 @@ body.explore-page.qcnav .community-page { max-width: none; width: 100%; }
 .explore-page .popular-course h3, .explore-page .popular-course p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .explore-page .popular-course { min-width: 0; }
 
+.explore-page #manageBlocks { display: none !important; }
+.explore-page #refreshExplore { display: none !important; }
+.explore-page .community-sidebar { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; }
