@@ -84,6 +84,20 @@
                     <video src="../asst/icon/banner promo.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
                 </header>
 
+                <div class="feed-toolbar">
+                    <nav class="feed-tabs explore-content-tabs" aria-label="Explore content">
+                        <button type="button" data-content-type="all" aria-pressed="true" data-i18n="All">All</button>
+                        <button type="button" data-content-type="posts" aria-pressed="false" data-i18n="Posts">Posts</button>
+                        <button type="button" data-content-type="partner" aria-pressed="false" data-i18n="Practice Partner">Practice Partner</button>
+                        <button type="button" data-content-type="course" aria-pressed="false" data-i18n="Teacher & Course">Teacher & Course</button>
+                        <span class="chip-divider" aria-hidden="true"></span>
+                        <button type="button" class="hashtag-chip" data-hashtag="IELTS">#IELTS</button>
+                        <button type="button" class="hashtag-chip" data-hashtag="Speaking">#Speaking</button>
+                        <button type="button" class="hashtag-chip" data-hashtag="Vocabulary">#Vocabulary</button>
+                        <button type="button" class="hashtag-chip" data-hashtag="Grammar">#Grammar</button>
+                    </nav>
+                    <label class="sort-label"><span class="sr-only">Sort posts</span><select id="postSort"><option value="recommended">Recommended</option><option value="latest">Latest</option><option value="popular">Most liked</option><option value="oldest">Oldest</option></select></label>
+                </div>
                 <p id="communityStatus" class="sync-status" role="status">Connecting to your community...</p>
                 <form id="postForm" class="card post-composer">
                     <div class="composer-row">
@@ -159,20 +173,6 @@
                     <p id="moderationError" class="form-error" role="alert" hidden></p>
                 </section>
 
-                <div class="feed-toolbar">
-                    <nav class="feed-tabs explore-content-tabs" aria-label="Explore content">
-                        <button type="button" data-content-type="all" aria-pressed="true" data-i18n="All">All</button>
-                        <button type="button" data-content-type="posts" aria-pressed="false" data-i18n="Posts">Posts</button>
-                        <button type="button" data-content-type="partner" aria-pressed="false" data-i18n="Practice Partner">Practice Partner</button>
-                        <button type="button" data-content-type="course" aria-pressed="false" data-i18n="Teacher & Course">Teacher & Course</button>
-                        <span class="chip-divider" aria-hidden="true"></span>
-                        <button type="button" class="hashtag-chip" data-hashtag="IELTS">#IELTS</button>
-                        <button type="button" class="hashtag-chip" data-hashtag="Speaking">#Speaking</button>
-                        <button type="button" class="hashtag-chip" data-hashtag="Vocabulary">#Vocabulary</button>
-                        <button type="button" class="hashtag-chip" data-hashtag="Grammar">#Grammar</button>
-                    </nav>
-                    <label class="sort-label"><span class="sr-only">Sort posts</span><select id="postSort"><option value="recommended">Recommended</option><option value="latest">Latest</option><option value="popular">Most liked</option><option value="oldest">Oldest</option></select></label>
-                </div>
                 <div id="groupFilter" class="group-filter" hidden><span id="groupFilterLabel"></span><button class="text-button" id="clearGroup" type="button">Show all groups</button></div>
                 <div id="postFeed" class="post-feed" aria-busy="true">
                     <div class="card skeleton" aria-hidden="true"></div>
