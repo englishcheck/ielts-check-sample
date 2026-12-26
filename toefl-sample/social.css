@@ -828,3 +828,6 @@ body.explore-page { --tf-font: "Inter", system-ui, sans-serif; font-family: "Int
     body.explore-page .explore-profile-rail { position: fixed; top: 80px; left: 24px; width: 217px; }
     body.explore-page .community-sidebar { position: fixed; top: 80px; right: 24px; width: 300px; max-height: calc(100vh - 96px); }
 }
+
+/* Keep the Graphic-focused label on one line. */
+.explore-page .graphic-choice { white-space: nowrap; flex: 0 0 auto; }
