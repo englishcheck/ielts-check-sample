@@ -1,4 +1,4 @@
-import { subscribeCommunity, subscribePostActivity, savePost, removePost, setPostLike, addComment, deleteComment, reportCommunityContent, setCommunityBlock, setCommunityFollow, loadPrivateMedia, recordExploreInteraction } from "./js/community.js?v=20261125-follow";
+import { answerQuiz, loadQuizAnswers, subscribeCommunity, subscribePostActivity, savePost, removePost, setPostLike, addComment, deleteComment, reportCommunityContent, setCommunityBlock, setCommunityFollow, loadPrivateMedia, recordExploreInteraction } from "./js/community.js?v=20261226-quiz-answers";
 import { getExploreFeed } from "./js/explore-service.js?v=20261104-learning-setup";
 import { GROUPS, CATEGORIES, LEARNING_KEYWORDS, selectPosts, selectPeople, safeMediaURL, relativeTime, imageFrameLayout, imageDisplaySettings, validateMediaFile } from "./js/community-model.js?v=20261110-explore-keywords";
 import { resolveDisplayName } from "./js/account-menu.js?v=20261030-prefs";
@@ -8,7 +8,7 @@ import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/
 
 window.QCPrefs?.addTranslations("id", {
     "All": "Semua", "Posts": "Postingan", "Teacher & Course": "Tutor & Kursus",
-    "Find Practice Partner": "Cari Teman Latihan", "Connect with learners with match your learning goals!": "Terhubung dengan pelajar yang cocok dengan tujuan belajarmu!", "See All": "Lihat semua", "{score}% Match": "{score}% Cocok", "Discover the best teacher or course that matches your learning goals!": "Temukan guru atau kursus terbaik yang sesuai dengan tujuan belajarmu!", "Find Teacher or Course": "Cari Tutor atau Kursus",
+    "Find Practice Partner": "Cari Teman Latihan", "Connect with learners with match your learning goals!": "Terhubung dengan pelajar yang cocok dengan tujuan belajarmu!", "See All": "Lihat semua", "{score}% Match": "{score}% Cocok", "{count} answered": "{count} sudah menjawab", "You answered": "Anda sudah menjawab", "Could not save your answer.": "Jawaban Anda tidak bisa disimpan.", "Discover the best teacher or course that matches your learning goals!": "Temukan guru atau kursus terbaik yang sesuai dengan tujuan belajarmu!", "Find Teacher or Course": "Cari Tutor atau Kursus",
     "See all": "Lihat semua", "Connect": "Terhubung",
     "Explore content": "Konten Explore",
     "Connect with learners who share your practice preferences.": "Terhubung dengan pelajar yang memiliki preferensi latihan serupa.",
@@ -825,6 +825,7 @@ function makePost(post) {
     copy.append(authorName, time);
     copy.append(element("span", "post-audience", tr(post.visibility === "friends" ? "Friends only" : "Public")));
     header.append(avatar(author), copy, element("span", `category-badge category-${post.category}`, tr(CATEGORIES[post.category] || "Post")));
+    if (post.practice) header.append(element("span", "practice-badge", `${tr("Open to practice")} · ${post.practice.minutes} ${tr("min")}`));
     if (state.uid && post.authorId !== state.uid && !state.blocks?.[post.authorId]) {
         const followed = state.follows?.[post.authorId] === true;
         header.append(button(tr(followed ? "Following" : "Follow"), followed ? "secondary-button post-follow" : "primary-button post-follow", () => updateFollow(post.authorId, !followed)));
@@ -951,6 +952,53 @@ function makePost(post) {
     save.setAttribute("aria-pressed", String(saved));
     save.disabled = !state.uid || !exploreData;
     save.replaceChildren(icon("bookmark"), element("span", "action-label", tr(saved ? "Saved" : "Save")));
+    if (post.postType === "quiz" && post.quiz) {
+        const quizBox = element("div", "quiz-card");
+        quizBox.append(element("span", "quiz-badge", `${tr("Quick Quiz")} · ${post.quiz.level}`));
+        const choices = element("div", "quiz-choices");
+        const explanation = element("p", "quiz-explanation", post.quiz.explanation || "");
+        explanation.hidden = true;
+        const note = element("p", "quiz-note");
+        note.setAttribute("role", "status");
+        const reveal = (chosen) => {
+            quizBox.dataset.answered = "1";
+            choices.querySelectorAll(".quiz-choice").forEach((node, position) => {
+                node.disabled = true;
+                if (position === post.quiz.correct) node.classList.add("correct");
+                else if (position === chosen) node.classList.add("wrong");
+            });
+            explanation.hidden = !explanation.textContent;
+        };
+        const showResults = (answers) => {
+            const entries = Object.values(answers || {});
+            const total = entries.length;
+            const mine = answers?.[state.uid];
+            choices.querySelectorAll(".quiz-choice").forEach((node, position) => {
+                const count = entries.filter(entry => entry.choice === position).length;
+                let share = node.querySelector(".quiz-share");
+                if (!share) { share = element("span", "quiz-share"); node.append(share); }
+                share.textContent = `${total ? Math.round(count / total * 100) : 0}%`;
+            });
+            note.textContent = tr("{count} answered", { count: total });
+            if (mine) reveal(mine.choice);
+        };
+        post.quiz.options.forEach((text, index) => {
+            choices.append(button(text, "quiz-choice", async () => {
+                if (quizBox.dataset.answered || !state.uid) return;
+                reveal(index);
+                try {
+                    await answerQuiz(post.id, index, index === post.quiz.correct);
+                    showResults(await loadQuizAnswers(post.id));
+                } catch (error) {
+                    console.error("[Community] Quiz answer failed:", error);
+                    note.textContent = tr("Could not save your answer.");
+                }
+            }));
+        });
+        quizBox.append(choices, explanation, note);
+        text.append(quizBox);
+        if (state.uid) loadQuizAnswers(post.id).then(showResults).catch(() => {});
+    }
     if (post.keywords?.length) text.append(element("p", "post-keywords", post.keywords.join(", ")));
     actions.append(like, comments, save, share);
     const panel = element("section", "comments");
@@ -1096,8 +1144,23 @@ function updateComposerUI() {
             : "Sign in to read public posts and participate.");
     updatePublishAvailability();
 }
+function readQuiz() {
+    if (!$("quizToggle").checked) return null;
+    const slots = [...document.querySelectorAll(".quiz-option")].map(input => input.value.trim());
+    const correctSlot = Number(document.querySelector('input[name="quizCorrect"]:checked')?.value ?? 0);
+    const kept = slots.map((text, index) => ({ text, index })).filter(option => option.text);
+    const correct = kept.findIndex(option => option.index === correctSlot);
+    return { question: $("quizQuestion").value.trim(), options: kept.map(option => option.text), correct,
+        explanation: $("quizExplanation").value.trim(), level: $("quizLevel").value };
+}
+function readPractice() {
+    if (!$("practiceToggle").checked) return null;
+    return { topic: $("practiceTopic").value, method: $("practiceMethod").value, minutes: Number($("practiceMinutes").value) };
+}
 function resetComposer() {
     $("postForm").reset();
+    $("quizFields").hidden = true;
+    $("practiceFields").hidden = true;
     editingId = null;
     clearPreview();
     $("editingHint").hidden = true;
@@ -1119,6 +1182,7 @@ function editPost(post) {
     composerGroupId = post.groupId || "";
     $("postVisibility").value = post.visibility || "public";
     $("postGraphic").checked = post.postLayout === "graphic";
+    $("quizToggle").checked = post.postType === "quiz";
     composerKeywords = Array.isArray(post.keywords) ? [...post.keywords] : [];
     renderKeywordChoices();
     if (post.mediaType === "image" && post.mediaURL) {
@@ -1593,6 +1657,8 @@ $("mediaInput").addEventListener("change", () => {
     updatePublishAvailability();
     $("composerError").hidden = true;
 });
+$("quizToggle").addEventListener("change", () => { $("quizFields").hidden = !$("quizToggle").checked; });
+$("practiceToggle").addEventListener("change", () => { $("practiceFields").hidden = !$("practiceToggle").checked; });
 $("postForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (publishing) return;
@@ -1606,7 +1672,9 @@ $("postForm").addEventListener("submit", async (event) => {
     $("composerError").hidden = true;
     const fields = [...$("postForm").querySelectorAll("input, textarea, select, button")];
     const disabled = fields.map((field) => field.disabled);
-    const input = { title: $("postBody").value.trim().slice(0, 80).split("\n")[0], body: $("postBody").value, category: composerCategory, groupId: composerGroupId, visibility: $("postVisibility").value, postLayout: $("postGraphic").checked ? "graphic" : "text", keywords: composerKeywords, ...framingSettings() };
+    const quiz = readQuiz();
+    const practice = readPractice();
+    const input = { title: $("postBody").value.trim().slice(0, 80).split("\n")[0], body: quiz ? quiz.question : $("postBody").value, quiz, practice, category: composerCategory, groupId: composerGroupId, visibility: $("postVisibility").value, postLayout: $("postGraphic").checked ? "graphic" : "text", keywords: composerKeywords, ...framingSettings() };
     closeUploadInfo();
     fields.forEach((field) => { field.disabled = true; });
     try {

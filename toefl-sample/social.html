@@ -13,7 +13,7 @@
     <script src="qc-preferences.js?v=20261106-transitions"></script>
     <link rel="stylesheet" href="site-navbar.css?v=20261108-stable-position">
     <link rel="stylesheet" href="toefl-base.css?v=20261107-responsive">
-    <link rel="stylesheet" href="social.css?v=20261226-premium-card">
+    <link rel="stylesheet" href="social.css?v=20261226-quiz-answers">
 </head>
 <body class="explore-page">
     <script src="site-navbar.js?v=20261107-cart"></script>
@@ -138,6 +138,26 @@
                             </fieldset>
                         </div>
                     </div>
+                    <div class="composer-features">
+                        <label class="feature-toggle"><input type="checkbox" id="quizToggle"> <span>Quick Quiz</span></label>
+                        <div id="quizFields" class="feature-fields" hidden>
+                            <label class="field-label">Question <input id="quizQuestion" maxlength="300" placeholder="Write one multiple-choice question"></label>
+                            <div class="quiz-answer-rows">
+                                <label><input type="radio" name="quizCorrect" value="0" checked> <input class="quiz-option" maxlength="200" placeholder="Choice A"></label>
+                                <label><input type="radio" name="quizCorrect" value="1"> <input class="quiz-option" maxlength="200" placeholder="Choice B"></label>
+                                <label><input type="radio" name="quizCorrect" value="2"> <input class="quiz-option" maxlength="200" placeholder="Choice C (optional)"></label>
+                                <label><input type="radio" name="quizCorrect" value="3"> <input class="quiz-option" maxlength="200" placeholder="Choice D (optional)"></label>
+                            </div>
+                            <label class="field-label">Explanation <textarea id="quizExplanation" rows="2" maxlength="500" placeholder="Short explanation shown after answering"></textarea></label>
+                            <label class="field-label">Difficulty <select id="quizLevel"><option value="A1">A1</option><option value="A2">A2</option><option value="B1" selected>B1</option><option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option></select></label>
+                        </div>
+                        <label class="feature-toggle"><input type="checkbox" id="practiceToggle"> <span>Open to Practice</span></label>
+                        <div id="practiceFields" class="feature-fields" hidden>
+                            <label class="field-label">Topic <select id="practiceTopic"><option>IELTS Speaking</option><option>IELTS Writing</option><option>TOEFL Speaking</option><option>TOEFL Listening</option><option>Daily English</option><option>Business English</option><option>Grammar</option><option>Vocabulary</option></select></label>
+                            <label class="field-label">Method <select id="practiceMethod"><option value="voice">Voice Call</option><option value="video">Video Call</option><option value="text">Text Conversation</option></select></label>
+                            <label class="field-label">Available for <select id="practiceMinutes"><option value="30">30 minutes</option><option value="60">1 hour</option></select></label>
+                        </div>
+                    </div>
                     <div class="composer-toolbar">
                         <div class="composer-tools">
                             <button type="button" id="attachButton" data-tooltip="Photo or video"><i class="ti ti-photo" aria-hidden="true"></i><span data-i18n="Media">Media</span></button>
@@ -259,6 +279,6 @@
         <div class="dialog-actions"><button type="button" class="secondary-button" data-close-dialog>Cancel</button><button class="primary-button" type="button" id="confirmModeration">Remove reported content</button></div>
     </dialog>
     <p id="liveStatus" class="sr-only" aria-live="polite"></p>
-    <script type="module" src="social.js?v=20261226-publish-label"></script>
+    <script type="module" src="social.js?v=20261226-quiz-answers"></script>
 </body>
 </html>

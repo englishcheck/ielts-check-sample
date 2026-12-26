@@ -349,6 +349,9 @@
         "visibility": { ".validate": "newData.val() === 'public'" },
         "imageFormat": { ".validate": "newData.val() === 'auto' || newData.val() === 'portrait' || newData.val() === 'square' || newData.val() === 'landscape'" },
         "postLayout": { ".validate": "newData.val() === 'text' || newData.val() === 'graphic'" },
+        "postType": { ".validate": "newData.val() === 'quiz'" },
+        "quiz": { ".validate": "newData.hasChildren(['question', 'options', 'correct', 'level'])" },
+        "practice": { ".validate": "newData.hasChildren(['topic', 'method', 'minutes'])" },
         "keywords": {
           ".validate": "newData.hasChildren(['0']) && (!newData.child('2').exists() || newData.child('1').exists())",
           "$tag": { ".validate": "($tag === '0' || $tag === '1' || $tag === '2') && newData.isString() && newData.val().matches(/^(IELTS|TOEFL|TOEIC|PTE|Duolingo English Test|Speaking|Listening|Reading|Writing|Grammar|Vocabulary|Pronunciation|English Conversation|Daily English|Academic English|Business English|English for Beginners|English for Intermediate|English for Advanced|English Study Tips|Learning Strategies|English Quiz|English Practice|Mock Test|Exam Preparation|English Resources|English Books|English Movies|English Podcasts|Study Motivation|Learning Progress|Study Partner|Practice Partner|Language Exchange|English Community|Tutor & Teacher|Online Course|Scholarship|Study Abroad|Education & Learning)$/) && ($tag === '0' || newData.val() !== newData.parent().child('0').val()) && ($tag === '1' || newData.val() !== newData.parent().child('1').val()) && ($tag === '2' || newData.val() !== newData.parent().child('2').val())" }
@@ -394,6 +397,16 @@
       }
     },
 
+    "community_quiz_answers": {
+      "$postId": {
+        ".read": "auth != null && (root.child('community_posts').child($postId).child('authorId').val() === auth.uid || root.child('community_quiz_answers').child($postId).child(auth.uid).exists())",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('community_posts').child($postId).child('postType').val() === 'quiz'",
+          ".validate": "newData.hasChildren(['choice', 'correct', 'answeredAt']) && newData.child('choice').isNumber() && newData.child('choice').val() >= 0 && newData.child('choice').val() <= 3 && newData.child('correct').isBoolean() && newData.child('answeredAt').val() === now && newData.child('correct').val() === (newData.child('choice').val() === root.child('community_posts').child($postId).child('quiz').child('correct').val())",
+          "$other": { ".validate": false }
+        }
+      }
+    },
     "community_private_posts": {
       "$author": {
         ".read": "auth != null && (auth.uid === $author || (root.child('message_contacts').child($author).child(auth.uid).child('status').val() === 'connected' && root.child('message_contacts').child(auth.uid).child($author).child('status').val() === 'connected' && !root.child('community_blocks').child($author).child(auth.uid).exists() && !root.child('community_blocks').child(auth.uid).child($author).exists()))",

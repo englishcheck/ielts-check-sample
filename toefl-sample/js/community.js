@@ -1,6 +1,6 @@
 import { auth, db } from "./firebase-config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { onValue, ref, query, orderByChild, limitToLast, push, set, update, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+import { onValue, ref, query, orderByChild, limitToLast, push, set, get, update, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js";
 import { validatePost, validateMediaFile, GROUPS } from "./community-model.js?v=20261110-explore-keywords";
@@ -134,6 +134,7 @@ export function subscribePostActivity(id, callback, onError) {
 export async function savePost(input, file, developer, editingId = null, extraFiles = []) {
     const user = requireUser();
     const post = validatePost(input, developer);
+    if (post.quiz && file) throw new Error("Quick Quiz posts cannot include an attachment.");
     if (editingId) {
         requireId(editingId);
         const location = postPath(editingId);
@@ -215,6 +216,17 @@ export async function savePost(input, file, developer, editingId = null, extraFi
         throw error;
     }
     return target.key;
+}
+export async function answerQuiz(postId, choice, correct) {
+    const user = requireUser();
+    requireId(postId);
+    await set(ref(db, `community_quiz_answers/${postId}/${user.uid}`), { choice, correct, answeredAt: serverTimestamp() });
+}
+export async function loadQuizAnswers(postId) {
+    requireUser();
+    requireId(postId);
+    const snap = await get(ref(db, `community_quiz_answers/${postId}`));
+    return snap.val() || {};
 }
 export async function removePost(id) {
     requireUser();

@@ -63,6 +63,9 @@ function validateCommunityPost(input, uid, postId, isModerator = false) {
         !["image/png", "image/jpeg", "image/webp", "video/mp4", "video/webm"].includes(input.mediaMime) ||
         (mediaType === "video") !== String(input.mediaMime || "").startsWith("video/")
     )) throw new TypeError("Private media must be encrypted.");
+    const quiz = input.quiz ? validateQuiz(input.quiz) : null;
+    const practice = input.practice ? validatePractice(input.practice) : null;
+    if (quiz && (privatePost || mediaURL)) throw new TypeError("Quick Quiz posts are public and have no attachments.");
     let mediaGallery = null;
     if (input.mediaGallery && typeof input.mediaGallery === "object") {
         if (privatePost || mediaType !== "image") throw new TypeError("Multiple pictures need a public picture post.");
@@ -88,6 +91,8 @@ function validateCommunityPost(input, uid, postId, isModerator = false) {
         postLayout: input.postLayout || "text",
         mediaURL, mediaPath, mediaType,
         ...(mediaGallery ? { mediaGallery } : {}),
+        ...(quiz ? { postType: "quiz", quiz } : {}),
+        ...(practice ? { practice } : {}),
         mediaKey: privatePost ? String(input.mediaKey || "") : "",
         mediaIV: privatePost ? String(input.mediaIV || "") : "",
         ...(privatePost ? { mediaMime: String(input.mediaMime || "") } : {})
@@ -102,3 +107,24 @@ function validateReportReason(reason) {
 }
 
 module.exports = { COMMUNITY_LIMITS, nextRateWindow, validateId, isValidPostLocation, validateCommunityPost, validateReportReason };
+function validateQuiz(quiz) {
+    const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+    const question = String(quiz.question || "").trim();
+    const options = Array.isArray(quiz.options) ? quiz.options.map(option => String(option || "").trim()) : [];
+    const correct = quiz.correct;
+    if (!question || question.length > 300) throw new TypeError("Write a quiz question of 1 to 300 characters.");
+    if (options.length < 2 || options.length > 4 || options.some(option => !option || option.length > 200)) throw new TypeError("Quick Quiz needs 2 to 4 answer choices.");
+    if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) throw new TypeError("Choose the correct answer.");
+    const explanation = String(quiz.explanation || "").trim();
+    if (explanation.length > 500) throw new TypeError("Keep the explanation under 500 characters.");
+    if (!levels.includes(quiz.level)) throw new TypeError("Choose a difficulty level from A1 to C2.");
+    return { question, options, correct, explanation, level: quiz.level };
+}
+function validatePractice(practice) {
+    const topics = ["IELTS Speaking", "IELTS Writing", "TOEFL Speaking", "TOEFL Listening", "Daily English", "Business English", "Grammar", "Vocabulary"];
+    if (!topics.includes(practice.topic)) throw new TypeError("Choose a practice topic.");
+    if (!["voice", "video", "text"].includes(practice.method)) throw new TypeError("Choose a practice method.");
+    if (![30, 60].includes(practice.minutes)) throw new TypeError("Choose how long you are available.");
+    return { topic: practice.topic, method: practice.method, minutes: practice.minutes };
+}
+
