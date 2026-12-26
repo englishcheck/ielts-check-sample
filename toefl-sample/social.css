@@ -794,3 +794,21 @@ body.explore-page { --tf-font: "Inter", system-ui, sans-serif; font-family: "Int
 /* Tighter rows: the filter chips sit closer to the Following/Global switch and the composer. */
 .explore-page .explore-controls { margin-bottom: 6px; }
 .explore-page .feed-toolbar:has(.explore-content-tabs) { margin: 6px 0 8px; }
+/* ---- Find Practice Partner row, shown after every 10 posts (follows the approved reference) ---- */
+.explore-page .partner-row { padding: 14px 16px; margin: 12px 0; border: 1px solid #e3e9ed; border-radius: 14px; box-shadow: none; }
+.explore-page .partner-row-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.explore-page .partner-row-head h2 { margin: 0; font-size: 15px; font-weight: 700; color: #152a57; display: flex; align-items: center; gap: 6px; }
+.explore-page .partner-row-head h2 .ti { font-size: 17px; color: #152a57; }
+.explore-page .partner-row-head .helper { margin: 2px 0 0; font-size: 12px; color: #5b6b7d; }
+.explore-page .partner-row-head .text-button { font-size: 13px; font-weight: 600; color: #1a9099; padding: 0; }
+.explore-page .partner-row-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.explore-page .partner-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid #e3e9ed; border-radius: 12px; background: #fff; min-width: 0; }
+.explore-page .partner-card-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.explore-page .partner-card-top .avatar { width: 36px; height: 36px; flex: 0 0 auto; font-size: 12px; }
+.explore-page .partner-card-info { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.explore-page .partner-card-info h3 { margin: 0; font-size: 13px; font-weight: 700; color: #0c2254; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.explore-page .partner-match { font-size: 11px; font-weight: 600; color: #1a9099; background: #e6f8fc; border-radius: 999px; padding: 2px 8px; }
+.explore-page .partner-meta { margin: 0; font-size: 12px; color: #5b6b7d; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.explore-page .partner-connect { display: flex; align-items: center; justify-content: center; height: 32px; border-radius: 8px; background: #2b858e; color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; margin-top: auto; }
+@media (max-width: 720px) { .explore-page .partner-row-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+

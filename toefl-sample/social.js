@@ -8,7 +8,7 @@ import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/
 
 window.QCPrefs?.addTranslations("id", {
     "All": "Semua", "Posts": "Postingan", "Teacher & Course": "Tutor & Kursus",
-    "Find Practice Partner": "Cari Teman Latihan", "Find Teacher or Course": "Cari Tutor atau Kursus",
+    "Find Practice Partner": "Cari Teman Latihan", "Connect with learners with match your learning goals!": "Terhubung dengan pelajar yang cocok dengan tujuan belajarmu!", "See All": "Lihat semua", "{score}% Match": "{score}% Cocok", "Find Teacher or Course": "Cari Tutor atau Kursus",
     "See all": "Lihat semua", "Connect": "Terhubung",
     "Explore content": "Konten Explore",
     "Connect with learners who share your practice preferences.": "Terhubung dengan pelajar yang memiliki preferensi latihan serupa.",
@@ -580,10 +580,11 @@ function renderFeed() {
             !state.blocks[item.type === "partner" ? item.id : item.course.teacherId]);
     }
     if (contentType !== "all" && !profileAuthor) items = items.filter(item => item.type === (contentType === "posts" ? "post" : contentType));
+    if (!profileAuthor && !searchQuery && !groupId && category === "all" && ["all", "posts"].includes(contentType)) items = withPartnerRows(items);
     posts = items.filter(item => item.type === "post").map(item => ({ ...state.posts[item.id], id: item.id }));
     const grouped = new Set();
     const displayItems = items.flatMap(item => {
-        if (item.type === "post") return [item];
+        if (item.type === "post" || item.type === "partner-row") return [item];
         if (grouped.has(item.type)) return [];
         grouped.add(item.type);
         return [{ type: item.type, rows: items.filter(candidate => candidate.type === item.type) }];
@@ -626,7 +627,7 @@ function renderFeed() {
     });
     displayItems.forEach((item, index) => {
         if (item.type === "post") return;
-        const node = recommendationSection(item.type, item.rows);
+        const node = item.type === "partner-row" ? partnerRowNode(item.rows) : recommendationSection(item.type, item.rows);
         $("postFeed").insertBefore(node, $("postFeed").children[index] || null);
     });
 }
@@ -636,6 +637,56 @@ function selectContentType(type) {
     groupId = "";
     renderFilters();
     renderFeed();
+}
+function withPartnerRows(items) {
+    const partners = (exploreData?.items || []).filter(item => item.type === "partner" && !state.blocks?.[item.id]);
+    if (!partners.length) return items;
+    const out = [];
+    let postCount = 0;
+    let rowNumber = 0;
+    for (const item of items) {
+        out.push(item);
+        if (item.type !== "post") continue;
+        postCount++;
+        if (postCount % 10 === 0) {
+            const count = Math.min(4, partners.length);
+            out.push({ type: "partner-row", rows: Array.from({ length: count }, (_, index) => partners[(rowNumber * 4 + index) % partners.length]) });
+            rowNumber++;
+        }
+    }
+    return out;
+}
+function partnerRowNode(rows) {
+    const section = element("section", "card explore-rail-section partner-row");
+    section.dataset.recommendation = "partner-row";
+    const head = element("div", "partner-row-head");
+    const copy = element("div");
+    const title = element("h2", "", tr("Find Practice Partner"));
+    title.prepend(icon("users"));
+    copy.append(title, element("p", "helper", tr("Connect with learners with match your learning goals!")));
+    head.append(copy, button(tr("See All") + " \u2192", "text-button", () => {
+        selectContentType("partner");
+        $("postFeed").scrollIntoView({ block: "start", behavior: "instant" });
+    }));
+    const grid = element("div", "partner-row-grid");
+    for (const item of rows) {
+        const card = element("article", "partner-card");
+        card.dataset.recommendationId = item.id;
+        const top = element("div", "partner-card-top");
+        top.append(avatar(item.profile));
+        const info = element("div", "partner-card-info");
+        info.append(element("h3", "", item.profile.displayName), element("span", "partner-match", tr("{score}% Match", { score: item.matchingScore })));
+        top.append(info);
+        const skill = (item.practice?.skills || [])[0] || "";
+        const meta = [item.practice?.level || item.profile.level, skill].filter(Boolean).map(value => tr(value)).join(" \u2022 ");
+        const connect = element("a", "partner-connect", tr("Connect"));
+        connect.href = `message.html?to=${encodeURIComponent(item.id)}`;
+        connect.setAttribute("aria-label", `${tr("Connect")}: ${item.profile.displayName}`);
+        card.append(top, element("p", "partner-meta", meta), connect);
+        grid.append(card);
+    }
+    section.append(head, grid);
+    return section;
 }
 function recommendationSection(type, rows) {
     const partner = type === "partner";
