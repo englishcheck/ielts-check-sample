@@ -44,13 +44,15 @@
                         <p class="form-error" id="exploreProfileError" role="alert" hidden></p>
                     </div>
                 </article>
-                <nav class="card explore-profile-nav" aria-label="Social navigation">
-                    <a href="profile.html"><i class="ti ti-user" aria-hidden="true"></i><span data-i18n>Profile</span></a>
-                    <a href="message.html"><i class="ti ti-message-circle" aria-hidden="true"></i><span data-i18n>Message</span></a>
-                    <a href="social.html" aria-current="page"><i class="ti ti-world" aria-hidden="true"></i><span data-i18n>Explore</span></a>
-                </nav>
-                <section class="card partner-prefs" id="partnerPrefs" aria-labelledby="partnerPrefsTitle" hidden>
-                    <h2 id="partnerPrefsTitle" data-i18n="Partner Preferences">Partner Preferences</h2>
+                <section class="card keep-learning-card" aria-labelledby="keepLearningTitle">
+                    <i class="ti ti-trophy keep-learning-icon" aria-hidden="true"></i>
+                    <h2 id="keepLearningTitle">Keep learning!<br>You're doing great!</h2>
+                    <div class="keep-learning-progress"><span data-i18n="Progress">Progress</span><strong id="keepLearningPercent">–</strong></div>
+                    <div class="keep-learning-bar" aria-hidden="true"><span id="keepLearningFill"></span></div>
+                    <button type="button" class="keep-learning-button" disabled data-i18n="View Progress">View Progress →</button>
+                </section>
+                <section class="card partner-prefs" id="partnerPrefs" aria-labelledby="partnerPrefsTitle">
+                    <div class="partner-prefs-head"><h2 id="partnerPrefsTitle" data-i18n="Partner Preferences">Partner Preferences</h2><a href="learning-setup.html" class="partner-prefs-edit" data-i18n="Edit">Edit</a></div>
                     <div id="partnerPrefRows"></div>
                 </section>
             </aside>

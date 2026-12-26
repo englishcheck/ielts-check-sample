@@ -687,3 +687,17 @@ html[data-theme="dark"] .explore-page .welcome.promo-banner video { filter:brigh
 .explore-page .suggested-row { min-height: 40px; padding: 3px 0; gap: 10px; }
 .explore-page .suggested-row .avatar { width: 30px; height: 30px; font-size: 10px; }
 .explore-page .popular-course { padding: 6px 0; }
+/* ---- Explore left rail: Keep learning and Partner Preferences cards ---- */
+.explore-page .keep-learning-card { padding: 16px; }
+.keep-learning-icon { display: block; font-size: 30px; color: #e8b53a; margin-bottom: 6px; }
+.explore-page .keep-learning-card h2 { margin: 0 0 10px; font-size: 14px; font-weight: 700; line-height: 1.35; color: #152a57; }
+.keep-learning-progress { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #5b6b7d; margin-bottom: 6px; }
+.keep-learning-progress strong { font-size: 12px; font-weight: 700; color: #152a57; }
+.keep-learning-bar { height: 6px; border-radius: 999px; background: #e6ecef; overflow: hidden; margin-bottom: 12px; }
+.keep-learning-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #152a57 0%, #1a9099 100%); }
+.explore-page .keep-learning-button { width: 100%; min-height: 30px; border: 1px solid #c9d6dc; border-radius: 8px; background: #fff; color: #8fa3ad; font-size: 12px; font-weight: 700; cursor: not-allowed; }
+.explore-page .partner-prefs { padding: 16px; }
+.partner-prefs-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.explore-page .partner-prefs h2 { margin: 0; font-size: 14px; font-weight: 700; color: #152a57; }
+.partner-prefs-edit { font-size: 12px; font-weight: 600; color: #1a9099; text-decoration: none; }
+

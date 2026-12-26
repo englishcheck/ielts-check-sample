@@ -125,6 +125,8 @@ window.QCPrefs?.addTranslations("id", {
     "English Learner": "Pelajar bahasa Inggris", "Not set yet": "Belum diatur",
     "Upgrade to Premium": "Tingkatkan ke Premium", "Go Premium": "Pilih Premium",
     "Unlock personalized matching, advanced filters & certificate courses": "Buka pencocokan yang dipersonalisasi, filter lanjutan & kursus bersertifikat",
+    "Target Level": "Target level", "Test Timeline": "Timeline tes", "Learning Style": "Gaya belajar", "Active Time": "Waktu aktif",
+    "Keep learning! You're doing great!": "Terus belajar! Anda hebat!", "Progress": "Progres", "View Progress": "Lihat progres", "Edit": "Ubah",
     "Followers": "Pengikut", "Learning Interests": "Minat belajar", "Practice Goal": "Tujuan latihan", "View Profile": "Lihat profil",
     "Media": "Media", "Tag Topic": "Tag topik", "Question": "Pertanyaan", "Resource": "Sumber", "Create Post": "Buat postingan",
     "Post title": "Judul postingan", "Give your post a title": "Beri judul postingan Anda",
@@ -482,15 +484,12 @@ function renderSideSections() {
     $("statFollowers").textContent = signedIn ? Object.keys(state.followers || {}).length : "–";
     $("statPosts").textContent = signedIn ? Object.values(state.posts || {}).filter((post) => post.authorId === state.uid).length : "–";
     const prefs = signedIn ? exploreData?.preferences : null;
-    $("partnerPrefs").hidden = !prefs;
-    if (prefs) {
-        const rows = [["Target level", prefs.level], ["Test timeline", prefs.timeline], ["Learning style", (prefs.styles || []).join(", ")], ["Active time", (prefs.activity || []).join(", ")]];
-        $("partnerPrefRows").replaceChildren(...rows.filter(([, value]) => value).map(([label, value]) => {
-            const row = element("div", "pref-row");
-            row.append(element("span", "", tr(label)), element("strong", "", value));
-            return row;
-        }));
-    }
+    const rows = [["Target Level", prefs?.level], ["Test Timeline", prefs?.timeline], ["Learning Style", (prefs?.styles || []).join(", ")], ["Active Time", (prefs?.activity || []).join(", ")]];
+    $("partnerPrefRows").replaceChildren(...rows.map(([label, value]) => {
+        const row = element("div", "pref-row");
+        row.append(element("span", "", tr(label)), element("strong", "", value || "–"));
+        return row;
+    }));
 }
 function renderPeopleResults() {
     const people = selectPeople(state.profiles, state.uid, {
