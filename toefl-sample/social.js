@@ -26,7 +26,7 @@ window.QCPrefs?.addTranslations("id", {
     "Learning goals": "Tujuan belajar", "English proficiency level": "Tingkat kemampuan bahasa Inggris",
     "Practice skills": "Keterampilan latihan", "Learning style": "Gaya belajar",
     "Save preferences": "Simpan preferensi", "Save": "Simpan", "Saved": "Tersimpan",
-    "Graphic-focused (infographic or video)": "Fokus grafis (infografis atau video)", "Practice Partner": "Teman latihan", "Practice partner": "Teman latihan", "Teacher or course": "Tutor atau kursus",
+    "Graphic-focused": "Fokus grafis", "Practice Partner": "Teman latihan", "Practice partner": "Teman latihan", "Teacher or course": "Tutor atau kursus",
     "View course": "Lihat kursus", "{score}% practice match": "Kecocokan latihan {score}%",
     "Based on your selected goals, level, skills and learning style.": "Berdasarkan tujuan, tingkat, keterampilan, dan gaya belajar yang Anda pilih.",
     "Loading recommendations...": "Memuat rekomendasi...",
