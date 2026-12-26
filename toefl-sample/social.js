@@ -859,7 +859,7 @@ function paintActivity(id) {
     const data = activity.get(id) || { likes: {}, comments: {} };
     const like = entry.node.querySelector("[data-like]");
     const liked = Boolean(data.likes[state.uid]);
-    like.replaceChildren(icon(liked ? "thumb-up-filled" : "thumb-up"), document.createTextNode(String(Object.keys(data.likes).length)));
+    like.replaceChildren(icon(liked ? "heart-filled" : "heart"), document.createTextNode(String(Object.keys(data.likes).length)));
     like.setAttribute("aria-pressed", String(liked));
     like.setAttribute("aria-label", tr(liked ? "Unlike post" : "Like post"));
     const toggle = entry.node.querySelector("[data-comments]");

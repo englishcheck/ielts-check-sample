@@ -754,4 +754,19 @@ body.explore-page.qcnav .community-page { max-width: none; width: 100%; }
 .explore-page .post-main:not(:has(> .post-media)) { display: block; }
 .explore-page .post-main.layout-graphic { display: block; }
 .explore-page .post-main.layout-graphic > .post-media { width: 100%; height: auto; max-height: 520px; aspect-ratio: auto; object-fit: contain; margin-top: 12px; }
+/* Action row: heart, comment, share and bookmark icons, counts beside likes and comments only. */
+.explore-page .post-actions { gap: 30px; align-items: center; }
+.explore-page .post-actions button .ti { font-size: 20px; }
+.explore-page .post-actions button[data-like][aria-pressed="true"] .ti { color: #e0457b; }
+/* Tighter side rails: smaller gaps, padding and row heights in both columns. */
+.explore-page .explore-profile-rail { display: flex; flex-direction: column; gap: 12px; }
+.explore-page .community-sidebar { gap: 12px; }
+.explore-page .community-sidebar > .card, .explore-page .community-sidebar > .sidebar-card { padding: 12px 14px 0; }
+.explore-page .community-sidebar .card-heading { margin: 0 0 8px; }
+.explore-page .suggested-row { min-height: 36px; padding: 2px 0; }
+.explore-page .popular-course { padding: 4px 0; }
+.explore-page .premium-card { height: 120px; padding: 14px; }
+.explore-page .keep-learning-card, .explore-page .partner-prefs { padding: 12px 14px; }
+.explore-page .keep-learning-card h2 { margin: 0 0 8px; }
+.explore-page .partner-prefs-head { margin-bottom: 6px; }
 
