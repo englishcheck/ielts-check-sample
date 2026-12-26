@@ -573,14 +573,14 @@ function renderFeed() {
     let posts = selectPosts(state.posts, { category, groupId, sort: "latest", likes }).filter((post) => !profileAuthor || post.authorId === profileAuthor)
         .filter((post) => !searchQuery || matchesSearch(post)).slice(0, 100);
     const recommended = !profileAuthor && category === "all" && !groupId && !searchQuery &&
-        ["partner", "course"].includes(contentType) && exploreData;
+        (contentType === "all" || ["partner", "course"].includes(contentType)) && exploreData;
     let items = posts.map(post => ({ type: "post", id: post.id }));
     if (recommended) {
         items = exploreData.items.filter(item => item.type === "post" ? state.posts[item.id] && !state.posts[item.id].deletedAt :
             !state.blocks[item.type === "partner" ? item.id : item.course.teacherId]);
+        if (contentType === "all") items = toSlotRows(items);
     }
     if (contentType !== "all" && !profileAuthor) items = items.filter(item => item.type === (contentType === "posts" ? "post" : contentType));
-    if (!profileAuthor && !searchQuery && !groupId && category === "all" && ["all", "posts"].includes(contentType)) items = withPartnerRows(items);
     posts = items.filter(item => item.type === "post").map(item => ({ ...state.posts[item.id], id: item.id }));
     const grouped = new Set();
     const displayItems = items.flatMap(item => {
@@ -639,27 +639,25 @@ function selectContentType(type) {
     renderFilters();
     renderFeed();
 }
-function pickRows(list, rowNumber) {
-    const count = Math.min(4, list.length);
-    return Array.from({ length: count }, (_, index) => list[(rowNumber * 4 + index) % list.length]);
-}
-function withPartnerRows(items) {
-    const recommendations = exploreData?.items || [];
-    const partners = recommendations.filter(item => item.type === "partner" && !state.blocks?.[item.id]);
-    const courses = recommendations.filter(item => item.type === "course" && !state.blocks?.[item.course?.teacherId]);
-    if (!partners.length && !courses.length) return items;
-    const out = [];
-    let postCount = 0;
-    let partnerRow = 0;
-    let courseRow = 0;
-    for (const item of items) {
-        out.push(item);
-        if (item.type !== "post") continue;
-        postCount++;
-        if (partners.length && postCount % 10 === 0) out.push({ type: "partner-row", rows: pickRows(partners, partnerRow++) });
-        if (courses.length && postCount % 20 === 0) out.push({ type: "course-row", rows: pickRows(courses, courseRow++) });
+function rowFrom(pool, first, cursor) {
+    const rows = [first];
+    for (let index = 0; rows.length < 4 && index < pool.length; index++) {
+        const candidate = pool[(cursor + index) % pool.length];
+        if (!rows.includes(candidate)) rows.push(candidate);
     }
-    return out;
+    return rows;
+}
+function toSlotRows(items) {
+    const pool = exploreData?.items || [];
+    const partnerPool = pool.filter(item => item.type === "partner");
+    const coursePool = pool.filter(item => item.type === "course");
+    let partnerCursor = 0;
+    let courseCursor = 0;
+    return items.map(item => {
+        if (item.type === "partner") return { type: "partner-row", rows: rowFrom(partnerPool, item, partnerCursor++) };
+        if (item.type === "course") return { type: "course-row", rows: rowFrom(coursePool, item, courseCursor++) };
+        return item;
+    });
 }
 function courseRowNode(rows) {
     const section = element("section", "card explore-rail-section partner-row course-row");

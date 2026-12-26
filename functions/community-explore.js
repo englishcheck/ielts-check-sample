@@ -166,7 +166,9 @@ exports.getExploreFeed = onCall(options, async request => {
     const reserved = new Set(mode === "global" ? secondary.slice(0, 6).map(post => post.id) : []);
     const primary = mode === "following" ? [...ranked.filter(post => following.has(post.authorId)), ...privateRows.filter(post => connections.has(post.authorId))].sort((a, b) => b.createdAt - a.createdAt) : ranked.filter(post => !reserved.has(post.id));
     const extra = mode === "following" ? [...ranked, ...privateRows].filter(post => post.authorId === uid).sort((a, b) => b.createdAt - a.createdAt) : [];
-    const partners = Object.entries(partnersSnap.val() || {}).filter(([id]) => id !== uid && allowed(id) && directory[id])
+    const practiceProfiles = partnersSnap.val() || {};
+    const partnerCandidates = Object.keys(practiceProfiles).length ? practiceProfiles : Object.fromEntries(Object.keys(directory).map(id => [id, {}]));
+    const partners = Object.entries(partnerCandidates).filter(([id]) => id !== uid && allowed(id) && directory[id])
         .map(([id, profile]) => ({ type: "partner", id, profile: directory[id], practice: profile,
             matchingScore: matchingScore(prefs, profile), matchingBreakdown: matchingBreakdown(prefs, profile) }))
         .sort((a, b) => b.matchingScore - a.matchingScore || a.id.localeCompare(b.id));
