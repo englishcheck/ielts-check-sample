@@ -121,7 +121,7 @@ window.QCPrefs?.addTranslations("id", {
     "Share something with the community": "Bagikan sesuatu dengan komunitas",
     "Share something with the community...": "Bagikan sesuatu dengan komunitas...",
     "What would you like to share, {name}?": "Apa yang ingin Anda bagikan, {name}?",
-    "What would you like to share about English today, {name}?": "Apa yang ingin Anda bagikan tentang bahasa Inggris hari ini, {name}?",
+    "What would you like to share about English today, {name}?...": "Apa yang ingin Anda bagikan tentang bahasa Inggris hari ini, {name}?...",
     "English Learner": "Pelajar bahasa Inggris", "Not set yet": "Belum diatur",
     "Upgrade to Premium": "Tingkatkan ke Premium", "Go Premium": "Pilih Premium",
     "Unlock personalized matching, advanced filters & certificate courses": "Buka pencocokan yang dipersonalisasi, filter lanjutan & kursus bersertifikat",
@@ -1153,7 +1153,7 @@ function renderIdentity() {
         ? tr("Share your progress, ask questions, and connect with learners on the same journey.")
         : tr("Connect, share, and grow together with other English learners. Ask questions, get tips, and find your study buddies!");
     $("composerAvatar").replaceWith(Object.assign(avatar(person(state.uid)), { id: "composerAvatar" }));
-    $("postBody").placeholder = name ? tr("What would you like to share about English today, {name}?", { name }) : tr("Share something with the community...");
+    $("postBody").placeholder = name ? tr("What would you like to share about English today, {name}?...", { name }) : tr("Share something with the community...");
     const level = person(state.uid).level;
     $("buddyCopy").textContent = level
         ? tr("Find learners at level {level} and plan your next practice session together.", { level })

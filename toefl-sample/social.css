@@ -719,4 +719,23 @@ body.explore-page.qcnav .community-page { max-width: none; width: 100%; }
 .explore-page .explore-content-tabs button[aria-pressed="true"] { background: #142355; border-color: #142355; color: #fff; font-weight: 600; }
 .explore-page .chip-divider { width: 1px; height: 18px; margin: 0 6px; background: #cfd8de; flex: 0 0 auto; }
 .explore-page .hashtag-chip[aria-pressed="true"] { background: #e6f8fc; border-color: #1a9099; color: #0c2254; }
+/* ---- Explore composer: strict match to the approved reference ---- */
+.explore-page .post-composer { padding: 14px 16px; border: 1px solid #e3e9ed; border-radius: 12px; box-shadow: none; }
+.explore-page .post-composer .composer-row { position: relative; gap: 12px; align-items: flex-start; }
+.explore-page .post-composer .composer-row > .avatar { position: relative; flex: 0 0 auto; width: 34px; height: 34px; font-size: 11px; }
+.explore-page .post-composer .composer-row > .avatar::after { content: ""; position: absolute; right: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%; background: #3fa34d; border: 2px solid #fff; }
+.explore-page .post-composer .composer-fields { min-width: 0; flex: 1 1 auto; }
+.explore-page #postBody { height: 36px; min-height: 36px; padding: 8px 12px; border-radius: 10px; border: 1px solid #e3e9ed; background: #f8fafb; font-size: 13px; color: #3d4a5c; resize: none; overflow: hidden; }
+.explore-page .post-composer .composer-context, .explore-page #postVisibilityHint, .explore-page .post-composer .composer-keywords > summary, .explore-page .post-composer .composer-tools .upload-info, .explore-page .post-composer [data-compose="questions"] { display: none !important; }
+.explore-page .post-composer .composer-keywords { margin: 0; }
+.explore-page .post-composer .composer-toolbar { margin: 10px 0 0 46px; padding: 0; border: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.explore-page .post-composer .composer-tools { gap: 16px; flex-wrap: nowrap; align-items: center; }
+.explore-page .post-composer .composer-tools > button { min-height: 26px; height: 26px; padding: 0; background: transparent; color: #3d4a5c; font-size: 12px; font-weight: 500; border: 0; gap: 6px; }
+.explore-page .post-composer .composer-tools > button .ti { font-size: 16px; color: #2b858e; }
+.explore-page .post-composer .composer-tools > button[aria-expanded="true"] { background: transparent; color: #3d4a5c; }
+.explore-page .topic-chips { gap: 10px; margin-left: 0; }
+.explore-page .post-composer .composer-tools button.topic-chip { min-height: 0; height: auto; padding: 0; border: 0; border-radius: 0; background: transparent; color: #3d4a5c; font-size: 12px; font-weight: 500; }
+.explore-page .post-composer .composer-tools button.topic-chip[aria-pressed="true"] { color: #2b858e; font-weight: 600; background: transparent; }
+.explore-page #publishButton { height: 30px; min-height: 30px; padding: 0 14px; border-radius: 8px; background: #2b858e; color: #fff; font-size: 12px; font-weight: 700; }
+.explore-page .composer-keywords[open] { margin-top: 10px; }
 
