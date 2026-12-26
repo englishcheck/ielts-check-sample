@@ -776,6 +776,22 @@ function recommendationSection(type, rows) {
     section.append(heading, rail);
     return section;
 }
+function clampText(body, picture) {
+    unclampText(body);
+    if (body.offsetHeight <= picture.offsetHeight) return false;
+    const style = getComputedStyle(body);
+    const lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.4;
+    body.style.display = "-webkit-box";
+    body.style.webkitBoxOrient = "vertical";
+    body.style.overflow = "hidden";
+    body.style.webkitLineClamp = String(Math.max(1, Math.floor(picture.offsetHeight / lineHeight)));
+    return true;
+}
+function unclampText(body) {
+    body.style.webkitLineClamp = "";
+    body.style.display = "";
+    body.style.overflow = "";
+}
 function buildGallery(post) {
     if (post.visibility === "friends" || post.mediaType !== "image" || !post.mediaGallery) return null;
     const urls = [post.mediaURL, ...Object.keys(post.mediaGallery).sort().map((key) => post.mediaGallery[key]?.mediaURL)]
@@ -844,9 +860,32 @@ function makePost(post) {
     const body = element("p", "post-body");
     const full = post.body || "";
     const expanded = expandedPosts.has(post.id);
-    body.textContent = expanded || full.length <= 240 ? full : `${full.slice(0, 240)}...`;
+    const sideLayout = post.mediaType === "image" && post.postLayout !== "graphic" && !post.mediaGallery && Boolean(safeMediaURL(post.mediaURL));
+    body.textContent = sideLayout || expanded || full.length <= 240 ? full : `${full.slice(0, 240)}...`;
     text.append(body);
-    if (full.length > 240) {
+    if (sideLayout) {
+        const more = button(tr("See more"), "text-button", () => {
+            const open = more.getAttribute("aria-expanded") === "true";
+            const picture = node.querySelector(".post-media");
+            if (open) {
+                more.setAttribute("aria-expanded", "false");
+                more.textContent = tr("See more");
+                if (picture) clampText(body, picture);
+            } else {
+                more.setAttribute("aria-expanded", "true");
+                more.textContent = tr("Show Less");
+                unclampText(body);
+            }
+        });
+        more.hidden = true;
+        more.setAttribute("aria-expanded", "false");
+        text.append(more);
+        requestAnimationFrame(() => {
+            const picture = node.querySelector(".post-media");
+            if (!picture || !body.isConnected) return;
+            more.hidden = !clampText(body, picture);
+        });
+    } else if (full.length > 240) {
         const more = button(tr(expanded ? "Show Less" : "See more"), "text-button", () => {
             const wasExpanded = expandedPosts.has(post.id);
             if (wasExpanded) expandedPosts.delete(post.id); else expandedPosts.add(post.id);
