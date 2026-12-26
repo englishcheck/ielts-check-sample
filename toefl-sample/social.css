@@ -738,4 +738,15 @@ body.explore-page.qcnav .community-page { max-width: none; width: 100%; }
 .explore-page .post-composer .composer-tools button.topic-chip[aria-pressed="true"] { color: #2b858e; font-weight: 600; background: transparent; }
 .explore-page #publishButton { height: 30px; min-height: 30px; padding: 0 14px; border-radius: 8px; background: #2b858e; color: #fff; font-size: 12px; font-weight: 700; }
 .explore-page .composer-keywords[open] { margin-top: 10px; }
+/* ---- Explore posts: strict match to the approved reference ---- */
+.explore-page .post-audience { display: none; }
+.explore-page .post-main { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 16px; align-items: start; }
+.explore-page .post-main > .post-text { min-width: 0; }
+.explore-page .post-main > .post-media { width: 220px; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid #e3e9ed; }
+.explore-page .post-card .post-follow.primary-button { height: 30px; min-height: 30px; padding: 0 14px; background: #fff; color: #2b858e; border: 1px solid #2b858e; border-radius: 8px; font-size: 12px; font-weight: 600; box-shadow: none; }
+.explore-page .post-card .post-follow.secondary-button { height: 30px; min-height: 30px; padding: 0 14px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+.explore-page .post-keywords { color: #2b6fb0; font-size: 13px; margin: 6px 0 0; }
+.explore-page .post-actions { gap: 22px; }
+.explore-page .post-actions .action-label { display: none; }
+.explore-page .post-actions button { min-height: 28px; padding: 0; border: 0; background: transparent; color: #5b6b7d; font-size: 13px; gap: 6px; }
 

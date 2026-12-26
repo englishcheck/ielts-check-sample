@@ -738,12 +738,15 @@ function makePost(post) {
         menu.append(summary, actions);
         header.append(menu);
     }
-    node.append(header);
+    const text = element("div", "post-text");
+    const mainRow = element("div", "post-main");
+    mainRow.append(text);
+    node.append(header, mainRow);
     const body = element("p", "post-body");
     const full = post.body || "";
     const expanded = expandedPosts.has(post.id);
     body.textContent = expanded || full.length <= 240 ? full : `${full.slice(0, 240)}...`;
-    node.append(body);
+    text.append(body);
     if (full.length > 240) {
         const more = button(tr(expanded ? "Show Less" : "See more"), "text-button", () => {
             const wasExpanded = expandedPosts.has(post.id);
@@ -753,9 +756,9 @@ function makePost(post) {
             more.setAttribute("aria-expanded", String(!wasExpanded));
         });
         more.setAttribute("aria-expanded", String(expanded));
-        node.append(more);
+        text.append(more);
     }
-    if (post.groupId) node.append(button(tr(GROUPS.find((group) => group.id === post.groupId)?.name || ""), "text-button post-group-link", () => chooseGroup(post.groupId)));
+    if (post.groupId) text.append(button(tr(GROUPS.find((group) => group.id === post.groupId)?.name || ""), "text-button post-group-link", () => chooseGroup(post.groupId)));
     const url = safeMediaURL(post.mediaURL);
     if (url) {
         const media = element(post.mediaType === "video" ? "video" : "img", "post-media");
@@ -778,7 +781,7 @@ function makePost(post) {
         media.addEventListener("error", () => {
             media.replaceWith(element("p", "form-error", tr("This attachment could not load.")));
         }, { once: true });
-        node.append(media);
+        mainRow.append(media);
     }
     const actions = element("div", "post-actions");
     const like = button("", "", () => perform(like, () => setPostLike(post.id, !activity.get(post.id)?.likes[state.uid])));
@@ -793,7 +796,7 @@ function makePost(post) {
     comments.dataset.comments = post.id;
     comments.setAttribute("aria-expanded", String(openedComments.has(post.id)));
     const share = button(tr("Share"), "", () => sharePost(post, share));
-    share.prepend(icon("share-3"));
+    share.replaceChildren(icon("share-3"), element("span", "action-label", tr("Share")));
     const actionKey = post.visibility === "friends" ? `private:${post.authorId}:${post.id}` : post.id;
     const saved = Boolean(exploreData?.actions[actionKey]?.save);
     const save = button(tr(saved ? "Saved" : "Save"), "", () => perform(save, async () => {
@@ -802,13 +805,13 @@ function makePost(post) {
         await recordExploreInteraction(post.id, "save", enabled);
         if (version !== authVersion || !exploreData) return;
         (exploreData.actions[actionKey] ||= {}).save = enabled;
-        save.textContent = tr(enabled ? "Saved" : "Save");
+        save.querySelector(".action-label").textContent = tr(enabled ? "Saved" : "Save");
         save.setAttribute("aria-pressed", String(enabled));
     }));
     save.setAttribute("aria-pressed", String(saved));
     save.disabled = !state.uid || !exploreData;
-    save.prepend(icon("bookmark"));
-    if (post.keywords?.length) node.append(element("p", "post-keywords", post.keywords.join(", ")));
+    save.replaceChildren(icon("bookmark"), element("span", "action-label", tr(saved ? "Saved" : "Save")));
+    if (post.keywords?.length) text.append(element("p", "post-keywords", post.keywords.join(", ")));
     actions.append(like, comments, save, share);
     const panel = element("section", "comments");
     panel.hidden = !openedComments.has(post.id);
@@ -896,8 +899,8 @@ async function sharePost(post, target) {
         if (navigator.share) await navigator.share({ title: post.title, url: url.href });
         else {
             await navigator.clipboard.writeText(url.href);
-            target.textContent = tr("Link copied");
-            setTimeout(() => { target.replaceChildren(icon("share-3"), document.createTextNode(tr("Share"))); }, 2000);
+            target.querySelector(".action-label").textContent = tr("Link copied");
+            setTimeout(() => { target.replaceChildren(icon("share-3"), element("span", "action-label", tr("Share"))); }, 2000);
         }
         $("liveStatus").textContent = tr("Post link shared.");
         await recordExploreInteraction(post.id, "share");
