@@ -8,7 +8,7 @@ import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/
 
 window.QCPrefs?.addTranslations("id", {
     "All": "Semua", "Posts": "Postingan", "Teacher & Course": "Tutor & Kursus",
-    "Find Practice Partner": "Cari Teman Latihan", "Connect with learners with match your learning goals!": "Terhubung dengan pelajar yang cocok dengan tujuan belajarmu!", "See All": "Lihat semua", "{score}% Match": "{score}% Cocok", "Find Teacher or Course": "Cari Tutor atau Kursus",
+    "Find Practice Partner": "Cari Teman Latihan", "Connect with learners with match your learning goals!": "Terhubung dengan pelajar yang cocok dengan tujuan belajarmu!", "See All": "Lihat semua", "{score}% Match": "{score}% Cocok", "Discover the best teacher or course that matches your learning goals!": "Temukan guru atau kursus terbaik yang sesuai dengan tujuan belajarmu!", "Find Teacher or Course": "Cari Tutor atau Kursus",
     "See all": "Lihat semua", "Connect": "Terhubung",
     "Explore content": "Konten Explore",
     "Connect with learners who share your practice preferences.": "Terhubung dengan pelajar yang memiliki preferensi latihan serupa.",
@@ -584,7 +584,7 @@ function renderFeed() {
     posts = items.filter(item => item.type === "post").map(item => ({ ...state.posts[item.id], id: item.id }));
     const grouped = new Set();
     const displayItems = items.flatMap(item => {
-        if (item.type === "post" || item.type === "partner-row") return [item];
+        if (item.type === "post" || item.type === "partner-row" || item.type === "course-row") return [item];
         if (grouped.has(item.type)) return [];
         grouped.add(item.type);
         return [{ type: item.type, rows: items.filter(candidate => candidate.type === item.type) }];
@@ -627,7 +627,8 @@ function renderFeed() {
     });
     displayItems.forEach((item, index) => {
         if (item.type === "post") return;
-        const node = item.type === "partner-row" ? partnerRowNode(item.rows) : recommendationSection(item.type, item.rows);
+        const node = item.type === "partner-row" ? partnerRowNode(item.rows)
+            : item.type === "course-row" ? courseRowNode(item.rows) : recommendationSection(item.type, item.rows);
         $("postFeed").insertBefore(node, $("postFeed").children[index] || null);
     });
 }
@@ -638,23 +639,54 @@ function selectContentType(type) {
     renderFilters();
     renderFeed();
 }
+function pickRows(list, rowNumber) {
+    const count = Math.min(4, list.length);
+    return Array.from({ length: count }, (_, index) => list[(rowNumber * 4 + index) % list.length]);
+}
 function withPartnerRows(items) {
-    const partners = (exploreData?.items || []).filter(item => item.type === "partner" && !state.blocks?.[item.id]);
-    if (!partners.length) return items;
+    const recommendations = exploreData?.items || [];
+    const partners = recommendations.filter(item => item.type === "partner" && !state.blocks?.[item.id]);
+    const courses = recommendations.filter(item => item.type === "course" && !state.blocks?.[item.course?.teacherId]);
+    if (!partners.length && !courses.length) return items;
     const out = [];
     let postCount = 0;
-    let rowNumber = 0;
+    let partnerRow = 0;
+    let courseRow = 0;
     for (const item of items) {
         out.push(item);
         if (item.type !== "post") continue;
         postCount++;
-        if (postCount % 10 === 0) {
-            const count = Math.min(4, partners.length);
-            out.push({ type: "partner-row", rows: Array.from({ length: count }, (_, index) => partners[(rowNumber * 4 + index) % partners.length]) });
-            rowNumber++;
-        }
+        if (partners.length && postCount % 10 === 0) out.push({ type: "partner-row", rows: pickRows(partners, partnerRow++) });
+        if (courses.length && postCount % 20 === 0) out.push({ type: "course-row", rows: pickRows(courses, courseRow++) });
     }
     return out;
+}
+function courseRowNode(rows) {
+    const section = element("section", "card explore-rail-section partner-row course-row");
+    section.dataset.recommendation = "course-row";
+    const head = element("div", "partner-row-head");
+    const copy = element("div");
+    const title = element("h2", "", tr("Find Teacher or Course"));
+    title.prepend(icon("school"));
+    copy.append(title, element("p", "helper", tr("Discover the best teacher or course that matches your learning goals!")));
+    head.append(copy, button(tr("See All") + " \u2192", "text-button", () => {
+        selectContentType("course");
+        $("postFeed").scrollIntoView({ block: "start", behavior: "instant" });
+    }));
+    const grid = element("div", "partner-row-grid");
+    for (const item of rows) {
+        const course = item.course;
+        const card = element("article", "partner-card course-card");
+        card.dataset.recommendationId = item.id;
+        const link = element("a", "course-view", tr("View course") + " \u2192");
+        link.href = `tutor-check.html?course=${encodeURIComponent(item.id)}`;
+        link.setAttribute("aria-label", `${tr("View course")}: ${course.title}`);
+        card.append(element("h3", "", course.title), element("p", "partner-meta", course.teacherName || ""),
+            element("p", "course-summary", course.summary || ""), link);
+        grid.append(card);
+    }
+    section.append(head, grid);
+    return section;
 }
 function partnerRowNode(rows) {
     const section = element("section", "card explore-rail-section partner-row");

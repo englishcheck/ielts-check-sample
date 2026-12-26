@@ -811,4 +811,8 @@ body.explore-page { --tf-font: "Inter", system-ui, sans-serif; font-family: "Int
 .explore-page .partner-meta { margin: 0; font-size: 12px; color: #5b6b7d; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .explore-page .partner-connect { display: flex; align-items: center; justify-content: center; height: 32px; border-radius: 8px; background: #2b858e; color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; margin-top: auto; }
 @media (max-width: 720px) { .explore-page .partner-row-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ---- Find Teacher or Course row, shown after every 20 posts (shares the partner row layout) ---- */
+.explore-page .course-card h3 { margin: 0; font-size: 13px; font-weight: 700; color: #0c2254; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.explore-page .course-summary { margin: 0; font-size: 12px; color: #5b6b7d; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.explore-page .course-view { display: flex; align-items: center; justify-content: center; height: 32px; border: 1px solid #1a9099; border-radius: 8px; color: #1a9099; background: #fff; font-size: 12px; font-weight: 600; text-decoration: none; margin-top: auto; }
 
